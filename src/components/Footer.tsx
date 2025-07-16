@@ -1,0 +1,94 @@
+import { Button } from "@/components/ui/button";
+import { 
+  Twitter, 
+  Linkedin, 
+  Github, 
+  Mail,
+  ArrowUp,
+  Heart
+} from "lucide-react";
+
+export const Footer = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="bg-card border-t border-border">
+      <div className="container mx-auto px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          {/* Logo & Description */}
+          <div className="md:col-span-2">
+            <div className="flex items-center space-x-3 mb-4">
+              <img 
+                src="/lovable-uploads/57bd349e-fec8-4849-a4fa-a7af61de265d.png" 
+                alt="True North Trader"
+                className="w-10 h-10"
+              />
+              <span className="text-xl font-bold text-foreground">True North Trader</span>
+            </div>
+            <p className="text-muted-foreground mb-4 max-w-md">
+              Navigating the financial markets with precision, discipline, and unwavering direction. 
+              Professional trading insights and market analysis.
+            </p>
+            <div className="flex space-x-4">
+              <Button variant="outline" size="sm">
+                <Twitter className="w-4 h-4 mr-2" />
+                Twitter
+              </Button>
+              <Button variant="outline" size="sm">
+                <Linkedin className="w-4 h-4 mr-2" />
+                LinkedIn
+              </Button>
+              <Button variant="outline" size="sm">
+                <Github className="w-4 h-4 mr-2" />
+                GitHub
+              </Button>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
+            <ul className="space-y-2">
+              <li><a href="#home" className="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
+              <li><a href="#performance" className="text-muted-foreground hover:text-primary transition-colors">Performance</a></li>
+              <li><a href="#journey" className="text-muted-foreground hover:text-primary transition-colors">Journey</a></li>
+              <li><a href="#skills" className="text-muted-foreground hover:text-primary transition-colors">Skills</a></li>
+              <li><a href="#about" className="text-muted-foreground hover:text-primary transition-colors">About</a></li>
+              <li><a href="#contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="font-semibold text-foreground mb-4">Contact</h4>
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2">
+                <Mail className="w-4 h-4 text-muted-foreground" />
+                <span className="text-muted-foreground">contact@truenorthtrader.com</span>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={scrollToTop}
+                className="w-full mt-4"
+              >
+                <ArrowUp className="w-4 h-4 mr-2" />
+                Back to Top
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-border mt-8 pt-8 text-center">
+          <p className="text-muted-foreground">
+            © 2024 True North Trader. Built with{" "}
+            <Heart className="w-4 h-4 inline text-red-500" />{" "}
+            for the trading community.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
