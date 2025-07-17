@@ -14,32 +14,36 @@ import {
 export const About = () => {
   const timeline = [
     {
-      year: "2024",
-      title: "Advanced Trading Strategies",
-      description: "Implementing sophisticated algorithmic trading systems and risk management protocols",
+      date: "Present",
+      title: "Advanced Trading Mastery",
+      description: "Implementing sophisticated algorithmic trading systems and refined risk management protocols with consistent profitability",
       icon: TrendingUp,
-      color: "border-primary"
+      color: "border-primary",
+      bgColor: "bg-primary/5"
     },
     {
-      year: "2022",
-      title: "Professional Trading Career",
-      description: "Transitioned to full-time trading with consistent profitability across multiple markets",
+      date: "2024",
+      title: "Trading System Optimization",
+      description: "Enhanced trading algorithms and developed advanced market analysis techniques for improved performance metrics",
       icon: Award,
-      color: "border-success"
+      color: "border-success",
+      bgColor: "bg-success/5"
     },
     {
-      year: "2020",
-      title: "Market Expertise Development",
-      description: "Mastered technical analysis, risk management, and trading psychology fundamentals",
+      date: "2023",
+      title: "Professional Trading Development",
+      description: "Achieved consistent profitability and developed comprehensive risk management strategies across multiple asset classes",
       icon: BookOpen,
-      color: "border-primary"
+      color: "border-primary",
+      bgColor: "bg-primary/5"
     },
     {
-      year: "2019",
+      date: "Dec 27, 2022",
       title: "Trading Journey Begins",
-      description: "Started learning market fundamentals and developing trading strategies",
+      description: "Started the professional trading journey with systematic learning of market fundamentals and strategy development",
       icon: GraduationCap,
-      color: "border-success"
+      color: "border-success",
+      bgColor: "bg-success/5"
     }
   ];
 
@@ -121,35 +125,54 @@ export const About = () => {
             </Card>
           </div>
 
-          {/* Timeline */}
+          {/* Enhanced Timeline */}
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-foreground mb-6">Career Timeline</h3>
-            <div className="space-y-6">
-              {timeline.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <Card key={index} className={`bg-gradient-card shadow-card border-l-4 ${item.color}`}>
-                    <CardContent className="p-6">
-                      <div className="flex items-start space-x-4">
-                        <div className="flex-shrink-0">
-                          <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                            <Icon className="w-6 h-6 text-primary" />
-                          </div>
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-2 mb-2">
-                            <Badge variant="outline" className="text-xs">
-                              {item.year}
-                            </Badge>
-                          </div>
-                          <h4 className="font-semibold text-foreground mb-2">{item.title}</h4>
-                          <p className="text-muted-foreground text-sm">{item.description}</p>
-                        </div>
+            <div className="text-center mb-8">
+              <h3 className="text-2xl font-bold text-foreground mb-2">Trading Journey Timeline</h3>
+              <p className="text-muted-foreground">From beginner to professional trader</p>
+            </div>
+            <div className="relative">
+              {/* Timeline line */}
+              <div className="absolute left-8 top-6 bottom-6 w-0.5 bg-gradient-to-b from-primary via-success to-primary"></div>
+              
+              <div className="space-y-8">
+                {timeline.map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={index} className="relative">
+                      {/* Timeline dot */}
+                      <div className="absolute left-6 w-4 h-4 bg-background border-2 border-primary rounded-full shadow-lg"></div>
+                      
+                      {/* Timeline content */}
+                      <div className="ml-16">
+                        <Card className={`${item.bgColor} border-l-4 ${item.color} shadow-elegant hover:shadow-card transition-all duration-300 hover:-translate-y-1`}>
+                          <CardContent className="p-6">
+                            <div className="flex items-start space-x-4">
+                              <div className="flex-shrink-0">
+                                <div className={`w-14 h-14 ${item.bgColor} rounded-xl flex items-center justify-center border ${item.color}`}>
+                                  <Icon className="w-7 h-7 text-primary" />
+                                </div>
+                              </div>
+                              <div className="flex-1">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Badge variant={index === 0 ? "default" : "secondary"} className="font-medium">
+                                    {item.date}
+                                  </Badge>
+                                  {index === 0 && (
+                                    <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                                  )}
+                                </div>
+                                <h4 className="text-lg font-bold text-foreground mb-3">{item.title}</h4>
+                                <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
                       </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
