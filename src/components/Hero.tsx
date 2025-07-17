@@ -43,26 +43,19 @@ export const Hero = () => {
           </div>
 
           {/* Stats Preview */}
-          <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto mb-8 animate-slide-in-right">
-            <div className="bg-card/80 backdrop-blur-sm rounded-lg p-6 shadow-card">
-              <div className="flex items-center justify-center mb-2">
-                <TrendingUp className="w-8 h-8 text-success" />
-              </div>
-              <div className="text-2xl font-bold text-foreground">+127%</div>
-              <div className="text-sm text-muted-foreground">YTD Return</div>
-            </div>
+          <div className="grid grid-cols-2 gap-6 max-w-lg mx-auto mb-8 animate-slide-in-right">
             <div className="bg-card/80 backdrop-blur-sm rounded-lg p-6 shadow-card">
               <div className="flex items-center justify-center mb-2">
                 <Target className="w-8 h-8 text-primary" />
               </div>
-              <div className="text-2xl font-bold text-foreground">73%</div>
+              <div className="text-2xl font-bold text-foreground">51%</div>
               <div className="text-sm text-muted-foreground">Win Rate</div>
             </div>
             <div className="bg-card/80 backdrop-blur-sm rounded-lg p-6 shadow-card">
               <div className="flex items-center justify-center mb-2">
                 <BarChart3 className="w-8 h-8 text-accent-foreground" />
               </div>
-              <div className="text-2xl font-bold text-foreground">2.4:1</div>
+              <div className="text-2xl font-bold text-foreground">3.1:1</div>
               <div className="text-sm text-muted-foreground">Risk/Reward</div>
             </div>
           </div>

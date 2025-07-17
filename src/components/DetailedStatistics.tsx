@@ -7,24 +7,24 @@ import { TrendingUp, TrendingDown, Target, BarChart3, Calculator, Clock, Shield 
 export const DetailedStatistics = () => {
   const systemExpectancy = {
     formula: "E = (win% x AvgWin) - (loss% x AvgLoss)",
-    calculation: "(51.1% x 3,100) - (48.9% x 1,000) = 1,098.79",
-    result: 1098.79
+    calculation: "(51% x 3,100) - (49% x 1,000) = 1,091",
+    result: 1091
   };
 
   const keyPerformanceIndicators = [
     { metric: "Profit Factor", value: "3.25", interpretation: "Strong- a little over $3 earned per $1 lost" },
     { metric: "Payoff Ratio", value: "3.1", interpretation: "Excellent- average win is 3.15x the loss" },
-    { metric: "Expectancy", value: "1098.79", interpretation: "Very High- depending on unit size ($ or R)" },
+    { metric: "Expectancy", value: "1091", interpretation: "Very High- depending on unit size ($ or R)" },
     { metric: "Sharpe Ratio", value: "0.43", interpretation: "Low" },
     { metric: "Average holding time", value: "1.25", interpretation: "" }
   ];
 
   const profitabilityStats = [
-    { label: "Win Rate", value: "51.1%" },
+    { label: "Win Rate", value: "51%" },
     { label: "Max Losing Streak", value: "5-6 consecutive losses" },
     { label: "Worst Case Max Losing Streak", value: "10-12 consecutive losses" },
     { label: "Profit Factor", value: "3.25" },
-    { label: "Payoff Ratio", value: "3.1" },
+    { label: "Payoff Ratio", value: "3.1:1" },
     { label: "Average Holding Time", value: "1.43 hrs" }
   ];
 

@@ -132,7 +132,7 @@ export const Skills = () => {
           <Card className="bg-gradient-card shadow-card text-center">
             <CardContent className="p-6">
               <Clock className="w-8 h-8 text-primary mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">5+</div>
+              <div className="text-2xl font-bold text-foreground">2.5+</div>
               <div className="text-sm text-muted-foreground">Years Experience</div>
             </CardContent>
           </Card>
@@ -153,7 +153,7 @@ export const Skills = () => {
           <Card className="bg-gradient-card shadow-card text-center">
             <CardContent className="p-6">
               <Zap className="w-8 h-8 text-success mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">24/7</div>
+              <div className="text-2xl font-bold text-foreground">24/5</div>
               <div className="text-sm text-muted-foreground">Market Monitoring</div>
             </CardContent>
           </Card>
