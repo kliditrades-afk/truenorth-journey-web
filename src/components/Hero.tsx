@@ -1,10 +1,24 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Logo3D } from "@/components/Logo3D";
 import { ArrowRight, TrendingUp, Target, BarChart3 } from "lucide-react";
 
 export const Hero = () => {
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-hero relative overflow-hidden">
+      {/* 3D Logo Background Elements */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-20 left-20">
+          <Logo3D size="large" enableControls={false} />
+        </div>
+        <div className="absolute bottom-32 right-32">
+          <Logo3D size="medium" enableControls={false} />
+        </div>
+        <div className="absolute top-1/2 left-10 transform -translate-y-1/2">
+          <Logo3D size="small" enableControls={false} />
+        </div>
+      </div>
+      
       {/* Animated background elements */}
       <div className="absolute inset-0 opacity-20">
         <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-primary rounded-full blur-3xl animate-pulse-glow"></div>
@@ -13,14 +27,10 @@ export const Hero = () => {
       
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="max-w-4xl mx-auto space-y-8">
-          {/* Logo */}
+          {/* Logo with 3D version */}
           <div className="flex justify-center mb-8 animate-scale-in">
             <div className="relative">
-              <img 
-                src="/lovable-uploads/57bd349e-fec8-4849-a4fa-a7af61de265d.png" 
-                alt="True North Trader Logo"
-                className="w-32 h-32 drop-shadow-glow"
-              />
+              <Logo3D size="large" enableControls={true} className="drop-shadow-glow" />
               <div className="absolute inset-0 bg-gradient-primary rounded-full blur-xl opacity-30 animate-pulse-glow"></div>
             </div>
           </div>
