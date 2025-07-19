@@ -90,13 +90,16 @@ export const About = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground leading-relaxed">
-                  My journey in trading began with a simple fascination for market movements and a desire to understand the forces that drive global economies. What started as curiosity evolved into a deep passion for technical analysis and risk management.
+                  My name is Robert Tumu, and my trading journey began on December 27th, 2022—a date that changed everything. Before trading, I was searching for direction and a way to build freedom through discipline.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Over the years, I've developed a systematic approach to trading that combines rigorous technical analysis with disciplined risk management. My philosophy centers on the principle of "True North" - always staying oriented toward long-term success, regardless of short-term market volatility.
+                  When I discovered the financial markets, I found more than charts and candles—I found a mirror reflecting my mindset, discipline, and resilience. From day one, I treated trading as a skill to master, obsessing over risk-to-reward, psychology, and setup classification.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Today, I focus on sharing my knowledge and insights with fellow traders while continuously evolving my strategies to adapt to changing market conditions.
+                  My edge comes from understanding what moves me as a trader—building systems that work with my psychology, not against it. In 2024, I launched TrueNorthTrader to help others build clarity and consistency in their journey.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  This site is where I share it all—the process, progress, pitfalls, and breakthroughs. Trading is no longer just something I do; it's who I am becoming.
                 </p>
               </CardContent>
             </Card>
