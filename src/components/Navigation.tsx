@@ -9,7 +9,7 @@ export const Navigation = () => {
     { name: "Home", href: "#home" },
     { name: "Performance", href: "#performance" },
     { name: "Journey", href: "#journey" },
-    { name: "Skills", href: "#skills" },
+    { name: "Achievements", href: "#achievements" },
     { name: "About", href: "#about" },
     { name: "Contact", href: "#contact" },
   ];
