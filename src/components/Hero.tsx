@@ -37,8 +37,7 @@ export const Hero = () => {
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-              Navigating the financial markets with precision, discipline, and unwavering direction. 
-              Follow my trading journey and market insights.
+              Trader focused on mastering market nuances and maintaining a strong trading mindset 📊 | Sharing insights for consistent growth
             </p>
           </div>
 

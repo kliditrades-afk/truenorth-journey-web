@@ -27,9 +27,13 @@ export const Footer = () => {
               />
               <span className="text-xl font-bold text-foreground">True North Trader</span>
             </div>
+            <div className="mb-4">
+              <p className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent tracking-wider">
+                TRADE YOUR EDGE
+              </p>
+            </div>
             <p className="text-muted-foreground mb-4 max-w-md">
-              Navigating the financial markets with precision, discipline, and unwavering direction. 
-              Professional trading insights and market analysis.
+              Trader focused on mastering market nuances and maintaining a strong trading mindset 📊 | Sharing insights for consistent growth
             </p>
             <div className="flex space-x-4">
               <Button variant="outline" size="sm">
