@@ -6,12 +6,12 @@ export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const menuItems = [
-    { name: "Home", href: "#home" },
-    { name: "Performance", href: "#performance" },
-    { name: "Journey", href: "#journey" },
-    { name: "Achievements", href: "#achievements" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "Performance", href: "/#performance" },
+    { name: "Journey", href: "/#journey" },
+    { name: "Certifications", href: "/certifications" },
+    { name: "About", href: "/#about" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
