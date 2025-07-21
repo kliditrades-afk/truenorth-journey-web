@@ -116,6 +116,14 @@ export const Contact = () => {
                       variant="outline"
                       size="sm"
                       className="flex items-center space-x-2 hover:bg-muted/80"
+                      onClick={() => {
+                        const urls = {
+                          Twitter: 'https://twitter.com/truenorthtrader',
+                          LinkedIn: 'https://linkedin.com/in/truenorthtrader',
+                          GitHub: 'https://github.com/truenorthtrader'
+                        };
+                        window.open(urls[social.name as keyof typeof urls], '_blank');
+                      }}
                     >
                       <Icon className={`w-4 h-4 ${social.color}`} />
                       <span>{social.name}</span>
@@ -133,32 +141,45 @@ export const Contact = () => {
                 <CardTitle className="text-2xl text-foreground">Send a Message</CardTitle>
               </CardHeader>
               <CardContent>
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={(e) => {
+                  e.preventDefault();
+                  const formData = new FormData(e.currentTarget);
+                  const email = formData.get('email');
+                  const subject = formData.get('subject');
+                  const message = formData.get('message');
+                  const name = formData.get('name');
+                  
+                  // Create mailto link
+                  const mailtoLink = `mailto:contact@truenorthtrader.com?subject=${encodeURIComponent(subject as string)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+                  window.location.href = mailtoLink;
+                }}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
                         Name
                       </label>
-                      <Input placeholder="Your full name" className="bg-background border-border" />
+                      <Input name="name" required placeholder="Your full name" className="bg-background border-border" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-foreground mb-2">
                         Email
                       </label>
-                      <Input type="email" placeholder="your@email.com" className="bg-background border-border" />
+                      <Input name="email" type="email" required placeholder="your@email.com" className="bg-background border-border" />
                     </div>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">
                       Subject
                     </label>
-                    <Input placeholder="What's this about?" className="bg-background border-border" />
+                    <Input name="subject" required placeholder="What's this about?" className="bg-background border-border" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">
                       Message
                     </label>
                     <Textarea 
+                      name="message"
+                      required
                       placeholder="Tell me about your trading goals, questions, or collaboration ideas..." 
                       className="bg-background border-border min-h-[120px]" 
                     />

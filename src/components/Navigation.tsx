@@ -10,6 +10,7 @@ export const Navigation = () => {
     { name: "Home", href: "/" },
     { name: "Performance", href: "/#detailed-statistics" },
     { name: "Achievements", href: "/#achievements" },
+    { name: "Skills", href: "/#skills" },
     { name: "Certifications", href: "/certifications" },
     { name: "About", href: "/#about" },
     { name: "Contact", href: "/#contact" },
@@ -52,7 +53,11 @@ export const Navigation = () => {
                 </a>
               )
             ))}
-            <Button variant="outline" size="sm">
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               Get In Touch
             </Button>
           </div>
@@ -95,7 +100,15 @@ export const Navigation = () => {
                 )
               ))}
               <div className="pt-2">
-                <Button variant="outline" size="sm" className="w-full">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="w-full"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
                   Get In Touch
                 </Button>
               </div>

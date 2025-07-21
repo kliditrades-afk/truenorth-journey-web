@@ -36,15 +36,27 @@ export const Footer = () => {
               Trader focused on mastering market nuances and maintaining a strong trading mindset 📊 | Sharing insights for consistent growth
             </p>
             <div className="flex space-x-4">
-              <Button variant="outline" size="sm">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.open('https://twitter.com/truenorthtrader', '_blank')}
+              >
                 <Twitter className="w-4 h-4 mr-2" />
                 Twitter
               </Button>
-              <Button variant="outline" size="sm">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.open('https://linkedin.com/in/truenorthtrader', '_blank')}
+              >
                 <Linkedin className="w-4 h-4 mr-2" />
                 LinkedIn
               </Button>
-              <Button variant="outline" size="sm">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.open('https://github.com/truenorthtrader', '_blank')}
+              >
                 <Github className="w-4 h-4 mr-2" />
                 GitHub
               </Button>
@@ -55,12 +67,13 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><a href="#home" className="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
-              <li><a href="#performance" className="text-muted-foreground hover:text-primary transition-colors">Performance</a></li>
-              <li><a href="#journey" className="text-muted-foreground hover:text-primary transition-colors">Journey</a></li>
-              <li><a href="#skills" className="text-muted-foreground hover:text-primary transition-colors">Skills</a></li>
-              <li><a href="#about" className="text-muted-foreground hover:text-primary transition-colors">About</a></li>
-              <li><a href="#contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
+              <li><a href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
+              <li><a href="/#detailed-statistics" className="text-muted-foreground hover:text-primary transition-colors">Performance</a></li>
+              <li><a href="/#achievements" className="text-muted-foreground hover:text-primary transition-colors">Achievements</a></li>
+              <li><a href="/#skills" className="text-muted-foreground hover:text-primary transition-colors">Skills</a></li>
+              <li><a href="/certifications" className="text-muted-foreground hover:text-primary transition-colors">Certifications</a></li>
+              <li><a href="/#about" className="text-muted-foreground hover:text-primary transition-colors">About</a></li>
+              <li><a href="/#contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
             </ul>
           </div>
 

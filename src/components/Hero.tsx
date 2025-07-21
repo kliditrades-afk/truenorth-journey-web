@@ -106,11 +106,20 @@ export const Hero = () => {
             {/* CTA Section */}
             <div className="text-center">
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-lg font-semibold group">
+                <Button 
+                  size="lg" 
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-lg font-semibold group"
+                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                >
                   Explore My Journey
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <Button variant="outline" size="lg" className="px-10 py-4 text-lg font-semibold border-2">
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="px-10 py-4 text-lg font-semibold border-2"
+                  onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
+                >
                   View Performance
                 </Button>
               </div>
