@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { 
   Twitter, 
-  Linkedin, 
-  Github, 
+  Instagram,
   Mail,
   ArrowUp,
   Heart
@@ -39,7 +38,7 @@ export const Footer = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.open('https://twitter.com/truenorthtrader', '_blank')}
+                onClick={() => window.open('https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09', '_blank')}
               >
                 <Twitter className="w-4 h-4 mr-2" />
                 Twitter
@@ -47,18 +46,10 @@ export const Footer = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.open('https://linkedin.com/in/truenorthtrader', '_blank')}
+                onClick={() => window.open('https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg==', '_blank')}
               >
-                <Linkedin className="w-4 h-4 mr-2" />
-                LinkedIn
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => window.open('https://github.com/truenorthtrader', '_blank')}
-              >
-                <Github className="w-4 h-4 mr-2" />
-                GitHub
+                <Instagram className="w-4 h-4 mr-2" />
+                Instagram
               </Button>
             </div>
           </div>

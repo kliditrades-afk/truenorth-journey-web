@@ -9,8 +9,7 @@ import {
   Phone, 
   MapPin,
   Twitter,
-  Linkedin,
-  Github,
+  Instagram,
   Send,
   Clock,
   Shield
@@ -48,20 +47,14 @@ export const Contact = () => {
     {
       icon: Twitter,
       name: "Twitter",
-      handle: "@truenorthtrader",
+      handle: "@truenorthtradr",
       color: "text-blue-500"
     },
     {
-      icon: Linkedin,
-      name: "LinkedIn",
-      handle: "truenorthtrader",
-      color: "text-blue-600"
-    },
-    {
-      icon: Github,
-      name: "GitHub",
-      handle: "truenorthtrader",
-      color: "text-gray-600"
+      icon: Instagram,
+      name: "Instagram",
+      handle: "truenorthtradr",
+      color: "text-pink-500"
     }
   ];
 
@@ -118,9 +111,8 @@ export const Contact = () => {
                       className="flex items-center space-x-2 hover:bg-muted/80"
                       onClick={() => {
                         const urls = {
-                          Twitter: 'https://twitter.com/truenorthtrader',
-                          LinkedIn: 'https://linkedin.com/in/truenorthtrader',
-                          GitHub: 'https://github.com/truenorthtrader'
+                          Twitter: 'https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09',
+                          Instagram: 'https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg=='
                         };
                         window.open(urls[social.name as keyof typeof urls], '_blank');
                       }}
