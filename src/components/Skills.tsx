@@ -2,18 +2,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { 
-  TrendingUp, 
   BarChart3, 
-  Target, 
   Brain,
-  Shield,
-  Zap,
-  LineChart,
-  PieChart,
-  Activity,
-  Calculator,
-  Eye,
-  Clock
+  Shield
 } from "lucide-react";
 
 export const Skills = () => {
@@ -50,14 +41,6 @@ export const Skills = () => {
     }
   ];
 
-  const tradingTools = [
-    { name: "TradingView", icon: LineChart, description: "Advanced charting platform" },
-    { name: "MT5 / TradeLocker / cTrader", icon: Activity, description: "Professional trading terminals" },
-    { name: "FXSSI", icon: Calculator, description: "Contrarian trading software" },
-    { name: "Bloomberg Terminal", icon: PieChart, description: "Market data & analytics" },
-    { name: "Risk Management", icon: Shield, description: "Position sizing & protection" },
-    { name: "Market Scanner", icon: Eye, description: "Real-time opportunity detection" }
-  ];
 
   return (
     <section id="skills" className="py-20 bg-muted/30">
@@ -102,61 +85,6 @@ export const Skills = () => {
           })}
         </div>
 
-        {/* Trading Tools */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-foreground mb-8 text-center">Trading Tools & Platforms</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tradingTools.map((tool, index) => {
-              const Icon = tool.icon;
-              return (
-                <Card key={index} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1">
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-4">
-                      <div className="p-3 bg-primary/10 rounded-lg">
-                        <Icon className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-foreground">{tool.name}</h4>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Key Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="bg-gradient-card shadow-card text-center">
-            <CardContent className="p-6">
-              <Clock className="w-8 h-8 text-primary mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">2.5+</div>
-              <div className="text-sm text-muted-foreground">Years Experience</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-gradient-card shadow-card text-center">
-            <CardContent className="p-6">
-              <Target className="w-8 h-8 text-success mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">1000+</div>
-              <div className="text-sm text-muted-foreground">Successful Trades</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-gradient-card shadow-card text-center">
-            <CardContent className="p-6">
-              <TrendingUp className="w-8 h-8 text-primary mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">15+</div>
-              <div className="text-sm text-muted-foreground">Markets Traded</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-gradient-card shadow-card text-center">
-            <CardContent className="p-6">
-              <Zap className="w-8 h-8 text-success mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">24/5</div>
-              <div className="text-sm text-muted-foreground">Market Monitoring</div>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </section>
   );

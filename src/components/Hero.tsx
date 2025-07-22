@@ -1,6 +1,5 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Logo3D } from "@/components/Logo3D";
 import { ArrowRight, TrendingUp, Target, BarChart3 } from "lucide-react";
 
 export const Hero = () => {
@@ -18,18 +17,6 @@ export const Hero = () => {
         }}></div>
       </div>
 
-      {/* Floating 3D Elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 opacity-20 animate-float">
-          <Logo3D size="medium" enableControls={false} />
-        </div>
-        <div className="absolute top-3/4 right-1/4 opacity-15 animate-float-delayed">
-          <Logo3D size="small" enableControls={false} />
-        </div>
-        <div className="absolute top-1/2 right-1/6 opacity-10 animate-float-slow">
-          <Logo3D size="large" enableControls={false} />
-        </div>
-      </div>
 
       {/* Gradient Orbs */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-pulse-glow"></div>
@@ -39,13 +26,6 @@ export const Hero = () => {
         {/* Top Section */}
         <div className="flex-1 flex items-center justify-center px-6">
           <div className="text-center max-w-5xl mx-auto">
-            {/* Main Logo */}
-            <div className="mb-12 animate-scale-in">
-              <div className="relative inline-block">
-                <Logo3D size="large" enableControls={true} className="drop-shadow-glow" />
-                <div className="absolute -inset-4 bg-gradient-primary rounded-full blur-2xl opacity-20 animate-pulse-glow"></div>
-              </div>
-            </div>
 
             {/* Brand Name - Unbreakable */}
             <div className="mb-8 animate-fade-in">
