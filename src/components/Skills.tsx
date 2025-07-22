@@ -53,9 +53,9 @@ export const Skills = () => {
   const tradingTools = [
     { name: "TradingView", icon: LineChart, description: "Advanced charting platform" },
     { name: "MetaTrader 5", icon: Activity, description: "Professional trading terminal" },
-    { name: "Python", icon: Calculator, description: "Algorithmic trading & analysis" },
+    { name: "Market Analysis", icon: Calculator, description: "Data analysis & backtesting" },
     { name: "Bloomberg Terminal", icon: PieChart, description: "Market data & analytics" },
-    { name: "Risk Management", icon: Shield, description: "Custom risk algorithms" },
+    { name: "Risk Management", icon: Shield, description: "Position sizing & protection" },
     { name: "Market Scanner", icon: Eye, description: "Real-time opportunity detection" }
   ];
 
@@ -117,7 +117,6 @@ export const Skills = () => {
                       </div>
                       <div>
                         <h4 className="font-semibold text-foreground">{tool.name}</h4>
-                        <p className="text-sm text-muted-foreground">{tool.description}</p>
                       </div>
                     </div>
                   </CardContent>
