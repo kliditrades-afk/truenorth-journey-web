@@ -1,14 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Upload, FileText, Trash2 } from "lucide-react";
+import { FileText } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
 
 interface Certificate {
   id: string;
@@ -22,133 +17,31 @@ interface Certificate {
 const Certifications = () => {
   const [fundingCertificates, setFundingCertificates] = useState<Certificate[]>([]);
   const [payoutCertificates, setPayoutCertificates] = useState<Certificate[]>([]);
-  const [isUploading, setIsUploading] = useState(false);
-  const { toast } = useToast();
+  
+  useEffect(() => {
+    fetchCertificates();
+  }, []);
 
-  const handleFileUpload = async (
-    file: File,
-    type: "funding" | "payout",
-    description: string
-  ) => {
-    setIsUploading(true);
+  const fetchCertificates = async () => {
     try {
-      // For demo purposes, we'll simulate upload without auth
-      // In a real app, users would need to be authenticated
-      const mockUserId = "00000000-0000-0000-0000-000000000000";
-      
-      const bucketName = type === "funding" ? "funding-certificates" : "payout-certificates";
-      const fileName = `${mockUserId}/${Date.now()}-${file.name}`;
-
-      // Upload file to storage
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from(bucketName)
-        .upload(fileName, file);
-
-      if (uploadError) throw uploadError;
-
-      // Save certificate record to database
-      const { data: certData, error: certError } = await supabase
+      const { data, error } = await supabase
         .from("certificates")
-        .insert({
-          user_id: mockUserId,
-          certificate_type: type,
-          file_name: file.name,
-          file_path: uploadData.path,
-          file_size: file.size,
-          description: description,
-        })
-        .select()
-        .single();
+        .select("*")
+        .order("uploaded_at", { ascending: false });
 
-      if (certError) throw certError;
-
-      // Update local state
-      const newCert = certData as Certificate;
-      if (type === "funding") {
-        setFundingCertificates(prev => [...prev, newCert]);
-      } else {
-        setPayoutCertificates(prev => [...prev, newCert]);
+      if (error) {
+        console.error("Error fetching certificates:", error);
+        return;
       }
 
-      toast({
-        title: "Certificate uploaded successfully",
-        description: `${type} certificate has been added to your collection.`,
-      });
+      const funding = data.filter(cert => cert.certificate_type === "funding") as Certificate[];
+      const payout = data.filter(cert => cert.certificate_type === "payout") as Certificate[];
+      
+      setFundingCertificates(funding);
+      setPayoutCertificates(payout);
     } catch (error) {
-      console.error("Upload error:", error);
-      toast({
-        title: "Upload failed",
-        description: "There was an error uploading your certificate. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsUploading(false);
+      console.error("Error fetching certificates:", error);
     }
-  };
-
-  const CertificateUpload = ({
-    title,
-    type,
-    description,
-  }: {
-    title: string;
-    type: "funding" | "payout";
-    description: string;
-  }) => {
-    const [file, setFile] = useState<File | null>(null);
-    const [certDescription, setCertDescription] = useState("");
-
-    const handleSubmit = async (e: React.FormEvent) => {
-      e.preventDefault();
-      if (file) {
-        await handleFileUpload(file, type, certDescription);
-        setFile(null);
-        setCertDescription("");
-      }
-    };
-
-    return (
-      <Card className="bg-card/50 backdrop-blur-sm border-border/20">
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-            {title}
-          </CardTitle>
-          <p className="text-muted-foreground">{description}</p>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <Label htmlFor={`file-${type}`}>Upload Certificate</Label>
-              <Input
-                id={`file-${type}`}
-                type="file"
-                accept=".pdf,.jpg,.jpeg,.png"
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-                className="mt-1"
-              />
-            </div>
-            <div>
-              <Label htmlFor={`description-${type}`}>Description (Optional)</Label>
-              <Textarea
-                id={`description-${type}`}
-                placeholder="Add a description for this certificate..."
-                value={certDescription}
-                onChange={(e) => setCertDescription(e.target.value)}
-                className="mt-1"
-              />
-            </div>
-            <Button
-              type="submit"
-              disabled={!file || isUploading}
-              className="w-full"
-            >
-              <Upload className="w-4 h-4 mr-2" />
-              {isUploading ? "Uploading..." : "Upload Certificate"}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    );
   };
 
   const CertificateList = ({
@@ -184,9 +77,6 @@ const Certifications = () => {
                       </p>
                     </div>
                   </div>
-                  <Button variant="outline" size="sm">
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -210,24 +100,9 @@ const Certifications = () => {
               </span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Upload and manage your trading certificates. Keep track of your funding 
-              certificates and payout achievements in one secure location.
+              View my trading certificates and achievements. This collection showcases 
+              funding certificates and payout achievements from my trading activities.
             </p>
-          </div>
-
-          {/* Upload Sections */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <CertificateUpload
-              title="Funding Certificates"
-              type="funding"
-              description="Upload certificates from prop firms showing your funded accounts and trading permissions."
-            />
-            
-            <CertificateUpload
-              title="Payout Certificates"
-              type="payout"
-              description="Upload certificates and screenshots of successful payouts from your trading activities."
-            />
           </div>
 
           {/* Certificate Lists */}
