@@ -14,25 +14,25 @@ import {
 export const About = () => {
   const timeline = [
     {
-      date: "Present",
-      title: "Advanced Trading Mastery",
-      description: "Implementing sophisticated algorithmic trading systems and refined risk management protocols with consistent profitability",
+      date: "2025",
+      title: "Implementation & Growth",
+      description: "Implementing lessons learned and continuing growth for consistent profitability using a proven system",
       icon: TrendingUp,
       color: "border-primary",
       bgColor: "bg-primary/5"
     },
     {
       date: "2024",
-      title: "Trading System Optimization",
-      description: "Enhanced trading algorithms and developed advanced market analysis techniques for improved performance metrics",
+      title: "Mastering the Art of Trading",
+      description: "Learned the true art and skill of trading by mastering risk management and developing a systematic approach",
       icon: Award,
       color: "border-success",
       bgColor: "bg-success/5"
     },
     {
       date: "2023",
-      title: "Professional Trading Development",
-      description: "Achieved consistent profitability and developed comprehensive risk management strategies across multiple asset classes",
+      title: "Searching for Strategy",
+      description: "Struggled to find a strategy to stick to, learning through trial and error while building foundational knowledge",
       icon: BookOpen,
       color: "border-primary",
       bgColor: "bg-primary/5"
@@ -40,7 +40,7 @@ export const About = () => {
     {
       date: "Dec 27, 2022",
       title: "Trading Journey Begins",
-      description: "Started the professional trading journey with systematic learning of market fundamentals and strategy development",
+      description: "Started trading journey with curiosity and determination to master the financial markets",
       icon: GraduationCap,
       color: "border-success",
       bgColor: "bg-success/5"
