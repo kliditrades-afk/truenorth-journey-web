@@ -62,7 +62,6 @@ export const Footer = () => {
               <li><a href="/#detailed-statistics" className="text-muted-foreground hover:text-primary transition-colors">Performance</a></li>
               <li><a href="/#achievements" className="text-muted-foreground hover:text-primary transition-colors">Achievements</a></li>
               <li><a href="/#skills" className="text-muted-foreground hover:text-primary transition-colors">Skills</a></li>
-              <li><a href="/certifications" className="text-muted-foreground hover:text-primary transition-colors">Certifications</a></li>
               <li><a href="/#about" className="text-muted-foreground hover:text-primary transition-colors">About</a></li>
               <li><a href="/#contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
             </ul>
