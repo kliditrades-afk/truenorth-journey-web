@@ -47,26 +47,6 @@ export const About = () => {
     }
   ];
 
-  const achievements = [
-    {
-      title: "Certified Financial Analyst",
-      issuer: "CFA Institute",
-      year: "2022",
-      icon: Award
-    },
-    {
-      title: "Professional Risk Manager",
-      issuer: "PRMIA",
-      year: "2021",
-      icon: Award
-    },
-    {
-      title: "Technical Analysis Certification",
-      issuer: "CMT Association",
-      year: "2020",
-      icon: Award
-    }
-  ];
 
   return (
     <section id="about" className="py-20 bg-background">
@@ -104,28 +84,6 @@ export const About = () => {
               </CardContent>
             </Card>
 
-            {/* Achievements */}
-            <Card className="bg-gradient-card shadow-card">
-              <CardHeader>
-                <CardTitle className="text-xl text-foreground">Certifications & Achievements</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {achievements.map((achievement, index) => {
-                    const Icon = achievement.icon;
-                    return (
-                      <div key={index} className="flex items-center space-x-4 p-3 bg-muted/50 rounded-lg">
-                        <Icon className="w-5 h-5 text-primary" />
-                        <div>
-                          <div className="font-semibold text-foreground">{achievement.title}</div>
-                          <div className="text-sm text-muted-foreground">{achievement.issuer} • {achievement.year}</div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
           </div>
 
           {/* Enhanced Timeline */}

@@ -1,0 +1,203 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { supabase } from "@/integrations/supabase/client";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target } from "lucide-react";
+
+interface Certificate {
+  id: string;
+  certificate_type: string;
+  file_name: string;
+  file_path: string;
+  description: string | null;
+  uploaded_at: string;
+}
+
+export const Achievements = () => {
+  const [certificates, setCertificates] = useState<Certificate[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchCertificates();
+  }, []);
+
+  const fetchCertificates = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("certificates")
+        .select("*")
+        .order("uploaded_at", { ascending: false });
+
+      if (error) {
+        console.error("Error fetching certificates:", error);
+        return;
+      }
+
+      setCertificates(data || []);
+    } catch (error) {
+      console.error("Error fetching certificates:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getCertificateIcon = (type: string) => {
+    switch (type) {
+      case "funding":
+        return DollarSign;
+      case "payout":
+        return TrendingUp;
+      default:
+        return Award;
+    }
+  };
+
+  const getCertificateTitle = (fileName: string, type: string) => {
+    // Extract meaningful title from filename
+    const cleanName = fileName
+      .replace(/\.[^/.]+$/, "") // Remove file extension
+      .replace(/[-_]/g, " ") // Replace hyphens and underscores with spaces
+      .replace(/\b\w/g, (l) => l.toUpperCase()); // Capitalize first letter of each word
+    
+    return cleanName || `${type.charAt(0).toUpperCase() + type.slice(1)} Certificate`;
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  };
+
+  const getStatusColor = () => {
+    return "bg-success/10 text-success border-success/20";
+  };
+
+  const getTypeIcon = (type: string) => {
+    const Icon = getCertificateIcon(type);
+    return <Icon className="w-5 h-5" />;
+  };
+
+  // Calculate summary statistics
+  const fundingCertificates = certificates.filter(cert => cert.certificate_type === "funding");
+  const payoutCertificates = certificates.filter(cert => cert.certificate_type === "payout");
+
+  if (loading) {
+    return (
+      <section id="achievements" className="py-20 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <div className="text-center">
+            <div className="animate-pulse">
+              <div className="h-8 bg-muted rounded w-64 mx-auto mb-4"></div>
+              <div className="h-4 bg-muted rounded w-96 mx-auto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="achievements" className="py-20 bg-muted/30">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <Badge variant="secondary" className="mb-4">Achievements</Badge>
+          <h2 className="text-4xl font-bold text-foreground mb-4">
+            Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            A collection of my trading milestones, certifications, and proven results in the financial markets
+          </p>
+        </div>
+
+        {certificates.length === 0 ? (
+          <div className="text-center py-12">
+            <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
+              <Award className="w-12 h-12 text-muted-foreground" />
+            </div>
+            <h3 className="text-xl font-semibold text-foreground mb-2">Achievements Coming Soon</h3>
+            <p className="text-muted-foreground max-w-md mx-auto">
+              I'm working hard to build my track record. Check back soon for my latest trading achievements and certifications.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Summary Statistics */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+              <Card className="bg-gradient-card shadow-card">
+                <CardContent className="p-6 text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Award className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="text-2xl font-bold text-foreground mb-1">{certificates.length}</div>
+                  <div className="text-sm text-muted-foreground">Total Certificates</div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-gradient-card shadow-card">
+                <CardContent className="p-6 text-center">
+                  <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <DollarSign className="w-6 h-6 text-success" />
+                  </div>
+                  <div className="text-2xl font-bold text-foreground mb-1">{fundingCertificates.length}</div>
+                  <div className="text-sm text-muted-foreground">Funding Achievements</div>
+                </CardContent>
+              </Card>
+              
+              <Card className="bg-gradient-card shadow-card">
+                <CardContent className="p-6 text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <TrendingUp className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="text-2xl font-bold text-foreground mb-1">{payoutCertificates.length}</div>
+                  <div className="text-sm text-muted-foreground">Payout Certificates</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Certificates Grid */}
+            <div className="grid gap-6">
+              {certificates.map((certificate) => (
+                <Card key={certificate.id} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-start space-x-4 flex-1">
+                        <div className="p-3 bg-primary/10 rounded-lg">
+                          {getTypeIcon(certificate.certificate_type)}
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-3 mb-2">
+                            <h3 className="text-lg font-semibold text-foreground">
+                              {getCertificateTitle(certificate.file_name, certificate.certificate_type)}
+                            </h3>
+                            <Badge className={getStatusColor()}>
+                              {certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)}
+                            </Badge>
+                          </div>
+                          {certificate.description && (
+                            <p className="text-muted-foreground mb-3">{certificate.description}</p>
+                          )}
+                          <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                            <div className="flex items-center space-x-1">
+                              <Calendar className="w-4 h-4" />
+                              <span>{formatDate(certificate.uploaded_at)}</span>
+                            </div>
+                            <div className="flex items-center space-x-1">
+                              <FileText className="w-4 h-4" />
+                              <span>{certificate.file_name}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+};
