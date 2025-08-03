@@ -102,12 +102,12 @@ export const Achievements = () => {
     <section id="achievements" className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <Badge variant="secondary" className="mb-4">Achievements</Badge>
+          <Badge variant="secondary" className="mb-4">Achievement Gallery</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
+            Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements Museum</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A collection of my trading milestones, certifications, and proven results in the financial markets
+            A curated collection of my trading milestones and verified achievements in the financial markets
           </p>
         </div>
 
@@ -116,9 +116,9 @@ export const Achievements = () => {
             <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
               <Award className="w-12 h-12 text-muted-foreground" />
             </div>
-            <h3 className="text-xl font-semibold text-foreground mb-2">Achievements Coming Soon</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-2">Museum Collection Growing</h3>
             <p className="text-muted-foreground max-w-md mx-auto">
-              I'm working hard to build my track record. Check back soon for my latest trading achievements and certifications.
+              New achievements are being added to the collection. Check back soon to see the latest additions to the trading museum.
             </p>
           </div>
         ) : (
@@ -131,7 +131,7 @@ export const Achievements = () => {
                     <Award className="w-6 h-6 text-primary" />
                   </div>
                   <div className="text-2xl font-bold text-foreground mb-1">{certificates.length}</div>
-                  <div className="text-sm text-muted-foreground">Total Certificates</div>
+                  <div className="text-sm text-muted-foreground">Verified Achievements</div>
                 </CardContent>
               </Card>
               
@@ -141,7 +141,7 @@ export const Achievements = () => {
                     <DollarSign className="w-6 h-6 text-success" />
                   </div>
                   <div className="text-2xl font-bold text-foreground mb-1">{fundingCertificates.length}</div>
-                  <div className="text-sm text-muted-foreground">Funding Achievements</div>
+                  <div className="text-sm text-muted-foreground">Funding Milestones</div>
                 </CardContent>
               </Card>
               
@@ -151,19 +151,19 @@ export const Achievements = () => {
                     <TrendingUp className="w-6 h-6 text-primary" />
                   </div>
                   <div className="text-2xl font-bold text-foreground mb-1">{payoutCertificates.length}</div>
-                  <div className="text-sm text-muted-foreground">Payout Certificates</div>
+                  <div className="text-sm text-muted-foreground">Payout Records</div>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Certificates Grid */}
+            {/* Achievement Gallery */}
             <div className="grid gap-6">
               {certificates.map((certificate) => (
-                <Card key={certificate.id} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300">
+                <Card key={certificate.id} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 group">
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between">
                       <div className="flex items-start space-x-4 flex-1">
-                        <div className="p-3 bg-primary/10 rounded-lg">
+                        <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
                           {getTypeIcon(certificate.certificate_type)}
                         </div>
                         <div className="flex-1">
