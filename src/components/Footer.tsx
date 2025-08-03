@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { 
   Twitter, 
   Instagram,
+  Youtube,
+  Send,
   Mail,
   ArrowUp,
   Heart
@@ -34,7 +36,7 @@ export const Footer = () => {
             <p className="text-muted-foreground mb-4 max-w-md">
               Trader focused on mastering market nuances and maintaining a strong trading mindset 📊 | Sharing insights for consistent growth
             </p>
-            <div className="flex space-x-4">
+            <div className="flex flex-wrap gap-2">
               <Button 
                 variant="outline" 
                 size="sm"
@@ -50,6 +52,22 @@ export const Footer = () => {
               >
                 <Instagram className="w-4 h-4 mr-2" />
                 Instagram
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.open('https://youtube.com/@truenorthtradr?si=hhXUJ3TRZA0eMu0e', '_blank')}
+              >
+                <Youtube className="w-4 h-4 mr-2" />
+                YouTube
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => window.open('https://t.me/+jf3zbhPGAhBmOTA0', '_blank')}
+              >
+                <Send className="w-4 h-4 mr-2" />
+                Telegram
               </Button>
             </div>
           </div>

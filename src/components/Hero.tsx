@@ -70,7 +70,7 @@ export const Hero = () => {
               
               <div className="bg-card/60 backdrop-blur-md border border-border/50 rounded-xl p-6 text-center hover:bg-card/80 transition-all duration-300">
                 <TrendingUp className="w-8 h-8 text-success mx-auto mb-3" />
-                <div className="text-3xl font-bold text-foreground mb-1">2+ YRS</div>
+                <div className="text-3xl font-bold text-foreground mb-1">2.25 YRS</div>
                 <div className="text-sm text-muted-foreground uppercase tracking-wide">Experience</div>
               </div>
               
