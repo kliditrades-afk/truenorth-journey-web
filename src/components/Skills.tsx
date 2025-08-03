@@ -97,25 +97,18 @@ export const Skills = () => {
         </div>
 
         {/* Key Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card className="bg-gradient-card shadow-card text-center">
             <CardContent className="p-6">
               <Clock className="w-8 h-8 text-primary mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">2.25</div>
+              <div className="text-2xl font-bold text-foreground">2.5+</div>
               <div className="text-sm text-muted-foreground">Years Experience</div>
             </CardContent>
           </Card>
           <Card className="bg-gradient-card shadow-card text-center">
             <CardContent className="p-6">
-              <Target className="w-8 h-8 text-success mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">54</div>
-              <div className="text-sm text-muted-foreground">Total Trades</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-gradient-card shadow-card text-center">
-            <CardContent className="p-6">
               <TrendingUp className="w-8 h-8 text-primary mx-auto mb-2" />
-              <div className="text-2xl font-bold text-foreground">5+</div>
+              <div className="text-2xl font-bold text-foreground">4</div>
               <div className="text-sm text-muted-foreground">Markets Traded</div>
             </CardContent>
           </Card>
