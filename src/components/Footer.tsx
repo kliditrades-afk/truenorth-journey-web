@@ -103,9 +103,7 @@ export const Footer = () => {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-muted-foreground">
-            © 2024 True North Trader. Built with{" "}
-            <Heart className="w-4 h-4 inline text-red-500" />{" "}
-            for the trading community.
+            © 2025 truenorthtradr. The performance museum
           </p>
         </div>
       </div>
