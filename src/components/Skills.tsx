@@ -1,45 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { 
-  TrendingUp, 
-  BarChart3, 
-  Target, 
-  Brain,
-  Shield,
-  Zap,
-  LineChart,
-  PieChart,
-  Activity,
-  Calculator,
-  Eye,
-  Clock
-} from "lucide-react";
+import { TrendingUp, Zap, Clock } from "lucide-react";
+import { skillCategories, tradingTools } from "@/data/skills";
 
 export const Skills = () => {
-  const skillCategories = [
-    {
-      title: "Technical Analysis",
-      icon: BarChart3,
-    },
-    {
-      title: "Risk Management",
-      icon: Shield,
-    },
-    {
-      title: "Trading Psychology",
-      icon: Brain,
-    }
-  ];
-
-  const tradingTools = [
-    { name: "TradingView", icon: LineChart, description: "Advanced charting platform" },
-    { name: "MT5 / TradeLocker / cTrader", icon: Activity, description: "Professional trading terminals" },
-    { name: "FXSSI", icon: Calculator, description: "Contrarian trading software" },
-    { name: "Bloomberg Terminal", icon: PieChart, description: "Market data & analytics" },
-    { name: "Risk Management", icon: Shield, description: "Position sizing & protection" },
-    { name: "Market Scanner", icon: Eye, description: "Real-time opportunity detection" }
-  ];
 
 
   return (

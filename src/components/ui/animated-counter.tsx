@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 interface AnimatedCounterProps {
   value: string | number;
@@ -6,10 +6,13 @@ interface AnimatedCounterProps {
   className?: string;
 }
 
-export const AnimatedCounter = ({ value, duration = 2000, className = "" }: AnimatedCounterProps) => {
+export const AnimatedCounter = ({ value, duration = 1500, className = "" }: AnimatedCounterProps) => {
   const [displayValue, setDisplayValue] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const elementRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    if (hasAnimated) return;
     // Extract numeric value if it's a string with units
     const numericValue = typeof value === 'string' 
       ? parseFloat(value.replace(/[^\d.]/g, '')) 
@@ -38,16 +41,28 @@ export const AnimatedCounter = ({ value, duration = 2000, className = "" }: Anim
       }
     };
 
-    // Start animation after a short delay
-    const timeoutId = setTimeout(() => {
-      animationId = requestAnimationFrame(animate);
-    }, 200);
+    // Use Intersection Observer to only animate when visible
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
+          setTimeout(() => {
+            animationId = requestAnimationFrame(animate);
+          }, 100);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
 
     return () => {
-      clearTimeout(timeoutId);
+      observer.disconnect();
       cancelAnimationFrame(animationId);
     };
-  }, [value, duration]);
+  }, [value, duration, hasAnimated]);
 
   const formatValue = () => {
     if (typeof value === 'string') {
@@ -74,7 +89,7 @@ export const AnimatedCounter = ({ value, duration = 2000, className = "" }: Anim
   };
 
   return (
-    <span className={className}>
+    <span ref={elementRef} className={className}>
       {formatValue()}
     </span>
   );

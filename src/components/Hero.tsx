@@ -19,10 +19,9 @@ export const Hero = () => {
       </div>
 
 
-      {/* Gradient Orbs with enhanced animations */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-float"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-gradient-accent rounded-full blur-3xl opacity-15 animate-pulse-glow" style={{ animationDelay: '1s' }}></div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-primary rounded-full blur-2xl opacity-10 animate-orbit"></div>
+      {/* Simplified gradient orbs for better performance */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-float-slow"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-gradient-accent rounded-full blur-3xl opacity-15 animate-pulse"></div>
 
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Top Section */}
@@ -39,13 +38,9 @@ export const Hero = () => {
                 <div className="h-px bg-gradient-primary flex-1 max-w-24"></div>
               </div>
               
-              <h1 className="text-5xl md:text-7xl lg:text-9xl font-display font-black mb-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+              <h1 className="text-5xl md:text-7xl lg:text-9xl font-display font-black mb-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 <span className="bg-gradient-primary bg-clip-text text-transparent tracking-tighter leading-none">
-                  TRUE NORTH
-                </span>
-                <br />
-                <span className="bg-gradient-primary bg-clip-text text-transparent tracking-tighter leading-none">
-                  TRADER
+                  TRUENORTHTRADR
                 </span>
               </h1>
               

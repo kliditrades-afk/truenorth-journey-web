@@ -1,13 +1,13 @@
 import { lazy, Suspense } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
-import { DetailedStatistics } from "@/components/DetailedStatistics";
-import { Skills } from "@/components/Skills";
-import { About } from "@/components/About";
-import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
-// Lazy load the Achievements component for better performance
+// Lazy load heavy components for better performance
+const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
+const Skills = lazy(() => import("@/components/Skills").then(module => ({ default: module.Skills })));
+const About = lazy(() => import("@/components/About").then(module => ({ default: module.About })));
+const Contact = lazy(() => import("@/components/Contact").then(module => ({ default: module.Contact })));
 const Achievements = lazy(() => import("@/components/Achievements").then(module => ({ default: module.Achievements })));
 
 const LoadingSpinner = () => (
@@ -22,13 +22,21 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
-        <DetailedStatistics />
+        <Suspense fallback={<LoadingSpinner />}>
+          <DetailedStatistics />
+        </Suspense>
         <Suspense fallback={<LoadingSpinner />}>
           <Achievements />
         </Suspense>
-        <Skills />
-        <About />
-        <Contact />
+        <Suspense fallback={<LoadingSpinner />}>
+          <Skills />
+        </Suspense>
+        <Suspense fallback={<LoadingSpinner />}>
+          <About />
+        </Suspense>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Contact />
+        </Suspense>
       </main>
       <Footer />
     </div>
