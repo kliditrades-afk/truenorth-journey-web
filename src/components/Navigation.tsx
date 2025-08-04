@@ -21,12 +21,8 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center space-x-3">
-            <img 
-              src="/lovable-uploads/57bd349e-fec8-4849-a4fa-a7af61de265d.png" 
-              alt="True North Trader"
-              className="w-10 h-10"
-            />
-            <span className="text-xl font-bold text-foreground">True North Trader</span>
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-glow border-2 border-primary/20"></div>
+            <span className="text-xl font-bold text-foreground">Truenorthtradr</span>
           </div>
 
           {/* Desktop Menu */}
