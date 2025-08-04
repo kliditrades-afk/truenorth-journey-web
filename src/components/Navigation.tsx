@@ -20,8 +20,7 @@ export const Navigation = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-glow border-2 border-primary/20"></div>
+          <div className="flex items-center">
             <span className="text-xl font-bold text-foreground">Truenorthtradr</span>
           </div>
 

@@ -20,13 +20,8 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo & Description */}
           <div className="md:col-span-2">
-            <div className="flex items-center space-x-3 mb-4">
-              <img 
-                src="/lovable-uploads/57bd349e-fec8-4849-a4fa-a7af61de265d.png" 
-                alt="True North Trader"
-                className="w-10 h-10"
-              />
-              <span className="text-xl font-bold text-foreground">True North Trader</span>
+            <div className="mb-4">
+              <span className="text-xl font-bold text-foreground">Truenorthtradr</span>
             </div>
             <div className="mb-4">
               <p className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent tracking-wider">
