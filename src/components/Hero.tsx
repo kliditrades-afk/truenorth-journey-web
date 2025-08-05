@@ -23,7 +23,7 @@ export const Hero = () => {
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-float-slow"></div>
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-gradient-accent rounded-full blur-3xl opacity-15 animate-pulse"></div>
 
-      <div className="relative z-10 min-h-screen flex flex-col">
+      <div className="relative z-10 min-h-screen flex flex-col pt-20">
         {/* Top Section */}
         <div className="flex-1 flex items-center justify-center px-6">
           <div className="text-center max-w-5xl mx-auto">
