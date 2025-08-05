@@ -38,7 +38,7 @@ export const Hero = () => {
                 <div className="h-px bg-gradient-primary flex-1 max-w-24"></div>
               </div>
               
-              <h1 className="text-5xl md:text-7xl lg:text-9xl font-display font-black mb-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-display font-black mb-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>
                 <span className="bg-gradient-primary bg-clip-text text-transparent tracking-tighter leading-none">
                   TRUENORTHTRADR
                 </span>
