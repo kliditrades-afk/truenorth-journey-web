@@ -7,9 +7,7 @@ import {
   systemExpectancy, 
   keyPerformanceIndicators, 
   profitabilityStats, 
-  quarterlyStats, 
-  psychologyMetrics, 
-  backtestComments 
+  psychologyMetrics 
 } from "@/data/statistics";
 
 export const DetailedStatistics = () => {
@@ -28,10 +26,9 @@ export const DetailedStatistics = () => {
         </div>
 
         <Tabs defaultValue="system" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="system">System Expectancy</TabsTrigger>
             <TabsTrigger value="performance">Performance KPIs</TabsTrigger>
-            <TabsTrigger value="quarterly">Quarterly Stats</TabsTrigger>
             <TabsTrigger value="psychology">Psychology Metrics</TabsTrigger>
           </TabsList>
 
@@ -142,54 +139,6 @@ export const DetailedStatistics = () => {
             </div>
           </TabsContent>
 
-          <TabsContent value="quarterly" className="space-y-6">
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-              {quarterlyStats.map((quarter, index) => (
-                <Card key={index} className="bg-gradient-card shadow-card">
-                  <CardHeader>
-                    <CardTitle className="text-lg">{quarter.quarter}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    {quarter.months.map((month, monthIndex) => (
-                      <div key={monthIndex} className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
-                        <div>
-                          <p className="font-medium text-foreground">{month.month}</p>
-                          <p className="text-sm text-muted-foreground">{month.trades}</p>
-                        </div>
-                        <Badge variant={parseFloat(month.winRate) >= 50 ? "default" : "destructive"}>
-                          {month.winRate}
-                        </Badge>
-                      </div>
-                    ))}
-                    <div className="pt-2 border-t border-border">
-                      <p className="text-sm font-medium text-foreground">{quarter.summary}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            <Card className="bg-gradient-card shadow-card">
-              <CardHeader>
-                <CardTitle>2025 Backtest Comments</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {Object.entries(backtestComments).map(([month, comments]) => (
-                  <div key={month}>
-                    <h4 className="font-semibold text-foreground mb-3">{month}</h4>
-                    <div className="space-y-2">
-                      {comments.map((comment, index) => (
-                        <div key={index} className="flex items-start gap-2">
-                          <span className="text-primary font-bold">{index + 1}.</span>
-                          <p className="text-sm text-muted-foreground">{comment}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          </TabsContent>
 
           <TabsContent value="psychology" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
