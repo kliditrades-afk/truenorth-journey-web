@@ -21,7 +21,7 @@ export const Footer = () => {
           {/* Logo & Description */}
           <div className="md:col-span-2">
             <div className="mb-4">
-              <span className="text-xl font-bold text-foreground">Truenorthtradr</span>
+              <span className="text-xl font-bold text-foreground">truenorthtradr</span>
             </div>
             <div className="mb-4">
               <p className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent tracking-wider">
