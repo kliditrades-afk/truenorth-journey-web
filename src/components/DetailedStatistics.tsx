@@ -27,9 +27,18 @@ export const DetailedStatistics = () => {
 
         <Tabs defaultValue="system" className="w-full">
           <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="system">System Expectancy</TabsTrigger>
-            <TabsTrigger value="performance">Performance KPIs</TabsTrigger>
-            <TabsTrigger value="psychology">Psychology Metrics</TabsTrigger>
+            <TabsTrigger value="system" className="text-xs sm:text-sm">
+              <span className="hidden sm:inline">System Expectancy</span>
+              <span className="sm:hidden">Expectancy</span>
+            </TabsTrigger>
+            <TabsTrigger value="performance" className="text-xs sm:text-sm">
+              <span className="hidden sm:inline">Performance KPIs</span>
+              <span className="sm:hidden">KPIs</span>
+            </TabsTrigger>
+            <TabsTrigger value="psychology" className="text-xs sm:text-sm">
+              <span className="hidden sm:inline">Psychology Metrics</span>
+              <span className="sm:hidden">Psychology</span>
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="system" className="space-y-6">
