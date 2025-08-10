@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target } from "lucide-react";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink } from "lucide-react";
 
 interface Certificate {
   id: string;
@@ -77,6 +77,16 @@ export const Achievements = () => {
   const getTypeIcon = (type: string) => {
     const Icon = getCertificateIcon(type);
     return <Icon className="w-5 h-5" />;
+  };
+
+  const getCertificateImageUrl = (filePath: string) => {
+    const { data } = supabase.storage.from("certificates").getPublicUrl(filePath);
+    return data.publicUrl;
+  };
+
+  const isImageFile = (fileName: string) => {
+    const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp'];
+    return imageExtensions.some(ext => fileName.toLowerCase().endsWith(ext));
   };
 
   // Calculate summary statistics
@@ -159,40 +169,82 @@ export const Achievements = () => {
             {/* Achievement Gallery */}
             <div className="grid gap-6">
               {certificates.map((certificate) => (
-                <Card key={certificate.id} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 group">
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-start space-x-4 flex-1">
-                        <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
-                          {getTypeIcon(certificate.certificate_type)}
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center space-x-3 mb-2">
-                            <h3 className="text-lg font-semibold text-foreground">
-                              {getCertificateTitle(certificate.file_name, certificate.certificate_type)}
-                            </h3>
-                            <Badge className={getStatusColor()}>
-                              {certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)}
-                            </Badge>
-                          </div>
-                          {certificate.description && (
-                            <p className="text-muted-foreground mb-3">{certificate.description}</p>
-                          )}
-                          <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                            <div className="flex items-center space-x-1">
-                              <Calendar className="w-4 h-4" />
-                              <span>{formatDate(certificate.uploaded_at)}</span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <FileText className="w-4 h-4" />
-                              <span>{certificate.file_name}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                 <Card key={certificate.id} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 group">
+                   <CardContent className="p-6">
+                     <div className="flex flex-col lg:flex-row gap-6">
+                       {/* Certificate Image/Preview */}
+                       <div className="lg:w-1/3">
+                         {isImageFile(certificate.file_name) ? (
+                           <div className="relative">
+                             <img 
+                               src={getCertificateImageUrl(certificate.file_path)}
+                               alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                               className="w-full h-48 lg:h-full object-cover rounded-lg border border-border"
+                               onError={(e) => {
+                                 e.currentTarget.style.display = 'none';
+                               }}
+                             />
+                             <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                               <a 
+                                 href={getCertificateImageUrl(certificate.file_path)}
+                                 target="_blank"
+                                 rel="noopener noreferrer"
+                                 className="p-2 bg-background/90 rounded-full hover:bg-background transition-colors"
+                               >
+                                 <ExternalLink className="w-4 h-4" />
+                               </a>
+                             </div>
+                           </div>
+                         ) : (
+                           <div className="w-full h-48 lg:h-full bg-muted/50 rounded-lg border border-border flex flex-col items-center justify-center text-center p-6">
+                             <FileText className="w-12 h-12 text-muted-foreground mb-3" />
+                             <p className="text-sm text-muted-foreground mb-2">Document Certificate</p>
+                             <a 
+                               href={getCertificateImageUrl(certificate.file_path)}
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               className="inline-flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
+                             >
+                               View Document <ExternalLink className="w-3 h-3" />
+                             </a>
+                           </div>
+                         )}
+                       </div>
+
+                       {/* Certificate Details */}
+                       <div className="flex-1">
+                         <div className="flex items-start space-x-4">
+                           <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
+                             {getTypeIcon(certificate.certificate_type)}
+                           </div>
+                           <div className="flex-1">
+                             <div className="flex items-center space-x-3 mb-2">
+                               <h3 className="text-lg font-semibold text-foreground">
+                                 {getCertificateTitle(certificate.file_name, certificate.certificate_type)}
+                               </h3>
+                               <Badge className={getStatusColor()}>
+                                 {certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)}
+                               </Badge>
+                             </div>
+                             {certificate.description && (
+                               <p className="text-muted-foreground mb-4">{certificate.description}</p>
+                             )}
+                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                               <div className="flex items-center space-x-1">
+                                 <Calendar className="w-4 h-4" />
+                                 <span>{formatDate(certificate.uploaded_at)}</span>
+                               </div>
+                               <div className="flex items-center space-x-1">
+                                 <FileText className="w-4 h-4" />
+                                 <span>{certificate.file_name}</span>
+                               </div>
+                             </div>
+                           </div>
+                         </div>
+                       </div>
+                     </div>
+                   </CardContent>
+                 </Card>
               ))}
             </div>
           </>
