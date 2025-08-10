@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
+import { CertificateUpload } from "@/components/CertificateUpload";
 
 // Lazy load heavy components for better performance
 const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
@@ -25,6 +26,17 @@ const Index = () => {
         <Suspense fallback={<LoadingSpinner />}>
           <DetailedStatistics />
         </Suspense>
+        {/* Certificate Upload for Testing */}
+        <section className="py-16 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold mb-4">Test Certificate Upload</h2>
+              <p className="text-muted-foreground">Upload test certificates to see them in the achievements section</p>
+            </div>
+            <CertificateUpload />
+          </div>
+        </section>
+
         <Suspense fallback={<LoadingSpinner />}>
           <Achievements />
         </Suspense>
