@@ -16,32 +16,41 @@ export type Database = {
     Tables: {
       certificates: {
         Row: {
+          capital_allocation: number | null
           certificate_type: string
           description: string | null
           file_name: string
           file_path: string
           file_size: number | null
           id: string
+          image_url: string | null
+          payout_amount: number | null
           uploaded_at: string
           user_id: string
         }
         Insert: {
+          capital_allocation?: number | null
           certificate_type: string
           description?: string | null
           file_name: string
           file_path: string
           file_size?: number | null
           id?: string
+          image_url?: string | null
+          payout_amount?: number | null
           uploaded_at?: string
           user_id: string
         }
         Update: {
+          capital_allocation?: number | null
           certificate_type?: string
           description?: string | null
           file_name?: string
           file_path?: string
           file_size?: number | null
           id?: string
+          image_url?: string | null
+          payout_amount?: number | null
           uploaded_at?: string
           user_id?: string
         }

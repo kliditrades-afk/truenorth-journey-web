@@ -2,17 +2,21 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink } from "lucide-react";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 interface Certificate {
   id: string;
   certificate_type: string;
   file_name: string;
   file_path: string;
+  image_url: string | null;
   description: string | null;
   uploaded_at: string;
+  capital_allocation: number | null;
+  payout_amount: number | null;
 }
 
 export const Achievements = () => {
@@ -28,7 +32,8 @@ export const Achievements = () => {
       const { data, error } = await supabase
         .from("certificates")
         .select("*")
-        .order("uploaded_at", { ascending: false });
+        .order("uploaded_at", { ascending: false })
+        .limit(4);
 
       if (error) {
         console.error("Error fetching certificates:", error);
@@ -83,16 +88,22 @@ export const Achievements = () => {
     return <Icon className="w-5 h-5" />;
   };
 
-  const getCertificateImageUrl = (filePath: string, certificateType?: string) => {
-    console.log("DEBUG: Getting image URL for:", { filePath, certificateType });
+  const getCertificateImageUrl = (certificate: Certificate) => {
+    console.log("DEBUG: Getting image URL for:", certificate);
+    
+    // Use image_url if available, otherwise fall back to storage
+    if (certificate.image_url) {
+      console.log("DEBUG: Using direct image URL:", certificate.image_url);
+      return certificate.image_url;
+    }
     
     // For FOR TRADERS P1 certificates, show the sample certificate
-    if (filePath.includes("FOR TRADERS P1") || certificateType === "FOR TRADERS P1") {
+    if (certificate.file_path.includes("FOR TRADERS P1") || certificate.file_name.includes("FOR TRADERS P1")) {
       console.log("DEBUG: Using FOR TRADERS P1 sample image");
       return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png";
     }
     
-    const { data } = supabase.storage.from("certificates").getPublicUrl(filePath);
+    const { data } = supabase.storage.from("certificates").getPublicUrl(certificate.file_path);
     console.log("DEBUG: Generated Supabase URL:", data.publicUrl);
     return data.publicUrl;
   };
@@ -200,7 +211,7 @@ export const Achievements = () => {
                                <DialogTrigger asChild>
                                  <div className="cursor-pointer group">
                                     <img 
-                                       src={getCertificateImageUrl(certificate.file_path, certificate.file_name)}
+                                      src={getCertificateImageUrl(certificate)}
                                       alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
                                       className="w-full h-48 lg:h-64 object-cover rounded-lg border border-border group-hover:opacity-90 transition-opacity"
                                       onError={(e) => {
@@ -220,7 +231,7 @@ export const Achievements = () => {
                                     <DialogDescription>Certificate Image</DialogDescription>
                                   </DialogHeader>
                                    <img 
-                                     src={getCertificateImageUrl(certificate.file_path, certificate.file_name)}
+                                     src={getCertificateImageUrl(certificate)}
                                      alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
                                      className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
                                    />
@@ -256,9 +267,9 @@ export const Achievements = () => {
                                   </Button>
                                 </DialogTrigger>
                                  <DialogContent className="max-w-4xl max-h-[90vh] p-2">
-                                   <img 
-                                     src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
-                                     alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                                 <img 
+                                   src={getCertificateImageUrl(certificate)}
+                                   alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
                                      className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
                                    />
                                  </DialogContent>
@@ -281,6 +292,17 @@ export const Achievements = () => {
                    </CardContent>
                  </Card>
               ))}
+            </div>
+
+            {/* View More Button */}
+            <div className="text-center mt-12">
+              <Link to="/more-achievements">
+                <Button className="bg-gradient-primary hover:bg-gradient-primary/90 text-white">
+                  <Award className="w-4 h-4 mr-2" />
+                  View All Achievements
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
             </div>
           </>
         )}
