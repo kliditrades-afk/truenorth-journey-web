@@ -33,6 +33,8 @@ export const Achievements = () => {
         return;
       }
 
+      console.log("DEBUG: Fetched certificates data:", data);
+      console.log("DEBUG: Number of certificates:", data?.length || 0);
       setCertificates(data || []);
     } catch (error) {
       console.error("Error fetching certificates:", error);
@@ -121,7 +123,11 @@ export const Achievements = () => {
           </p>
         </div>
 
-        {certificates.length === 0 ? (
+        {(() => {
+          console.log("DEBUG: Rendering with certificates.length =", certificates.length);
+          console.log("DEBUG: certificates array:", certificates);
+          return certificates.length === 0;
+        })() ? (
           <div className="text-center py-12">
             <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
               <Award className="w-12 h-12 text-muted-foreground" />
