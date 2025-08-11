@@ -85,7 +85,12 @@ export const Achievements = () => {
     return <Icon className="w-5 h-5" />;
   };
 
-  const getCertificateImageUrl = (filePath: string) => {
+  const getCertificateImageUrl = (filePath: string, certificateType?: string) => {
+    // For FOR TRADERS P1 certificates, show the sample certificate
+    if (certificateType === "FOR TRADERS P1") {
+      return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png";
+    }
+    
     const { data } = supabase.storage.from("certificates").getPublicUrl(filePath);
     return data.publicUrl;
   };
@@ -209,14 +214,14 @@ export const Achievements = () => {
                              <Dialog>
                                <DialogTrigger asChild>
                                  <div className="cursor-pointer group">
-                                   <img 
-                                     src={getCertificateImageUrl(certificate.file_path)}
-                                     alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                     className="w-full h-48 lg:h-64 object-cover rounded-lg border border-border group-hover:opacity-90 transition-opacity"
-                                     onError={(e) => {
-                                       e.currentTarget.style.display = 'none';
-                                     }}
-                                   />
+                                    <img 
+                                      src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
+                                      alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                                      className="w-full h-48 lg:h-64 object-cover rounded-lg border border-border group-hover:opacity-90 transition-opacity"
+                                      onError={(e) => {
+                                        e.currentTarget.style.display = 'none';
+                                      }}
+                                    />
                                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                      <div className="p-3 bg-background/90 rounded-full">
                                        <ExternalLink className="w-5 h-5" />
@@ -225,11 +230,11 @@ export const Achievements = () => {
                                  </div>
                                </DialogTrigger>
                                <DialogContent className="max-w-4xl max-h-[90vh] p-2">
-                                 <img 
-                                   src={getCertificateImageUrl(certificate.file_path)}
-                                   alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                   className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
-                                 />
+                                  <img 
+                                    src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
+                                    alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                                    className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
+                                  />
                                </DialogContent>
                              </Dialog>
                            </div>
@@ -261,13 +266,13 @@ export const Achievements = () => {
                                     View Certificate
                                   </Button>
                                 </DialogTrigger>
-                                <DialogContent className="max-w-4xl max-h-[90vh] p-2">
-                                  <img 
-                                    src={getCertificateImageUrl(certificate.file_path)}
-                                    alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                    className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
-                                  />
-                                </DialogContent>
+                                 <DialogContent className="max-w-4xl max-h-[90vh] p-2">
+                                   <img 
+                                     src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
+                                     alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                                     className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
+                                   />
+                                 </DialogContent>
                               </Dialog>
                               
                               <div className="flex items-center space-x-4 text-sm text-muted-foreground">
