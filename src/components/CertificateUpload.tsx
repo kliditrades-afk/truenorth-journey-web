@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
-import { Upload, Check } from "lucide-react";
+import { Upload, Check, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface CertificateUploadProps {
@@ -23,94 +23,64 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
-      // Only allow image files
-      if (!selectedFile.type.startsWith('image/')) {
+      // Enhanced security validation
+      const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      const maxSizeInMB = 10;
+      const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+      
+      if (!allowedTypes.includes(selectedFile.type)) {
         toast({
           title: "Invalid file type",
-          description: "Please select an image file (PNG, JPG, etc.)",
+          description: "Please select a valid image file (JPEG, PNG, WebP only)",
           variant: "destructive",
         });
         return;
       }
-      setFile(selectedFile);
+      
+      if (selectedFile.size > maxSizeInBytes) {
+        toast({
+          title: "File too large",
+          description: `Please select a file smaller than ${maxSizeInMB}MB`,
+          variant: "destructive",
+        });
+        return;
+      }
+      
+      // Sanitize filename
+      const sanitizedName = selectedFile.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+      const sanitizedFile = new File([selectedFile], sanitizedName, { type: selectedFile.type });
+      setFile(sanitizedFile);
     }
   };
 
   const handleUpload = async () => {
-    if (!file || !certificateType) {
-      toast({
-        title: "Missing information",
-        description: "Please select a file and certificate type",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setUploading(true);
-
-    try {
-      // Create file path
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
-      const filePath = `${certificateType}/${fileName}`;
-
-      // Upload file to storage
-      const { error: uploadError } = await supabase.storage
-        .from('certificates')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-
-      // Save certificate record to database
-      const { error: dbError } = await supabase
-        .from('certificates')
-        .insert({
-          user_id: '00000000-0000-0000-0000-000000000000', // Default user for now
-          certificate_type: certificateType,
-          file_name: file.name,
-          file_path: filePath,
-          file_size: file.size,
-          description: description || null,
-        });
-
-      if (dbError) throw dbError;
-
-      toast({
-        title: "Certificate uploaded successfully",
-        description: "Your certificate has been added to the achievements gallery",
-      });
-
-      // Reset form
-      setFile(null);
-      setCertificateType("");
-      setDescription("");
-      onUploadSuccess();
-
-    } catch (error) {
-      console.error('Upload error:', error);
-      toast({
-        title: "Upload failed",
-        description: "There was an error uploading your certificate",
-        variant: "destructive",
-      });
-    } finally {
-      setUploading(false);
-    }
+    toast({
+      title: "Upload Disabled",
+      description: "Direct uploads are disabled for security. Certificates are managed via admin dashboard.",
+      variant: "destructive",
+    });
   };
 
   return (
-    <Card className="bg-gradient-card shadow-card">
+    <Card className="bg-gradient-card shadow-card opacity-75">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Upload className="w-5 h-5" />
-          Upload Certificate
+          <AlertTriangle className="w-5 h-5 text-warning" />
+          Upload Disabled for Security
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        <div className="p-4 bg-warning/10 border border-warning/20 rounded-lg">
+          <p className="text-sm text-muted-foreground">
+            For security reasons, certificate uploads are managed through the admin dashboard. 
+            This ensures data integrity and prevents unauthorized uploads to the achievements showcase.
+          </p>
+        </div>
+
         <div>
           <Label htmlFor="certificate-type">Certificate Type</Label>
-          <Select value={certificateType} onValueChange={setCertificateType}>
-            <SelectTrigger>
+          <Select value={certificateType} onValueChange={setCertificateType} disabled>
+            <SelectTrigger className="opacity-50">
               <SelectValue placeholder="Select certificate type" />
             </SelectTrigger>
             <SelectContent>
@@ -128,14 +98,9 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
             type="file"
             accept="image/*"
             onChange={handleFileChange}
-            className="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+            disabled
+            className="opacity-50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
           />
-          {file && (
-            <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-              <Check className="w-4 h-4 text-success" />
-              {file.name}
-            </div>
-          )}
         </div>
 
         <div>
@@ -146,15 +111,17 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
+            disabled
+            className="opacity-50"
           />
         </div>
 
         <Button 
           onClick={handleUpload} 
-          disabled={!file || !certificateType || uploading}
-          className="w-full"
+          disabled={true}
+          className="w-full opacity-50"
         >
-          {uploading ? "Uploading..." : "Upload Certificate"}
+          Upload Disabled
         </Button>
       </CardContent>
     </Card>

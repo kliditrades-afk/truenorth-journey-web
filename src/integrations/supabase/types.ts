@@ -24,6 +24,7 @@ export type Database = {
           file_size: number | null
           id: string
           image_url: string | null
+          is_system_upload: boolean | null
           payout_amount: number | null
           uploaded_at: string
           user_id: string
@@ -37,6 +38,7 @@ export type Database = {
           file_size?: number | null
           id?: string
           image_url?: string | null
+          is_system_upload?: boolean | null
           payout_amount?: number | null
           uploaded_at?: string
           user_id: string
@@ -50,6 +52,7 @@ export type Database = {
           file_size?: number | null
           id?: string
           image_url?: string | null
+          is_system_upload?: boolean | null
           payout_amount?: number | null
           uploaded_at?: string
           user_id?: string
@@ -61,7 +64,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_system_user_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
