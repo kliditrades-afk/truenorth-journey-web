@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink } from "lucide-react";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
 interface Certificate {
@@ -210,13 +210,17 @@ export const Achievements = () => {
                                    </div>
                                  </div>
                                </DialogTrigger>
-                               <DialogContent className="max-w-4xl max-h-[90vh] p-2">
-                                  <img 
-                                    src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
-                                    alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                    className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
-                                  />
-                               </DialogContent>
+                                <DialogContent className="max-w-4xl max-h-[90vh] p-2">
+                                  <DialogHeader>
+                                    <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
+                                    <DialogDescription>Certificate Image</DialogDescription>
+                                  </DialogHeader>
+                                   <img 
+                                     src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
+                                     alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                                     className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
+                                   />
+                                </DialogContent>
                              </Dialog>
                            </div>
                         </div>
