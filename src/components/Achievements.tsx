@@ -84,12 +84,16 @@ export const Achievements = () => {
   };
 
   const getCertificateImageUrl = (filePath: string, certificateType?: string) => {
+    console.log("DEBUG: Getting image URL for:", { filePath, certificateType });
+    
     // For FOR TRADERS P1 certificates, show the sample certificate
-    if (certificateType === "FOR TRADERS P1") {
+    if (filePath.includes("FOR TRADERS P1") || certificateType === "FOR TRADERS P1") {
+      console.log("DEBUG: Using FOR TRADERS P1 sample image");
       return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png";
     }
     
     const { data } = supabase.storage.from("certificates").getPublicUrl(filePath);
+    console.log("DEBUG: Generated Supabase URL:", data.publicUrl);
     return data.publicUrl;
   };
 
@@ -196,7 +200,7 @@ export const Achievements = () => {
                                <DialogTrigger asChild>
                                  <div className="cursor-pointer group">
                                     <img 
-                                      src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
+                                       src={getCertificateImageUrl(certificate.file_path, certificate.file_name)}
                                       alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
                                       className="w-full h-48 lg:h-64 object-cover rounded-lg border border-border group-hover:opacity-90 transition-opacity"
                                       onError={(e) => {
@@ -216,7 +220,7 @@ export const Achievements = () => {
                                     <DialogDescription>Certificate Image</DialogDescription>
                                   </DialogHeader>
                                    <img 
-                                     src={getCertificateImageUrl(certificate.file_path, certificate.certificate_type)}
+                                     src={getCertificateImageUrl(certificate.file_path, certificate.file_name)}
                                      alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
                                      className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
                                    />
