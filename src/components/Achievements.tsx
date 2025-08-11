@@ -2,8 +2,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, Plus } from "lucide-react";
-import { CertificateUpload } from "./CertificateUpload";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
@@ -19,7 +18,6 @@ interface Certificate {
 export const Achievements = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isUploadOpen, setIsUploadOpen] = useState(false);
 
   useEffect(() => {
     fetchCertificates();
@@ -134,23 +132,6 @@ export const Achievements = () => {
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             A curated collection of my trading milestones and verified achievements in the financial markets
           </p>
-          
-          <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
-            <DialogTrigger asChild>
-              <Button className="mt-6" variant="outline">
-                <Plus className="w-4 h-4 mr-2" />
-                Add Certificate
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-md">
-              <CertificateUpload 
-                onUploadSuccess={() => {
-                  setIsUploadOpen(false);
-                  fetchCertificates();
-                }} 
-              />
-            </DialogContent>
-          </Dialog>
         </div>
 
         {(() => {
