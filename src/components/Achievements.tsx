@@ -253,16 +253,33 @@ export const Achievements = () => {
                              {certificate.description && (
                                <p className="text-muted-foreground mb-4">{certificate.description}</p>
                              )}
-                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                               <div className="flex items-center space-x-1">
-                                 <Calendar className="w-4 h-4" />
-                                 <span>{formatDate(certificate.uploaded_at)}</span>
-                               </div>
-                               <div className="flex items-center space-x-1">
-                                 <FileText className="w-4 h-4" />
-                                 <span>{certificate.file_name}</span>
-                               </div>
-                             </div>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                                  <div className="flex items-center space-x-1">
+                                    <Calendar className="w-4 h-4" />
+                                    <span>{formatDate(certificate.uploaded_at)}</span>
+                                  </div>
+                                  <div className="flex items-center space-x-1">
+                                    <FileText className="w-4 h-4" />
+                                    <span>{certificate.file_name}</span>
+                                  </div>
+                                </div>
+                                <Dialog>
+                                  <DialogTrigger asChild>
+                                    <Button variant="outline" size="sm">
+                                      <ExternalLink className="w-4 h-4 mr-2" />
+                                      View Certificate
+                                    </Button>
+                                  </DialogTrigger>
+                                  <DialogContent className="max-w-4xl max-h-[90vh] p-2">
+                                    <img 
+                                      src={getCertificateImageUrl(certificate.file_path)}
+                                      alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                                      className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
+                                    />
+                                  </DialogContent>
+                                </Dialog>
+                              </div>
                            </div>
                          </div>
                        </div>
