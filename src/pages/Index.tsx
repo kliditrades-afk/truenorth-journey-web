@@ -10,11 +10,9 @@ const About = lazy(() => import("@/components/About").then(module => ({ default:
 const Contact = lazy(() => import("@/components/Contact").then(module => ({ default: module.Contact })));
 const Achievements = lazy(() => import("@/components/Achievements").then(module => ({ default: module.Achievements })));
 
-const LoadingSpinner = () => (
-  <div className="py-20 bg-muted/30 flex justify-center items-center">
-    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-  </div>
-);
+// Enhanced loading components
+const LoadingSpinner = () => import("@/components/LoadingSpinner").then(module => ({ default: module.LoadingSpinner }));
+const LoadingSpinnerComponent = lazy(LoadingSpinner);
 
 const Index = () => {
   return (
@@ -22,19 +20,19 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
-        <Suspense fallback={<LoadingSpinner />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading statistics..." />}>
           <DetailedStatistics />
         </Suspense>
-        <Suspense fallback={<LoadingSpinner />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading achievements..." />}>
           <Achievements />
         </Suspense>
-        <Suspense fallback={<LoadingSpinner />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading skills..." />}>
           <Skills />
         </Suspense>
-        <Suspense fallback={<LoadingSpinner />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading about..." />}>
           <About />
         </Suspense>
-        <Suspense fallback={<LoadingSpinner />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading contact..." />}>
           <Contact />
         </Suspense>
       </main>

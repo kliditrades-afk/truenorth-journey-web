@@ -79,16 +79,21 @@ export default {
 				'gradient-primary': 'var(--gradient-primary)',
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-card': 'var(--gradient-card)',
-				'gradient-accent': 'var(--gradient-accent)'
+				'gradient-accent': 'var(--gradient-accent)',
+				'gradient-mesh': 'var(--gradient-mesh)'
 			},
 			boxShadow: {
 				'elegant': 'var(--shadow-elegant)',
 				'card': 'var(--shadow-card)',
-				'glow': 'var(--shadow-glow)'
+				'glow': 'var(--shadow-glow)',
+				'floating': 'var(--shadow-floating)',
+				'intense': 'var(--shadow-intense)',
+				'subtle': 'var(--shadow-subtle)'
 			},
 			transitionTimingFunction: {
 				'smooth': 'var(--transition-smooth)',
-				'bounce': 'var(--transition-bounce)'
+				'bounce': 'var(--transition-bounce)',
+				'elastic': 'var(--transition-elastic)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -172,6 +177,43 @@ export default {
 					'0%': { transform: 'scale(1)' },
 					'50%': { transform: 'scale(1.05)' },
 					'100%': { transform: 'scale(1)' }
+				},
+				'glow-pulse': {
+					'0%, 100%': { 
+						boxShadow: '0 0 20px hsl(241 100% 50% / 0.4)',
+						transform: 'scale(1)'
+					},
+					'50%': { 
+						boxShadow: '0 0 40px hsl(241 100% 50% / 0.8), 0 0 60px hsl(241 100% 50% / 0.4)',
+						transform: 'scale(1.02)'
+					}
+				},
+				'slide-up-fade': {
+					'0%': {
+						opacity: '0',
+						transform: 'translateY(50px) scale(0.95)'
+					},
+					'100%': {
+						opacity: '1',
+						transform: 'translateY(0) scale(1)'
+					}
+				},
+				'bounce-in': {
+					'0%': {
+						opacity: '0',
+						transform: 'scale(0.3) rotate(-10deg)'
+					},
+					'50%': {
+						opacity: '1',
+						transform: 'scale(1.05) rotate(5deg)'
+					},
+					'70%': {
+						transform: 'scale(0.9) rotate(-2deg)'
+					},
+					'100%': {
+						opacity: '1',
+						transform: 'scale(1) rotate(0deg)'
+					}
 				}
 			},
 			animation: {
@@ -184,7 +226,10 @@ export default {
 				'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
 				'float': 'float 6s ease-in-out infinite',
 				'orbit': 'orbit 20s linear infinite',
-				'scale-bounce': 'scale-bounce 0.4s ease-in-out'
+				'scale-bounce': 'scale-bounce 0.4s ease-in-out',
+				'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+				'slide-up-fade': 'slide-up-fade 0.8s ease-out',
+				'bounce-in': 'bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)'
 			}
 		}
 	},
