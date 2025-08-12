@@ -45,7 +45,7 @@ export const DetailedStatistics = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="bg-gradient-card shadow-card relative">
                 <div className="absolute top-3 right-3 z-10">
-                  <div className="bg-primary/20 backdrop-blur-sm text-primary text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
+                  <div className="bg-primary/20 backdrop-blur-sm text-primary-foreground text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
                     (over 100+ trades)
                   </div>
                 </div>
@@ -113,7 +113,7 @@ export const DetailedStatistics = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="bg-gradient-card shadow-card relative">
                 <div className="absolute top-3 right-3 z-10">
-                  <div className="bg-primary/20 backdrop-blur-sm text-primary text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
+                  <div className="bg-primary/20 backdrop-blur-sm text-primary-foreground text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
                     (over 100+ trades)
                   </div>
                 </div>
