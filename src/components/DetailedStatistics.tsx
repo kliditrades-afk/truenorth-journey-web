@@ -46,7 +46,7 @@ export const DetailedStatistics = () => {
               <Card className="bg-gradient-card shadow-card relative">
                 <div className="absolute top-3 right-3 z-10">
                   <div className="bg-primary/20 backdrop-blur-sm text-primary text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
-                    (over 50+ trades)
+                    (over 100+ trades)
                   </div>
                 </div>
                 <CardHeader>
@@ -114,7 +114,7 @@ export const DetailedStatistics = () => {
               <Card className="bg-gradient-card shadow-card relative">
                 <div className="absolute top-3 right-3 z-10">
                   <div className="bg-primary/20 backdrop-blur-sm text-primary text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
-                    (over 50+ trades)
+                    (over 100+ trades)
                   </div>
                 </div>
                 <CardHeader>
