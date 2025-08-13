@@ -9,6 +9,8 @@ import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { BlurredValue } from "@/components/ui/blurred-value";
+import { useAuth } from '@/contexts/AuthContext';
+import AuthGuard from '@/components/AuthGuard';
 
 interface Certificate {
   id: string;
@@ -27,16 +29,23 @@ export default function MoreAchievements() {
   const [loading, setLoading] = useState(true);
   const [totalCapital, setTotalCapital] = useState(0);
   const [totalPayouts, setTotalPayouts] = useState(0);
+  const { user } = useAuth();
 
   useEffect(() => {
     fetchCertificates();
-  }, []);
+  }, [user]);
 
   const fetchCertificates = async () => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data, error } = await supabase
         .from("certificates")
         .select("*")
+        .eq('user_id', user.id)
         .order("uploaded_at", { ascending: false });
 
       if (error) {
@@ -143,6 +152,7 @@ export default function MoreAchievements() {
       <Navigation />
       
       <main className="pt-20">
+        <AuthGuard message="Sign in to view all your trading achievements and detailed metrics.">
         <div className="container mx-auto px-6 py-20">
           {/* Header */}
           <div className="text-center mb-16">
@@ -329,6 +339,7 @@ export default function MoreAchievements() {
             </div>
           )}
         </div>
+        </AuthGuard>
       </main>
       
       <Footer />
