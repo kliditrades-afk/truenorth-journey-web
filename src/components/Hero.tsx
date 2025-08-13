@@ -58,7 +58,7 @@ export const Hero = () => {
         </div>
 
         {/* Bottom Stats Grid */}
-        <div className="px-6 pb-12">
+        <div className="px-4 sm:px-6 pb-12">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
               <div className="group glass-morphism rounded-2xl p-8 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade" style={{ animationDelay: '0.6s' }}>
@@ -100,10 +100,10 @@ export const Hero = () => {
 
             {/* CTA Section */}
             <div className="text-center animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 px-2">
                 <Button 
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-5 text-lg font-bold group shadow-glow hover:shadow-floating hover-magnetic transition-all duration-500 relative overflow-hidden"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-lg font-bold group shadow-glow hover:shadow-floating hover-magnetic transition-all duration-500 relative overflow-hidden w-full sm:w-auto max-w-xs"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span className="relative z-10">Explore My Journey</span>
@@ -113,7 +113,7 @@ export const Hero = () => {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="glass-morphism px-12 py-5 text-lg font-bold border-2 border-primary/30 hover:border-primary hover-magnetic transition-all duration-500 relative overflow-hidden group"
+                  className="glass-morphism px-8 sm:px-12 py-4 sm:py-5 text-base sm:text-lg font-bold border-2 border-primary/30 hover:border-primary hover-magnetic transition-all duration-500 relative overflow-hidden group w-full sm:w-auto max-w-xs"
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span className="relative z-10">View Performance</span>
