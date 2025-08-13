@@ -6,8 +6,6 @@ import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { CertificateUpload } from "./CertificateUpload";
-
 interface Certificate {
   id: string;
   certificate_type: string;
@@ -293,11 +291,6 @@ export const Achievements = () => {
                    </CardContent>
                  </Card>
               ))}
-            </div>
-
-            {/* Certificate Upload Section */}
-            <div className="mt-12">
-              <CertificateUpload onUploadSuccess={fetchCertificates} />
             </div>
 
             {/* View More Button */}
