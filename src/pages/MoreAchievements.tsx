@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, D
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { BlurredValue } from "@/components/ui/blurred-value";
+
 
 interface Certificate {
   id: string;
@@ -177,7 +177,7 @@ export default function MoreAchievements() {
                   <DollarSign className="w-6 h-6 text-success" />
                 </div>
                 <div className="text-2xl font-bold text-foreground mb-1">
-                  <BlurredValue value={formatCurrency(totalCapital)} />
+                  {formatCurrency(totalCapital)}
                 </div>
                 <div className="text-sm text-muted-foreground">Total Capital Allocation</div>
               </CardContent>
@@ -189,7 +189,7 @@ export default function MoreAchievements() {
                   <TrendingUp className="w-6 h-6 text-primary" />
                 </div>
                 <div className="text-2xl font-bold text-foreground mb-1">
-                  <BlurredValue value={formatCurrency(totalPayouts)} />
+                  {formatCurrency(totalPayouts)}
                 </div>
                 <div className="text-sm text-muted-foreground">Total Payouts Received</div>
               </CardContent>
@@ -274,17 +274,17 @@ export default function MoreAchievements() {
                               {certificate.capital_allocation && (
                                  <div className="p-3 bg-muted/30 rounded-lg">
                                    <div className="text-sm text-muted-foreground">Capital Allocation</div>
-                                   <div className="text-lg font-semibold text-foreground">
-                                     <BlurredValue value={formatCurrency(certificate.capital_allocation)} />
-                                   </div>
+                                    <div className="text-lg font-semibold text-foreground">
+                                      {formatCurrency(certificate.capital_allocation)}
+                                    </div>
                                  </div>
                               )}
                               {certificate.payout_amount && certificate.payout_amount > 0 && (
                                  <div className="p-3 bg-success/10 rounded-lg">
                                    <div className="text-sm text-muted-foreground">Payout Amount</div>
-                                   <div className="text-lg font-semibold text-success">
-                                     <BlurredValue value={formatCurrency(certificate.payout_amount)} />
-                                   </div>
+                                    <div className="text-lg font-semibold text-success">
+                                      {formatCurrency(certificate.payout_amount)}
+                                    </div>
                                  </div>
                               )}
                             </div>
