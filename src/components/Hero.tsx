@@ -23,7 +23,6 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-gradient-mesh opacity-10"></div>
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-float-slow"></div>
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-gradient-accent rounded-full blur-3xl opacity-15 animate-magnetic-pull"></div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-gradient-primary rounded-full blur-2xl opacity-10 animate-pulse"></div>
 
       <div className="relative z-10 min-h-screen flex flex-col pt-20">
         {/* Top Section */}
