@@ -90,7 +90,7 @@ export const Hero = () => {
               
               <div className="group glass-morphism rounded-2xl p-8 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade" style={{ animationDelay: '1.2s' }}>
                 <div className="w-10 h-10 mx-auto mb-4 flex items-center justify-center relative">
-                  <div className="w-3 h-3 bg-primary rounded-full animate-slow-glow"></div>
+                  <div className="w-4 h-4 bg-primary rounded-full animate-slow-glow shadow-glow"></div>
                 </div>
                 <div className="text-4xl font-black text-foreground mb-2 group-hover:animate-glow-pulse">LIVE</div>
                 <div className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Trading</div>
