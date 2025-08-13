@@ -6,8 +6,6 @@ import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { useAuth } from '@/contexts/AuthContext';
-import AuthGuard from './AuthGuard';
 
 interface Certificate {
   id: string;
@@ -24,23 +22,16 @@ interface Certificate {
 export const Achievements = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
-  const { user } = useAuth();
 
   useEffect(() => {
     fetchCertificates();
-  }, [user]);
+  }, []);
 
   const fetchCertificates = async () => {
-    if (!user) {
-      setLoading(false);
-      return;
-    }
-
     try {
       const { data, error } = await supabase
         .from("certificates")
         .select("*")
-        .eq('user_id', user.id)
         .order("uploaded_at", { ascending: false })
         .limit(4);
 
@@ -148,7 +139,6 @@ export const Achievements = () => {
   return (
     <section id="achievements" className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
-        <AuthGuard message="Sign in to view your trading achievements and certificates.">
         <div className="text-center mb-16">
           <Badge variant="secondary" className="mb-4">Achievement Gallery</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
@@ -316,7 +306,6 @@ export const Achievements = () => {
             </div>
           </>
         )}
-        </AuthGuard>
       </div>
     </section>
   );
