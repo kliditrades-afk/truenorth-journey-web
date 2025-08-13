@@ -89,15 +89,8 @@ export const Hero = () => {
               </div>
               
               <div className="group glass-morphism rounded-2xl p-8 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade" style={{ animationDelay: '1.2s' }}>
-                <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center relative">
-                  {/* Core orb */}
-                  <div className="w-6 h-6 bg-gradient-primary rounded-full animate-pulse group-hover:scale-110 transition-transform duration-300 z-10"></div>
-                  {/* Inner glow */}
-                  <div className="absolute inset-0 w-8 h-8 bg-gradient-primary rounded-full opacity-60 animate-ping group-hover:opacity-80"></div>
-                  {/* Outer ring */}
-                  <div className="absolute inset-0 w-10 h-10 border-2 border-primary/40 rounded-full animate-spin-slow group-hover:border-primary/60"></div>
-                  {/* Outer glow */}
-                  <div className="absolute inset-0 w-12 h-12 bg-gradient-primary rounded-full opacity-20 animate-pulse group-hover:opacity-30" style={{ animationDelay: '0.5s' }}></div>
+                <div className="w-10 h-10 mx-auto mb-4 flex items-center justify-center relative">
+                  <div className="w-3 h-3 bg-primary rounded-full animate-slow-glow"></div>
                 </div>
                 <div className="text-4xl font-black text-foreground mb-2 group-hover:animate-glow-pulse">LIVE</div>
                 <div className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Trading</div>

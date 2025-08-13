@@ -272,7 +272,21 @@ All colors MUST be HSL.
   will-change: filter;
 }
 
+.animate-slow-glow {
+  animation: slow-glow 3s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
 @keyframes glow-pulse {
   0%, 100% { filter: brightness(1) drop-shadow(0 0 5px hsl(var(--primary) / 0.3)); }
   50% { filter: brightness(1.2) drop-shadow(0 0 15px hsl(var(--primary) / 0.6)); }
+}
+
+@keyframes slow-glow {
+  0%, 100% { 
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.4), 0 0 20px hsl(var(--primary) / 0.2);
+  }
+  50% { 
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4), 0 0 40px hsl(var(--primary) / 0.2);
+  }
 }
