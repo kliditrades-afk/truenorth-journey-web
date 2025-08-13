@@ -28,16 +28,16 @@ export const About = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground leading-relaxed">
-                  My name is Robert Tumu, and my trading journey began on December 27th, 2022—a date that changed everything. Before trading, I was searching for direction and a way to build freedom through a craft.
+                  My name is Robert Tumu, and my trading journey began on December 27th, 2022, a date that changed everything. Before trading, I was searching for direction and a way to build freedom through a craft.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  When I discovered the financial markets, I found more than charts and candles—I found a mirror reflecting my mindset, discipline, and resilience. From day one, I treated trading as a skill to master, obsessing over risk-to-reward, psychology, and setup classification.
+                  When I discovered the financial markets, I found more than charts and candles. I found a mirror reflecting my mindset, discipline, and resilience. From day one, I treated trading as a skill to master, obsessing over risk-to-reward, psychology, and setup classification.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  My edge comes from understanding what moves me as a trader—building systems that work with my psychology, not against it. In 2025, I launched truenorthtradr to show myself that I can and help others directly or indirectly using my journey to consistent profitability.
+                  My edge comes from understanding what moves me as a trader, building systems that work with my psychology, not against it. In 2025, I launched truenorthtradr to show myself that I can and help others directly or indirectly using my journey to consistent profitability.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  This site is where I share it all—the process, progress, pitfalls, and breakthroughs. Trading is no longer just something I do; it's who I am becoming.
+                  This site is where I share it all: the process, progress, pitfalls, and breakthroughs. Trading is no longer just something I do; it's who I am becoming.
                 </p>
               </CardContent>
             </Card>
