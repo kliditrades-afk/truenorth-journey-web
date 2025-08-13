@@ -104,8 +104,8 @@ export default function MoreAchievements() {
     return <Icon className="w-5 h-5" />;
   };
 
-  const getCertificateImageUrl = (certificate: Certificate) => {
-    // Use image_url if available, otherwise fall back to storage
+  const getCertificateImageUrl = (certificate: Certificate): string => {
+    // If we have a direct image URL, use it
     if (certificate.image_url) {
       return certificate.image_url;
     }
@@ -115,6 +115,16 @@ export default function MoreAchievements() {
       return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png";
     }
     
+    // For certificates stored in specific buckets, construct the proper URL
+    if (certificate.certificate_type === 'funding') {
+      const { data } = supabase.storage.from("funding-certificates").getPublicUrl(certificate.file_path);
+      return data.publicUrl;
+    } else if (certificate.certificate_type === 'payout') {
+      const { data } = supabase.storage.from("payout-certificates").getPublicUrl(certificate.file_path);
+      return data.publicUrl;
+    }
+    
+    // Default to general certificates bucket
     const { data } = supabase.storage.from("certificates").getPublicUrl(certificate.file_path);
     return data.publicUrl;
   };
@@ -224,7 +234,8 @@ export default function MoreAchievements() {
                                   alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
                                   className="w-full h-48 lg:h-64 object-cover rounded-lg border border-border group-hover:opacity-90 transition-opacity"
                                   onError={(e) => {
-                                    e.currentTarget.style.display = 'none';
+                                    console.log('Image failed to load:', getCertificateImageUrl(certificate));
+                                    e.currentTarget.src = '/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png';
                                   }}
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
