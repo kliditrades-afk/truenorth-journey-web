@@ -95,7 +95,7 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
           certificate_type: certificateType,
           description: description || null,
           image_url: urlData.publicUrl,
-          user_id: 'user-placeholder', // Will need to be updated with actual user ID when auth is implemented
+          user_id: '00000000-0000-0000-0000-000000000000', // Using system user for now
         });
 
       if (dbError) {
