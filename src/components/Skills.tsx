@@ -42,15 +42,34 @@ export const Skills = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {tradingTools.map((tool, index) => {
               const Icon = tool.icon;
+              const isInternalLink = tool.link?.startsWith('/');
+              
+              const handleClick = () => {
+                if (tool.link) {
+                  if (isInternalLink) {
+                    // Handle internal routing
+                    window.location.href = tool.link;
+                  } else {
+                    // Handle external links
+                    window.open(tool.link, '_blank');
+                  }
+                }
+              };
+
               return (
-                <Card key={index} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1">
+                <Card 
+                  key={index} 
+                  className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 cursor-pointer group"
+                  onClick={handleClick}
+                >
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <div className="p-3 bg-primary/10 rounded-lg">
+                      <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
                         <Icon className="w-6 h-6 text-primary" />
                       </div>
-                      <div>
-                        <h4 className="font-semibold text-foreground">{tool.name}</h4>
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors">{tool.name}</h4>
+                        <p className="text-sm text-muted-foreground">{tool.description}</p>
                       </div>
                     </div>
                   </CardContent>

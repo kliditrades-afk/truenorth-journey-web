@@ -9,6 +9,8 @@ const Skills = lazy(() => import("@/components/Skills").then(module => ({ defaul
 const About = lazy(() => import("@/components/About").then(module => ({ default: module.About })));
 const Contact = lazy(() => import("@/components/Contact").then(module => ({ default: module.Contact })));
 const Achievements = lazy(() => import("@/components/Achievements").then(module => ({ default: module.Achievements })));
+const DiscountsCarousel = lazy(() => import("@/components/DiscountsCarousel").then(module => ({ default: module.DiscountsCarousel })));
+const PropFameButton = lazy(() => import("@/components/PropFameButton").then(module => ({ default: module.PropFameButton })));
 
 // Enhanced loading components
 const LoadingSpinner = () => import("@/components/LoadingSpinner").then(module => ({ default: module.LoadingSpinner }));
@@ -23,11 +25,17 @@ const Index = () => {
         <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading statistics..." />}>
           <DetailedStatistics />
         </Suspense>
+        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading prop button..." />}>
+          <PropFameButton />
+        </Suspense>
         <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading achievements..." />}>
           <Achievements />
         </Suspense>
         <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading skills..." />}>
           <Skills />
+        </Suspense>
+        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading discounts..." />}>
+          <DiscountsCarousel />
         </Suspense>
         <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading about..." />}>
           <About />

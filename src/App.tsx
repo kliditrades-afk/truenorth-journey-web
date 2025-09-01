@@ -6,6 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import MoreAchievements from "./pages/MoreAchievements";
+import TradingPlatforms from "./pages/TradingPlatforms";
+import Discounts from "./pages/Discounts";
+import PropExperience from "./pages/PropExperience";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +21,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/more-achievements" element={<MoreAchievements />} />
+          <Route path="/trading-platforms" element={<TradingPlatforms />} />
+          <Route path="/discounts" element={<Discounts />} />
+          <Route path="/prop-experience" element={<PropExperience />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

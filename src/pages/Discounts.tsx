@@ -1,0 +1,144 @@
+import { useEffect, useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, ExternalLink, Gift } from "lucide-react";
+import { Link } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+
+interface Discount {
+  id: string;
+  partner_name: string;
+  logo_url?: string;
+  affiliate_link: string;
+  promo_code: string;
+}
+
+const Discounts = () => {
+  const [discounts, setDiscounts] = useState<Discount[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchDiscounts = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('discounts')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        setDiscounts(data || []);
+      } catch (error) {
+        console.error('Error fetching discounts:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDiscounts();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading discounts...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center gap-4">
+            <Link 
+              to="/" 
+              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span>Back to Home</span>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Content */}
+      <main className="container mx-auto px-6 py-12">
+        <div className="text-center mb-12">
+          <Badge variant="secondary" className="mb-4">
+            <Gift className="w-4 h-4 mr-2" />
+            Exclusive Offers
+          </Badge>
+          <h1 className="text-4xl font-bold text-foreground mb-4">
+            Partner <span className="bg-gradient-primary bg-clip-text text-transparent">Discounts</span>
+          </h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Exclusive promo codes and discounts from our trusted trading partners
+          </p>
+        </div>
+
+        {/* Discounts Grid */}
+        {discounts.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {discounts.map((discount) => (
+              <Card 
+                key={discount.id} 
+                className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 group"
+              >
+                <CardContent className="p-8 text-center">
+                  {/* Logo */}
+                  {discount.logo_url && (
+                    <div className="mb-6">
+                      <img 
+                        src={discount.logo_url} 
+                        alt={`${discount.partner_name} logo`}
+                        className="w-20 h-20 object-contain mx-auto rounded-lg"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                  )}
+                  
+                  {/* Partner Name */}
+                  <h3 className="text-2xl font-bold text-foreground mb-6">
+                    {discount.partner_name}
+                  </h3>
+
+                  {/* Promo Code Display */}
+                  <div className="mb-6 p-4 bg-muted/50 rounded-lg border-2 border-dashed border-primary/30">
+                    <p className="text-sm text-muted-foreground mb-2">Promo Code:</p>
+                    <p className="text-lg font-mono font-bold text-primary">{discount.promo_code}</p>
+                  </div>
+
+                  {/* CTA Button */}
+                  <Button 
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground group-hover:shadow-glow transition-all duration-300"
+                    onClick={() => window.open(discount.affiliate_link, '_blank')}
+                  >
+                    <span>Use Code {discount.promo_code}</span>
+                    <ExternalLink className="w-4 h-4 ml-2" />
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16">
+            <Gift className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">No Discounts Available</h3>
+            <p className="text-muted-foreground">
+              Check back soon for exclusive partner offers and discounts.
+            </p>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default Discounts;

@@ -25,10 +25,10 @@ export const skillCategories = [
 ];
 
 export const tradingTools = [
-  { name: "TradingView", icon: LineChart, description: "Advanced charting platform" },
-  { name: "MT5 / TradeLocker / cTrader", icon: Activity, description: "Professional trading terminals" },
-  { name: "FXSSI", icon: Calculator, description: "Contrarian trading software" },
-  { name: "Bloomberg Terminal", icon: PieChart, description: "Market data & analytics" },
-  { name: "Risk Management", icon: Shield, description: "Position sizing & protection" },
-  { name: "Market Scanner", icon: Eye, description: "Real-time opportunity detection" }
+  { name: "TradingView", icon: LineChart, description: "Advanced charting platform", link: "https://tradingview.com" },
+  { name: "MT5 / TradeLocker / cTrader", icon: Activity, description: "Professional trading terminals", link: "/trading-platforms" },
+  { name: "FXSSI", icon: Calculator, description: "Contrarian trading software", link: "https://fxssi.com/tools/current-ratio" },
+  { name: "Forex Factory", icon: PieChart, description: "Market data & analytics", link: "https://forexfactory.com" },
+  { name: "Trading Journal", icon: Shield, description: "Position sizing & protection", link: "https://tradeworkstation.com" },
+  { name: "Backtesting", icon: Eye, description: "Real-time opportunity detection", link: "https://traderscasa.com" }
 ];
