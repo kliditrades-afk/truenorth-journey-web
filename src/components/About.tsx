@@ -28,7 +28,7 @@ export const About = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground leading-relaxed">
-                  My name is Robert Tumu, and my trading journey began on December 27th, 2022, a date that changed everything. Before trading, I was searching for direction and a way to build freedom through a craft.
+                  My name is Robert, and my trading journey began on December 27th, 2022, a date that changed everything. Before trading, I was searching for direction and a way to build freedom through a craft.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   When I discovered the financial markets, I found more than charts and candles. I found a mirror reflecting my mindset, discipline, and resilience. From day one, I treated trading as a skill to master, obsessing over risk-to-reward, psychology, and setup classification.
