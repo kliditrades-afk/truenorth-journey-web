@@ -2,8 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, Zap, Clock } from "lucide-react";
 import { skillCategories, tradingTools } from "@/data/skills";
+import { useNavigate } from "react-router-dom";
 
 export const Skills = () => {
+  const navigate = useNavigate();
 
 
   return (
@@ -47,8 +49,8 @@ export const Skills = () => {
               const handleClick = () => {
                 if (tool.link) {
                   if (isInternalLink) {
-                    // Handle internal routing
-                    window.location.href = tool.link;
+                    // Handle internal routing with React Router
+                    navigate(tool.link);
                   } else {
                     // Handle external links
                     window.open(tool.link, '_blank');
