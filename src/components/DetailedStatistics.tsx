@@ -4,10 +4,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TrendingUp, TrendingDown, Target, BarChart3, Calculator, Clock, Shield } from "lucide-react";
 import { 
-  systemExpectancy, 
+  systemExpectancy,
+  mentalCapitalStrain,
   keyPerformanceIndicators, 
   profitabilityStats, 
-  psychologyMetrics 
+  psychologyMetrics,
+  profitabilityDurabilityMetrics,
+  systemMechanicalAnalysis
 } from "@/data/statistics";
 
 export const DetailedStatistics = () => {
@@ -76,33 +79,54 @@ export const DetailedStatistics = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Target className="w-5 h-5 text-primary" />
-                    Key Insights
+                    Mental Capital Strain Index (MCSI)
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                    <TrendingDown className="w-5 h-5 text-warning mt-0.5" />
-                    <div>
-                      <p className="font-medium text-foreground">Longest Losing Streak</p>
-                      <p className="text-sm text-muted-foreground">4 consecutive losses twice in 8 months</p>
-                      <p className="text-xs text-primary mt-1">Why it matters: Tests emotional resilience and belief in the system</p>
-                    </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-2">Formula:</p>
+                    <p className="font-mono text-xs text-foreground bg-muted/50 p-2 rounded">{mentalCapitalStrain.formula}</p>
                   </div>
-                  <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                    <Clock className="w-5 h-5 text-info mt-0.5" />
-                    <div>
-                      <p className="font-medium text-foreground">Average Time in Drawdown</p>
-                      <p className="text-sm text-muted-foreground">15 days (2 weeks) minimum</p>
-                      <p className="text-xs text-primary mt-1">Why it matters: Tells you how long you need to endure discomfort</p>
-                    </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-2">Calculation:</p>
+                    <p className="font-mono text-foreground bg-muted/50 p-2 rounded">{mentalCapitalStrain.calculation}</p>
                   </div>
-                  <div className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg">
-                    <BarChart3 className="w-5 h-5 text-success mt-0.5" />
-                    <div>
-                      <p className="font-medium text-foreground">Trading Efficiency Ratio</p>
-                      <p className="text-sm text-muted-foreground">E = NET R/Max Potential R</p>
-                      <p className="text-xs text-primary mt-1">Measures how much of your possible edge you're actually capturing</p>
-                    </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-2">Result:</p>
+                    <p className="text-3xl font-bold text-success">{mentalCapitalStrain.result}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+              <Card className="bg-gradient-card shadow-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="w-5 h-5 text-primary" />
+                    Profitability Durability Metrics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <p className="font-medium text-foreground mb-2">{profitabilityDurabilityMetrics.title}</p>
+                    <p className="font-mono text-foreground bg-muted/50 p-2 rounded text-sm mb-2">{profitabilityDurabilityMetrics.formula}</p>
+                    <p className="text-sm text-muted-foreground">{profitabilityDurabilityMetrics.description}</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-card shadow-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-primary" />
+                    System Mechanical Analysis
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <p className="text-sm text-foreground mb-3">{systemMechanicalAnalysis.title}</p>
+                    <p className="text-sm text-muted-foreground">{systemMechanicalAnalysis.description}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -169,35 +193,35 @@ export const DetailedStatistics = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {psychologyMetrics.map((metric, index) => (
-                    <div key={index} className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
-                      <span className="text-muted-foreground">{metric.label}</span>
-                      <span className="font-semibold text-foreground">{metric.value}</span>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-muted/50 rounded-lg">
+                      <span className="text-sm font-medium text-foreground">1. Max average DD - 5-6 losses</span>
                     </div>
-                  ))}
+                    <div className="p-3 bg-muted/50 rounded-lg">
+                      <span className="text-sm font-medium text-primary">2. Longest Losing Streak-</span>
+                      <p className="text-sm text-muted-foreground mt-1">4 consecutive losses twice in 8 months</p>
+                      <p className="text-xs text-primary mt-2">why it matters? to test your emotional resilience and belief in the system</p>
+                    </div>
+                    <div className="p-3 bg-muted/50 rounded-lg">
+                      <span className="text-sm font-medium text-primary">3. Average trades per month-</span>
+                      <p className="text-sm text-muted-foreground mt-1">an average of 10-13 trades a month</p>
+                      <p className="text-xs text-primary mt-2">why it matters? allows you to identify trades without looking for trades that are not there.</p>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-gradient-card shadow-card">
                 <CardHeader>
-                  <CardTitle>System Mechanics Analysis</CardTitle>
+                  <CardTitle>System Mechanics Metrics</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="p-4 bg-muted/50 rounded-lg">
-                    <h4 className="font-medium text-foreground mb-2">Q3 2024 Performance Review</h4>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      The system seemed to go through a rough patch in the 3rd quarter with a 22% win rate and a total of 9 trades.
-                    </p>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      It is observed that the markets are choppy and lacking clear direction.
-                    </p>
-                    <p className="text-sm text-muted-foreground mb-3">
-                      An adjustment would be to target 1:1 during this period as it is normally a sideways quarter.
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      When 1:1 was targeted, a total of 6R would have been made in the quarter.
-                    </p>
-                  </div>
+                  {profitabilityStats.map((stat, index) => (
+                    <div key={index} className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
+                      <span className="text-muted-foreground">{stat.label}</span>
+                      <span className="font-semibold text-foreground text-sm">{stat.value}</span>
+                    </div>
+                  ))}
                 </CardContent>
               </Card>
             </div>
