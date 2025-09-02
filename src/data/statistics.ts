@@ -11,7 +11,7 @@ export const mentalCapitalStrain = {
 };
 
 export const keyPerformanceIndicators = [
-  { metric: "Profit Factor", value: "22", interpretation: "Strong- a little over $2 earned per $1 lost" },
+  { metric: "Profit Factor", value: "2.2", interpretation: "Strong- a little over $2 earned per $1 lost" },
   { metric: "Payoff Ratio", value: "2", interpretation: "Excellent- average win is 2x the loss" },
   { metric: "Expectancy", value: "1250", interpretation: "High- depending on unit size ($ or R)" },
   { metric: "Sharpe Ratio", value: "0.89", interpretation: "Low" },
