@@ -84,10 +84,6 @@ export const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-4">Contact</h4>
             <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-muted-foreground" />
-                <span className="text-muted-foreground">contact@truenorthtrader.com</span>
-              </div>
               <Button 
                 variant="outline" 
                 size="sm" 
@@ -103,7 +99,7 @@ export const Footer = () => {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-muted-foreground">
-            © 2025 truenorthtradr. The performance museum
+            © 2025 truenorthtradr. The performance museum. All rights reserved.
           </p>
         </div>
       </div>
