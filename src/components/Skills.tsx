@@ -66,15 +66,15 @@ export const Skills = () => {
                 >
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <div className="p-4 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+                      <div className="w-16 h-16 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors flex items-center justify-center">
                         {tool.logo ? (
                           <img 
                             src={tool.logo} 
                             alt={`${tool.name} logo`} 
-                            className="w-8 h-8 object-contain"
+                            className="w-12 h-12 object-contain"
                           />
                         ) : (
-                          <Icon className="w-8 h-8 text-primary" />
+                          <Icon className="w-12 h-12 text-primary" />
                         )}
                       </div>
                       <div className="flex-1">
