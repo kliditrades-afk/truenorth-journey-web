@@ -60,7 +60,7 @@ export const Hero = () => {
         {/* Bottom Stats Grid */}
         <div className="px-4 sm:px-6 pb-12">
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
               <div className="group glass-morphism rounded-2xl p-8 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade" style={{ animationDelay: '0.6s' }}>
                 <Target className="w-10 h-10 text-primary mx-auto mb-4 group-hover:scale-110 group-hover:text-primary/80 transition-all duration-300" />
                 <div className="text-4xl font-black text-foreground mb-2 group-hover:animate-glow-pulse">
@@ -71,15 +71,6 @@ export const Hero = () => {
               </div>
               
               <div className="group glass-morphism rounded-2xl p-8 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade" style={{ animationDelay: '0.8s' }}>
-                <BarChart3 className="w-10 h-10 text-accent-foreground mx-auto mb-4 group-hover:scale-110 group-hover:text-primary transition-all duration-300" />
-                <div className="text-4xl font-black text-foreground mb-2 group-hover:animate-glow-pulse">
-                  <AnimatedCounter value="1:2" />
-                </div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Risk/Reward</div>
-                <div className="absolute inset-0 rounded-2xl bg-gradient-accent opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
-              </div>
-              
-              <div className="group glass-morphism rounded-2xl p-8 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade" style={{ animationDelay: '1s' }}>
                 <TrendingUp className="w-10 h-10 text-success mx-auto mb-4 group-hover:scale-110 group-hover:text-primary transition-all duration-300" />
                 <div className="text-4xl font-black text-foreground mb-2 group-hover:animate-glow-pulse">
                   <AnimatedCounter value="2.5+ YRS" />
