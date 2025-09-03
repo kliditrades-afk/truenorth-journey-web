@@ -1,7 +1,7 @@
 export const systemExpectancy = {
   formula: "E = (win% x AvgWin) - (loss% x AvgLoss)",
-  calculation: "(75% x 2000) - (25% x 1,000) = 1250",
-  result: 1250
+  calculation: "(70% x 2000) - (30% x 1,000) = 1100",
+  result: 1100
 };
 
 export const mentalCapitalStrain = {
@@ -13,7 +13,7 @@ export const mentalCapitalStrain = {
 export const keyPerformanceIndicators = [
   { metric: "Profit Factor", value: "2.2", interpretation: "Strong- a little over $2 earned per $1 lost" },
   { metric: "Payoff Ratio", value: "2", interpretation: "Excellent- average win is 2x the loss" },
-  { metric: "Expectancy", value: "1250", interpretation: "High- depending on unit size ($ or R)" },
+  { metric: "Expectancy", value: "1100", interpretation: "High- depending on unit size ($ or R)" },
   { metric: "Sharpe Ratio", value: "0.89", interpretation: "Low" },
   { metric: "Average holding time", value: "3", interpretation: "" },
   { metric: "MCSI Score", value: "0.9", interpretation: "quite manageable. Few drawdowns; good confidence-sustaining system." }
