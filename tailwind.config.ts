@@ -80,7 +80,8 @@ export default {
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-card': 'var(--gradient-card)',
 				'gradient-accent': 'var(--gradient-accent)',
-				'gradient-mesh': 'var(--gradient-mesh)'
+				'gradient-mesh': 'var(--gradient-mesh)',
+				'gradient-radial': 'var(--gradient-radial)'
 			},
 			boxShadow: {
 				'elegant': 'var(--shadow-elegant)',

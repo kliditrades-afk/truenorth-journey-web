@@ -16,12 +16,14 @@ export const Navigation = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/90 backdrop-blur-xl border-b border-border/50 shadow-elegant">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 lg:h-18">
+          {/* Enhanced Logo */}
           <div className="flex items-center">
-            <span className="text-xl font-bold text-foreground">truenorthtradr</span>
+            <span className="text-xl lg:text-2xl font-black text-foreground tracking-tight bg-gradient-primary bg-clip-text text-transparent">
+              truenorthtradr
+            </span>
           </div>
 
           {/* Desktop Menu */}

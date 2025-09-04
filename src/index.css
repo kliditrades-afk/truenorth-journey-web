@@ -44,12 +44,13 @@ All colors MUST be HSL.
     --warning: 48 96% 53%;
     --warning-foreground: 0 0% 9%;
     
-    /* Blue Gradients for cutting-edge design */
-    --gradient-primary: linear-gradient(135deg, hsl(241 100% 40%), hsl(245 100% 50%));
+    /* Enhanced Gradients - Master Designer Level */
+    --gradient-primary: linear-gradient(135deg, hsl(241 100% 40%), hsl(245 100% 50%), hsl(248 100% 60%));
     --gradient-secondary: linear-gradient(135deg, hsl(224 71% 4%), hsl(241 100% 15%));
     --gradient-hero: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(241 100% 15%) 50%, hsl(245 100% 25%) 100%);
     --gradient-card: linear-gradient(135deg, hsl(216 34% 17%), hsl(241 100% 15%));
     --gradient-accent: linear-gradient(135deg, hsl(245 100% 50%), hsl(241 100% 40%));
+    --gradient-radial: radial-gradient(circle at center, var(--primary) 0%, transparent 70%);
     
     /* Blue shadows with glow */
     --shadow-elegant: 0 10px 30px -10px hsl(241 100% 40% / 0.4);
@@ -321,9 +322,9 @@ All colors MUST be HSL.
   }
 }
 
-/* Mobile Performance Optimizations */
+/* Enhanced Mobile Performance Optimizations */
 @media (max-width: 768px) {
-  /* Reduce complex animations on mobile */
+  /* Disable heavy animations on mobile for better performance */
   .animate-text-glow,
   .animate-shimmer,
   .animate-magnetic-pull,
@@ -331,28 +332,45 @@ All colors MUST be HSL.
     animation: none;
   }
   
-  /* Simplify hover effects on mobile */
-  .hover-lift:hover {
+  /* Optimize hover effects for touch devices */
+  .hover-lift:hover,
+  .hover-magnetic:hover {
     transform: none;
   }
   
-  /* Reduce blur effects for better mobile performance */
+  /* Reduce blur effects significantly for better mobile performance */
   .glass-morphism {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.03);
   }
   
-  /* Optimize grid animation */
+  /* Optimize grid animation duration */
   .absolute.inset-0[style*="grid-move"] {
-    animation-duration: 40s;
+    animation-duration: 60s;
   }
   
-  /* Hardware acceleration for key animations */
+  /* Enable hardware acceleration for smooth scrolling */
   .animate-fade-in,
   .animate-slide-up-fade,
+  .animate-fade-in-up,
   .animate-slow-glow {
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
     perspective: 1000px;
+    will-change: transform, opacity;
+  }
+  
+  /* Optimize scroll behavior */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Reduce shadow complexity on mobile */
+  .shadow-glow,
+  .shadow-floating,
+  .shadow-intense {
+    box-shadow: var(--shadow-subtle);
   }
 }
