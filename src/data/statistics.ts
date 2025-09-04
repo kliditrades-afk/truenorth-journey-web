@@ -38,7 +38,7 @@ export const psychologyMetrics = [
 export const profitabilityDurabilityMetrics = {
   title: "Trading Efficiency Ratio",
   formula: "E = NET R/Max Potential R",
-  description: "Measure how much of your possible edge I am actually capturing"
+  description: "Measure how much of your possible edge you are actually capturing"
 };
 
 export const systemMechanicalAnalysis = {

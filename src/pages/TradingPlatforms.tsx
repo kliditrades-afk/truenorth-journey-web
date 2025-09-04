@@ -9,6 +9,7 @@ const platforms = [
     shortName: "MT5",
     description: "Professional trading platform with advanced charting and automated trading capabilities",
     link: "https://www.metatrader5.com",
+    logo: "/lovable-uploads/mt5-logo.jpeg",
     features: ["Advanced Charts", "Expert Advisors", "Multiple Asset Classes", "Mobile Trading"]
   },
   {
@@ -16,6 +17,7 @@ const platforms = [
     shortName: "TradeLocker",
     description: "Modern cloud-based trading platform with intuitive interface and powerful tools",
     link: "https://tradelocker.com",
+    logo: "/lovable-uploads/tradelocker-logo.jpeg",
     features: ["Cloud-Based", "Multi-Device Sync", "Social Trading", "Risk Management"]
   },
   {
@@ -23,6 +25,7 @@ const platforms = [
     shortName: "cTrader",
     description: "Professional ECN trading platform with transparent pricing and advanced features",
     link: "https://ctrader.com",
+    logo: "/lovable-uploads/ctrader-logo.jpeg",
     features: ["ECN Trading", "Level II Pricing", "cBots", "Copy Trading"]
   }
 ];
@@ -62,24 +65,35 @@ const TradingPlatforms = () => {
           {platforms.map((platform, index) => (
             <Card 
               key={platform.name} 
-              className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
+              className="bg-gradient-card shadow-elegant hover:shadow-floating transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] group cursor-pointer border border-border/50 backdrop-blur-sm"
               onClick={() => window.open(platform.link, '_blank')}
             >
               <CardContent className="p-8">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
-                    <span className="text-2xl font-bold text-primary">{platform.shortName[0]}</span>
+                  <div className="w-20 h-20 bg-gradient-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gradient-primary/20 transition-all duration-300 group-hover:scale-110 shadow-subtle">
+                    <img 
+                      src={platform.logo} 
+                      alt={`${platform.name} logo`} 
+                      className="w-12 h-12 object-contain filter group-hover:brightness-110 transition-all duration-300"
+                    />
                   </div>
-                  <h3 className="text-2xl font-bold text-foreground mb-2">{platform.name}</h3>
-                  <p className="text-muted-foreground mb-6">{platform.description}</p>
+                  <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">{platform.name}</h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">{platform.description}</p>
                 </div>
 
                 {/* Features */}
-                <div className="mb-6">
-                  <h4 className="text-sm font-semibold text-foreground mb-3">Key Features:</h4>
+                <div className="mb-8">
+                  <h4 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
+                    <div className="w-1 h-1 bg-primary rounded-full"></div>
+                    Key Features:
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {platform.features.map((feature) => (
-                      <Badge key={feature} variant="outline" className="text-xs">
+                      <Badge 
+                        key={feature} 
+                        variant="outline" 
+                        className="text-xs bg-background/50 border-primary/20 text-foreground hover:bg-primary/10 hover:border-primary/40 transition-all duration-200"
+                      >
                         {feature}
                       </Badge>
                     ))}
@@ -87,9 +101,9 @@ const TradingPlatforms = () => {
                 </div>
 
                 {/* CTA */}
-                <div className="flex items-center justify-center gap-2 text-primary font-semibold group-hover:text-primary/90 transition-colors">
-                  <span>Visit Platform</span>
-                  <ExternalLink className="w-4 h-4" />
+                <div className="flex items-center justify-center gap-2 text-primary font-semibold group-hover:text-primary/90 transition-all duration-200 bg-primary/5 rounded-lg py-3 px-4 group-hover:bg-primary/10">
+                  <span className="text-sm">Visit Platform</span>
+                  <ExternalLink className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
                 </div>
               </CardContent>
             </Card>
