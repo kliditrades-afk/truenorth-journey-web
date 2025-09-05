@@ -6,8 +6,8 @@ import { ArrowRight, TrendingUp, Target, BarChart3 } from "lucide-react";
 export const Hero = () => {
   return (
     <section className="min-h-screen relative overflow-hidden bg-background w-full">
-      {/* Optimized Grid Background - Simplified for mobile performance */}
-      <div className="absolute inset-0 opacity-3 md:opacity-5">
+      {/* Grid Background - Hidden on mobile for performance */}
+      <div className="absolute inset-0 opacity-0 md:opacity-5">
         <div className="absolute inset-0" style={{
           backgroundImage: `
             linear-gradient(hsl(var(--border)) 1px, transparent 1px),
@@ -26,7 +26,7 @@ export const Hero = () => {
       {/* Additional subtle gradient layers for depth */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-radial from-primary/5 via-transparent to-transparent"></div>
 
-      <div className="relative z-10 min-h-screen flex flex-col pt-16 md:pt-20">
+      <div className="relative z-10 min-h-screen flex flex-col pt-20 md:pt-20">
         {/* Top Section - Enhanced Layout */}
         <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-6xl mx-auto w-full">
@@ -84,7 +84,7 @@ export const Hero = () => {
                   <AnimatedCounter value="2.5+ YRS" />
                 </div>
                 <div className="text-sm lg:text-base text-muted-foreground uppercase tracking-wider font-semibold">Experience</div>
-                <div className="mt-4 text-xs text-muted-foreground/60">Proven track record</div>
+                <div className="mt-4 text-xs text-muted-foreground/60">Continuous learning and growing</div>
               </div>
             </div>
 
