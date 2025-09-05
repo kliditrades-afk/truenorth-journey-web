@@ -7,24 +7,24 @@ export const About = () => {
 
 
   return (
-    <section id="about" className="py-20 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <Badge variant="secondary" className="mb-4">About Me</Badge>
-          <h2 className="text-4xl font-bold text-foreground mb-4">
+    <section id="about" className="py-12 sm:py-20 bg-background">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-12 sm:mb-16 animate-fade-in">
+          <Badge variant="secondary" className="mb-4 text-sm sm:text-base">About Me</Badge>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             My Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Journey</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             From curious beginner to professional trader - the path of continuous learning and market mastery
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 mb-12 sm:mb-16">
           {/* Personal Story */}
           <div className="space-y-6">
-            <Card className="bg-gradient-card shadow-card">
+            <Card className="bg-gradient-card shadow-card card-entrance will-change-transform">
               <CardHeader>
-                <CardTitle className="text-2xl text-foreground">My Story</CardTitle>
+                <CardTitle className="text-xl sm:text-2xl text-foreground">My Story</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground leading-relaxed">

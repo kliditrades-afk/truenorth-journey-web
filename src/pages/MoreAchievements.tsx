@@ -153,17 +153,18 @@ export default function MoreAchievements() {
       <Navigation />
       
       <main className="pt-20">
-        <div className="container mx-auto px-6 py-20">
+        <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20">
           {/* Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-12 sm:mb-16 animate-fade-in">
             <div className="flex flex-col items-center gap-4 mb-6">
-              <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Home
+              <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-all duration-200 hover:gap-3 group">
+                <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+                <span className="hidden sm:block">Back to Home</span>
+                <span className="sm:hidden">Back</span>
               </Link>
               <Badge variant="secondary" className="text-sm px-4 py-2">Complete Achievement Gallery</Badge>
             </div>
-            <h1 className="text-4xl font-bold text-foreground mb-4">
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
               All Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">

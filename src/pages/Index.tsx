@@ -22,25 +22,25 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
-        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading statistics..." />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading statistics..." />}>
           <DetailedStatistics />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading prop button..." />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading prop button..." />}>
           <PropFameButton />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading achievements..." />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading achievements..." />}>
           <Achievements />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading skills..." />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading skills..." />}>
           <Skills />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading discounts..." />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading discounts..." />}>
           <DiscountsCarousel />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading about..." />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading about..." />}>
           <About />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="elegant" text="Loading contact..." />}>
+        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading contact..." />}>
           <Contact />
         </Suspense>
       </main>

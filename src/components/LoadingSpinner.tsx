@@ -1,15 +1,18 @@
-import { Loader2, TrendingUp } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface LoadingSpinnerProps {
   size?: "sm" | "md" | "lg";
-  variant?: "default" | "elegant" | "minimal";
+  variant?: "default" | "minimal";
   text?: string;
+  className?: string;
 }
 
 export const LoadingSpinner = ({ 
   size = "md", 
   variant = "default",
-  text = "Loading..."
+  text = "Loading...",
+  className
 }: LoadingSpinnerProps) => {
   const sizeClasses = {
     sm: "h-4 w-4",
@@ -18,66 +21,29 @@ export const LoadingSpinner = ({
   };
 
   const containerClasses = {
-    sm: "py-8",
-    md: "py-16",
-    lg: "py-24"
+    sm: "py-6",
+    md: "py-12",
+    lg: "py-16"
   };
-
-  if (variant === "elegant") {
-    return (
-      <div className={`${containerClasses[size]} bg-gradient-mesh bg-background/95 backdrop-blur-md flex flex-col justify-center items-center relative overflow-hidden`}>
-        {/* Animated background particles */}
-        <div className="absolute inset-0 overflow-hidden">
-          {[...Array(6)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 bg-primary/30 rounded-full animate-particle-float"
-              style={{
-                left: `${20 + i * 15}%`,
-                top: `${30 + (i % 3) * 20}%`,
-                animationDelay: `${i * 0.5}s`,
-                animationDuration: `${6 + i}s`
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Main spinner */}
-        <div className="relative z-10 glass-morphism rounded-2xl p-8 text-center">
-          <div className="relative mb-4">
-            <div className={`${sizeClasses[size]} mx-auto relative`}>
-              <TrendingUp className={`${sizeClasses[size]} text-primary animate-glow-pulse`} />
-              <div className="absolute inset-0 rounded-full border-2 border-primary/20 border-t-primary animate-spin"></div>
-            </div>
-          </div>
-          {text && (
-            <p className="text-sm text-muted-foreground font-medium animate-pulse">
-              {text}
-            </p>
-          )}
-        </div>
-      </div>
-    );
-  }
 
   if (variant === "minimal") {
     return (
-      <div className={`${containerClasses[size]} flex justify-center items-center`}>
-        <Loader2 className={`${sizeClasses[size]} animate-spin text-primary`} />
+      <div className={cn("flex justify-center items-center", containerClasses[size], className)}>
+        <Loader2 className={cn("animate-spin text-primary", sizeClasses[size])} />
       </div>
     );
   }
 
   return (
-    <div className={`${containerClasses[size]} bg-muted/30 flex flex-col justify-center items-center relative`}>
+    <div className={cn("flex flex-col justify-center items-center", containerClasses[size], className)}>
       <div className="relative mb-4">
-        <div className={`${sizeClasses[size]} relative`}>
+        <div className={cn("relative", sizeClasses[size])}>
           <div className="absolute inset-0 rounded-full border-2 border-primary/20"></div>
-          <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin"></div>
+          <div className="absolute inset-0 rounded-full border-2 border-primary border-t-transparent animate-spin will-change-transform"></div>
         </div>
       </div>
       {text && (
-        <p className="text-sm text-muted-foreground animate-pulse">{text}</p>
+        <p className="text-sm text-muted-foreground animate-fade-in">{text}</p>
       )}
     </div>
   );

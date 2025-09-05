@@ -63,56 +63,58 @@ const PropExperience = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center page-transition">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading reviews...</p>
+          <div className="w-12 h-12 rounded-full border-2 border-primary/20 border-t-primary mx-auto mb-4 animate-spin"></div>
+          <p className="text-muted-foreground animate-fade-in">Loading prop firm experiences...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background page-transition">
       {/* Header */}
-      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-6 py-4">
+      <header className="border-b bg-card/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center gap-4">
             <Link 
               to="/" 
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-all duration-200 hover:gap-3 group"
             >
-              <ArrowLeft className="w-5 h-5" />
-              <span>Back to Home</span>
+              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+              <span className="hidden sm:block">Back to Home</span>
+              <span className="sm:hidden">Back</span>
             </Link>
           </div>
         </div>
       </header>
 
       {/* Content */}
-      <main className="container mx-auto px-6 py-12">
-        <div className="text-center mb-12">
-          <Badge variant="secondary" className="mb-4">Prop Trading Reviews</Badge>
-          <h1 className="text-4xl font-bold text-foreground mb-4">
+      <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div className="text-center mb-8 sm:mb-12 animate-fade-in">
+          <Badge variant="secondary" className="mb-4 text-sm sm:text-base px-3 py-1">Prop Trading Reviews</Badge>
+          <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             Prop <span className="bg-gradient-primary bg-clip-text text-transparent">Experience</span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-4">
             Best, Good, Bad, and Worst Experiences
           </p>
-          <p className="text-lg text-muted-foreground mt-4">
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             Honest reviews of proprietary trading firms based on personal experience
           </p>
         </div>
 
         {/* Reviews Grid */}
         {reviews.length > 0 ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {reviews.map((review) => (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto">
+            {reviews.map((review, index) => (
               <Card 
                 key={review.id} 
-                className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1"
+                className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform"
+                style={{ animationDelay: `${index * 150}ms` }}
               >
-                <CardContent className="p-8">
+                <CardContent className="p-6 sm:p-8">
                   {/* Header */}
                   <div className="flex items-center gap-4 mb-6">
                     {/* Logo */}

@@ -328,20 +328,25 @@ All colors MUST be HSL.
   .animate-text-glow,
   .animate-shimmer,
   .animate-magnetic-pull,
-  .animate-particle-float {
-    animation: none;
+  .animate-particle-float,
+  .animate-float,
+  .animate-float-slow,
+  .animate-glow-pulse,
+  .animate-slow-glow {
+    animation: none !important;
   }
   
   /* Optimize hover effects for touch devices */
   .hover-lift:hover,
-  .hover-magnetic:hover {
-    transform: none;
+  .hover-magnetic:hover,
+  .card-hover:hover {
+    transform: none !important;
   }
   
   /* Reduce blur effects significantly for better mobile performance */
   .glass-morphism {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
     background: rgba(255, 255, 255, 0.03);
   }
   
@@ -354,7 +359,7 @@ All colors MUST be HSL.
   .animate-fade-in,
   .animate-slide-up-fade,
   .animate-fade-in-up,
-  .animate-slow-glow {
+  .card-entrance {
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
     perspective: 1000px;
@@ -367,10 +372,74 @@ All colors MUST be HSL.
     -webkit-overflow-scrolling: touch;
   }
   
+  body {
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
+  }
+  
   /* Reduce shadow complexity on mobile */
   .shadow-glow,
   .shadow-floating,
-  .shadow-intense {
-    box-shadow: var(--shadow-subtle);
+  .shadow-intense,
+  .shadow-elegant,
+  .shadow-card {
+    box-shadow: var(--shadow-subtle) !important;
+  }
+  
+  /* Better responsive text sizing */
+  .text-4xl { font-size: 2rem; line-height: 2.5rem; }
+  .text-3xl { font-size: 1.75rem; line-height: 2.25rem; }
+  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .text-xl { font-size: 1.125rem; line-height: 1.75rem; }
+}
+
+/* Enhanced performance utilities */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Optimized loading states */
+.loading-shimmer {
+  background: linear-gradient(90deg, 
+    var(--muted) 25%, 
+    var(--muted-foreground)/10 50%, 
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Enhanced micro-animations for better UX */
+.micro-bounce {
+  animation: micro-bounce 0.6s ease-out;
+}
+
+@keyframes micro-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Smooth page transitions */
+.page-transition {
+  animation: fade-in 0.4s ease-out;
+}
+
+/* Enhanced card animations */
+.card-entrance {
+  animation: scale-in 0.3s ease-out, fade-in 0.3s ease-out;
+}
+
+/* Progressive enhancement for better performance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
