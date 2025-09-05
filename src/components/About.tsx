@@ -15,7 +15,7 @@ export const About = () => {
             My Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Journey</span>
           </h2>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            From curious beginner to professional trader - the path of continuously learning and market mastery
+            From curious beginner to professional trader - the path of continuous learning and market mastery
           </p>
         </div>
 
