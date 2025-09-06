@@ -84,7 +84,7 @@ export const Hero = () => {
                   <AnimatedCounter value="2.5+ YRS" />
                 </div>
                 <div className="text-sm lg:text-base text-muted-foreground uppercase tracking-wider font-semibold">Experience</div>
-                <div className="mt-4 text-xs text-muted-foreground/60">Continuous learning and growing</div>
+                <div className="mt-4 text-xs text-muted-foreground/60">Continuous learning and growth</div>
               </div>
             </div>
 
