@@ -14,7 +14,7 @@ export const Contact = () => {
       name: "Twitter",
       handle: "@truenorthtradr",
       url: "https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09",
-      color: "text-blue-500"
+      color: "text-primary"
     },
     {
       icon: Instagram,
@@ -35,7 +35,7 @@ export const Contact = () => {
       name: "Telegram",
       handle: "Join Channel",
       url: "https://t.me/+jf3zbhPGAhBmOTA0",
-      color: "text-blue-400"
+      color: "text-primary"
     }
   ];
 
