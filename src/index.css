@@ -44,12 +44,12 @@ All colors MUST be HSL.
     --warning: 48 96% 53%;
     --warning-foreground: 0 0% 9%;
     
-    /* Enhanced Gradients - Master Designer Level */
-    --gradient-primary: linear-gradient(135deg, hsl(241 100% 40%), hsl(245 100% 50%), hsl(248 100% 60%));
-    --gradient-secondary: linear-gradient(135deg, hsl(224 71% 4%), hsl(241 100% 15%));
-    --gradient-hero: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(241 100% 15%) 50%, hsl(245 100% 25%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(216 34% 17%), hsl(241 100% 15%));
-    --gradient-accent: linear-gradient(135deg, hsl(245 100% 50%), hsl(241 100% 40%));
+    /* Enhanced Gradients - Single Blue Focus */
+    --gradient-primary: linear-gradient(135deg, hsl(241 100% 40%), hsl(241 100% 50%));
+    --gradient-secondary: linear-gradient(135deg, hsl(224 71% 4%), hsl(241 100% 40%));
+    --gradient-hero: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(241 100% 40%) 50%, hsl(241 100% 50%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(216 34% 17%), hsl(241 100% 40%));
+    --gradient-accent: linear-gradient(135deg, hsl(241 100% 50%), hsl(241 100% 40%));
     --gradient-radial: radial-gradient(circle at center, var(--primary) 0%, transparent 70%);
     
     /* Blue shadows with glow */
@@ -62,13 +62,13 @@ All colors MUST be HSL.
     --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     --transition-elastic: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     
-    /* Advanced gradients */
+    /* Advanced gradients - Single Blue */
     --gradient-mesh: radial-gradient(at 40% 20%, hsl(241 100% 40%) 0px, transparent 50%), 
-                     radial-gradient(at 80% 0%, hsl(245 100% 50%) 0px, transparent 50%), 
-                     radial-gradient(at 0% 50%, hsl(241 100% 30%) 0px, transparent 50%), 
-                     radial-gradient(at 80% 50%, hsl(245 100% 40%) 0px, transparent 50%), 
-                     radial-gradient(at 0% 100%, hsl(241 100% 35%) 0px, transparent 50%), 
-                     radial-gradient(at 80% 100%, hsl(245 100% 45%) 0px, transparent 50%);
+                     radial-gradient(at 80% 0%, hsl(241 100% 50%) 0px, transparent 50%), 
+                     radial-gradient(at 0% 50%, hsl(241 100% 35%) 0px, transparent 50%), 
+                     radial-gradient(at 80% 50%, hsl(241 100% 45%) 0px, transparent 50%), 
+                     radial-gradient(at 0% 100%, hsl(241 100% 30%) 0px, transparent 50%), 
+                     radial-gradient(at 80% 100%, hsl(241 100% 40%) 0px, transparent 50%);
     
     /* Enhanced shadows */
     --shadow-floating: 0 20px 60px -10px hsl(241 100% 40% / 0.4), 0 10px 30px -5px hsl(241 100% 40% / 0.2);
@@ -131,11 +131,11 @@ All colors MUST be HSL.
     --warning: 48 96% 53%;
     --warning-foreground: 230 15% 9%;
     
-    --gradient-primary: linear-gradient(135deg, hsl(241 100% 40%), hsl(245 100% 50%));
-    --gradient-secondary: linear-gradient(135deg, hsl(224 71% 4%), hsl(241 100% 15%));
-    --gradient-hero: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(241 100% 15%) 50%, hsl(245 100% 25%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(216 34% 17%), hsl(241 100% 15%));
-    --gradient-accent: linear-gradient(135deg, hsl(245 100% 50%), hsl(241 100% 40%));
+    --gradient-primary: linear-gradient(135deg, hsl(241 100% 40%), hsl(241 100% 50%));
+    --gradient-secondary: linear-gradient(135deg, hsl(224 71% 4%), hsl(241 100% 40%));
+    --gradient-hero: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(241 100% 40%) 50%, hsl(241 100% 50%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(216 34% 17%), hsl(241 100% 40%));
+    --gradient-accent: linear-gradient(135deg, hsl(241 100% 50%), hsl(241 100% 40%));
     
     --shadow-elegant: 0 10px 30px -10px hsl(241 100% 40% / 0.4);
     --shadow-glow: 0 0 40px hsl(241 100% 40% / 0.3);
@@ -143,12 +143,12 @@ All colors MUST be HSL.
     
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary: 241 100% 40%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 241 100% 40%;
   }
 }
 
