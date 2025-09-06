@@ -85,7 +85,14 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
         .from('certificates')
         .getPublicUrl(filePath);
 
-      // Save certificate record to database
+      // Check authentication first
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      
+      if (authError || !user) {
+        throw new Error('Authentication required to upload certificates');
+      }
+
+      // Save certificate record to database with authenticated user
       const { error: dbError } = await supabase
         .from('certificates')
         .insert({
@@ -95,7 +102,7 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
           certificate_type: certificateType,
           description: description || null,
           image_url: urlData.publicUrl,
-          user_id: '00000000-0000-0000-0000-000000000000', // Using system user for now
+          user_id: user.id,
         });
 
       if (dbError) {
@@ -121,10 +128,18 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
       onUploadSuccess();
 
     } catch (error) {
-      console.error('Upload error:', error);
+      // Log sanitized error info without exposing sensitive details
+      console.error('Upload error occurred');
+      
+      const errorMessage = error instanceof Error 
+        ? (error.message.includes('Authentication required') 
+          ? error.message 
+          : "Upload failed. Please try again.")
+        : "An error occurred during upload";
+        
       toast({
         title: "Upload Failed",
-        description: error instanceof Error ? error.message : "An error occurred during upload",
+        description: errorMessage,
         variant: "destructive",
       });
     } finally {

@@ -62,7 +62,7 @@ export const Contact = () => {
                   variant="outline"
                   size="lg"
                   className="flex flex-col items-center space-y-2 p-6 h-auto hover:bg-muted/80 transition-all duration-300"
-                  onClick={() => window.open(social.url, '_blank', 'noopener,noreferrer')}
+                  onClick={() => window.open(social.url, '_blank', 'noopener,noreferrer,nofollow')}
                 >
                   <Icon className={`w-8 h-8 ${social.color}`} />
                   <div className="text-center">

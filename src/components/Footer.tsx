@@ -35,7 +35,7 @@ export const Footer = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.open('https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09', '_blank', 'noopener,noreferrer,nofollow')}
               >
                 <Twitter className="w-4 h-4 mr-2" />
                 Twitter
@@ -43,7 +43,7 @@ export const Footer = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.open('https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg==', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg==', '_blank', 'noopener,noreferrer,nofollow')}
               >
                 <Instagram className="w-4 h-4 mr-2" />
                 Instagram
@@ -51,7 +51,7 @@ export const Footer = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.open('https://youtube.com/@truenorthtradr?si=hhXUJ3TRZA0eMu0e', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://youtube.com/@truenorthtradr?si=hhXUJ3TRZA0eMu0e', '_blank', 'noopener,noreferrer,nofollow')}
               >
                 <Youtube className="w-4 h-4 mr-2" />
                 YouTube
@@ -59,7 +59,7 @@ export const Footer = () => {
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => window.open('https://t.me/+jf3zbhPGAhBmOTA0', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://t.me/+jf3zbhPGAhBmOTA0', '_blank', 'noopener,noreferrer,nofollow')}
               >
                 <Send className="w-4 h-4 mr-2" />
                 Telegram
