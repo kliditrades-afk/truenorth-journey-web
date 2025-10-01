@@ -20,12 +20,14 @@ interface Certificate {
   uploaded_at: string;
   capital_allocation: number | null;
   payout_amount: number | null;
+  status: 'active' | 'lost' | 'withdrawn';
 }
 
 export default function MoreAchievements() {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
-  const [totalCapital, setTotalCapital] = useState(0);
+  const [activeCapital, setActiveCapital] = useState(0);
+  const [lostCapital, setLostCapital] = useState(0);
   const [totalPayouts, setTotalPayouts] = useState(0);
 
   useEffect(() => {
@@ -44,12 +46,21 @@ export default function MoreAchievements() {
         return;
       }
 
-      setCertificates(data || []);
+      setCertificates((data || []) as Certificate[]);
       
-      // Calculate totals
-      const capital = data?.reduce((sum, cert) => sum + (cert.capital_allocation || 0), 0) || 0;
+      // Calculate totals based on status
+      const active = data?.reduce((sum, cert) => {
+        return cert.status === 'active' ? sum + (cert.capital_allocation || 0) : sum;
+      }, 0) || 0;
+      
+      const lost = data?.reduce((sum, cert) => {
+        return cert.status === 'lost' ? sum + (cert.capital_allocation || 0) : sum;
+      }, 0) || 0;
+      
       const payouts = data?.reduce((sum, cert) => sum + (cert.payout_amount || 0), 0) || 0;
-      setTotalCapital(capital);
+      
+      setActiveCapital(active);
+      setLostCapital(lost);
       setTotalPayouts(payouts);
     } catch (error) {
       console.error("Error fetching certificates:", error);
@@ -95,8 +106,28 @@ export default function MoreAchievements() {
     }).format(amount);
   };
 
-  const getStatusColor = () => {
-    return "bg-success/10 text-success border-success/20";
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'active':
+        return "bg-success/10 text-success border-success/20";
+      case 'lost':
+        return "bg-destructive/10 text-destructive border-destructive/20";
+      case 'withdrawn':
+        return "bg-muted text-muted-foreground border-muted";
+      default:
+        return "bg-muted text-muted-foreground border-muted";
+    }
+  };
+
+  const getTypeColor = (type: string) => {
+    switch (type) {
+      case 'funding':
+        return "bg-primary/10 text-primary border-primary/20";
+      case 'payout':
+        return "bg-success/10 text-success border-success/20";
+      default:
+        return "bg-muted text-muted-foreground border-muted";
+    }
   };
 
   const getTypeIcon = (type: string) => {
@@ -173,7 +204,7 @@ export default function MoreAchievements() {
           </div>
 
           {/* Financial Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
             <Card className="bg-gradient-card shadow-card">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -189,10 +220,22 @@ export default function MoreAchievements() {
                 <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <DollarSign className="w-6 h-6 text-success" />
                 </div>
-                <div className="text-2xl font-bold text-foreground mb-1">
-                  {formatCurrency(totalCapital)}
+                <div className="text-2xl font-bold text-success mb-1">
+                  {formatCurrency(activeCapital)}
                 </div>
-                <div className="text-sm text-muted-foreground">Total Capital Allocation</div>
+                <div className="text-sm text-muted-foreground">Active Capital</div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-card shadow-card border-destructive/20">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Target className="w-6 h-6 text-destructive" />
+                </div>
+                <div className="text-2xl font-bold text-destructive mb-1">
+                  {formatCurrency(lostCapital)}
+                </div>
+                <div className="text-sm text-muted-foreground">Lost Capital</div>
               </CardContent>
             </Card>
             
@@ -204,7 +247,7 @@ export default function MoreAchievements() {
                 <div className="text-2xl font-bold text-foreground mb-1">
                   {formatCurrency(totalPayouts)}
                 </div>
-                <div className="text-sm text-muted-foreground">Total Payouts Received</div>
+                <div className="text-sm text-muted-foreground">Total Payouts</div>
               </CardContent>
             </Card>
           </div>
@@ -270,12 +313,15 @@ export default function MoreAchievements() {
                             {getTypeIcon(certificate.certificate_type)}
                           </div>
                           <div className="flex-1">
-                            <div className="flex items-center space-x-3 mb-2">
+                            <div className="flex items-center space-x-3 mb-2 flex-wrap">
                               <h3 className="text-lg font-semibold text-foreground">
                                 {getCertificateTitle(certificate.file_name, certificate.certificate_type)}
                               </h3>
-                              <Badge className={getStatusColor()}>
+                              <Badge className={getTypeColor(certificate.certificate_type)}>
                                 {certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)}
+                              </Badge>
+                              <Badge className={getStatusColor(certificate.status)}>
+                                {certificate.status.charAt(0).toUpperCase() + certificate.status.slice(1)}
                               </Badge>
                             </div>
                             
