@@ -18,17 +18,17 @@ export const Contact = () => {
     },
     {
       icon: Instagram,
-      name: "Instagram", 
+      name: "Instagram",
       handle: "truenorthtradr",
       url: "https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg==",
-      color: "text-pink-500"
+      color: "text-primary"
     },
     {
       icon: Youtube,
       name: "YouTube",
       handle: "@truenorthtradr",
       url: "https://youtube.com/@truenorthtradr?si=hhXUJ3TRZA0eMu0e",
-      color: "text-red-500"
+      color: "text-destructive"
     },
     {
       icon: Send,

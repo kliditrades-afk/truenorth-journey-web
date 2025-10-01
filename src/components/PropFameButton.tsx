@@ -14,8 +14,8 @@ export const PropFameButton = () => {
             className="glass-morphism hover:shadow-glow transition-all duration-300 group border-primary/30 hover:border-primary"
           >
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-green-500" />
-              <TrendingDown className="w-4 h-4 text-red-500" />
+              <TrendingUp className="w-4 h-4 text-success" />
+              <TrendingDown className="w-4 h-4 text-destructive" />
               <span className="font-bold">PROP OF FAME/SHAME</span>
             </div>
           </Button>

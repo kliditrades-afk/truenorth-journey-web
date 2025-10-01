@@ -296,7 +296,7 @@ export const Achievements = () => {
             {/* View More Button */}
             <div className="text-center mt-12">
               <Link to="/more-achievements">
-                <Button className="bg-gradient-primary hover:bg-gradient-primary/90 text-white">
+                <Button className="bg-gradient-primary hover:bg-gradient-primary/90 text-primary-foreground">
                   <Award className="w-4 h-4 mr-2" />
                   View All Achievements
                   <ArrowRight className="w-4 h-4 ml-2" />

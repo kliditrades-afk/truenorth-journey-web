@@ -40,7 +40,7 @@ const PropExperience = () => {
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, index) => (
       index < rating ? (
-        <Star key={index} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+        <Star key={index} className="w-5 h-5 fill-warning text-warning" />
       ) : (
         <StarOff key={index} className="w-5 h-5 text-muted-foreground" />
       )
@@ -48,9 +48,9 @@ const PropExperience = () => {
   };
 
   const getRankColor = (rank: number) => {
-    if (rank >= 4) return "text-green-500";
-    if (rank >= 3) return "text-yellow-500";
-    return "text-red-500";
+    if (rank >= 4) return "text-success";
+    if (rank >= 3) return "text-warning";
+    return "text-destructive";
   };
 
   const getRankLabel = (rank: number) => {
