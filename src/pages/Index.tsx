@@ -6,7 +6,6 @@ import { LoadingSpinner } from "@/components/LoadingSpinner";
 
 // Lazy load heavy components for better performance
 const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
-const TradingVisualizer = lazy(() => import("@/components/TradingVisualizer").then(module => ({ default: module.TradingVisualizer })));
 const Skills = lazy(() => import("@/components/Skills").then(module => ({ default: module.Skills })));
 const About = lazy(() => import("@/components/About").then(module => ({ default: module.About })));
 const Contact = lazy(() => import("@/components/Contact").then(module => ({ default: module.Contact })));
@@ -22,9 +21,6 @@ const Index = () => {
         <Hero />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading statistics..." />}>
           <DetailedStatistics />
-        </Suspense>
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading visualizer..." />}>
-          <TradingVisualizer />
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading prop button..." />}>
           <PropFameButton />
