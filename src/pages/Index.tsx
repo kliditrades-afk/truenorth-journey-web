@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
+import { LoadingSpinner } from "@/components/LoadingSpinner";
 
 // Lazy load heavy components for better performance
 const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
@@ -12,35 +13,31 @@ const Achievements = lazy(() => import("@/components/Achievements").then(module 
 const DiscountsCarousel = lazy(() => import("@/components/DiscountsCarousel").then(module => ({ default: module.DiscountsCarousel })));
 const PropFameButton = lazy(() => import("@/components/PropFameButton").then(module => ({ default: module.PropFameButton })));
 
-// Enhanced loading components
-const LoadingSpinner = () => import("@/components/LoadingSpinner").then(module => ({ default: module.LoadingSpinner }));
-const LoadingSpinnerComponent = lazy(LoadingSpinner);
-
 const Index = () => {
   return (
     <div className="min-h-screen overflow-x-hidden w-full">
       <Navigation />
       <main>
         <Hero />
-        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading statistics..." />}>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading statistics..." />}>
           <DetailedStatistics />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading prop button..." />}>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading prop button..." />}>
           <PropFameButton />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading achievements..." />}>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading achievements..." />}>
           <Achievements />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading skills..." />}>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading skills..." />}>
           <Skills />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading discounts..." />}>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading discounts..." />}>
           <DiscountsCarousel />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading about..." />}>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading about..." />}>
           <About />
         </Suspense>
-        <Suspense fallback={<LoadingSpinnerComponent variant="default" text="Loading contact..." />}>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading contact..." />}>
           <Contact />
         </Suspense>
       </main>
