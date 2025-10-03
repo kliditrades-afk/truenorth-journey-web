@@ -291,7 +291,8 @@ export default function MoreAchievements() {
             .filter((cert) => {
               const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
-              const matchesType = filterType === "all" || cert.certificate_type.toLowerCase() === filterType.toLowerCase();
+              const matchesType = filterType === "all" || 
+                                  (filterType === "lost" ? cert.status === "lost" : cert.certificate_type.toLowerCase() === filterType.toLowerCase());
               return matchesSearch && matchesType;
             })
             .sort((a, b) => {
@@ -317,7 +318,8 @@ export default function MoreAchievements() {
                 .filter((cert) => {
                   const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                       (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
-                  const matchesType = filterType === "all" || cert.certificate_type.toLowerCase() === filterType.toLowerCase();
+                  const matchesType = filterType === "all" || 
+                                      (filterType === "lost" ? cert.status === "lost" : cert.certificate_type.toLowerCase() === filterType.toLowerCase());
                   return matchesSearch && matchesType;
                 })
                 .sort((a, b) => {
