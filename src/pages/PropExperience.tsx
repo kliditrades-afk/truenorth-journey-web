@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Star, StarOff, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Search, SlidersHorizontal, Clock, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -13,6 +13,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 interface PropReview {
   id: string;
@@ -20,6 +27,17 @@ interface PropReview {
   logo_url?: string;
   rank: number;
   review: string;
+  created_at: string;
+  spreads_rating?: number;
+  execution_speed_rating?: number;
+  slippage_rating?: number;
+  customer_support_rating?: number;
+  payout_speed_rating?: number;
+  rules_rating?: number;
+  overall_rating?: number;
+  payout_processing_days?: number;
+  account_allocation_hours?: number;
+  affiliate_link?: string;
 }
 
 const PropExperience = () => {
@@ -27,7 +45,8 @@ const PropExperience = () => {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterRating, setFilterRating] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<string>("rating-desc");
+  const [sortBy, setSortBy] = useState<string>("date-desc");
+  const [selectedReview, setSelectedReview] = useState<PropReview | null>(null);
 
   useEffect(() => {
     const fetchReviews = async () => {
@@ -35,7 +54,7 @@ const PropExperience = () => {
         const { data, error } = await supabase
           .from('prop_reviews')
           .select('*')
-          .order('rank', { ascending: false });
+          .order('created_at', { ascending: false });
 
         if (error) throw error;
         setReviews(data || []);
@@ -49,14 +68,30 @@ const PropExperience = () => {
     fetchReviews();
   }, []);
 
-  const renderStars = (rating: number) => {
-    return Array.from({ length: 5 }, (_, index) => (
-      index < rating ? (
-        <Star key={index} className="w-5 h-5 fill-warning text-warning" />
-      ) : (
-        <StarOff key={index} className="w-5 h-5 text-muted-foreground" />
-      )
-    ));
+  const renderRatingBar = (rating: number, label: string) => {
+    const percentage = (rating / 5) * 100;
+    return (
+      <div className="space-y-2">
+        <div className="flex justify-between text-sm">
+          <span className="text-muted-foreground">{label}</span>
+          <span className="font-medium">{rating.toFixed(1)}/5</span>
+        </div>
+        <div className="h-2 bg-secondary rounded-full overflow-hidden">
+          <div
+            className="h-full bg-primary transition-all duration-300"
+            style={{ width: `${percentage}%` }}
+          />
+        </div>
+      </div>
+    );
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
   };
 
   const getRankColor = (rank: number) => {
@@ -66,10 +101,10 @@ const PropExperience = () => {
   };
 
   const getRankLabel = (rank: number) => {
-    if (rank === 5) return "Excellent";
-    if (rank === 4) return "Good";
-    if (rank === 3) return "Average";
-    if (rank === 2) return "Poor";
+    if (rank >= 4.5) return "Excellent";
+    if (rank >= 3.5) return "Good";
+    if (rank >= 2.5) return "Average";
+    if (rank >= 1.5) return "Poor";
     return "Terrible";
   };
 
@@ -80,41 +115,37 @@ const PropExperience = () => {
   };
 
   const filteredAndSortedReviews = useMemo(() => {
-    let filtered = reviews;
-
-    // Filter by search query
-    if (searchQuery) {
-      filtered = filtered.filter(
-        (review) =>
+    return reviews
+      .filter((review) => {
+        const matchesSearch =
           review.prop_firm_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          review.review.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-    // Filter by rating
-    if (filterRating !== "all") {
-      const rating = parseInt(filterRating);
-      filtered = filtered.filter((review) => review.rank === rating);
-    }
-
-    // Sort
-    const sorted = [...filtered];
-    switch (sortBy) {
-      case "rating-desc":
-        sorted.sort((a, b) => b.rank - a.rank);
-        break;
-      case "rating-asc":
-        sorted.sort((a, b) => a.rank - b.rank);
-        break;
-      case "name-asc":
-        sorted.sort((a, b) => a.prop_firm_name.localeCompare(b.prop_firm_name));
-        break;
-      case "name-desc":
-        sorted.sort((a, b) => b.prop_firm_name.localeCompare(a.prop_firm_name));
-        break;
-    }
-
-    return sorted;
+          review.review.toLowerCase().includes(searchQuery.toLowerCase());
+        const effectiveRating = Math.round(review.overall_rating || review.rank);
+        const matchesRating =
+          filterRating === "all" || effectiveRating === parseInt(filterRating);
+        return matchesSearch && matchesRating;
+      })
+      .sort((a, b) => {
+        const ratingA = a.overall_rating || a.rank;
+        const ratingB = b.overall_rating || b.rank;
+        
+        switch (sortBy) {
+          case "rating-desc":
+            return ratingB - ratingA;
+          case "rating-asc":
+            return ratingA - ratingB;
+          case "name-asc":
+            return a.prop_firm_name.localeCompare(b.prop_firm_name);
+          case "name-desc":
+            return b.prop_firm_name.localeCompare(a.prop_firm_name);
+          case "date-desc":
+            return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+          case "date-asc":
+            return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+          default:
+            return 0;
+        }
+      });
   }, [reviews, searchQuery, filterRating, sortBy]);
 
   if (loading) {
@@ -197,6 +228,8 @@ const PropExperience = () => {
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="date-desc">Newest First</SelectItem>
+                <SelectItem value="date-asc">Oldest First</SelectItem>
                 <SelectItem value="rating-desc">Rating: High to Low</SelectItem>
                 <SelectItem value="rating-asc">Rating: Low to High</SelectItem>
                 <SelectItem value="name-asc">Name: A to Z</SelectItem>
@@ -214,62 +247,107 @@ const PropExperience = () => {
         {/* Reviews Grid */}
         {filteredAndSortedReviews.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto">
-            {filteredAndSortedReviews.map((review, index) => (
-              <Card 
-                key={review.id} 
-                className={`bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(review.rank)}`}
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <CardContent className="p-6 sm:p-8">
-                  {/* Header */}
-                  <div className="flex items-start gap-4 mb-6">
-                    {/* Logo */}
-                    {review.logo_url ? (
-                      <img 
-                        src={review.logo_url} 
-                        alt={`${review.prop_firm_name} logo`}
-                        className="w-20 h-20 object-contain rounded-lg flex-shrink-0 bg-background p-2"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      <div className="w-20 h-20 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-3xl font-bold text-primary">
-                          {review.prop_firm_name.charAt(0)}
-                        </span>
-                      </div>
-                    )}
-                    
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-3">
-                        {review.prop_firm_name}
-                      </h3>
-                      <div className="flex items-center gap-3 flex-wrap">
-                        <div className="flex">
-                          {renderStars(review.rank)}
+            {filteredAndSortedReviews.map((review, index) => {
+              const effectiveRating = review.overall_rating || review.rank;
+              const roundedRating = Math.round(effectiveRating);
+              
+              return (
+                <Card 
+                  key={review.id} 
+                  className={`bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)}`}
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <CardContent className="p-6 sm:p-8">
+                    {/* Header */}
+                    <div className="flex items-start gap-4 mb-6">
+                      {/* Logo */}
+                      {review.logo_url ? (
+                        <img 
+                          src={review.logo_url} 
+                          alt={`${review.prop_firm_name} logo`}
+                          className="w-20 h-20 object-contain rounded-lg flex-shrink-0 bg-background p-2"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <div className="w-20 h-20 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <span className="text-3xl font-bold text-primary">
+                            {review.prop_firm_name.charAt(0)}
+                          </span>
                         </div>
-                        <Badge 
-                          variant="secondary" 
-                          className={`font-semibold ${getRankColor(review.rank)}`}
-                        >
-                          {getRankLabel(review.rank)}
-                        </Badge>
+                      )}
+                      
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-3">
+                          {review.prop_firm_name}
+                        </h3>
+                        <div className="flex items-center gap-3 flex-wrap mb-2">
+                          <div className="flex gap-1">
+                            {[1, 2, 3, 4, 5].map((dot) => (
+                              <div
+                                key={dot}
+                                className={`w-2.5 h-2.5 rounded-full transition-all ${
+                                  dot <= roundedRating
+                                    ? "bg-primary scale-110"
+                                    : "bg-secondary"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                          <Badge 
+                            variant="secondary" 
+                            className={`font-semibold ${getRankColor(effectiveRating)}`}
+                          >
+                            {effectiveRating.toFixed(1)}/5 - {getRankLabel(effectiveRating)}
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          {formatDate(review.created_at)}
+                        </p>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Review Content */}
-                  <div className="relative p-5 bg-muted/30 rounded-lg border border-border/50">
-                    <div className="absolute top-3 left-3 text-4xl text-primary/20 leading-none">"</div>
-                    <p className="text-foreground/90 leading-relaxed italic pl-6">
-                      {review.review}
-                    </p>
-                    <div className="absolute bottom-3 right-3 text-4xl text-primary/20 leading-none">"</div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                    {/* Timing Info */}
+                    {(review.payout_processing_days || review.account_allocation_hours) && (
+                      <div className="flex gap-4 mb-4 text-sm flex-wrap">
+                        {review.payout_processing_days && (
+                          <div className="flex items-center gap-1 text-muted-foreground">
+                            <Clock className="h-3.5 w-3.5" />
+                            <span>Payout: {review.payout_processing_days} days</span>
+                          </div>
+                        )}
+                        {review.account_allocation_hours && (
+                          <div className="flex items-center gap-1 text-muted-foreground">
+                            <Clock className="h-3.5 w-3.5" />
+                            <span>Allocation: {review.account_allocation_hours} hours</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Review Content */}
+                    <div className="relative p-5 bg-muted/30 rounded-lg border border-border/50 mb-4">
+                      <div className="absolute top-3 left-3 text-4xl text-primary/20 leading-none">"</div>
+                      <p className="text-foreground/90 leading-relaxed italic pl-6">
+                        {review.review}
+                      </p>
+                      <div className="absolute bottom-3 right-3 text-4xl text-primary/20 leading-none">"</div>
+                    </div>
+
+                    {/* Action Button */}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => setSelectedReview(review)}
+                    >
+                      View Detailed Rating
+                    </Button>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         ) : reviews.length > 0 ? (
           <div className="text-center py-16">
@@ -283,7 +361,7 @@ const PropExperience = () => {
               onClick={() => {
                 setSearchQuery("");
                 setFilterRating("all");
-                setSortBy("rating-desc");
+                setSortBy("date-desc");
               }}
             >
               Clear Filters
@@ -291,7 +369,7 @@ const PropExperience = () => {
           </div>
         ) : (
           <div className="text-center py-16">
-            <Star className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <Search className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-foreground mb-2">No Reviews Available</h3>
             <p className="text-muted-foreground">
               Check back soon for detailed prop firm reviews and experiences.
@@ -299,6 +377,74 @@ const PropExperience = () => {
           </div>
         )}
       </main>
+
+      {/* Detailed Rating Dialog */}
+      <Dialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3">
+              {selectedReview?.logo_url && (
+                <img 
+                  src={selectedReview.logo_url} 
+                  alt={`${selectedReview.prop_firm_name} logo`}
+                  className="w-12 h-12 object-contain rounded bg-background p-1"
+                />
+              )}
+              {selectedReview?.prop_firm_name}
+            </DialogTitle>
+            <DialogDescription>
+              Detailed performance ratings across key trading metrics
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedReview && (
+            <div className="space-y-6 py-4">
+              {/* Overall Rating */}
+              <div className="text-center p-6 bg-muted/50 rounded-lg">
+                <p className="text-sm text-muted-foreground mb-2">Overall Rating</p>
+                <p className="text-4xl font-bold text-foreground">
+                  {(selectedReview.overall_rating || selectedReview.rank).toFixed(1)}
+                  <span className="text-xl text-muted-foreground">/5.0</span>
+                </p>
+                <div className="flex justify-center gap-1 mt-3">
+                  {[1, 2, 3, 4, 5].map((dot) => (
+                    <div
+                      key={dot}
+                      className={`w-3 h-3 rounded-full ${
+                        dot <= Math.round(selectedReview.overall_rating || selectedReview.rank)
+                          ? "bg-primary"
+                          : "bg-secondary"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Detailed Ratings */}
+              <div className="space-y-4">
+                {selectedReview.spreads_rating && renderRatingBar(selectedReview.spreads_rating, "Spreads")}
+                {selectedReview.execution_speed_rating && renderRatingBar(selectedReview.execution_speed_rating, "Execution Speed")}
+                {selectedReview.slippage_rating && renderRatingBar(selectedReview.slippage_rating, "Slippage")}
+                {selectedReview.customer_support_rating && renderRatingBar(selectedReview.customer_support_rating, "Customer Support")}
+                {selectedReview.payout_speed_rating && renderRatingBar(selectedReview.payout_speed_rating, "Payout Speed")}
+                {selectedReview.rules_rating && renderRatingBar(selectedReview.rules_rating, "Rules & Policies")}
+              </div>
+
+              {/* CTA Button */}
+              {selectedReview.affiliate_link && (
+                <Button
+                  className="w-full"
+                  size="lg"
+                  onClick={() => window.open(selectedReview.affiliate_link, '_blank')}
+                >
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  Trade with {selectedReview.prop_firm_name}
+                </Button>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

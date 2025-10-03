@@ -29,6 +29,9 @@ export default function MoreAchievements() {
   const [activeCapital, setActiveCapital] = useState(0);
   const [lostCapital, setLostCapital] = useState(0);
   const [totalPayouts, setTotalPayouts] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterType, setFilterType] = useState<string>("all");
+  const [sortBy, setSortBy] = useState<string>("date-desc");
 
   useEffect(() => {
     fetchCertificates();
@@ -252,20 +255,79 @@ export default function MoreAchievements() {
             </Card>
           </div>
 
+          {/* Filters */}
+          <div className="mb-8 flex flex-col sm:flex-row gap-4">
+            <div className="relative flex-1">
+              <input
+                type="text"
+                placeholder="Search achievements..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+            <select
+              value={filterType}
+              onChange={(e) => setFilterType(e.target.value)}
+              className="px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              <option value="all">All Types</option>
+              <option value="funding">Funding</option>
+              <option value="payout">Payouts</option>
+              <option value="lost">Lost Allocation</option>
+            </select>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+            </select>
+          </div>
+
           {/* All Certificates */}
-          {certificates.length === 0 ? (
+          {certificates
+            .filter((cert) => {
+              const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                  (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
+              const matchesType = filterType === "all" || cert.certificate_type.toLowerCase() === filterType.toLowerCase();
+              return matchesSearch && matchesType;
+            })
+            .sort((a, b) => {
+              if (sortBy === "date-desc") {
+                return new Date(b.uploaded_at).getTime() - new Date(a.uploaded_at).getTime();
+              } else {
+                return new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime();
+              }
+            })
+            .length === 0 ? (
             <div className="text-center py-12">
               <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
                 <Award className="w-12 h-12 text-muted-foreground" />
               </div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">No Achievements Yet</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-2">No Achievements Found</h3>
               <p className="text-muted-foreground max-w-md mx-auto">
-                Achievements will appear here as they are uploaded to the system.
+                Try adjusting your filters or search query.
               </p>
             </div>
           ) : (
             <div className="grid gap-6">
-              {certificates.map((certificate) => (
+              {certificates
+                .filter((cert) => {
+                  const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
+                  const matchesType = filterType === "all" || cert.certificate_type.toLowerCase() === filterType.toLowerCase();
+                  return matchesSearch && matchesType;
+                })
+                .sort((a, b) => {
+                  if (sortBy === "date-desc") {
+                    return new Date(b.uploaded_at).getTime() - new Date(a.uploaded_at).getTime();
+                  } else {
+                    return new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime();
+                  }
+                })
+                .map((certificate) => (
                 <Card key={certificate.id} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 group">
                   <CardContent className="p-6">
                     <div className="flex flex-col lg:flex-row gap-6">

@@ -94,30 +94,60 @@ export type Database = {
       }
       prop_reviews: {
         Row: {
+          account_allocation_hours: number | null
+          affiliate_link: string | null
           created_at: string
+          customer_support_rating: number | null
+          execution_speed_rating: number | null
           id: string
           logo_url: string | null
+          overall_rating: number | null
+          payout_processing_days: number | null
+          payout_speed_rating: number | null
           prop_firm_name: string
           rank: number
           review: string
+          rules_rating: number | null
+          slippage_rating: number | null
+          spreads_rating: number | null
           updated_at: string
         }
         Insert: {
+          account_allocation_hours?: number | null
+          affiliate_link?: string | null
           created_at?: string
+          customer_support_rating?: number | null
+          execution_speed_rating?: number | null
           id?: string
           logo_url?: string | null
+          overall_rating?: number | null
+          payout_processing_days?: number | null
+          payout_speed_rating?: number | null
           prop_firm_name: string
           rank: number
           review: string
+          rules_rating?: number | null
+          slippage_rating?: number | null
+          spreads_rating?: number | null
           updated_at?: string
         }
         Update: {
+          account_allocation_hours?: number | null
+          affiliate_link?: string | null
           created_at?: string
+          customer_support_rating?: number | null
+          execution_speed_rating?: number | null
           id?: string
           logo_url?: string | null
+          overall_rating?: number | null
+          payout_processing_days?: number | null
+          payout_speed_rating?: number | null
           prop_firm_name?: string
           rank?: number
           review?: string
+          rules_rating?: number | null
+          slippage_rating?: number | null
+          spreads_rating?: number | null
           updated_at?: string
         }
         Relationships: []
