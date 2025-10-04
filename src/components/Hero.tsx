@@ -1,58 +1,58 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { ArrowRight, TrendingUp, Target, BarChart3 } from "lucide-react";
+import { ArrowRight, TrendingUp, Target, BarChart3, Trophy, Zap } from "lucide-react";
 
 export const Hero = () => {
   return (
     <section className="min-h-screen relative overflow-hidden bg-background w-full">
-      {/* Grid Background - Hidden on mobile for performance */}
-      <div className="absolute inset-0 opacity-0 md:opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `
-            linear-gradient(hsl(var(--border)) 1px, transparent 1px),
-            linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px)
-          `,
-          backgroundSize: '50px 50px',
-          animation: 'grid-move 40s linear infinite'
-        }}></div>
+      {/* Geometric Pattern Background */}
+      <div className="absolute inset-0">
+        <div 
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: 'var(--pattern-grid)',
+            backgroundSize: '60px 60px',
+          }}
+        />
+        <div 
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'var(--pattern-dots)',
+            backgroundSize: '30px 30px',
+          }}
+        />
       </div>
 
-      {/* Mobile-optimized gradient orbs */}
-      <div className="absolute inset-0 bg-gradient-mesh opacity-5 md:opacity-10"></div>
-      <div className="absolute top-0 left-0 w-64 h-64 md:w-96 md:h-96 bg-gradient-primary rounded-full blur-2xl md:blur-3xl opacity-15 md:opacity-20 animate-float-slow"></div>
-      <div className="absolute bottom-0 right-0 w-48 h-48 md:w-80 md:h-80 bg-gradient-accent rounded-full blur-2xl md:blur-3xl opacity-10 md:opacity-15 animate-magnetic-pull"></div>
-      
-      {/* Additional subtle gradient layers for depth */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-radial from-primary/5 via-transparent to-transparent"></div>
+      {/* Gradient orbs with glass morphism */}
+      <div className="absolute inset-0 bg-gradient-mesh"></div>
+      <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-float-slow"></div>
+      <div className="absolute bottom-20 right-10 w-80 h-80 bg-gradient-accent rounded-full blur-3xl opacity-15 animate-magnetic-pull"></div>
 
       <div className="relative z-10 min-h-screen flex flex-col pt-20 md:pt-20">
-        {/* Top Section - Enhanced Layout */}
+        {/* Top Section - Brand */}
         <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-6xl mx-auto w-full">
-
-            {/* Brand Name - Master Designer Typography */}
-            <div className="mb-16 md:mb-20 space-y-8 md:space-y-12">
-              <div className="inline-flex items-center gap-4 mb-8 animate-fade-in">
-                <div className="h-px bg-gradient-primary flex-1 max-w-16 md:max-w-24"></div>
-                <Badge variant="secondary" className="text-sm md:text-base px-4 md:px-6 py-2 md:py-3 font-semibold backdrop-blur-md border border-primary/20 shadow-glow">
+            <div className="mb-12 md:mb-16 space-y-8 md:space-y-10">
+              <div className="inline-flex items-center gap-4 mb-6 animate-fade-in">
+                <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
+                <Badge variant="secondary" className="text-sm md:text-base px-6 py-3 font-semibold glass-morphism border border-primary/30 shadow-glow">
                   EST. DEC 27, 2022
                 </Badge>
-                <div className="h-px bg-gradient-primary flex-1 max-w-16 md:max-w-24"></div>
+                <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
               </div>
               
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-display font-black mb-6 md:mb-8 animate-fade-in animate-text-glow break-words leading-[0.9] tracking-tighter" style={{ animationDelay: '0.2s' }}>
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-display font-black mb-6 animate-fade-in leading-[0.9] tracking-tighter" style={{ animationDelay: '0.2s' }}>
                 <span className="bg-gradient-primary bg-clip-text text-transparent relative block">
                   TRUENORTHTRADR
-                  <div className="absolute inset-0 bg-gradient-primary bg-clip-text text-transparent animate-shimmer"></div>
                 </span>
               </h1>
               
-              <div className="text-lg md:text-xl lg:text-2xl text-muted-foreground font-medium max-w-4xl mx-auto leading-relaxed animate-fade-in-up space-y-3 md:space-y-4" style={{ animationDelay: '0.4s' }}>
-                <div className="text-xl md:text-2xl lg:text-3xl font-bold text-foreground tracking-tight">
+              <div className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed animate-fade-in-up space-y-3" style={{ animationDelay: '0.4s' }}>
+                <div className="text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
                   Mastering market nuances
                 </div>
-                <div className="text-base md:text-lg text-muted-foreground/80">
+                <div className="text-base md:text-lg text-muted-foreground">
                   with disciplined precision 📊
                 </div>
                 <div className="text-primary font-bold text-lg md:text-xl lg:text-2xl">
@@ -63,59 +63,82 @@ export const Hero = () => {
           </div>
         </div>
 
-        {/* Enhanced Stats Grid - Master Designer Layout */}
+        {/* Bento Grid Stats */}
         <div className="px-4 sm:px-6 lg:px-8 pb-16 md:pb-20">
           <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16 md:mb-20">
-              <div className="group relative glass-morphism rounded-3xl p-8 lg:p-10 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade border border-primary/10" style={{ animationDelay: '0.6s' }}>
-                <div className="absolute inset-0 rounded-3xl bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
-                <Target className="w-12 h-12 lg:w-14 lg:h-14 text-primary mx-auto mb-6 group-hover:scale-110 group-hover:text-primary/80 transition-all duration-300" />
-                <div className="text-4xl lg:text-5xl font-black text-foreground mb-3 group-hover:animate-glow-pulse">
-                  <AnimatedCounter value="70%" />
+            {/* Bento Grid Layout */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 mb-12 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+              {/* Large stat card - Win Rate */}
+              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 lg:p-10 hover-lift hover:shadow-floating transition-all duration-500 border border-primary/20 overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                <div className="relative z-10">
+                  <Target className="w-14 h-14 text-primary mb-6 group-hover:scale-110 transition-transform" />
+                  <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 group-hover:text-primary transition-colors">
+                    <AnimatedCounter value="70%" />
+                  </div>
+                  <div className="text-lg text-muted-foreground font-semibold mb-2">Win Rate</div>
+                  <div className="text-sm text-muted-foreground/70">Consistent performance across all trading sessions</div>
                 </div>
-                <div className="text-sm lg:text-base text-muted-foreground uppercase tracking-wider font-semibold">Win Rate</div>
-                <div className="mt-4 text-xs text-muted-foreground/60">Consistent performance metrics</div>
               </div>
-              
-              <div className="group relative glass-morphism rounded-3xl p-8 lg:p-10 text-center hover-lift hover:shadow-floating transition-all duration-500 animate-slide-up-fade border border-success/10" style={{ animationDelay: '0.8s' }}>
-                <div className="absolute inset-0 rounded-3xl bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
-                <TrendingUp className="w-12 h-12 lg:w-14 lg:h-14 text-success mx-auto mb-6 group-hover:scale-110 group-hover:text-primary transition-all duration-300" />
-                <div className="text-4xl lg:text-5xl font-black text-foreground mb-3 group-hover:animate-glow-pulse">
-                  <AnimatedCounter value="2.5+ YRS" />
+
+              {/* Medium stat card - Experience */}
+              <div className="md:col-span-5 group relative glass-morphism rounded-3xl p-8 lg:p-10 hover-lift hover:shadow-floating transition-all duration-500 border border-accent/20 overflow-hidden">
+                <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-accent rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                <div className="relative z-10">
+                  <TrendingUp className="w-12 h-12 text-accent mb-6 group-hover:scale-110 transition-transform" />
+                  <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 group-hover:text-accent transition-colors">
+                    <AnimatedCounter value="2.5+" />
+                  </div>
+                  <div className="text-base text-muted-foreground font-semibold mb-2">Years Experience</div>
+                  <div className="text-sm text-muted-foreground/70">Continuous growth</div>
                 </div>
-                <div className="text-sm lg:text-base text-muted-foreground uppercase tracking-wider font-semibold">Experience</div>
-                <div className="mt-4 text-xs text-muted-foreground/60">Continuous learning and growth</div>
+              </div>
+
+              {/* Small accent cards */}
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-success/20">
+                <Trophy className="w-10 h-10 text-success mb-3 group-hover:scale-110 transition-transform" />
+                <div className="text-2xl font-bold text-foreground mb-1">Funded</div>
+                <div className="text-sm text-muted-foreground">Professional Trader</div>
+              </div>
+
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-warning/20">
+                <Zap className="w-10 h-10 text-warning mb-3 group-hover:scale-110 transition-transform" />
+                <div className="text-2xl font-bold text-foreground mb-1">Active</div>
+                <div className="text-sm text-muted-foreground">Daily Analysis</div>
+              </div>
+
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-primary/20">
+                <BarChart3 className="w-10 h-10 text-primary mb-3 group-hover:scale-110 transition-transform" />
+                <div className="text-2xl font-bold text-foreground mb-1">Verified</div>
+                <div className="text-sm text-muted-foreground">Track Record</div>
               </div>
             </div>
 
-            {/* Enhanced CTA Section */}
-            <div className="text-center animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6 lg:gap-8 px-2">
+            {/* CTA Buttons */}
+            <div className="text-center animate-fade-in-up" style={{ animationDelay: '1s' }}>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Button 
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 sm:px-14 py-5 sm:py-6 text-lg sm:text-xl font-bold group shadow-glow hover:shadow-floating hover-magnetic transition-all duration-500 relative overflow-hidden w-full sm:w-auto max-w-sm rounded-2xl"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-glow hover:shadow-floating hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <span className="relative z-10">Explore My Journey</span>
-                  <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform duration-300 relative z-10" />
-                  <div className="absolute inset-0 bg-gradient-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                  <span>Explore My Journey</span>
+                  <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" />
                 </Button>
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="glass-morphism px-10 sm:px-14 py-5 sm:py-6 text-lg sm:text-xl font-bold border-2 border-primary/30 hover:border-primary hover-magnetic transition-all duration-500 relative overflow-hidden group w-full sm:w-auto max-w-sm rounded-2xl"
+                  className="glass-morphism px-12 py-6 text-xl font-bold border-2 border-primary/40 hover:border-primary hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl"
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <span className="relative z-10">View Performance</span>
-                  <BarChart3 className="w-5 h-5 ml-3 group-hover:scale-110 transition-transform duration-300 relative z-10" />
-                  <div className="absolute inset-0 bg-gradient-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+                  <span>View Performance</span>
+                  <BarChart3 className="w-5 h-5 ml-3 group-hover:scale-110 transition-transform" />
                 </Button>
               </div>
             </div>
           </div>
         </div>
       </div>
-
     </section>
   );
 };

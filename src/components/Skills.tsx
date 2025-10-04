@@ -1,47 +1,59 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Zap, Clock } from "lucide-react";
 import { skillCategories, tradingTools } from "@/data/skills";
 import { useNavigate } from "react-router-dom";
 
 export const Skills = () => {
   const navigate = useNavigate();
 
-
   return (
-    <section id="skills" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-6">
+    <section id="skills" className="py-20 bg-background relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-20">
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: 'var(--pattern-grid)',
+            backgroundSize: '40px 40px',
+          }}
+        />
+      </div>
+
+      <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <Badge variant="secondary" className="mb-4">Expertise & Skills</Badge>
+          <Badge variant="secondary" className="mb-4 glass-morphism border border-primary/30">Expertise & Skills</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Expertise</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive skill set built through years of market experience and continuous learning
+            Comprehensive skill set built through years of market experience
           </p>
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+        {/* Skills Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
             return (
-              <Card key={index} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1">
-                <CardHeader>
-                  <div className="flex items-center space-x-3">
-                    <Icon className="w-6 h-6 text-primary" />
-                    <CardTitle className="text-xl text-foreground">{category.title}</CardTitle>
-                  </div>
-                </CardHeader>
-              </Card>
+              <div key={index} className="group relative glass-morphism rounded-2xl p-8 hover-lift hover:shadow-floating transition-all duration-300 border border-primary/10 overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-primary rounded-full blur-2xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                <div className="relative z-10">
+                  <Icon className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
+                  <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">{category.title}</h3>
+                </div>
+              </div>
             );
           })}
         </div>
 
-        {/* Trading Tools */}
+        {/* Trading Tools Bento Grid */}
         <div className="mb-16">
-          <h3 className="text-2xl font-bold text-foreground mb-8 text-center">Trading Tools & Platforms</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h3 className="text-3xl font-bold text-foreground mb-8 text-center">
+            Trading <span className="bg-gradient-accent bg-clip-text text-transparent">Platforms</span>
+          </h3>
+          
+          {/* Bento Grid Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4">
             {tradingTools.map((tool, index) => {
               const Icon = tool.icon;
               const isInternalLink = tool.link?.startsWith('/');
@@ -49,24 +61,32 @@ export const Skills = () => {
               const handleClick = () => {
                 if (tool.link) {
                   if (isInternalLink) {
-                    // Handle internal routing with React Router
                     navigate(tool.link);
                   } else {
-                    // Handle external links
                     window.open(tool.link, '_blank');
                   }
                 }
               };
 
+              // Bento layout pattern: varied sizes
+              const getGridClasses = () => {
+                if (index === 0) return "md:col-span-6 lg:col-span-7"; // Large card
+                if (index === 1) return "md:col-span-6 lg:col-span-5"; // Medium card
+                if (index === 2) return "md:col-span-3 lg:col-span-4"; // Small card
+                return "md:col-span-3 lg:col-span-4"; // Default
+              };
+
               return (
-                <Card 
-                  key={index} 
-                  className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 cursor-pointer group"
+                <div 
+                  key={index}
+                  className={`${getGridClasses()} group relative glass-morphism rounded-2xl p-6 hover-lift hover:shadow-floating transition-all duration-300 cursor-pointer border border-primary/10 overflow-hidden`}
                   onClick={handleClick}
                 >
-                  <CardContent className="p-6">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-16 h-16 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors flex items-center justify-center">
+                  <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-primary rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                  
+                  <div className="relative z-10">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="w-16 h-16 glass-morphism rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors border border-primary/20">
                         {tool.logo ? (
                           <img 
                             src={tool.logo} 
@@ -74,21 +94,30 @@ export const Skills = () => {
                             className="w-12 h-12 object-contain"
                           />
                         ) : (
-                          <Icon className="w-12 h-12 text-primary" />
+                          <Icon className="w-10 h-10 text-primary" />
                         )}
                       </div>
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors">{tool.name}</h4>
-                        <p className="text-sm text-muted-foreground">{tool.description}</p>
-                      </div>
+                      
+                      {index === 0 && (
+                        <div className="flex-1">
+                          <h4 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
+                          <p className="text-muted-foreground">{tool.description}</p>
+                        </div>
+                      )}
                     </div>
-                  </CardContent>
-                </Card>
+                    
+                    {index !== 0 && (
+                      <>
+                        <h4 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
+                        <p className="text-sm text-muted-foreground">{tool.description}</p>
+                      </>
+                    )}
+                  </div>
+                </div>
               );
             })}
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -81,7 +81,8 @@ export default {
 				'gradient-card': 'var(--gradient-card)',
 				'gradient-accent': 'var(--gradient-accent)',
 				'gradient-mesh': 'var(--gradient-mesh)',
-				'gradient-radial': 'var(--gradient-radial)'
+				'gradient-radial': 'var(--gradient-radial)',
+				'gradient-bento': 'var(--gradient-bento)'
 			},
 			boxShadow: {
 				'elegant': 'var(--shadow-elegant)',
