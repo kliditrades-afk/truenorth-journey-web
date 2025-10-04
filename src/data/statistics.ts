@@ -15,7 +15,7 @@ export const keyPerformanceIndicators = [
   { metric: "Payoff Ratio", value: "2", interpretation: "Excellent- average win is 2x the loss" },
   { metric: "Expectancy", value: "1100", interpretation: "High- depending on unit size ($ or R)" },
   { metric: "Sharpe Ratio", value: "0.89", interpretation: "Low" },
-  { metric: "Average holding time", value: "3", interpretation: "" },
+  { metric: "Average holding time", value: "1.5", interpretation: "" },
   { metric: "MCSI Score", value: "0.9", interpretation: "quite manageable. Few drawdowns; good confidence-sustaining system." }
 ];
 
@@ -24,14 +24,14 @@ export const profitabilityStats = [
   { label: "Max Losing Streak", value: "5-6 consecutive losses" },
   { label: "Worst Case Max Losing Streak", value: "10-12 consecutive losses" },
   { label: "Profit Factor", value: "2.2" },
-  { label: "Average Holding Time", value: "3hrs+" },
+  { label: "Average Holding Time", value: "1.5hrs" },
   { label: "Payoff Ratio", value: "average win/average loss 2000/1000 = 2" }
 ];
 
 export const psychologyMetrics = [
   { label: "Average RR Target", value: "2RR" },
   { label: "Max average DD", value: "5-6 losses" },
-  { label: "Longest Losing Streak", value: "4 consecutive losses twice in 8 months" },
+  { label: "Longest Losing Streak", value: "8 consecutive losses" },
   { label: "Average trades per month", value: "an average of 10-13 trades a month" }
 ];
 
