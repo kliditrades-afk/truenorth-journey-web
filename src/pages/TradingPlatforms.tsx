@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
+import networkBg from "@/assets/network-bg.jpg";
 
 const platforms = [
   {
@@ -50,7 +51,18 @@ const TradingPlatforms = () => {
       </header>
 
       {/* Content */}
-      <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 relative">
+        {/* Network Background - Desktop Only */}
+        <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-1/3 h-full pointer-events-none">
+          <div 
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url(${networkBg})`,
+              maskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
+              WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
+            }}
+          />
+        </div>
         <div className="text-center mb-8 sm:mb-12 animate-fade-in">
           <Badge variant="secondary" className="mb-4 text-sm sm:text-base px-3 py-1">Trading Platforms</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">

@@ -2,13 +2,26 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, BookOpen, Users } from "lucide-react";
 import { timeline } from "@/data/timeline";
+import abstractWavesBg from "@/assets/abstract-waves-bg.jpg";
 
 export const About = () => {
 
 
   return (
-    <section id="about" className="py-12 sm:py-20 bg-background">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="about" className="py-12 sm:py-20 bg-background relative">
+      {/* Abstract Waves Background - Desktop Only */}
+      <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-1/3 h-full pointer-events-none">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${abstractWavesBg})`,
+            maskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
+            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
+          }}
+        />
+      </div>
+      
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="text-center mb-12 sm:mb-16 animate-fade-in">
           <Badge variant="secondary" className="mb-4 text-sm sm:text-base">About Me</Badge>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
