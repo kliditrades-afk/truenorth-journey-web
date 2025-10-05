@@ -6,6 +6,7 @@ import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import tradingChartBg from "@/assets/trading-chart-bg.jpg";
 
 interface Certificate {
   id: string;
@@ -116,6 +117,18 @@ export const Achievements = () => {
           style={{
             backgroundImage: 'var(--pattern-grid)',
             backgroundSize: '40px 40px',
+          }}
+        />
+      </div>
+
+      {/* Trading Chart Background - Desktop Only */}
+      <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-1/3 h-full pointer-events-none">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${tradingChartBg})`,
+            maskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
+            WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
           }}
         />
       </div>

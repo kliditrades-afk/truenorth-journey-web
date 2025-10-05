@@ -355,16 +355,18 @@ export default function MoreAchievements() {
                                 </div>
                               </div>
                             </DialogTrigger>
-                            <DialogContent className="max-w-4xl max-h-[90vh] p-2">
+                            <DialogContent className="max-w-5xl max-h-[95vh] p-4 overflow-auto">
                               <DialogHeader>
                                 <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
                                 <DialogDescription>Certificate Image</DialogDescription>
                               </DialogHeader>
-                              <img 
-                                src={getCertificateImageUrl(certificate)}
-                                alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
-                              />
+                              <div className="flex items-center justify-center p-4">
+                                <img 
+                                  src={getCertificateImageUrl(certificate)}
+                                  alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
+                                  className="w-full h-auto object-contain rounded-lg"
+                                />
+                              </div>
                             </DialogContent>
                           </Dialog>
                         </div>
