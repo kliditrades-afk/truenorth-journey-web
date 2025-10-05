@@ -53,13 +53,13 @@ const TradingPlatforms = () => {
       {/* Content */}
       <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 relative">
         {/* Network Background - Desktop Only */}
-        <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-1/3 h-full pointer-events-none">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none overflow-hidden">
           <div 
-            className="absolute inset-0 bg-cover bg-center"
+            className="absolute inset-0 bg-cover bg-center opacity-30"
             style={{
               backgroundImage: `url(${networkBg})`,
-              maskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
-              WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,0.4), transparent)',
+              maskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
             }}
           />
         </div>
