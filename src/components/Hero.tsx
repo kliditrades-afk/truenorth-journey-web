@@ -42,7 +42,7 @@ export const Hero = () => {
                 <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
               </div>
               
-              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-display font-black mb-6 animate-fade-in leading-[0.9] tracking-tighter" style={{ animationDelay: '0.2s' }}>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-black mb-6 animate-fade-in leading-[0.95] tracking-tight break-words" style={{ animationDelay: '0.2s' }}>
                 <span className="bg-gradient-primary bg-clip-text text-transparent relative block">
                   TRUENORTHTRADR
                 </span>
@@ -97,19 +97,19 @@ export const Hero = () => {
               {/* Small accent cards */}
               <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-success/20">
                 <Trophy className="w-10 h-10 text-success mb-3 group-hover:scale-110 transition-transform" />
-                <div className="text-2xl font-bold text-foreground mb-1">Funded</div>
+                <div className="text-2xl font-bold text-foreground mb-1">Funded Trader</div>
                 <div className="text-sm text-muted-foreground">Professional Trader</div>
               </div>
 
               <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-warning/20">
                 <Zap className="w-10 h-10 text-warning mb-3 group-hover:scale-110 transition-transform" />
                 <div className="text-2xl font-bold text-foreground mb-1">Active</div>
-                <div className="text-sm text-muted-foreground">Daily Analysis</div>
+                <div className="text-sm text-muted-foreground">Daily Personal Analysis</div>
               </div>
 
               <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-primary/20">
                 <BarChart3 className="w-10 h-10 text-primary mb-3 group-hover:scale-110 transition-transform" />
-                <div className="text-2xl font-bold text-foreground mb-1">Verified</div>
+                <div className="text-2xl font-bold text-foreground mb-1">Building a Verified</div>
                 <div className="text-sm text-muted-foreground">Track Record</div>
               </div>
             </div>
