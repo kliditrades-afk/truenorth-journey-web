@@ -98,7 +98,7 @@ export const Hero = () => {
               <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-success/20">
                 <Trophy className="w-10 h-10 text-success mb-3 group-hover:scale-110 transition-transform" />
                 <div className="text-2xl font-bold text-foreground mb-1">Funded Trader</div>
-                <div className="text-sm text-muted-foreground">Professional Trader</div>
+                <div className="text-sm text-muted-foreground">Prop Firm Trader</div>
               </div>
 
               <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-warning/20">

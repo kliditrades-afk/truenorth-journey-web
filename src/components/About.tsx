@@ -134,7 +134,7 @@ export const About = () => {
                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
                   <BookOpen className="w-8 h-8 text-primary" />
                 </div>
-                <h4 className="font-semibold text-foreground">Risk First</h4>
+                <h4 className="font-semibold text-foreground">Risk Management First</h4>
                 <p className="text-muted-foreground text-sm">Protecting capital is paramount - profits follow when risks are properly managed</p>
               </div>
             </div>
