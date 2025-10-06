@@ -199,7 +199,7 @@ export const DetailedStatistics = () => {
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg">
                       <span className="text-sm font-medium text-primary">2. Longest Losing Streak-</span>
-                      <p className="text-sm text-muted-foreground mt-1">4 consecutive losses twice in 8 months</p>
+                      <p className="text-sm text-muted-foreground mt-1">8 consecutive losses</p>
                       <p className="text-xs text-primary mt-2">why it matters? to test your emotional resilience and belief in the system</p>
                     </div>
                     <div className="p-3 bg-muted/50 rounded-lg">
