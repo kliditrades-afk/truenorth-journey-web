@@ -216,7 +216,6 @@ export const Achievements = () => {
                                 src={getCertificateImageUrl(certificate)}
                                 alt={getCertificateTitle(certificate.file_name, certificate.certificate_type)}
                                 className="w-full h-64 object-cover rounded-2xl border border-primary/20 group-hover/img:opacity-90 transition-opacity"
-                                loading="lazy"
                                 onError={(e) => e.currentTarget.style.display = 'none'}
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent rounded-2xl opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
@@ -237,7 +236,6 @@ export const Achievements = () => {
                               src={getCertificateImageUrl(certificate)}
                               alt={getCertificateTitle(certificate.file_name, certificate.certificate_type)}
                               className="w-full h-auto object-contain rounded-lg"
-                              loading="lazy"
                             />
                           </div>
                         </DialogContent>

@@ -89,7 +89,6 @@ const TradingPlatforms = () => {
                       src={platform.logo} 
                       alt={`${platform.name} logo`} 
                       className="w-12 h-12 object-contain filter group-hover:brightness-110 transition-all duration-300"
-                      loading="lazy"
                     />
                   </div>
                   <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">{platform.name}</h3>
