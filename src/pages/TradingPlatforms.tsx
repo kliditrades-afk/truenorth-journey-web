@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
-import platformsNetworkBg from "@/assets/platforms-network-bg.jpg";
+import tradingGraphBg from "@/assets/trading-graph-bg.jpg";
 
 const platforms = [
   {
@@ -55,11 +55,11 @@ const TradingPlatforms = () => {
         {/* Network Background - Desktop Only */}
         <div className="hidden lg:block absolute inset-0 pointer-events-none overflow-hidden">
           <div 
-            className="absolute inset-0 bg-cover bg-center opacity-50"
+            className="absolute inset-0 bg-cover bg-center opacity-40"
             style={{
-              backgroundImage: `url(${platformsNetworkBg})`,
-              maskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 60%, transparent 100%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 60%, transparent 100%)',
+              backgroundImage: `url(${tradingGraphBg})`,
+              maskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 60%, transparent 100%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 60%, transparent 100%)',
             }}
           />
         </div>
