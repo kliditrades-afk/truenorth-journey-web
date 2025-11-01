@@ -3,7 +3,6 @@ import {
   Twitter, 
   Instagram,
   Youtube,
-  Send,
   Mail,
   ArrowUp,
   Heart
@@ -38,7 +37,7 @@ export const Footer = () => {
                 onClick={() => window.open('https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09', '_blank', 'noopener,noreferrer,nofollow')}
               >
                 <Twitter className="w-4 h-4 mr-2" />
-                Twitter
+                X
               </Button>
               <Button 
                 variant="outline" 
@@ -55,14 +54,6 @@ export const Footer = () => {
               >
                 <Youtube className="w-4 h-4 mr-2" />
                 YouTube
-              </Button>
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={() => window.open('https://t.me/+jf3zbhPGAhBmOTA0', '_blank', 'noopener,noreferrer,nofollow')}
-              >
-                <Send className="w-4 h-4 mr-2" />
-                Telegram
               </Button>
             </div>
           </div>

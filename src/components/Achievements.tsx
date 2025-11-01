@@ -34,7 +34,7 @@ export const Achievements = () => {
         .from("certificates")
         .select("*")
         .order("uploaded_at", { ascending: false })
-        .limit(2);
+        .limit(3);
 
       if (error) {
         console.error("Error fetching certificates:", error);
