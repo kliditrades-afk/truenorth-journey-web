@@ -1,96 +1,158 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname === path || location.hash === path;
+  };
 
   const menuItems = [
-    { name: "Home", href: "/" },
-    { name: "Performance", href: "/#detailed-statistics" },
-    { name: "Achievements", href: "/#achievements" },
-    { name: "Skills", href: "/#skills" },
-    { name: "About", href: "/#about" },
-    { name: "Contact", href: "/#contact" },
+    { name: "Home", href: "/", icon: Home },
+    { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp },
+    { name: "Achievements", href: "/#achievements", icon: Award },
+    { name: "Platforms", href: "/trading-platforms", icon: LineChart },
+    { name: "Prop Experience", href: "/prop-experience", icon: Building2 },
+    { name: "Discounts", href: "/discounts", icon: Tag },
+    { name: "Skills", href: "/#skills", icon: Target },
+    { name: "About", href: "/#about", icon: User },
+    { name: "Contact", href: "/#contact", icon: Mail },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/90 backdrop-blur-xl border-b border-border/50 shadow-elegant">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-morphism border-b border-primary/10 shadow-glow">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-18">
-          {/* Enhanced Logo */}
-          <div className="flex items-center">
-            <span className="text-xl lg:text-2xl font-black text-foreground tracking-tight bg-gradient-primary bg-clip-text text-transparent">
-              truenorthtradr
-            </span>
-          </div>
+        <div className="flex items-center justify-between h-20">
+          {/* Enhanced Logo with Gradient */}
+          <Link to="/" className="flex items-center group">
+            <div className="relative">
+              <span className="text-2xl lg:text-3xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+                truenorthtradr
+              </span>
+              <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+          </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            {menuItems.map((item) => (
-              item.href.startsWith('/') && !item.href.includes('#') ? (
+          {/* Desktop Menu with Icons */}
+          <div className="hidden lg:flex items-center gap-1">
+            {menuItems.map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.href);
+              
+              return item.href.startsWith('/') && !item.href.includes('#') ? (
                 <Link
                   key={item.name}
                   to={item.href}
-                  className="text-foreground hover:text-primary transition-colors duration-200 relative group"
+                  className={`group relative px-4 py-2 rounded-xl transition-all duration-300 flex items-center gap-2 ${
+                    active 
+                      ? 'bg-primary/10 text-primary' 
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                  }`}
                 >
-                  {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
+                  <Icon className={`w-4 h-4 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
+                  <span className="font-medium text-sm">{item.name}</span>
+                  {active && (
+                    <div className="absolute inset-0 rounded-xl bg-gradient-primary opacity-5"></div>
+                  )}
                 </Link>
               ) : (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-foreground hover:text-primary transition-colors duration-200 relative group"
+                  className={`group relative px-4 py-2 rounded-xl transition-all duration-300 flex items-center gap-2 ${
+                    active 
+                      ? 'bg-primary/10 text-primary' 
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                  }`}
                 >
-                  {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
+                  <Icon className={`w-4 h-4 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
+                  <span className="font-medium text-sm">{item.name}</span>
+                  {active && (
+                    <div className="absolute inset-0 rounded-xl bg-gradient-primary opacity-5"></div>
+                  )}
                 </a>
-              )
-            ))}
+              );
+            })}
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="relative p-2 hover:bg-primary/10"
             >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <div className="relative w-6 h-6">
+                <Menu 
+                  className={`absolute inset-0 w-6 h-6 transition-all duration-300 ${
+                    isMenuOpen ? 'opacity-0 rotate-90' : 'opacity-100 rotate-0'
+                  }`} 
+                />
+                <X 
+                  className={`absolute inset-0 w-6 h-6 transition-all duration-300 ${
+                    isMenuOpen ? 'opacity-100 rotate-0' : 'opacity-0 -rotate-90'
+                  }`} 
+                />
+              </div>
             </Button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden border-t border-border bg-card/95 backdrop-blur-sm">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              {menuItems.map((item) => (
-                item.href.startsWith('/') && !item.href.includes('#') ? (
-                  <Link
-                    key={item.name}
-                    to={item.href}
-                    className="block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                ) : (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-200"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </a>
-                )
-              ))}
-            </div>
+        {/* Mobile Menu - Enhanced */}
+        <div 
+          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+            isMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <div className="py-4 space-y-2 border-t border-primary/10">
+            {menuItems.map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.href);
+              
+              return item.href.startsWith('/') && !item.href.includes('#') ? (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
+                    active 
+                      ? 'bg-primary/10 text-primary shadow-subtle' 
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                  }`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span className="font-medium">{item.name}</span>
+                  {active && (
+                    <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+                  )}
+                </Link>
+              ) : (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
+                    active 
+                      ? 'bg-primary/10 text-primary shadow-subtle' 
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                  }`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span className="font-medium">{item.name}</span>
+                  {active && (
+                    <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+                  )}
+                </a>
+              );
+            })}
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
