@@ -3,15 +3,14 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Twitter,
   Instagram,
-  Youtube,
-  Send
+  Youtube
 } from "lucide-react";
 
 export const Contact = () => {
   const socialLinks = [
     {
       icon: Twitter,
-      name: "Twitter",
+      name: "X",
       handle: "@truenorthtradr",
       url: "https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09",
       color: "text-primary"
@@ -29,13 +28,6 @@ export const Contact = () => {
       handle: "@truenorthtradr",
       url: "https://youtube.com/@truenorthtradr?si=hhXUJ3TRZA0eMu0e",
       color: "text-destructive"
-    },
-    {
-      icon: Send,
-      name: "Telegram",
-      handle: "Join Channel",
-      url: "https://t.me/+jf3zbhPGAhBmOTA0",
-      color: "text-primary"
     }
   ];
 
@@ -53,7 +45,7 @@ export const Contact = () => {
         </div>
 
         <div className="flex justify-center">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {socialLinks.map((social, index) => {
               const Icon = social.icon;
               return (

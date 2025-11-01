@@ -33,7 +33,7 @@ export const Achievements = () => {
       const { data, error } = await supabase
         .from("certificates")
         .select("*")
-        .order("uploaded_at", { ascending: false })
+        .order("uploaded_at", { ascending: true })
         .limit(3);
 
       if (error) {
