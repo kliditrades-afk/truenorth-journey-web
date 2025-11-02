@@ -18,6 +18,7 @@ interface Certificate {
   uploaded_at: string;
   capital_allocation: number | null;
   payout_amount: number | null;
+  challenge_account_spend: number | null;
 }
 
 export const Achievements = () => {
@@ -262,6 +263,36 @@ export const Achievements = () => {
                         {certificate.description && (
                           <p className="text-muted-foreground mb-4">{certificate.description}</p>
                         )}
+
+                        <div className="space-y-3 mb-4">
+                          {certificate.capital_allocation && (
+                            <div className="flex items-center gap-2 text-sm">
+                              <DollarSign className="w-4 h-4 text-success" />
+                              <span className="text-muted-foreground">Capital:</span>
+                              <span className="font-semibold text-foreground">
+                                ${certificate.capital_allocation.toLocaleString()}
+                              </span>
+                            </div>
+                          )}
+                          {certificate.payout_amount && (
+                            <div className="flex items-center gap-2 text-sm">
+                              <TrendingUp className="w-4 h-4 text-accent" />
+                              <span className="text-muted-foreground">Payout:</span>
+                              <span className="font-semibold text-foreground">
+                                ${certificate.payout_amount.toLocaleString()}
+                              </span>
+                            </div>
+                          )}
+                          {certificate.challenge_account_spend && (
+                            <div className="flex items-center gap-2 text-sm">
+                              <Target className="w-4 h-4 text-primary" />
+                              <span className="text-muted-foreground">Challenge Spend:</span>
+                              <span className="font-semibold text-foreground">
+                                ${certificate.challenge_account_spend.toLocaleString()}
+                              </span>
+                            </div>
+                          )}
+                        </div>
 
                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
                           <div className="flex items-center gap-2">

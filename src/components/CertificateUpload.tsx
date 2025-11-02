@@ -18,6 +18,9 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
   const [file, setFile] = useState<File | null>(null);
   const [certificateType, setCertificateType] = useState<string>("");
   const [description, setDescription] = useState("");
+  const [capitalAllocation, setCapitalAllocation] = useState("");
+  const [payoutAmount, setPayoutAmount] = useState("");
+  const [challengeSpend, setChallengeSpend] = useState("");
   const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -103,6 +106,9 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
           description: description || null,
           image_url: urlData.publicUrl,
           user_id: user.id,
+          capital_allocation: capitalAllocation ? parseFloat(capitalAllocation) : null,
+          payout_amount: payoutAmount ? parseFloat(payoutAmount) : null,
+          challenge_account_spend: challengeSpend ? parseFloat(challengeSpend) : null,
         });
 
       if (dbError) {
@@ -118,6 +124,9 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
       setFile(null);
       setCertificateType("");
       setDescription("");
+      setCapitalAllocation("");
+      setPayoutAmount("");
+      setChallengeSpend("");
       
       // Reset file input
       const fileInput = document.getElementById('file-upload') as HTMLInputElement;
@@ -196,6 +205,41 @@ export const CertificateUpload = ({ onUploadSuccess }: CertificateUploadProps) =
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
           />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <Label htmlFor="capital-allocation">Capital Allocation (USD)</Label>
+            <Input
+              id="capital-allocation"
+              type="number"
+              placeholder="50000"
+              value={capitalAllocation}
+              onChange={(e) => setCapitalAllocation(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="payout-amount">Payout Amount (USD)</Label>
+            <Input
+              id="payout-amount"
+              type="number"
+              placeholder="5000"
+              value={payoutAmount}
+              onChange={(e) => setPayoutAmount(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="challenge-spend">Challenge Account Spend (USD)</Label>
+            <Input
+              id="challenge-spend"
+              type="number"
+              placeholder="500"
+              value={challengeSpend}
+              onChange={(e) => setChallengeSpend(e.target.value)}
+            />
+          </div>
         </div>
 
         <Button 

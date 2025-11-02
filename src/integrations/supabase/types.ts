@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           capital_allocation: number | null
           certificate_type: string
+          challenge_account_spend: number | null
           description: string | null
           file_name: string
           file_path: string
@@ -33,6 +34,7 @@ export type Database = {
         Insert: {
           capital_allocation?: number | null
           certificate_type: string
+          challenge_account_spend?: number | null
           description?: string | null
           file_name: string
           file_path: string
@@ -48,6 +50,7 @@ export type Database = {
         Update: {
           capital_allocation?: number | null
           certificate_type?: string
+          challenge_account_spend?: number | null
           description?: string | null
           file_name?: string
           file_path?: string
@@ -157,10 +160,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_system_user_id: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
+      get_system_user_id: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never

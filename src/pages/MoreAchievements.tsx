@@ -20,6 +20,7 @@ interface Certificate {
   uploaded_at: string;
   capital_allocation: number | null;
   payout_amount: number | null;
+  challenge_account_spend: number | null;
   status: 'active' | 'lost' | 'withdrawn';
 }
 
@@ -410,6 +411,14 @@ export default function MoreAchievements() {
                                    <div className="text-sm text-muted-foreground">Payout Amount</div>
                                     <div className="text-lg font-semibold text-success">
                                       {formatCurrency(certificate.payout_amount)}
+                                    </div>
+                                 </div>
+                              )}
+                              {certificate.challenge_account_spend && certificate.challenge_account_spend > 0 && (
+                                 <div className="p-3 bg-primary/10 rounded-lg">
+                                   <div className="text-sm text-muted-foreground">Challenge Spend</div>
+                                    <div className="text-lg font-semibold text-primary">
+                                      {formatCurrency(certificate.challenge_account_spend)}
                                     </div>
                                  </div>
                               )}
