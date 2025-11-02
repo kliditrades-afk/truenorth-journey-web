@@ -30,6 +30,7 @@ export default function MoreAchievements() {
   const [activeCapital, setActiveCapital] = useState(0);
   const [lostCapital, setLostCapital] = useState(0);
   const [totalPayouts, setTotalPayouts] = useState(0);
+  const [totalChallengeSpend, setTotalChallengeSpend] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
@@ -63,9 +64,12 @@ export default function MoreAchievements() {
       
       const payouts = data?.reduce((sum, cert) => sum + (cert.payout_amount || 0), 0) || 0;
       
+      const challengeSpend = data?.reduce((sum, cert) => sum + (cert.challenge_account_spend || 0), 0) || 0;
+      
       setActiveCapital(active);
       setLostCapital(lost);
       setTotalPayouts(payouts);
+      setTotalChallengeSpend(challengeSpend);
     } catch (error) {
       console.error("Error fetching certificates:", error);
     } finally {
@@ -208,7 +212,7 @@ export default function MoreAchievements() {
           </div>
 
           {/* Financial Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
             <Card className="bg-gradient-card shadow-card">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -252,6 +256,18 @@ export default function MoreAchievements() {
                   {formatCurrency(totalPayouts)}
                 </div>
                 <div className="text-sm text-muted-foreground">Total Payouts</div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-card shadow-card border-primary/20">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <DollarSign className="w-6 h-6 text-primary" />
+                </div>
+                <div className="text-2xl font-bold text-primary mb-1">
+                  {formatCurrency(totalChallengeSpend)}
+                </div>
+                <div className="text-sm text-muted-foreground">Total Challenge Spend</div>
               </CardContent>
             </Card>
           </div>
