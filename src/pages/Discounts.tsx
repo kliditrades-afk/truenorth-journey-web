@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ExternalLink, Gift } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
 
 interface Discount {
   id: string;
@@ -51,21 +53,7 @@ const Discounts = () => {
 
   return (
     <div className="min-h-screen bg-background page-transition">
-      {/* Header */}
-      <header className="border-b bg-card/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
-        <div className="container mx-auto px-4 sm:px-6 py-4">
-          <div className="flex items-center gap-4">
-            <Link 
-              to="/" 
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-all duration-200 hover:gap-3 group"
-            >
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              <span className="hidden sm:block">Back to Home</span>
-              <span className="sm:hidden">Back</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <Navigation />
 
       {/* Content */}
       <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
@@ -139,6 +127,7 @@ const Discounts = () => {
           </div>
         )}
       </main>
+      <Footer />
     </div>
   );
 };

@@ -71,15 +71,15 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Navigation */}
           <div>
-            <h4 className="font-semibold text-foreground mb-4">Contact</h4>
+            <h4 className="font-semibold text-foreground mb-4">Navigation</h4>
             <div className="space-y-2">
               <Button 
                 variant="outline" 
                 size="sm" 
                 onClick={scrollToTop}
-                className="w-full mt-4"
+                className="w-full"
               >
                 <ArrowUp className="w-4 h-4 mr-2" />
                 Back to Top
