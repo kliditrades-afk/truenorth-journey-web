@@ -54,9 +54,12 @@ const Discounts = () => {
   return (
     <div className="min-h-screen bg-background page-transition">
       <Navigation />
+      
+      {/* Spacer for fixed navigation */}
+      <div className="h-20"></div>
 
       {/* Content */}
-      <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 pt-32">
+      <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="text-center mb-8 sm:mb-12 animate-fade-in">
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             Partner <span className="bg-gradient-primary bg-clip-text text-transparent">Discounts</span>
