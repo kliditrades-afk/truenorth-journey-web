@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, D
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import tradingChartBg from "@/assets/trading-chart-bg.jpg";
+import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
 
 interface Certificate {
   id: string;
@@ -24,6 +25,9 @@ interface Certificate {
 export const Achievements = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
+  const headerAnimation = useScrollAnimation({ delay: 0 });
+  const summaryAnimation = useScrollAnimation({ delay: 100 });
+  const { elementRef: cardsRef, visibleItems: visibleCards } = useStaggeredAnimation(3, 150);
 
   useEffect(() => {
     fetchCertificates();
@@ -135,7 +139,10 @@ export const Achievements = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
+        <div 
+          ref={headerAnimation.elementRef}
+          className={`text-center mb-16 scroll-fade-up ${headerAnimation.isVisible ? 'visible' : ''}`}
+        >
           <Badge variant="secondary" className="mb-4 glass-morphism border border-primary/30">Achievement Gallery</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
@@ -158,9 +165,12 @@ export const Achievements = () => {
         ) : (
           <>
             {/* Summary Bento Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-12">
+            <div 
+              ref={summaryAnimation.elementRef}
+              className={`grid grid-cols-1 md:grid-cols-12 gap-4 mb-12 scroll-fade-up ${summaryAnimation.isVisible ? 'visible' : ''}`}
+            >
               {/* Large summary card */}
-              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 hover-lift transition-all duration-300 border border-primary/20 overflow-hidden">
+              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 interactive-card border border-primary/20 overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
                 <div className="relative z-10">
                   <Award className="w-14 h-14 text-primary mb-6 group-hover:scale-110 transition-transform" />
@@ -174,7 +184,7 @@ export const Achievements = () => {
 
               {/* Medium cards */}
               <div className="md:col-span-5 space-y-4">
-                <div className="group relative glass-morphism rounded-2xl p-6 hover-lift transition-all duration-300 border border-success/20 overflow-hidden">
+                <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-success/20 overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-success/20 rounded-full blur-2xl opacity-0 group-hover:opacity-30 transition-opacity"></div>
                   <div className="relative z-10 flex items-center gap-4">
                     <DollarSign className="w-12 h-12 text-success group-hover:scale-110 transition-transform" />
@@ -185,7 +195,7 @@ export const Achievements = () => {
                   </div>
                 </div>
 
-                <div className="group relative glass-morphism rounded-2xl p-6 hover-lift transition-all duration-300 border border-accent/20 overflow-hidden">
+                <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-accent/20 overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl opacity-0 group-hover:opacity-30 transition-opacity"></div>
                   <div className="relative z-10 flex items-center gap-4">
                     <TrendingUp className="w-12 h-12 text-accent group-hover:scale-110 transition-transform" />
@@ -199,12 +209,15 @@ export const Achievements = () => {
             </div>
 
             {/* Achievement Cards Bento Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+            <div ref={cardsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
               {certificates.map((certificate, index) => {
                 const Icon = getCertificateIcon(certificate.certificate_type);
                 
                 return (
-                  <div key={certificate.id} className={`group relative glass-morphism rounded-3xl p-6 hover-lift hover:shadow-floating transition-all duration-500 border border-primary/10 overflow-hidden ${index === 0 ? 'lg:col-span-2' : ''}`}>
+                  <div 
+                    key={certificate.id} 
+                    className={`group relative glass-morphism rounded-3xl p-6 interactive-card border border-primary/10 overflow-hidden scroll-fade-up ${visibleCards.has(index) ? 'visible' : ''} ${index === 0 ? 'lg:col-span-2' : ''}`}
+                  >
                     <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
                     
                     <div className={`relative z-10 ${index === 0 ? 'flex flex-col lg:flex-row gap-6' : ''}`}>

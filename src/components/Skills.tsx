@@ -2,9 +2,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { skillCategories, tradingTools } from "@/data/skills";
 import { useNavigate } from "react-router-dom";
+import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
 
 export const Skills = () => {
   const navigate = useNavigate();
+  const headerAnimation = useScrollAnimation({ delay: 0 });
+  const { elementRef: skillsRef, visibleItems: visibleSkills } = useStaggeredAnimation(skillCategories.length, 100);
+  const platformsAnimation = useScrollAnimation({ delay: 100 });
+  const { elementRef: toolsRef, visibleItems: visibleTools } = useStaggeredAnimation(tradingTools.length, 80);
 
   return (
     <section id="skills" className="py-20 bg-background relative overflow-hidden">
@@ -20,7 +25,10 @@ export const Skills = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
+        <div 
+          ref={headerAnimation.elementRef}
+          className={`text-center mb-16 scroll-fade-up ${headerAnimation.isVisible ? 'visible' : ''}`}
+        >
           <Badge variant="secondary" className="mb-4 glass-morphism border border-primary/30">Expertise & Skills</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Expertise</span>
@@ -31,14 +39,17 @@ export const Skills = () => {
         </div>
 
         {/* Skills Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+        <div ref={skillsRef} className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
             return (
-              <div key={index} className="group relative glass-morphism rounded-2xl p-8 hover-lift hover:shadow-floating transition-all duration-300 border border-primary/10 overflow-hidden">
+              <div 
+                key={index} 
+                className={`group relative glass-morphism rounded-2xl p-8 interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
+              >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-primary rounded-full blur-2xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
                 <div className="relative z-10">
-                  <Icon className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
+                  <Icon className="w-12 h-12 text-primary mb-4 icon-hover" />
                   <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">{category.title}</h3>
                 </div>
               </div>
@@ -48,12 +59,15 @@ export const Skills = () => {
 
         {/* Trading Tools Bento Grid */}
         <div className="mb-16">
-          <h3 className="text-3xl font-bold text-foreground mb-8 text-center">
+          <h3 
+            ref={platformsAnimation.elementRef}
+            className={`text-3xl font-bold text-foreground mb-8 text-center scroll-fade-up ${platformsAnimation.isVisible ? 'visible' : ''}`}
+          >
             Trading <span className="bg-gradient-accent bg-clip-text text-transparent">Platforms</span>
           </h3>
           
           {/* Bento Grid Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4">
+          <div ref={toolsRef} className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4">
             {tradingTools.map((tool, index) => {
               const Icon = tool.icon;
               const isInternalLink = tool.link?.startsWith('/');
@@ -79,7 +93,7 @@ export const Skills = () => {
               return (
                 <div 
                   key={index}
-                  className={`${getGridClasses()} group relative glass-morphism rounded-2xl p-6 hover-lift hover:shadow-floating transition-all duration-300 cursor-pointer border border-primary/10 overflow-hidden`}
+                  className={`${getGridClasses()} group relative glass-morphism rounded-2xl p-6 interactive-card cursor-pointer border border-primary/10 overflow-hidden ripple-effect scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
                   onClick={handleClick}
                 >
                   <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-primary rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity"></div>

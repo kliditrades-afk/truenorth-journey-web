@@ -3,9 +3,13 @@ import { Badge } from "@/components/ui/badge";
 import { TrendingUp, BookOpen, Users } from "lucide-react";
 import { timeline } from "@/data/timeline";
 import abstractWavesBg from "@/assets/abstract-waves-bg.jpg";
+import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
 
 export const About = () => {
-
+  const headerAnimation = useScrollAnimation({ delay: 0 });
+  const storyAnimation = useScrollAnimation({ delay: 100 });
+  const timelineAnimation = useScrollAnimation({ delay: 200 });
+  const { elementRef: philosophyRef, visibleItems: visiblePhilosophy } = useStaggeredAnimation(3, 150);
 
   return (
     <section id="about" className="py-12 sm:py-20 bg-background relative overflow-hidden">
@@ -22,7 +26,10 @@ export const About = () => {
       </div>
       
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-12 sm:mb-16 animate-fade-in">
+        <div 
+          ref={headerAnimation.elementRef}
+          className={`text-center mb-12 sm:mb-16 scroll-fade-up ${headerAnimation.isVisible ? 'visible' : ''}`}
+        >
           <Badge variant="secondary" className="mb-4 text-sm sm:text-base">About Me</Badge>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             My Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Journey</span>
@@ -34,8 +41,11 @@ export const About = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 mb-12 sm:mb-16">
           {/* Personal Story */}
-          <div className="space-y-6">
-            <Card className="bg-gradient-card shadow-card card-entrance will-change-transform">
+          <div 
+            ref={storyAnimation.elementRef}
+            className={`space-y-6 scroll-slide-left ${storyAnimation.isVisible ? 'visible' : ''}`}
+          >
+            <Card className="bg-gradient-card shadow-card interactive-card will-change-transform">
               <CardHeader>
                 <CardTitle className="text-xl sm:text-2xl text-foreground">My Story</CardTitle>
               </CardHeader>
@@ -58,7 +68,10 @@ export const About = () => {
           </div>
 
           {/* Enhanced Timeline */}
-          <div className="space-y-6">
+          <div 
+            ref={timelineAnimation.elementRef}
+            className={`space-y-6 scroll-slide-right ${timelineAnimation.isVisible ? 'visible' : ''}`}
+          >
             <div className="text-center mb-8">
               <h3 className="text-2xl font-bold text-foreground mb-2">Trading Journey Timeline</h3>
               <p className="text-muted-foreground">From beginner to professional trader</p>
@@ -77,7 +90,7 @@ export const About = () => {
                       
                       {/* Timeline content */}
                       <div className="ml-16">
-                        <Card className={`${item.bgColor} border-l-4 ${item.color} shadow-elegant hover:shadow-card transition-all duration-300 hover:-translate-y-1`}>
+                        <Card className={`${item.bgColor} border-l-4 ${item.color} shadow-elegant interactive-card`}>
                           <CardContent className="p-6">
                             <div className="flex items-start space-x-4">
                               <div className="flex-shrink-0">
@@ -110,28 +123,28 @@ export const About = () => {
         </div>
 
         {/* Trading Philosophy */}
-        <Card className="bg-gradient-card shadow-card">
+        <Card className="bg-gradient-card shadow-card" ref={philosophyRef}>
           <CardHeader>
             <CardTitle className="text-2xl text-foreground text-center">Trading Philosophy</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-              <div className="space-y-3">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
+              <div className={`space-y-3 scroll-scale-in ${visiblePhilosophy.has(0) ? 'visible' : ''}`}>
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto icon-hover">
                   <TrendingUp className="w-8 h-8 text-primary" />
                 </div>
                 <h4 className="font-semibold text-foreground">Systematic Approach</h4>
                 <p className="text-muted-foreground text-sm">Every trade follows a proven methodology based on technical analysis and risk assessment</p>
               </div>
-              <div className="space-y-3">
-                <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto">
+              <div className={`space-y-3 scroll-scale-in ${visiblePhilosophy.has(1) ? 'visible' : ''}`}>
+                <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto icon-hover">
                   <Users className="w-8 h-8 text-success" />
                 </div>
                 <h4 className="font-semibold text-foreground">Continuous Learning</h4>
                 <p className="text-muted-foreground text-sm">Markets evolve constantly, and so must trading strategies and risk management techniques</p>
               </div>
-              <div className="space-y-3">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
+              <div className={`space-y-3 scroll-scale-in ${visiblePhilosophy.has(2) ? 'visible' : ''}`}>
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto icon-hover">
                   <BookOpen className="w-8 h-8 text-primary" />
                 </div>
                 <h4 className="font-semibold text-foreground">Risk Management First</h4>

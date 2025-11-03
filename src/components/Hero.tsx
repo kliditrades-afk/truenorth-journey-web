@@ -2,8 +2,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { ArrowRight, TrendingUp, Target, BarChart3, Trophy, Zap } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 export const Hero = () => {
+  const statsAnimation = useScrollAnimation({ threshold: 0.2, delay: 200 });
+  const ctaAnimation = useScrollAnimation({ threshold: 0.2, delay: 400 });
+
   return (
     <section className="min-h-screen relative overflow-hidden bg-background w-full">
       {/* Geometric Pattern Background */}
@@ -67,12 +71,16 @@ export const Hero = () => {
         <div className="px-4 sm:px-6 lg:px-8 pb-16 md:pb-20">
           <div className="max-w-7xl mx-auto">
             {/* Bento Grid Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 mb-12 animate-fade-in" style={{ animationDelay: '0.6s' }}>
+            <div 
+              ref={statsAnimation.elementRef}
+              className={`grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 mb-12 scroll-fade-up ${statsAnimation.isVisible ? 'visible' : ''}`}
+              style={{ animationDelay: '0.6s' }}
+            >
               {/* Large stat card - Win Rate */}
-              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 lg:p-10 hover-lift hover:shadow-floating transition-all duration-500 border border-primary/20 overflow-hidden">
+              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 lg:p-10 interactive-card border border-primary/20 overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
                 <div className="relative z-10">
-                  <Target className="w-14 h-14 text-primary mb-6 group-hover:scale-110 transition-transform" />
+                  <Target className="w-14 h-14 text-primary mb-6 icon-hover" />
                   <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 group-hover:text-primary transition-colors">
                     <AnimatedCounter value="70%" />
                   </div>
@@ -82,10 +90,10 @@ export const Hero = () => {
               </div>
 
               {/* Medium stat card - Experience */}
-              <div className="md:col-span-5 group relative glass-morphism rounded-3xl p-8 lg:p-10 hover-lift hover:shadow-floating transition-all duration-500 border border-accent/20 overflow-hidden">
+              <div className="md:col-span-5 group relative glass-morphism rounded-3xl p-8 lg:p-10 interactive-card border border-accent/20 overflow-hidden">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-accent rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
                 <div className="relative z-10">
-                  <TrendingUp className="w-12 h-12 text-accent mb-6 group-hover:scale-110 transition-transform" />
+                  <TrendingUp className="w-12 h-12 text-accent mb-6 icon-hover" />
                   <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 group-hover:text-accent transition-colors">
                     <AnimatedCounter value="2.5+" />
                   </div>
@@ -95,31 +103,35 @@ export const Hero = () => {
               </div>
 
               {/* Small accent cards */}
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-success/20">
-                <Trophy className="w-10 h-10 text-success mb-3 group-hover:scale-110 transition-transform" />
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 interactive-card border border-success/20">
+                <Trophy className="w-10 h-10 text-success mb-3 icon-hover" />
                 <div className="text-2xl font-bold text-foreground mb-1">Funded Trader</div>
                 <div className="text-sm text-muted-foreground">Prop Firm Trader</div>
               </div>
 
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-warning/20">
-                <Zap className="w-10 h-10 text-warning mb-3 group-hover:scale-110 transition-transform" />
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 interactive-card border border-warning/20">
+                <Zap className="w-10 h-10 text-warning mb-3 icon-hover" />
                 <div className="text-2xl font-bold text-foreground mb-1">Active</div>
                 <div className="text-sm text-muted-foreground">Daily Personal Analysis</div>
               </div>
 
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 hover-lift transition-all duration-300 border border-primary/20">
-                <BarChart3 className="w-10 h-10 text-primary mb-3 group-hover:scale-110 transition-transform" />
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 interactive-card border border-primary/20">
+                <BarChart3 className="w-10 h-10 text-primary mb-3 icon-hover" />
                 <div className="text-2xl font-bold text-foreground mb-1">Building a Verified</div>
                 <div className="text-sm text-muted-foreground">Track Record</div>
               </div>
             </div>
 
             {/* CTA Buttons */}
-            <div className="text-center animate-fade-in-up" style={{ animationDelay: '1s' }}>
+            <div 
+              ref={ctaAnimation.elementRef}
+              className={`text-center scroll-scale-in ${ctaAnimation.isVisible ? 'visible' : ''}`}
+              style={{ animationDelay: '1s' }}
+            >
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Button 
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-glow hover:shadow-floating hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-glow hover:shadow-floating hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl ripple-effect"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span>Explore My Journey</span>
@@ -128,7 +140,7 @@ export const Hero = () => {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="glass-morphism px-12 py-6 text-xl font-bold border-2 border-primary/40 hover:border-primary hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl"
+                  className="glass-morphism px-12 py-6 text-xl font-bold border-2 border-primary/40 hover:border-primary hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl ripple-effect"
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span>View Performance</span>

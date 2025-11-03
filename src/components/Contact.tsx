@@ -5,8 +5,12 @@ import {
   Instagram,
   Youtube
 } from "lucide-react";
+import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
 
 export const Contact = () => {
+  const headerAnimation = useScrollAnimation({ delay: 0 });
+  const { elementRef: socialRef, visibleItems: visibleSocial } = useStaggeredAnimation(3, 100);
+
   const socialLinks = [
     {
       icon: Twitter,
@@ -34,7 +38,10 @@ export const Contact = () => {
   return (
     <section id="contact" className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
+        <div 
+          ref={headerAnimation.elementRef}
+          className={`text-center mb-16 scroll-fade-up ${headerAnimation.isVisible ? 'visible' : ''}`}
+        >
           <Badge variant="secondary" className="mb-4">Connect</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Follow My <span className="bg-gradient-primary bg-clip-text text-transparent">Journey</span>
@@ -45,7 +52,7 @@ export const Contact = () => {
         </div>
 
         <div className="flex justify-center">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div ref={socialRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {socialLinks.map((social, index) => {
               const Icon = social.icon;
               return (
@@ -53,10 +60,10 @@ export const Contact = () => {
                   key={index}
                   variant="outline"
                   size="lg"
-                  className="flex flex-col items-center space-y-2 p-6 h-auto hover:bg-muted/80 transition-all duration-300"
+                  className={`flex flex-col items-center space-y-2 p-6 h-auto interactive-card ripple-effect scroll-scale-in ${visibleSocial.has(index) ? 'visible' : ''}`}
                   onClick={() => window.open(social.url, '_blank', 'noopener,noreferrer,nofollow')}
                 >
-                  <Icon className={`w-8 h-8 ${social.color}`} />
+                  <Icon className={`w-8 h-8 ${social.color} icon-hover`} />
                   <div className="text-center">
                     <div className="font-semibold">{social.name}</div>
                     <div className="text-sm text-muted-foreground">{social.handle}</div>
