@@ -58,10 +58,6 @@ const Discounts = () => {
       {/* Content */}
       <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 pt-32">
         <div className="text-center mb-8 sm:mb-12 animate-fade-in">
-          <Badge variant="secondary" className="mb-4 text-sm sm:text-base px-3 py-1">
-            <Gift className="w-4 h-4 mr-2" />
-            Exclusive Offers
-          </Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             Partner <span className="bg-gradient-primary bg-clip-text text-transparent">Discounts</span>
           </h1>
