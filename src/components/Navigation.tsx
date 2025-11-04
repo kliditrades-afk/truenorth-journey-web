@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2 } from "lucide-react";
+import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 export const Navigation = () => {
@@ -18,6 +18,7 @@ export const Navigation = () => {
     { name: "Achievements", href: "/#achievements", icon: Award },
     { name: "Platforms", href: "/trading-platforms", icon: LineChart },
     { name: "Prop Experience", href: "/prop-experience", icon: Building2 },
+    { name: "Bad Prop Rules", href: "/bad-prop-rules", icon: AlertTriangle },
     { name: "Discounts", href: "/discounts", icon: Tag },
     { name: "Skills", href: "/#skills", icon: Target },
     { name: "About", href: "/#about", icon: User },

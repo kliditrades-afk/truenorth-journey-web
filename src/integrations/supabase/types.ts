@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      bad_prop_rules: {
+        Row: {
+          bad_rule: string
+          created_at: string
+          disadvantage: string
+          firm_logo: string | null
+          firm_name: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          bad_rule: string
+          created_at?: string
+          disadvantage: string
+          firm_logo?: string | null
+          firm_name: string
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          bad_rule?: string
+          created_at?: string
+          disadvantage?: string
+          firm_logo?: string | null
+          firm_name?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       certificates: {
         Row: {
           capital_allocation: number | null

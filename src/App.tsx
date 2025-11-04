@@ -10,6 +10,7 @@ import MoreAchievements from "./pages/MoreAchievements";
 import TradingPlatforms from "./pages/TradingPlatforms";
 import Discounts from "./pages/Discounts";
 import PropExperience from "./pages/PropExperience";
+import BadPropRules from "./pages/BadPropRules";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/trading-platforms" element={<TradingPlatforms />} />
           <Route path="/discounts" element={<Discounts />} />
           <Route path="/prop-experience" element={<PropExperience />} />
+          <Route path="/bad-prop-rules" element={<BadPropRules />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

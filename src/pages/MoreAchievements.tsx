@@ -212,7 +212,7 @@ export default function MoreAchievements() {
           </div>
 
           {/* Financial Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 mb-12">
             <Card className="bg-gradient-card shadow-card">
               <CardContent className="p-6 text-center">
                 <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -268,6 +268,18 @@ export default function MoreAchievements() {
                   {formatCurrency(totalChallengeSpend)}
                 </div>
                 <div className="text-sm text-muted-foreground">Total Challenge Spend</div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-card shadow-card border-success/20">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <TrendingUp className="w-6 h-6 text-success" />
+                </div>
+                <div className="text-2xl font-bold text-success mb-1">
+                  {formatCurrency(totalPayouts - totalChallengeSpend)}
+                </div>
+                <div className="text-sm text-muted-foreground">Net Profit</div>
               </CardContent>
             </Card>
           </div>

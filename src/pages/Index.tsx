@@ -12,6 +12,7 @@ const Contact = lazy(() => import("@/components/Contact").then(module => ({ defa
 const Achievements = lazy(() => import("@/components/Achievements").then(module => ({ default: module.Achievements })));
 const DiscountsCarousel = lazy(() => import("@/components/DiscountsCarousel").then(module => ({ default: module.DiscountsCarousel })));
 const PropFameButton = lazy(() => import("@/components/PropFameButton").then(module => ({ default: module.PropFameButton })));
+const BadPropRulesButton = lazy(() => import("@/components/BadPropRulesButton").then(module => ({ default: module.BadPropRulesButton })));
 
 const Index = () => {
   return (
@@ -24,6 +25,9 @@ const Index = () => {
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading prop button..." />}>
           <PropFameButton />
+        </Suspense>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading bad prop rules button..." />}>
+          <BadPropRulesButton />
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading achievements..." />}>
           <Achievements />

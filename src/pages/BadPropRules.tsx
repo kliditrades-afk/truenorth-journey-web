@@ -1,0 +1,193 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
+import { AlertTriangle, Search, TrendingDown, ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+
+interface BadPropRule {
+  id: string;
+  firm_name: string;
+  firm_logo: string | null;
+  bad_rule: string;
+  disadvantage: string;
+  created_at: string;
+}
+
+export default function BadPropRules() {
+  const [rules, setRules] = useState<BadPropRule[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation();
+  const { elementRef: searchRef, isVisible: searchVisible } = useScrollAnimation({ delay: 100 });
+
+  useEffect(() => {
+    fetchRules();
+  }, []);
+
+  const fetchRules = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("bad_prop_rules")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Error fetching bad prop rules:", error);
+        return;
+      }
+
+      setRules((data || []) as BadPropRule[]);
+    } catch (error) {
+      console.error("Error fetching bad prop rules:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const filteredRules = rules.filter((rule) =>
+    rule.firm_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    rule.bad_rule.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    rule.disadvantage.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navigation />
+        <main className="pt-20">
+          <div className="container mx-auto px-6 py-20">
+            <div className="text-center">
+              <div className="animate-pulse">
+                <div className="h-8 bg-muted rounded w-64 mx-auto mb-4"></div>
+                <div className="h-4 bg-muted rounded w-96 mx-auto"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      
+      <main className="pt-20">
+        <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20">
+          {/* Header */}
+          <div ref={headerRef} className="text-center mb-12 sm:mb-16 scroll-fade-up">
+            <div className="flex flex-col items-center gap-4 mb-6">
+              <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-all duration-200 hover:gap-3 group">
+                <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+                <span className="hidden sm:block">Back to Home</span>
+                <span className="sm:hidden">Back</span>
+              </Link>
+              <Badge variant="destructive" className="text-sm px-4 py-2">
+                <AlertTriangle className="w-4 h-4 mr-2" />
+                Predatory Rules
+              </Badge>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+              Bad Prop <span className="bg-gradient-to-r from-destructive to-orange-500 bg-clip-text text-transparent">Rules</span>
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Watch out for these questionable rules that can hurt your trading success
+            </p>
+          </div>
+
+          {/* Search Bar */}
+          <div ref={searchRef} className="mb-8 scroll-fade-up">
+            <div className="relative max-w-2xl mx-auto">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+              <Input
+                type="text"
+                placeholder="Search by firm name, rule, or disadvantage..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-12 py-6 text-base"
+              />
+            </div>
+          </div>
+
+          {/* Rules List */}
+          {filteredRules.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="w-24 h-24 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <TrendingDown className="w-12 h-12 text-destructive" />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-2">No Rules Found</h3>
+              <p className="text-muted-foreground max-w-md mx-auto">
+                {searchQuery ? "Try adjusting your search query." : "No bad prop rules have been added yet."}
+              </p>
+            </div>
+          ) : (
+            <div className="grid gap-6 max-w-5xl mx-auto">
+              {filteredRules.map((rule, index) => (
+                <Card 
+                  key={rule.id} 
+                  className="interactive-card bg-gradient-card shadow-card hover:shadow-elegant border-destructive/20 hover:border-destructive/40 transition-all duration-300"
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  <CardContent className="p-6">
+                    <div className="flex flex-col sm:flex-row gap-6">
+                      {/* Firm Logo */}
+                      {rule.firm_logo && (
+                        <div className="flex-shrink-0">
+                          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border border-border">
+                            <img 
+                              src={rule.firm_logo}
+                              alt={`${rule.firm_name} logo`}
+                              className="w-full h-full object-contain p-2 bg-background"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                              }}
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Content */}
+                      <div className="flex-1 space-y-4">
+                        {/* Firm Name */}
+                        <div className="flex items-start justify-between gap-4">
+                          <h3 className="text-xl font-bold text-foreground">{rule.firm_name}</h3>
+                          <Badge variant="destructive" className="shrink-0">
+                            <AlertTriangle className="w-3 h-3 mr-1" />
+                            Warning
+                          </Badge>
+                        </div>
+
+                        {/* Bad Rule */}
+                        <div className="space-y-2">
+                          <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Bad Rule</h4>
+                          <p className="text-base text-foreground leading-relaxed">
+                            {rule.bad_rule}
+                          </p>
+                        </div>
+
+                        {/* Disadvantage */}
+                        <div className="space-y-2">
+                          <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Why This Hurts You</h4>
+                          <p className="text-base text-destructive leading-relaxed">
+                            {rule.disadvantage}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
