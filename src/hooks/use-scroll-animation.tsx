@@ -22,6 +22,26 @@ export const useScrollAnimation = (options: ScrollAnimationOptions = {}) => {
     const element = elementRef.current;
     if (!element) return;
 
+    // Check if element is already in viewport on mount
+    const checkInitialVisibility = () => {
+      const rect = element.getBoundingClientRect();
+      const isInViewport = (
+        rect.top < window.innerHeight &&
+        rect.bottom > 0 &&
+        rect.left < window.innerWidth &&
+        rect.right > 0
+      );
+      
+      if (isInViewport) {
+        setTimeout(() => {
+          setIsVisible(true);
+        }, delay);
+      }
+    };
+
+    // Check immediately on mount
+    checkInitialVisibility();
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
