@@ -7,7 +7,6 @@ import { AlertTriangle, Search, TrendingDown, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 interface BadPropRule {
   id: string;
@@ -22,8 +21,6 @@ export default function BadPropRules() {
   const [rules, setRules] = useState<BadPropRule[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const { elementRef: headerRef, isVisible: headerVisible } = useScrollAnimation();
-  const { elementRef: searchRef, isVisible: searchVisible } = useScrollAnimation({ delay: 100 });
 
   useEffect(() => {
     fetchRules();
@@ -81,7 +78,7 @@ export default function BadPropRules() {
       <main className="pt-20">
         <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20">
           {/* Header */}
-          <div ref={headerRef} className="text-center mb-12 sm:mb-16 scroll-fade-up">
+          <div className="text-center mb-12 sm:mb-16 animate-fade-in">
             <div className="flex flex-col items-center gap-4 mb-6">
               <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-all duration-200 hover:gap-3 group">
                 <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
@@ -102,7 +99,7 @@ export default function BadPropRules() {
           </div>
 
           {/* Search Bar */}
-          <div ref={searchRef} className="mb-8 scroll-fade-up">
+          <div className="mb-8 animate-fade-in" style={{ animationDelay: '100ms' }}>
             <div className="relative max-w-2xl mx-auto">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
               <Input
