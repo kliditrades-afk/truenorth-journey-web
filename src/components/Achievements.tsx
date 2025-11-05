@@ -25,9 +25,6 @@ interface Certificate {
 export const Achievements = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
-  const headerAnimation = useScrollAnimation({ delay: 0 });
-  const summaryAnimation = useScrollAnimation({ delay: 100 });
-  const { elementRef: cardsRef, visibleItems: visibleCards } = useStaggeredAnimation(3, 150);
 
   useEffect(() => {
     fetchCertificates();
@@ -139,10 +136,8 @@ export const Achievements = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div 
-          ref={headerAnimation.elementRef}
-          className={`text-center mb-16 scroll-fade-up ${headerAnimation.isVisible ? 'visible' : ''}`}
-        >
+        <div className="text-center mb-16 animate-fade-in">
+
           <Badge variant="secondary" className="mb-4 glass-morphism border border-primary/30">Achievement Gallery</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
@@ -165,10 +160,8 @@ export const Achievements = () => {
         ) : (
           <>
             {/* Summary Bento Grid */}
-            <div 
-              ref={summaryAnimation.elementRef}
-              className={`grid grid-cols-1 md:grid-cols-12 gap-4 mb-12 scroll-fade-up ${summaryAnimation.isVisible ? 'visible' : ''}`}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-12 animate-fade-in" style={{ animationDelay: '100ms' }}>
+
               {/* Large summary card */}
               <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 interactive-card border border-primary/20 overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
@@ -209,14 +202,15 @@ export const Achievements = () => {
             </div>
 
             {/* Achievement Cards Bento Grid */}
-            <div ref={cardsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
               {certificates.map((certificate, index) => {
                 const Icon = getCertificateIcon(certificate.certificate_type);
                 
                 return (
                   <div 
                     key={certificate.id} 
-                    className={`group relative glass-morphism rounded-3xl p-6 interactive-card border border-primary/10 overflow-hidden scroll-fade-up ${visibleCards.has(index) ? 'visible' : ''} ${index === 0 ? 'lg:col-span-2' : ''}`}
+                    className={`group relative glass-morphism rounded-3xl p-6 interactive-card border border-primary/10 overflow-hidden animate-fade-in ${index === 0 ? 'lg:col-span-2' : ''}`}
+                    style={{ animationDelay: `${200 + index * 150}ms` }}
                   >
                     <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
                     

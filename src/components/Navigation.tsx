@@ -30,7 +30,7 @@ export const Navigation = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Enhanced Logo with Gradient */}
-          <Link to="/" className="flex items-center group">
+          <Link to="/" className="flex items-center group mr-8">
             <div className="relative">
               <span className="text-2xl lg:text-3xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
                 truenorthtradr

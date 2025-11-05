@@ -23,11 +23,13 @@ const Index = () => {
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading statistics..." />}>
           <DetailedStatistics />
         </Suspense>
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading prop button..." />}>
-          <PropFameButton />
-        </Suspense>
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading bad prop rules button..." />}>
-          <BadPropRulesButton />
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading buttons..." />}>
+          <div className="container mx-auto px-6 mb-8">
+            <div className="flex justify-between items-center">
+              <PropFameButton />
+              <BadPropRulesButton />
+            </div>
+          </div>
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading achievements..." />}>
           <Achievements />
