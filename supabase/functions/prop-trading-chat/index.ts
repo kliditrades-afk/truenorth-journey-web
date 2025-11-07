@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { messages } = await req.json();
+    const { messages, sessionId, conversationId } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     
     if (!LOVABLE_API_KEY) {
@@ -23,6 +23,45 @@ serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // Get or create conversation
+    let currentConversationId = conversationId;
+    if (!currentConversationId && sessionId) {
+      const { data: existingConv } = await supabase
+        .from('chat_conversations')
+        .select('id')
+        .eq('session_id', sessionId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .single();
+      
+      if (existingConv) {
+        currentConversationId = existingConv.id;
+      } else {
+        const { data: newConv } = await supabase
+          .from('chat_conversations')
+          .insert({ session_id: sessionId })
+          .select()
+          .single();
+        currentConversationId = newConv?.id;
+      }
+    }
+
+    // Store user message
+    const userMessage = messages[messages.length - 1];
+    let userMessageId = null;
+    if (currentConversationId && userMessage) {
+      const { data: savedMessage } = await supabase
+        .from('chat_messages')
+        .insert({
+          conversation_id: currentConversationId,
+          role: userMessage.role,
+          content: userMessage.content
+        })
+        .select()
+        .single();
+      userMessageId = savedMessage?.id;
+    }
 
     // Fetch prop firm reviews
     const { data: propReviews } = await supabase
@@ -128,7 +167,67 @@ Be conversational, professional, and educational. Use Robert's real data to back
       });
     }
 
-    return new Response(response.body, {
+    // Stream the response and collect the assistant's message
+    const reader = response.body?.getReader();
+    const decoder = new TextDecoder();
+    let assistantMessage = "";
+    
+    const stream = new ReadableStream({
+      async start(controller) {
+        if (!reader) return;
+        
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            
+            const chunk = decoder.decode(value, { stream: true });
+            controller.enqueue(value);
+            
+            // Parse SSE to collect assistant message
+            const lines = chunk.split('\n');
+            for (const line of lines) {
+              if (line.startsWith('data: ') && !line.includes('[DONE]')) {
+                try {
+                  const data = JSON.parse(line.slice(6));
+                  const content = data.choices?.[0]?.delta?.content;
+                  if (content) assistantMessage += content;
+                } catch (e) {
+                  // Ignore parse errors
+                }
+              }
+            }
+          }
+          
+          // Store assistant message
+          if (currentConversationId && assistantMessage) {
+            const { data: savedMessage } = await supabase
+              .from('chat_messages')
+              .insert({
+                conversation_id: currentConversationId,
+                role: 'assistant',
+                content: assistantMessage
+              })
+              .select()
+              .single();
+            
+            // Send message ID in final chunk
+            const finalData = JSON.stringify({ 
+              messageId: savedMessage?.id,
+              conversationId: currentConversationId 
+            });
+            controller.enqueue(new TextEncoder().encode(`\n\ndata: ${finalData}\n\n`));
+          }
+          
+          controller.close();
+        } catch (error) {
+          console.error("Stream error:", error);
+          controller.error(error);
+        }
+      }
+    });
+
+    return new Response(stream, {
       headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
     });
   } catch (error) {

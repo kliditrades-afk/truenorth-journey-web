@@ -1,13 +1,17 @@
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface Message {
   role: "user" | "assistant";
   content: string;
+  id?: string;
+  rated?: number;
 }
 
 export const ChatWidget = () => {
@@ -20,7 +24,10 @@ export const ChatWidget = () => {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [sessionId] = useState(() => `session_${Date.now()}_${Math.random()}`);
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -41,9 +48,13 @@ export const ChatWidget = () => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uZm90cGlzbmJlZGpmdGF6cm1pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTI5OTEyODYsImV4cCI6MjA2ODU2NzI4Nn0.-YlB6CTQ5jD9cxr5L7qC6K0BowFbBT2UnK0d8NQ0E7g`,
           },
-          body: JSON.stringify({ messages: newMessages }),
+          body: JSON.stringify({ 
+            messages: newMessages,
+            sessionId,
+            conversationId 
+          }),
         }
       );
 
@@ -55,6 +66,7 @@ export const ChatWidget = () => {
       const reader = response.body?.getReader();
       const decoder = new TextDecoder();
       let assistantMessage = "";
+      let assistantMessageId = "";
       
       setMessages([...newMessages, { role: "assistant", content: "" }]);
 
@@ -82,10 +94,26 @@ export const ChatWidget = () => {
                 assistantMessage += content;
                 setMessages([...newMessages, { role: "assistant", content: assistantMessage }]);
               }
+              // Check for message metadata
+              if (parsed.messageId) {
+                assistantMessageId = parsed.messageId;
+                if (parsed.conversationId) {
+                  setConversationId(parsed.conversationId);
+                }
+              }
             } catch (e) {
               console.error("Failed to parse SSE data:", e);
             }
           }
+        }
+        
+        // Update final message with ID
+        if (assistantMessageId) {
+          setMessages([...newMessages, { 
+            role: "assistant", 
+            content: assistantMessage,
+            id: assistantMessageId 
+          }]);
         }
       }
     } catch (error) {
@@ -111,6 +139,26 @@ export const ChatWidget = () => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSend();
+    }
+  };
+
+  const handleRating = async (messageId: string, rating: number) => {
+    try {
+      await supabase.from('chat_ratings').insert({
+        message_id: messageId,
+        rating
+      });
+
+      setMessages(messages.map(msg => 
+        msg.id === messageId ? { ...msg, rated: rating } : msg
+      ));
+
+      toast({
+        title: "Thanks for your feedback!",
+        description: "Your rating helps improve the AI advisor.",
+      });
+    } catch (error) {
+      console.error("Error rating message:", error);
     }
   };
 
@@ -148,15 +196,45 @@ export const ChatWidget = () => {
                     message.role === "user" ? "justify-end" : "justify-start"
                   )}
                 >
-                  <div
-                    className={cn(
-                      "max-w-[80%] rounded-lg p-3 text-sm",
-                      message.role === "user"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted"
+                  <div className="flex flex-col gap-2 max-w-[80%]">
+                    <div
+                      className={cn(
+                        "rounded-lg p-3 text-sm",
+                        message.role === "user"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted"
+                      )}
+                    >
+                      {message.content}
+                    </div>
+                    {message.role === "assistant" && message.id && (
+                      <div className="flex gap-1">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleRating(message.id!, 1)}
+                          disabled={message.rated !== undefined}
+                          className={cn(
+                            "h-6 w-6 p-0",
+                            message.rated === 1 && "text-green-600"
+                          )}
+                        >
+                          <ThumbsUp className="h-3 w-3" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleRating(message.id!, -1)}
+                          disabled={message.rated !== undefined}
+                          className={cn(
+                            "h-6 w-6 p-0",
+                            message.rated === -1 && "text-red-600"
+                          )}
+                        >
+                          <ThumbsDown className="h-3 w-3" />
+                        </Button>
+                      </div>
                     )}
-                  >
-                    {message.content}
                   </div>
                 </div>
               ))}
