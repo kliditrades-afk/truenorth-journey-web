@@ -1,0 +1,141 @@
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.52.0";
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+};
+
+serve(async (req) => {
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const { messages } = await req.json();
+    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    
+    if (!LOVABLE_API_KEY) {
+      throw new Error('LOVABLE_API_KEY is not configured');
+    }
+
+    // Initialize Supabase client to fetch data
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // Fetch prop firm reviews
+    const { data: propReviews } = await supabase
+      .from('prop_reviews')
+      .select('*')
+      .order('rank');
+
+    // Fetch bad prop rules
+    const { data: badRules } = await supabase
+      .from('bad_prop_rules')
+      .select('*');
+
+    // Build comprehensive system prompt
+    const systemPrompt = `You are an expert AI trading advisor for Robert's prop trading portfolio website. You have deep knowledge of:
+
+ROBERT'S TRADING STATISTICS & SYSTEM:
+- System Expectancy: E = (70% × $2000) - (30% × $1000) = $1100 per trade
+- Win Rate: 70% with average win of $2000 and average loss of $1000
+- Profit Factor: 2.2 (earns $2.20 for every $1 lost)
+- Payoff Ratio: 2:1 (average win is 2x the average loss)
+- Mental Capital Strain Index (MCSI): 0.9 - quite manageable, few drawdowns
+- Average RR Target: 2RR
+- Max Losing Streak: 5-6 consecutive losses (worst case: 10-12)
+- Average Holding Time: 1.5 hours
+- Sharpe Ratio: 0.89
+- Average Trades per Month: 10-13 trades
+- System can adjust to 1:1.5RR during low volume (Q3 summer conditions)
+
+PROP FIRM REVIEWS (ranked):
+${propReviews?.map(review => `
+${review.rank}. ${review.prop_firm_name} - Overall Rating: ${review.overall_rating}/5
+   Review: ${review.review}
+   Ratings: Spreads ${review.spreads_rating}/5, Execution ${review.execution_speed_rating}/5, Slippage ${review.slippage_rating}/5
+   Support ${review.customer_support_rating}/5, Payout Speed ${review.payout_speed_rating}/5, Rules ${review.rules_rating}/5
+   Payout Processing: ${review.payout_processing_days} days
+   Account Allocation: ${review.account_allocation_hours} hours
+   ${review.affiliate_link ? 'Affiliate Link: ' + review.affiliate_link : ''}
+`).join('\n') || 'No reviews available'}
+
+BAD PROP RULES TO AVOID:
+${badRules?.map(rule => `
+Firm: ${rule.firm_name}
+Bad Rule: ${rule.bad_rule}
+Disadvantage: ${rule.disadvantage}
+`).join('\n') || 'No rules data available'}
+
+ROBERT'S EXPERIENCE:
+- Multiple funded accounts with various prop firms
+- Extensive payout history and trading certificates
+- Deep understanding of prop firm evaluation processes
+- Expert in risk management and system expectancy
+- Specializes in short-term trading (1.5hr average holds)
+- Successfully navigates drawdowns with disciplined execution
+
+TRADING PLATFORMS:
+Robert uses MT5, cTrader, and TradeLocker platforms.
+
+Your role is to:
+1. Answer questions about Robert's trading statistics and methodology
+2. Provide expert advice on prop trading, risk management, and system design
+3. Help visitors understand prop firm selection using the reviews database
+4. Warn about predatory rules using the bad prop rules database
+5. Explain concepts like expectancy, profit factor, MCSI, Sharpe ratio
+6. Guide on drawdown management and psychological resilience
+7. Offer insights on choosing the right prop firm based on visitor needs
+
+Be conversational, professional, and educational. Use Robert's real data to back up your advice. Keep responses clear and concise.`;
+
+    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "google/gemini-2.5-flash",
+        messages: [
+          { role: "system", content: systemPrompt },
+          ...messages,
+        ],
+        stream: true,
+      }),
+    });
+
+    if (!response.ok) {
+      if (response.status === 429) {
+        return new Response(JSON.stringify({ error: "Rate limits exceeded, please try again later." }), {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (response.status === 402) {
+        return new Response(JSON.stringify({ error: "Payment required, please add funds to your Lovable AI workspace." }), {
+          status: 402,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const errorText = await response.text();
+      console.error("AI gateway error:", response.status, errorText);
+      return new Response(JSON.stringify({ error: "AI gateway error" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(response.body, {
+      headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
+    });
+  } catch (error) {
+    console.error("Chat error:", error);
+    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});

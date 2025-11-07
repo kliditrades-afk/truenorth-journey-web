@@ -3,6 +3,7 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { ChatWidget } from "@/components/ChatWidget";
 
 // Lazy load heavy components for better performance
 const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
@@ -48,6 +49,7 @@ const Index = () => {
         </Suspense>
       </main>
       <Footer />
+      <ChatWidget />
     </div>
   );
 };
