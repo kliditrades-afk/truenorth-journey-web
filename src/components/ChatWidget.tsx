@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, Send, Loader2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, ThumbsUp, ThumbsDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Message {
   role: "user" | "assistant";
@@ -15,6 +16,7 @@ interface Message {
 }
 
 export const ChatWidget = () => {
+  const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -27,6 +29,7 @@ export const ChatWidget = () => {
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random()}`);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -34,6 +37,12 @@ export const ChatWidget = () => {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages]);
+
+  useEffect(() => {
+    if (isOpen && !isMobile) {
+      inputRef.current?.focus();
+    }
+  }, [isOpen, isMobile]);
 
   const streamChat = async (userMessage: string) => {
     const newMessages = [...messages, { role: "user" as const, content: userMessage }];
@@ -168,58 +177,106 @@ export const ChatWidget = () => {
       <Button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg z-50",
-          "bg-primary hover:bg-primary/90 text-primary-foreground",
-          "transition-all duration-200 hover:scale-110"
+          "fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-50 group",
+          "bg-gradient-to-br from-primary via-primary to-primary/80",
+          "hover:from-primary/90 hover:via-primary hover:to-primary/70",
+          "text-primary-foreground border-2 border-primary-foreground/20",
+          "transition-all duration-300 hover:scale-110",
+          "animate-pulse hover:animate-none",
+          isMobile && "bottom-4 right-4 h-14 w-14"
         )}
+        aria-label={isOpen ? "Close chat" : "Open chat with AI trading expert"}
       >
-        {isOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
+        {isOpen ? (
+          <X className={cn("transition-transform duration-200", isMobile ? "h-5 w-5" : "h-6 w-6")} />
+        ) : (
+          <div className="relative">
+            <MessageCircle className={cn("transition-transform duration-200", isMobile ? "h-5 w-5" : "h-6 w-6")} />
+            <Sparkles className="absolute -top-1 -right-1 h-3 w-3 text-yellow-300 animate-pulse" />
+          </div>
+        )}
       </Button>
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 w-96 h-[500px] bg-background border border-border rounded-lg shadow-2xl z-50 flex flex-col">
+        <div className={cn(
+          "fixed bg-background border border-border shadow-2xl z-50 flex flex-col",
+          isMobile 
+            ? "inset-0 rounded-none" 
+            : "bottom-24 right-6 w-[420px] h-[600px] rounded-2xl"
+        )}>
           {/* Header */}
-          <div className="bg-primary text-primary-foreground p-4 rounded-t-lg">
-            <h3 className="font-semibold text-lg">Prop Trading Expert</h3>
-            <p className="text-sm opacity-90">Ask me anything about trading or prop firms</p>
+          <div className="bg-gradient-to-r from-primary via-primary to-primary/90 text-primary-foreground p-4 rounded-t-2xl border-b border-primary-foreground/10">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-primary-foreground/20 flex items-center justify-center backdrop-blur-sm">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-lg">AI Trading Expert</h3>
+                  <p className="text-xs opacity-90">Powered by Robert's expertise</p>
+                </div>
+              </div>
+              {isMobile && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setIsOpen(false)}
+                  className="text-primary-foreground hover:bg-primary-foreground/20"
+                >
+                  <X className="h-5 w-5" />
+                </Button>
+              )}
+            </div>
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4" ref={scrollRef}>
-            <div className="space-y-4">
+          <ScrollArea className="flex-1 p-4 bg-gradient-to-b from-background to-muted/20" ref={scrollRef}>
+            <div className="space-y-6">
               {messages.map((message, index) => (
                 <div
                   key={index}
                   className={cn(
-                    "flex",
+                    "flex animate-fade-in",
                     message.role === "user" ? "justify-end" : "justify-start"
                   )}
                 >
-                  <div className="flex flex-col gap-2 max-w-[80%]">
+                  <div className={cn(
+                    "flex flex-col gap-2",
+                    isMobile ? "max-w-[85%]" : "max-w-[80%]"
+                  )}>
+                    {message.role === "assistant" && (
+                      <div className="flex items-center gap-2 mb-1">
+                        <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center">
+                          <Sparkles className="h-3 w-3 text-primary" />
+                        </div>
+                        <span className="text-xs font-medium text-muted-foreground">AI Expert</span>
+                      </div>
+                    )}
                     <div
                       className={cn(
-                        "rounded-lg p-3 text-sm",
+                        "rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm",
                         message.role === "user"
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted"
+                          ? "bg-gradient-to-br from-primary to-primary/90 text-primary-foreground rounded-tr-sm"
+                          : "bg-card border border-border rounded-tl-sm"
                       )}
                     >
                       {message.content}
                     </div>
                     {message.role === "assistant" && message.id && (
-                      <div className="flex gap-1">
+                      <div className="flex gap-1 pl-2">
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => handleRating(message.id!, 1)}
                           disabled={message.rated !== undefined}
                           className={cn(
-                            "h-6 w-6 p-0",
-                            message.rated === 1 && "text-green-600"
+                            "h-7 w-7 p-0 hover:bg-green-100 dark:hover:bg-green-900/20",
+                            message.rated === 1 && "text-green-600 bg-green-100 dark:bg-green-900/20"
                           )}
+                          aria-label="Rate response as helpful"
                         >
-                          <ThumbsUp className="h-3 w-3" />
+                          <ThumbsUp className="h-3.5 w-3.5" />
                         </Button>
                         <Button
                           variant="ghost"
@@ -227,11 +284,12 @@ export const ChatWidget = () => {
                           onClick={() => handleRating(message.id!, -1)}
                           disabled={message.rated !== undefined}
                           className={cn(
-                            "h-6 w-6 p-0",
-                            message.rated === -1 && "text-red-600"
+                            "h-7 w-7 p-0 hover:bg-red-100 dark:hover:bg-red-900/20",
+                            message.rated === -1 && "text-red-600 bg-red-100 dark:bg-red-900/20"
                           )}
+                          aria-label="Rate response as not helpful"
                         >
-                          <ThumbsDown className="h-3 w-3" />
+                          <ThumbsDown className="h-3.5 w-3.5" />
                         </Button>
                       </div>
                     )}
@@ -239,9 +297,18 @@ export const ChatWidget = () => {
                 </div>
               ))}
               {isLoading && (
-                <div className="flex justify-start">
-                  <div className="bg-muted rounded-lg p-3">
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                <div className="flex justify-start animate-fade-in">
+                  <div className="flex items-center gap-2">
+                    <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center">
+                      <Sparkles className="h-3 w-3 text-primary" />
+                    </div>
+                    <div className="bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-3">
+                      <div className="flex gap-1">
+                        <div className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
+                        <div className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
+                        <div className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -249,24 +316,41 @@ export const ChatWidget = () => {
           </ScrollArea>
 
           {/* Input */}
-          <div className="p-4 border-t border-border">
+          <div className="p-4 border-t border-border bg-background/95 backdrop-blur-sm">
             <div className="flex gap-2">
               <Input
+                ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Ask about trading, prop firms..."
+                placeholder="Ask about trading, prop firms, statistics..."
                 disabled={isLoading}
-                className="flex-1"
+                className={cn(
+                  "flex-1 border-2 focus:border-primary transition-colors",
+                  isMobile && "text-base" // Prevent zoom on iOS
+                )}
               />
               <Button
                 onClick={handleSend}
                 disabled={!input.trim() || isLoading}
                 size="icon"
+                className={cn(
+                  "bg-gradient-to-br from-primary to-primary/90 hover:from-primary/90 hover:to-primary/80",
+                  "transition-all duration-200 hover:scale-105",
+                  isMobile && "h-10 w-10"
+                )}
+                aria-label="Send message"
               >
-                <Send className="h-4 w-4" />
+                {isLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
               </Button>
             </div>
+            <p className="text-xs text-muted-foreground mt-2 text-center">
+              Powered by AI • Real trading insights
+            </p>
           </div>
         </div>
       )}
