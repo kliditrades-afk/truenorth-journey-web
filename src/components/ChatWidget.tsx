@@ -173,18 +173,22 @@ export const ChatWidget = () => {
 
   return (
     <>
-      {/* Floating Button */}
+      {/* Floating Button - always visible */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-50 group",
+          "fixed z-50 rounded-full shadow-2xl group",
           "bg-gradient-to-br from-primary via-primary to-primary/80",
           "hover:from-primary/90 hover:via-primary hover:to-primary/70",
           "text-primary-foreground border-2 border-primary-foreground/20",
           "transition-all duration-300 hover:scale-110",
-          "animate-pulse hover:animate-none",
-          isMobile && "bottom-4 right-4 h-14 w-14"
+          isMobile 
+            ? "bottom-20 right-4 h-14 w-14" 
+            : "bottom-6 right-6 h-16 w-16"
         )}
+        style={{
+          animation: isOpen ? 'none' : 'gentlePulse 3s ease-in-out infinite'
+        }}
         aria-label={isOpen ? "Close chat" : "Open chat with AI trading expert"}
       >
         {isOpen ? (
@@ -192,7 +196,10 @@ export const ChatWidget = () => {
         ) : (
           <div className="relative">
             <MessageCircle className={cn("transition-transform duration-200", isMobile ? "h-5 w-5" : "h-6 w-6")} />
-            <Sparkles className="absolute -top-1 -right-1 h-3 w-3 text-yellow-300 animate-pulse" />
+            <span 
+              className="absolute -top-1 -right-1 h-3 w-3 bg-yellow-400 rounded-full"
+              style={{ animation: 'gentlePulse 2s ease-in-out infinite' }}
+            />
           </div>
         )}
       </Button>
