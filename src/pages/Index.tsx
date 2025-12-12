@@ -13,6 +13,7 @@ const Achievements = lazy(() => import("@/components/Achievements").then(module 
 const DiscountsCarousel = lazy(() => import("@/components/DiscountsCarousel").then(module => ({ default: module.DiscountsCarousel })));
 const PropFameButton = lazy(() => import("@/components/PropFameButton").then(module => ({ default: module.PropFameButton })));
 const BadPropRulesButton = lazy(() => import("@/components/BadPropRulesButton").then(module => ({ default: module.BadPropRulesButton })));
+const PartnerBanner = lazy(() => import("@/components/PartnerBanner"));
 
 const Index = () => {
   return (
@@ -20,6 +21,9 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading banner..." />}>
+          <PartnerBanner />
+        </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading statistics..." />}>
           <DetailedStatistics />
         </Suspense>
