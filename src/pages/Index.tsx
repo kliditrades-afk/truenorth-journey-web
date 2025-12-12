@@ -14,6 +14,7 @@ const DiscountsCarousel = lazy(() => import("@/components/DiscountsCarousel").th
 const PropFameButton = lazy(() => import("@/components/PropFameButton").then(module => ({ default: module.PropFameButton })));
 const BadPropRulesButton = lazy(() => import("@/components/BadPropRulesButton").then(module => ({ default: module.BadPropRulesButton })));
 const PartnerBanner = lazy(() => import("@/components/PartnerBanner"));
+const GoldenPassBanner = lazy(() => import("@/components/GoldenPassBanner"));
 
 const Index = () => {
   return (
@@ -43,6 +44,9 @@ const Index = () => {
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading discounts..." />}>
           <DiscountsCarousel />
+        </Suspense>
+        <Suspense fallback={<LoadingSpinner variant="default" text="Loading offer..." />}>
+          <GoldenPassBanner />
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading about..." />}>
           <About />
