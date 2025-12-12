@@ -10,11 +10,10 @@ const Skills = lazy(() => import("@/components/Skills").then(module => ({ defaul
 const About = lazy(() => import("@/components/About").then(module => ({ default: module.About })));
 const Contact = lazy(() => import("@/components/Contact").then(module => ({ default: module.Contact })));
 const Achievements = lazy(() => import("@/components/Achievements").then(module => ({ default: module.Achievements })));
-const DiscountsCarousel = lazy(() => import("@/components/DiscountsCarousel").then(module => ({ default: module.DiscountsCarousel })));
+const DiscountsSection = lazy(() => import("@/components/DiscountsSection").then(module => ({ default: module.DiscountsSection })));
 const PropFameButton = lazy(() => import("@/components/PropFameButton").then(module => ({ default: module.PropFameButton })));
 const BadPropRulesButton = lazy(() => import("@/components/BadPropRulesButton").then(module => ({ default: module.BadPropRulesButton })));
 const PartnerBanner = lazy(() => import("@/components/PartnerBanner"));
-const GoldenPassBanner = lazy(() => import("@/components/GoldenPassBanner"));
 
 const Index = () => {
   return (
@@ -43,10 +42,7 @@ const Index = () => {
           <Skills />
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading discounts..." />}>
-          <DiscountsCarousel />
-        </Suspense>
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading offer..." />}>
-          <GoldenPassBanner />
+          <DiscountsSection />
         </Suspense>
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading about..." />}>
           <About />
