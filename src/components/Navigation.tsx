@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -79,6 +80,7 @@ export const Navigation = () => {
                 </a>
               );
             })}
+            <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}
