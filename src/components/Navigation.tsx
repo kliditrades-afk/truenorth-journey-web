@@ -114,6 +114,10 @@ export const Navigation = () => {
           }`}
         >
           <div className="py-4 space-y-2 border-t border-primary/10">
+            <div className="flex items-center justify-between px-4 py-2 mb-2">
+              <span className="text-sm font-medium text-muted-foreground">Theme</span>
+              <ThemeToggle />
+            </div>
             {menuItems.map((item) => {
               const Icon = item.icon;
               const active = isActive(item.href);
