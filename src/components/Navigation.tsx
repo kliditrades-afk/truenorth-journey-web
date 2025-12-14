@@ -41,7 +41,7 @@ export const Navigation = () => {
           </Link>
 
           {/* Desktop Menu with Icons */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {menuItems.map((item) => {
               const Icon = item.icon;
               const active = isActive(item.href);
@@ -50,32 +50,32 @@ export const Navigation = () => {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`group relative px-4 py-2 rounded-xl transition-all duration-300 flex items-center gap-2 ${
+                  className={`group relative px-2 xl:px-3 py-2 rounded-lg transition-all duration-300 flex items-center gap-1.5 ${
                     active 
                       ? 'bg-primary/10 text-primary' 
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
-                  <span className="font-medium text-sm">{item.name}</span>
+                  <Icon className={`w-4 h-4 flex-shrink-0 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
+                  <span className="font-medium text-xs xl:text-sm whitespace-nowrap">{item.name}</span>
                   {active && (
-                    <div className="absolute inset-0 rounded-xl bg-gradient-primary opacity-5"></div>
+                    <div className="absolute inset-0 rounded-lg bg-gradient-primary opacity-5"></div>
                   )}
                 </Link>
               ) : (
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`group relative px-4 py-2 rounded-xl transition-all duration-300 flex items-center gap-2 ${
+                  className={`group relative px-2 xl:px-3 py-2 rounded-lg transition-all duration-300 flex items-center gap-1.5 ${
                     active 
                       ? 'bg-primary/10 text-primary' 
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
-                  <span className="font-medium text-sm">{item.name}</span>
+                  <Icon className={`w-4 h-4 flex-shrink-0 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
+                  <span className="font-medium text-xs xl:text-sm whitespace-nowrap">{item.name}</span>
                   {active && (
-                    <div className="absolute inset-0 rounded-xl bg-gradient-primary opacity-5"></div>
+                    <div className="absolute inset-0 rounded-lg bg-gradient-primary opacity-5"></div>
                   )}
                 </a>
               );
@@ -107,13 +107,13 @@ export const Navigation = () => {
           </div>
         </div>
 
-        {/* Mobile Menu - Enhanced */}
+        {/* Mobile Menu - Enhanced with Scroll */}
         <div 
           className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            isMenuOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
+            isMenuOpen ? 'max-h-[70vh] opacity-100' : 'max-h-0 opacity-0'
           }`}
         >
-          <div className="py-4 space-y-2 border-t border-primary/10">
+          <div className="py-4 space-y-2 border-t border-primary/10 max-h-[calc(70vh-2rem)] overflow-y-auto">
             <div className="flex items-center justify-between px-4 py-2 mb-2">
               <span className="text-sm font-medium text-muted-foreground">Theme</span>
               <ThemeToggle />
