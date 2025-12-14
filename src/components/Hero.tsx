@@ -57,7 +57,7 @@ export const Hero = () => {
                   Mastering market nuances
                 </div>
                 <div className="text-base md:text-lg text-muted-foreground">
-                  with disciplined precision 📊
+                  with disciplined precision
                 </div>
                 <div className="text-primary font-bold text-lg md:text-xl lg:text-2xl">
                   Sharing insights for consistent growth
