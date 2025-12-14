@@ -3,6 +3,7 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { SectionSeparator } from "@/components/SectionSeparator";
 
 // Lazy load heavy components for better performance
 const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
@@ -21,12 +22,15 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
+        <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading banner..." />}>
           <PartnerBanner />
         </Suspense>
+        <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading statistics..." />}>
           <DetailedStatistics />
         </Suspense>
+        <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading buttons..." />}>
           <div className="container mx-auto px-6 mb-8">
             <div className="flex justify-between items-center">
@@ -38,15 +42,19 @@ const Index = () => {
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading achievements..." />}>
           <Achievements />
         </Suspense>
+        <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading skills..." />}>
           <Skills />
         </Suspense>
+        <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading discounts..." />}>
           <DiscountsSection />
         </Suspense>
+        <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading about..." />}>
           <About />
         </Suspense>
+        <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading contact..." />}>
           <Contact />
         </Suspense>

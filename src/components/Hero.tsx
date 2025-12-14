@@ -28,10 +28,10 @@ export const Hero = () => {
         />
       </div>
 
-      {/* Gradient orbs with glass morphism */}
-      <div className="absolute inset-0 bg-gradient-mesh"></div>
-      <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-primary rounded-full blur-3xl opacity-20 animate-float-slow"></div>
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-gradient-accent rounded-full blur-3xl opacity-15 animate-magnetic-pull"></div>
+      {/* Subtle gradient orbs - reduced opacity for less distraction */}
+      <div className="absolute inset-0 bg-gradient-mesh opacity-60"></div>
+      <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-primary rounded-full blur-[100px] opacity-10"></div>
+      <div className="absolute bottom-20 right-10 w-80 h-80 bg-gradient-accent rounded-full blur-[100px] opacity-8"></div>
 
       <div className="relative z-10 min-h-screen flex flex-col pt-20 md:pt-20">
         {/* Top Section - Brand */}
@@ -40,7 +40,7 @@ export const Hero = () => {
             <div className="mb-12 md:mb-16 space-y-8 md:space-y-10">
               <div className="inline-flex items-center gap-4 mb-6 animate-fade-in">
                 <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
-                <Badge variant="secondary" className="text-sm md:text-base px-6 py-3 font-semibold glass-morphism border border-primary/30 shadow-glow">
+                <Badge variant="secondary" className="text-sm md:text-base px-6 py-3 font-bold glass-morphism border-2 border-primary/50 shadow-glow bg-primary/10 text-primary animate-pulse-glow">
                   EST. DEC 27, 2022
                 </Badge>
                 <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
@@ -52,17 +52,11 @@ export const Hero = () => {
                 </span>
               </h1>
               
-              <div className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed animate-fade-in-up space-y-3" style={{ animationDelay: '0.4s' }}>
-                <div className="text-xl md:text-2xl lg:text-3xl font-bold text-foreground">
-                  Mastering market nuances
-                </div>
-                <div className="text-base md:text-lg text-muted-foreground">
-                  with disciplined precision
-                </div>
-                <div className="text-primary font-bold text-lg md:text-xl lg:text-2xl">
-                  Sharing insights for consistent growth
-                </div>
-              </div>
+              <p className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                <span className="text-foreground font-semibold">Mastering market nuances</span>
+                <span className="text-muted-foreground mx-2">with disciplined precision</span>
+                <span className="text-primary font-bold block mt-2">Sharing insights for consistent growth</span>
+              </p>
             </div>
           </div>
         </div>

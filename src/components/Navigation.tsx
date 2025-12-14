@@ -113,7 +113,9 @@ export const Navigation = () => {
             isMenuOpen ? 'max-h-[70vh] opacity-100' : 'max-h-0 opacity-0'
           }`}
         >
-          <div className="py-4 space-y-2 border-t border-primary/10 max-h-[calc(70vh-2rem)] overflow-y-auto">
+          <div className="py-4 space-y-2 border-t border-primary/10 max-h-[calc(70vh-2rem)] overflow-y-auto scrollbar-thin relative">
+            {/* Scroll indicator gradient at bottom */}
+            <div className="pointer-events-none sticky bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-background/90 to-transparent -mt-8 z-10"></div>
             <div className="flex items-center justify-between px-4 py-2 mb-2">
               <span className="text-sm font-medium text-muted-foreground">Theme</span>
               <ThemeToggle />
