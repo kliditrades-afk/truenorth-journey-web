@@ -206,38 +206,45 @@ export const ChatWidget = () => {
       {/* Chat Window */}
       {isOpen && (
         <div className={cn(
-          "fixed bg-background border border-border shadow-2xl z-[9999] flex flex-col",
+          "fixed bg-background border border-border shadow-2xl z-[9999] flex flex-col rounded-2xl",
           isMobile 
-            ? "inset-0 rounded-none" 
-            : "bottom-24 right-6 w-[420px] h-[600px] rounded-2xl"
+            ? "bottom-4 left-3 right-3 h-[60vh] max-h-[500px]" 
+            : "bottom-24 right-6 w-[420px] h-[600px]"
         )}>
           {/* Header */}
-          <div className="bg-gradient-to-r from-primary via-primary to-primary/90 text-primary-foreground p-4 rounded-t-2xl border-b border-primary-foreground/10">
+          <div className={cn(
+            "bg-gradient-to-r from-primary via-primary to-primary/90 text-primary-foreground rounded-t-2xl border-b border-primary-foreground/10",
+            isMobile ? "p-3" : "p-4"
+          )}>
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-primary-foreground/20 flex items-center justify-center backdrop-blur-sm">
-                  <Sparkles className="h-5 w-5" />
+              <div className="flex items-center gap-2">
+                <div className={cn(
+                  "rounded-full bg-primary-foreground/20 flex items-center justify-center backdrop-blur-sm",
+                  isMobile ? "h-8 w-8" : "h-10 w-10"
+                )}>
+                  <Sparkles className={isMobile ? "h-4 w-4" : "h-5 w-5"} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg">AI Trading Expert</h3>
-                  <p className="text-xs opacity-90">Powered by Robert's expertise</p>
+                  <h3 className={cn("font-bold", isMobile ? "text-base" : "text-lg")}>AI Trading Expert</h3>
+                  {!isMobile && <p className="text-xs opacity-90">Powered by Robert's expertise</p>}
                 </div>
               </div>
-              {isMobile && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setIsOpen(false)}
-                  className="text-primary-foreground hover:bg-primary-foreground/20"
-                >
-                  <X className="h-5 w-5" />
-                </Button>
-              )}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "text-primary-foreground hover:bg-primary-foreground/20",
+                  isMobile ? "h-8 w-8" : "h-9 w-9"
+                )}
+              >
+                <X className={isMobile ? "h-4 w-4" : "h-5 w-5"} />
+              </Button>
             </div>
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4 bg-gradient-to-b from-background to-muted/20" ref={scrollRef}>
+          <ScrollArea className={cn("flex-1 bg-gradient-to-b from-background to-muted/20", isMobile ? "p-3" : "p-4")} ref={scrollRef}>
             <div className="space-y-6">
               {messages.map((message, index) => (
                 <div
@@ -322,18 +329,18 @@ export const ChatWidget = () => {
           </ScrollArea>
 
           {/* Input */}
-          <div className="p-4 border-t border-border bg-background/95 backdrop-blur-sm">
+          <div className={cn("border-t border-border bg-background/95 backdrop-blur-sm rounded-b-2xl", isMobile ? "p-3" : "p-4")}>
             <div className="flex gap-2">
               <Input
                 ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Ask about trading, prop firms, statistics..."
+                placeholder={isMobile ? "Ask about trading..." : "Ask about trading, prop firms, statistics..."}
                 disabled={isLoading}
                 className={cn(
                   "flex-1 border-2 focus:border-primary transition-colors",
-                  isMobile && "text-base" // Prevent zoom on iOS
+                  isMobile && "text-base h-10"
                 )}
               />
               <Button
@@ -343,7 +350,7 @@ export const ChatWidget = () => {
                 className={cn(
                   "bg-gradient-to-br from-primary to-primary/90 hover:from-primary/90 hover:to-primary/80",
                   "transition-all duration-200 hover:scale-105",
-                  isMobile && "h-10 w-10"
+                  isMobile ? "h-10 w-10" : "h-10 w-10"
                 )}
                 aria-label="Send message"
               >
@@ -354,9 +361,11 @@ export const ChatWidget = () => {
                 )}
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground mt-2 text-center">
-              Powered by AI • Real trading insights
-            </p>
+            {!isMobile && (
+              <p className="text-xs text-muted-foreground mt-2 text-center">
+                Powered by AI • Real trading insights
+              </p>
+            )}
           </div>
         </div>
       )}
