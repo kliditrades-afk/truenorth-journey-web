@@ -314,12 +314,19 @@ export const Achievements = () => {
               })}
             </div>
 
-            {/* View More Button */}
-            <div className="text-center">
+            {/* View More Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link to="/more-achievements">
                 <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow hover:shadow-floating rounded-2xl">
                   <Award className="w-5 h-5 mr-2" />
                   View All Achievements
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+              <Link to="/detailed-stats">
+                <Button variant="outline" className="px-8 py-6 text-lg rounded-2xl border-primary/30 hover:bg-primary/10 hover:border-primary/50">
+                  <Zap className="w-5 h-5 mr-2 text-primary" />
+                  Detailed Stats
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
