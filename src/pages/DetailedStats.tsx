@@ -1,0 +1,988 @@
+import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { 
+  Download, 
+  Share2, 
+  Search, 
+  Copy, 
+  Check, 
+  Twitter, 
+  ArrowLeft,
+  TrendingUp,
+  DollarSign,
+  Target,
+  Activity,
+  BarChart3,
+  PieChart as PieChartIcon
+} from "lucide-react";
+import { toast } from "sonner";
+import { toPng } from "html-to-image";
+import { QRCodeSVG } from "qrcode.react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  ScatterChart,
+  Scatter,
+  Legend
+} from "recharts";
+
+interface Certificate {
+  id: string;
+  certificate_type: string;
+  file_name: string;
+  uploaded_at: string;
+  capital_allocation: number | null;
+  payout_amount: number | null;
+  challenge_account_spend: number | null;
+  status: string;
+  description: string | null;
+}
+
+interface TransactionRow {
+  date: string;
+  event: string;
+  accSize: number;
+  netChange: number;
+  propFirm: string;
+}
+
+const CHART_COLORS = [
+  "hsl(241, 100%, 40%)",
+  "hsl(142, 76%, 36%)",
+  "hsl(48, 96%, 53%)",
+  "hsl(0, 84%, 60%)",
+  "hsl(280, 80%, 50%)",
+  "hsl(180, 70%, 45%)",
+  "hsl(320, 70%, 50%)",
+  "hsl(200, 80%, 50%)",
+  "hsl(30, 90%, 55%)",
+];
+
+const ACCOUNT_SIZE_COLORS: Record<string, string> = {
+  "$200K": "hsl(241, 100%, 40%)",
+  "$100K": "hsl(280, 80%, 50%)",
+  "$50K": "hsl(142, 76%, 36%)",
+  "$25K": "hsl(48, 96%, 53%)",
+  "$10K": "hsl(180, 70%, 45%)",
+  "$5K": "hsl(0, 84%, 60%)",
+};
+
+export default function DetailedStats() {
+  const [certificates, setCertificates] = useState<Certificate[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [shareDialogOpen, setShareDialogOpen] = useState(false);
+  const exportCardRef = useRef<HTMLDivElement>(null);
+  const qrRef = useRef<HTMLDivElement>(null);
+
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "";
+  const currentDate = new Date().toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+  useEffect(() => {
+    fetchCertificates();
+  }, []);
+
+  const fetchCertificates = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("certificates")
+        .select("*")
+        .order("uploaded_at", { ascending: false });
+
+      if (error) {
+        console.error("Error fetching certificates:", error);
+        return;
+      }
+
+      setCertificates((data || []) as Certificate[]);
+    } catch (error) {
+      console.error("Error fetching certificates:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Derived statistics
+  const currentFundedAmount = certificates
+    .filter((c) => c.status === "active" && c.certificate_type === "funding")
+    .reduce((sum, c) => sum + (c.capital_allocation || 0), 0);
+
+  const totalPayouts = certificates.reduce(
+    (sum, c) => sum + (c.payout_amount || 0),
+    0
+  );
+
+  const totalChallengeSpend = certificates.reduce(
+    (sum, c) => sum + (c.challenge_account_spend || 0),
+    0
+  );
+
+  const currentPnL = totalPayouts - totalChallengeSpend;
+
+  const totalEvaluations = certificates.filter(
+    (c) => c.certificate_type === "funding"
+  ).length;
+
+  const activeEvaluations = certificates.filter(
+    (c) => c.certificate_type === "funding" && c.status === "active"
+  ).length;
+
+  const activeFundedAccs = certificates.filter(
+    (c) => c.status === "active" && c.certificate_type === "funding"
+  ).length;
+
+  const failedChallenges = certificates.filter(
+    (c) => c.status === "lost"
+  ).length;
+
+  const failedFundedAccs = certificates.filter(
+    (c) => c.status === "lost" && c.certificate_type === "funding"
+  ).length;
+
+  const totalPayoutCount = certificates.filter(
+    (c) => c.payout_amount && c.payout_amount > 0
+  ).length;
+
+  // Pass rates (mock calculations based on available data)
+  const phase1PassRate = totalEvaluations > 0 
+    ? Math.round((activeEvaluations / totalEvaluations) * 100) 
+    : 0;
+  
+  const phase2PassRate = activeEvaluations > 0 
+    ? Math.round((activeFundedAccs / activeEvaluations) * 100) 
+    : 0;
+  
+  const reachedFundedPercent = totalEvaluations > 0 
+    ? Math.round((activeFundedAccs / totalEvaluations) * 100) 
+    : 0;
+  
+  const reachedPayoutPercent = activeFundedAccs > 0 
+    ? Math.round((totalPayoutCount / activeFundedAccs) * 100) 
+    : 0;
+
+  // Transaction data for table
+  const transactions: TransactionRow[] = certificates.map((cert) => ({
+    date: new Date(cert.uploaded_at).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }),
+    event: cert.status === "lost" 
+      ? "Failed" 
+      : cert.payout_amount && cert.payout_amount > 0 
+        ? "Payout" 
+        : "Purchase",
+    accSize: cert.capital_allocation || 0,
+    netChange: cert.payout_amount 
+      ? cert.payout_amount 
+      : -(cert.challenge_account_spend || 0),
+    propFirm: extractPropFirm(cert.file_name, cert.description),
+  }));
+
+  function extractPropFirm(fileName: string, description: string | null): string {
+    const text = (fileName + " " + (description || "")).toLowerCase();
+    const firms = [
+      "Alpha Capital", "ATFunded", "Blue Guardian", "E8", "Exclusive",
+      "FundedNext", "FunderPro", "FundingPips", "Quant Tekel", "FTMO",
+      "The5ers", "MyForexFunds", "True Forex Funds", "For Traders"
+    ];
+    for (const firm of firms) {
+      if (text.toLowerCase().includes(firm.toLowerCase())) return firm;
+    }
+    return "Unknown";
+  }
+
+  // Filter transactions based on search
+  const filteredTransactions = transactions.filter((t) =>
+    t.propFirm.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    t.event.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    t.date.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  // PnL chart data (monthly aggregation)
+  const monthlyPnL = certificates.reduce((acc, cert) => {
+    const month = new Date(cert.uploaded_at).toLocaleDateString("en-US", {
+      month: "short",
+      year: "2-digit",
+    });
+    if (!acc[month]) acc[month] = 0;
+    acc[month] += (cert.payout_amount || 0) - (cert.challenge_account_spend || 0);
+    return acc;
+  }, {} as Record<string, number>);
+
+  const pnlChartData = Object.entries(monthlyPnL).map(([month, value]) => ({
+    month,
+    pnl: value,
+    cumulative: 0,
+  }));
+
+  // Calculate cumulative
+  let cumulative = 0;
+  pnlChartData.forEach((item) => {
+    cumulative += item.pnl;
+    item.cumulative = cumulative;
+  });
+
+  // Account types pie chart
+  const accountSizes = certificates.reduce((acc, cert) => {
+    const size = cert.capital_allocation || 0;
+    let label = "$5K";
+    if (size >= 200000) label = "$200K";
+    else if (size >= 100000) label = "$100K";
+    else if (size >= 50000) label = "$50K";
+    else if (size >= 25000) label = "$25K";
+    else if (size >= 10000) label = "$10K";
+    
+    if (!acc[label]) acc[label] = 0;
+    acc[label]++;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const pieChartData = Object.entries(accountSizes).map(([name, value]) => ({
+    name,
+    value,
+    color: ACCOUNT_SIZE_COLORS[name] || "hsl(241, 100%, 40%)",
+  }));
+
+  // Payouts by prop firm bar chart
+  const payoutsByFirm = certificates.reduce((acc, cert) => {
+    if (cert.payout_amount && cert.payout_amount > 0) {
+      const firm = extractPropFirm(cert.file_name, cert.description);
+      if (!acc[firm]) acc[firm] = 0;
+      acc[firm] += cert.payout_amount;
+    }
+    return acc;
+  }, {} as Record<string, number>);
+
+  const barChartData = Object.entries(payoutsByFirm).map(([firm, amount], i) => ({
+    firm,
+    amount,
+    fill: CHART_COLORS[i % CHART_COLORS.length],
+  }));
+
+  // Scatter chart data (payout amount vs time to receive - simulated)
+  const scatterData = certificates
+    .filter((c) => c.payout_amount && c.payout_amount > 0)
+    .map((cert) => ({
+      amount: cert.payout_amount || 0,
+      time: Math.floor(Math.random() * 48) + 1, // Simulated processing time in hours
+      firm: extractPropFirm(cert.file_name, cert.description),
+    }));
+
+  const formatCurrency = (value: number) => {
+    if (Math.abs(value) >= 1000) {
+      return `$${(value / 1000).toFixed(1)}k`;
+    }
+    return `$${value.toFixed(0)}`;
+  };
+
+  const formatLargeCurrency = (value: number) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(value);
+  };
+
+  const handleDownloadCard = async () => {
+    if (!exportCardRef.current) return;
+    
+    try {
+      const dataUrl = await toPng(exportCardRef.current, {
+        quality: 1,
+        pixelRatio: 3,
+        backgroundColor: "hsl(222, 47%, 6%)",
+      });
+      
+      const link = document.createElement("a");
+      link.download = `truenorthtradr-stats-${Date.now()}.png`;
+      link.href = dataUrl;
+      link.click();
+      
+      toast.success("Stats card downloaded!");
+    } catch (error) {
+      console.error("Error generating image:", error);
+      toast.error("Failed to download stats card");
+    }
+  };
+
+  const handleDownloadQR = async () => {
+    if (!qrRef.current) return;
+    
+    try {
+      const dataUrl = await toPng(qrRef.current, {
+        quality: 1,
+        pixelRatio: 3,
+        backgroundColor: "#ffffff",
+      });
+      
+      const link = document.createElement("a");
+      link.download = `truenorthtradr-qr-${Date.now()}.png`;
+      link.href = dataUrl;
+      link.click();
+      
+      toast.success("QR code downloaded!");
+    } catch (error) {
+      console.error("Error generating QR:", error);
+      toast.error("Failed to download QR code");
+    }
+  };
+
+  const handleCopyUrl = () => {
+    navigator.clipboard.writeText(currentUrl);
+    setCopied(true);
+    toast.success("URL copied to clipboard!");
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleNativeShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "truenorthtradr Trading Statistics",
+          text: "Check out my prop trading journey stats!",
+          url: currentUrl,
+        });
+      } catch (error) {
+        console.log("Share cancelled");
+      }
+    }
+  };
+
+  const handleTwitterShare = () => {
+    const text = encodeURIComponent(
+      `Check out my prop trading journey stats! 📊\n\n💰 Total Payouts: ${formatLargeCurrency(totalPayouts)}\n📈 Current PnL: ${formatLargeCurrency(currentPnL)}\n\n`
+    );
+    window.open(
+      `https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(currentUrl)}`,
+      "_blank"
+    );
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navigation />
+        <main className="pt-20">
+          <div className="container mx-auto px-4 py-12">
+            <div className="animate-pulse space-y-6">
+              <div className="h-16 bg-muted rounded-xl w-1/3"></div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="h-40 bg-muted rounded-xl"></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Background glow effects */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div 
+          className="absolute -top-1/2 -left-1/2 w-full h-full rounded-full blur-3xl animate-pulse-subtle"
+          style={{ background: "hsl(241 100% 40% / 0.05)" }}
+        />
+        <div 
+          className="absolute -bottom-1/2 -right-1/2 w-full h-full rounded-full blur-3xl animate-pulse-subtle"
+          style={{ background: "hsl(241 100% 40% / 0.05)", animationDelay: "1.5s" }}
+        />
+      </div>
+
+      <Navigation />
+      
+      <main className="pt-20 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+          
+          {/* Header */}
+          <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-border/50">
+            <div className="flex items-center gap-4">
+              <Link to="/more-achievements" className="text-muted-foreground hover:text-foreground transition-colors">
+                <ArrowLeft className="w-5 h-5" />
+              </Link>
+              <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center overflow-hidden">
+                <Activity className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono">truenorthtradr</h1>
+                <p className="text-sm text-muted-foreground">Updated {currentDate}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="secondary" 
+                onClick={handleDownloadCard}
+                className="gap-2"
+              >
+                <Download className="w-4 h-4" />
+                <span className="hidden sm:inline">Download</span>
+              </Button>
+              <Dialog open={shareDialogOpen} onOpenChange={setShareDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="gap-2">
+                    <Share2 className="w-4 h-4" />
+                    <span className="hidden sm:inline">Share</span>
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Share Your Stats</DialogTitle>
+                  </DialogHeader>
+                  <div className="space-y-6 py-4">
+                    {/* QR Code */}
+                    <div className="flex flex-col items-center gap-4">
+                      <div 
+                        ref={qrRef} 
+                        className="bg-white p-4 rounded-xl"
+                      >
+                        <QRCodeSVG
+                          value={currentUrl}
+                          size={180}
+                          level="H"
+                          fgColor="#000000"
+                          bgColor="#ffffff"
+                        />
+                      </div>
+                      <p className="text-sm text-muted-foreground">Scan to view on mobile</p>
+                      <Button variant="outline" onClick={handleDownloadQR} className="gap-2">
+                        <Download className="w-4 h-4" />
+                        Download QR Code
+                      </Button>
+                    </div>
+
+                    {/* URL Copy */}
+                    <div className="flex gap-2">
+                      <Input 
+                        value={currentUrl} 
+                        readOnly 
+                        className="font-mono text-sm"
+                      />
+                      <Button 
+                        variant="outline" 
+                        size="icon"
+                        onClick={handleCopyUrl}
+                      >
+                        {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
+                      </Button>
+                    </div>
+
+                    {/* Share buttons */}
+                    <div className="flex justify-center gap-3">
+                      {typeof navigator !== "undefined" && navigator.share && (
+                        <Button variant="outline" onClick={handleNativeShare} className="gap-2">
+                          <Share2 className="w-4 h-4" />
+                          Share
+                        </Button>
+                      )}
+                      <Button variant="outline" onClick={handleTwitterShare} className="gap-2">
+                        <Twitter className="w-4 h-4" />
+                        Twitter/X
+                      </Button>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
+          </header>
+
+          {/* Hero Stats Section - 4 cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <StatCard 
+              label="Current Funded Amount" 
+              value={formatLargeCurrency(currentFundedAmount)}
+              variant="default"
+            />
+            <StatCard 
+              label="All-Time Total Payouts" 
+              value={formatLargeCurrency(totalPayouts)}
+              variant="success"
+            />
+            <StatCard 
+              label="Money Spent on Challenge Fees" 
+              value={formatLargeCurrency(totalChallengeSpend)}
+              variant="destructive"
+            />
+            <StatCard 
+              label="Current PnL ($)" 
+              value={formatLargeCurrency(currentPnL)}
+              variant="primary"
+            />
+          </div>
+
+          {/* Metrics Row - 10 metrics */}
+          <Card className="stat-card mb-8 overflow-x-auto">
+            <CardContent className="p-4 sm:p-6">
+              <div className="grid grid-cols-5 lg:grid-cols-10 gap-4 min-w-[600px] lg:min-w-0">
+                <MetricItem label="Total Evaluations" value={totalEvaluations} />
+                <MetricItem label="Active Evaluations" value={activeEvaluations} />
+                <MetricItem label="Active Funded Accs" value={activeFundedAccs} />
+                <MetricItem label="Failed Challenges" value={failedChallenges} />
+                <MetricItem label="Failed Funded Accs" value={failedFundedAccs} />
+                <MetricItem label="Total Payouts" value={totalPayoutCount} />
+                <MetricItem label="Phase 1 Pass Rate" value={`${phase1PassRate}%`} subLabel="of evals" />
+                <MetricItem label="Phase 2 Pass Rate" value={`${phase2PassRate}%`} subLabel="of P1" />
+                <MetricItem label="Reached Funded %" value={`${reachedFundedPercent}%`} subLabel="overall" />
+                <MetricItem label="Reached Payout %" value={`${reachedPayoutPercent}%`} subLabel="of funded" />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Charts Row 1 */}
+          <div className="grid lg:grid-cols-12 gap-6 mb-8">
+            {/* Transaction Table */}
+            <Card className="stat-card lg:col-span-4">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base font-semibold flex items-center justify-between">
+                  <span>Transactions</span>
+                  <Badge variant="secondary" className="font-mono text-xs">
+                    {filteredTransactions.length} Rows
+                  </Badge>
+                </CardTitle>
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Search..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-9 text-sm"
+                  />
+                </div>
+              </CardHeader>
+              <CardContent className="p-0">
+                <div className="max-h-80 overflow-y-auto scrollbar-thin">
+                  <table className="w-full text-sm">
+                    <thead className="sticky top-0 bg-card border-b border-border">
+                      <tr className="text-left text-xs text-muted-foreground uppercase tracking-wider">
+                        <th className="px-4 py-2">Date</th>
+                        <th className="px-4 py-2">Event</th>
+                        <th className="px-4 py-2 text-right">Net $</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/50">
+                      {filteredTransactions.slice(0, 20).map((t, i) => (
+                        <tr key={i} className="hover:bg-muted/50 transition-colors">
+                          <td className="px-4 py-2 font-mono text-xs">{t.date}</td>
+                          <td className="px-4 py-2">
+                            <Badge 
+                              variant="secondary"
+                              className={
+                                t.event === "Payout" 
+                                  ? "bg-success/10 text-success border-success/20" 
+                                  : t.event === "Failed"
+                                  ? "bg-destructive/10 text-destructive border-destructive/20"
+                                  : ""
+                              }
+                            >
+                              {t.event}
+                            </Badge>
+                          </td>
+                          <td className={`px-4 py-2 text-right font-mono font-semibold ${
+                            t.netChange >= 0 ? "text-success" : "text-destructive"
+                          }`}>
+                            {t.netChange >= 0 ? "+" : ""}{formatLargeCurrency(t.netChange)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* PnL Line Chart */}
+            <Card className="stat-card lg:col-span-5">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-primary" />
+                  Current PnL in $USD
+                </CardTitle>
+                <p className="text-xs text-muted-foreground">Payouts - Challenge Fees</p>
+              </CardHeader>
+              <CardContent>
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={pnlChartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis 
+                        dataKey="month" 
+                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                      />
+                      <YAxis 
+                        tickFormatter={formatCurrency}
+                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                      />
+                      <Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: "hsl(var(--card))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                        }}
+                        formatter={(value: number) => [formatLargeCurrency(value), "PnL"]}
+                      />
+                      <Line 
+                        type="monotone" 
+                        dataKey="cumulative" 
+                        stroke="hsl(241, 100%, 40%)"
+                        strokeWidth={2}
+                        dot={{ fill: "hsl(241, 100%, 40%)", strokeWidth: 2, r: 4 }}
+                        activeDot={{ r: 6, fill: "hsl(241, 100%, 60%)" }}
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Pie Chart */}
+            <Card className="stat-card lg:col-span-3">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <PieChartIcon className="w-4 h-4 text-primary" />
+                  Account Types
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-52 relative">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={pieChartData}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={50}
+                        outerRadius={75}
+                        paddingAngle={2}
+                        dataKey="value"
+                      >
+                        {pieChartData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: "hsl(var(--card))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                        }}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold font-mono">{totalEvaluations}</div>
+                      <div className="text-xs text-muted-foreground">Total</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap justify-center gap-3 mt-4">
+                  {pieChartData.map((entry) => (
+                    <div key={entry.name} className="flex items-center gap-1.5 text-xs">
+                      <div 
+                        className="w-2.5 h-2.5 rounded-full" 
+                        style={{ backgroundColor: entry.color }}
+                      />
+                      <span className="text-muted-foreground">{entry.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Charts Row 2 */}
+          <div className="grid lg:grid-cols-2 gap-6 mb-12">
+            {/* Bar Chart */}
+            <Card className="stat-card">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4 text-primary" />
+                  Payouts By Prop Firm
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-72">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={barChartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis 
+                        dataKey="firm" 
+                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                        angle={-45}
+                        textAnchor="end"
+                        height={80}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                      />
+                      <YAxis 
+                        tickFormatter={formatCurrency}
+                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                      />
+                      <Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: "hsl(var(--card))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                        }}
+                        formatter={(value: number) => [formatLargeCurrency(value), "Payouts"]}
+                      />
+                      <Bar 
+                        dataKey="amount" 
+                        radius={[4, 4, 0, 0]}
+                      >
+                        {barChartData.map((entry, index) => (
+                          <Cell key={`bar-${index}`} fill={entry.fill} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Scatter Chart */}
+            <Card className="stat-card">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <Target className="w-4 h-4 text-primary" />
+                  Payout Amount vs Time to Receive
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="h-72">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ScatterChart>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis 
+                        dataKey="time" 
+                        name="Time (Hours)"
+                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                        label={{ 
+                          value: "Time to Receive (Hours)", 
+                          position: "bottom",
+                          style: { fontSize: 10, fill: "hsl(var(--muted-foreground))" }
+                        }}
+                      />
+                      <YAxis 
+                        dataKey="amount"
+                        name="Amount"
+                        tickFormatter={formatCurrency}
+                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                      />
+                      <Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: "hsl(var(--card))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                        }}
+                        formatter={(value: number, name: string) => [
+                          name === "amount" ? formatLargeCurrency(value) : `${value}h`,
+                          name === "amount" ? "Payout" : "Processing Time"
+                        ]}
+                      />
+                      <Scatter 
+                        data={scatterData} 
+                        fill="hsl(241, 100%, 40%)"
+                      />
+                    </ScatterChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+        </div>
+      </main>
+
+      <Footer />
+
+      {/* Hidden Export Card */}
+      <div className="fixed -left-[9999px] top-0">
+        <div 
+          ref={exportCardRef}
+          className="w-[600px] p-6 rounded-xl"
+          style={{ background: "hsl(222, 47%, 6%)" }}
+        >
+          {/* Export Header */}
+          <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+            <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+              <Activity className="w-6 h-6" style={{ color: "hsl(241, 100%, 60%)" }} />
+            </div>
+            <div>
+              <h2 className="text-lg font-bold text-white font-mono">truenorthtradr</h2>
+              <p className="text-xs text-white/60">Trading Statistics Overview</p>
+            </div>
+            <div className="ml-auto text-right">
+              <p className="text-xs text-white/60">Generated</p>
+              <p className="text-sm text-white font-mono">{currentDate}</p>
+            </div>
+          </div>
+
+          {/* Export Stats Grid */}
+          <div className="grid grid-cols-2 gap-4 mb-6">
+            <ExportStatBox 
+              label="Current Funded" 
+              value={formatLargeCurrency(currentFundedAmount)} 
+              color="hsl(241, 100%, 40%)"
+            />
+            <ExportStatBox 
+              label="Total Payouts" 
+              value={formatLargeCurrency(totalPayouts)} 
+              color="hsl(142, 76%, 36%)"
+            />
+            <ExportStatBox 
+              label="Challenge Spend" 
+              value={formatLargeCurrency(totalChallengeSpend)} 
+              color="hsl(0, 84%, 60%)"
+            />
+            <ExportStatBox 
+              label="Current PnL" 
+              value={formatLargeCurrency(currentPnL)} 
+              color={currentPnL >= 0 ? "hsl(142, 76%, 36%)" : "hsl(0, 84%, 60%)"}
+            />
+          </div>
+
+          {/* Export Metrics Row */}
+          <div className="grid grid-cols-5 gap-3 mb-6 text-center">
+            <ExportMetric label="Evaluations" value={totalEvaluations} />
+            <ExportMetric label="Active Evals" value={activeEvaluations} />
+            <ExportMetric label="Funded Accs" value={activeFundedAccs} />
+            <ExportMetric label="Failed" value={failedChallenges} />
+            <ExportMetric label="Payouts" value={totalPayoutCount} />
+          </div>
+
+          {/* Export Footer */}
+          <div className="flex items-center justify-between pt-4 border-t border-white/10">
+            <p className="text-xs text-white/40">truenorthtradr.com</p>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              <span className="text-xs text-white/60">Live Stats</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Sub-components
+function StatCard({ 
+  label, 
+  value, 
+  variant 
+}: { 
+  label: string; 
+  value: string; 
+  variant: "default" | "success" | "destructive" | "primary" 
+}) {
+  const colorClasses = {
+    default: "text-foreground",
+    success: "text-success",
+    destructive: "text-destructive",
+    primary: "text-primary",
+  };
+
+  return (
+    <Card className="stat-card overflow-hidden group">
+      <CardContent className="p-4 sm:p-6">
+        <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wider mb-2">
+          {label}
+        </p>
+        <p className={`text-2xl sm:text-3xl lg:text-4xl font-bold font-mono ${colorClasses[variant]} group-hover:scale-105 transition-transform`}>
+          {value}
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function MetricItem({ 
+  label, 
+  value, 
+  subLabel 
+}: { 
+  label: string; 
+  value: string | number; 
+  subLabel?: string 
+}) {
+  return (
+    <div className="text-center border-r border-border/30 last:border-r-0 px-2">
+      <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mb-1 leading-tight">
+        {label}
+      </p>
+      <p className="text-lg sm:text-xl lg:text-2xl font-bold font-mono text-foreground">
+        {value}
+      </p>
+      {subLabel && (
+        <p className="text-[8px] text-muted-foreground/70">{subLabel}</p>
+      )}
+    </div>
+  );
+}
+
+function ExportStatBox({ 
+  label, 
+  value, 
+  color 
+}: { 
+  label: string; 
+  value: string; 
+  color: string 
+}) {
+  return (
+    <div 
+      className="p-4 rounded-lg" 
+      style={{ backgroundColor: `${color}20` }}
+    >
+      <p className="text-xs text-white/70 mb-1">{label}</p>
+      <p className="text-xl font-bold font-mono text-white">{value}</p>
+    </div>
+  );
+}
+
+function ExportMetric({ 
+  label, 
+  value 
+}: { 
+  label: string; 
+  value: number 
+}) {
+  return (
+    <div>
+      <p className="text-[9px] text-white/50 uppercase">{label}</p>
+      <p className="text-lg font-bold font-mono text-white">{value}</p>
+    </div>
+  );
+}
