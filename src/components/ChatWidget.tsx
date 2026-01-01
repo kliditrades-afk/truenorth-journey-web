@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { X, Send, Loader2, ThumbsUp, ThumbsDown, Sparkles, Zap, ChevronUp, ChevronDown } from "lucide-react";
+import { X, Send, Loader2, ThumbsUp, ThumbsDown, Zap, ChevronUp, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useNavigate } from "react-router-dom";
 
 interface Message {
   role: "user" | "assistant";
@@ -15,14 +16,92 @@ interface Message {
   rated?: number;
 }
 
+// Parse markdown bold and links into React elements
+const parseMessageContent = (content: string, navigate: (path: string) => void) => {
+  const elements: React.ReactNode[] = [];
+  let lastIndex = 0;
+  
+  // Combined regex for bold (**text**) and links ([text](url))
+  const combinedRegex = /(\*\*([^*]+)\*\*)|(\[([^\]]+)\]\(([^)]+)\))/g;
+  let match;
+  
+  while ((match = combinedRegex.exec(content)) !== null) {
+    // Add text before match
+    if (match.index > lastIndex) {
+      elements.push(content.slice(lastIndex, match.index));
+    }
+    
+    if (match[1]) {
+      // Bold text match
+      elements.push(
+        <strong key={match.index} className="font-semibold text-foreground">
+          {match[2]}
+        </strong>
+      );
+    } else if (match[3]) {
+      // Link match
+      const linkText = match[4];
+      const linkUrl = match[5];
+      
+      // Check if internal link
+      const isInternal = linkUrl.startsWith('/') || linkUrl.startsWith('#');
+      
+      if (isInternal) {
+        elements.push(
+          <button
+            key={match.index}
+            onClick={() => {
+              if (linkUrl.startsWith('/#')) {
+                // Hash link on home page
+                navigate('/');
+                setTimeout(() => {
+                  const element = document.querySelector(linkUrl.replace('/', ''));
+                  element?.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+              } else {
+                navigate(linkUrl);
+              }
+            }}
+            className="inline-flex items-center gap-1 text-primary hover:text-primary/80 underline underline-offset-2 font-medium transition-colors"
+          >
+            {linkText}
+          </button>
+        );
+      } else {
+        elements.push(
+          <a
+            key={match.index}
+            href={linkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-primary hover:text-primary/80 underline underline-offset-2 font-medium transition-colors"
+          >
+            {linkText}
+          </a>
+        );
+      }
+    }
+    
+    lastIndex = match.index + match[0].length;
+  }
+  
+  // Add remaining text
+  if (lastIndex < content.length) {
+    elements.push(content.slice(lastIndex));
+  }
+  
+  return elements.length > 0 ? elements : content;
+};
+
 export const ChatWidget = () => {
   const isMobile = useIsMobile();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi! I'm Robert's AI trading advisor. I can help you understand his trading statistics, recommend prop firms, or answer questions about prop trading. What would you like to know?"
+      content: "Hey! I'm **Johnny Storm**, your guide to truenorthtradr. I know everything about this website, from Robert's trading stats to prop firm reviews. What can I help you with?"
     }
   ]);
   const [input, setInput] = useState("");
@@ -130,7 +209,7 @@ export const ChatWidget = () => {
         ...newMessages,
         {
           role: "assistant",
-          content: "Sorry, I encountered an error. Please try again.",
+          content: "I encountered an error. Please try again or [contact Robert](/#contact) for assistance.",
         },
       ]);
     } finally {
@@ -163,7 +242,7 @@ export const ChatWidget = () => {
 
       toast({
         title: "Thanks for your feedback!",
-        description: "Your rating helps improve the AI advisor.",
+        description: "Your rating helps improve Johnny Storm.",
       });
     } catch (error) {
       console.error("Error rating message:", error);
@@ -265,9 +344,9 @@ export const ChatWidget = () => {
                     "font-bold tracking-wide bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text",
                     isMobile ? "text-sm" : "text-base"
                   )}>
-                    TNT ASSIST
+                    Johnny Storm
                   </span>
-                  <span className="text-xs text-muted-foreground">AI Trading Expert</span>
+                  <span className="text-xs text-muted-foreground">TNT ASSIST</span>
                 </div>
               </div>
               
@@ -337,9 +416,9 @@ export const ChatWidget = () => {
                         {message.role === "assistant" && (
                           <div className="flex items-center gap-2">
                             <div className="h-5 w-5 rounded-md bg-primary/10 flex items-center justify-center">
-                              <Sparkles className="h-3 w-3 text-primary" />
+                              <Zap className="h-3 w-3 text-primary" />
                             </div>
-                            <span className="text-xs font-medium text-muted-foreground">AI Expert</span>
+                            <span className="text-xs font-medium text-muted-foreground">Johnny Storm</span>
                           </div>
                         )}
                         <div
@@ -350,7 +429,10 @@ export const ChatWidget = () => {
                               : "bg-card/80 backdrop-blur-sm border border-border/50 rounded-tl-sm"
                           )}
                         >
-                          {message.content}
+                          {message.role === "assistant" 
+                            ? parseMessageContent(message.content, navigate)
+                            : message.content
+                          }
                         </div>
                         {message.role === "assistant" && message.id && (
                           <div className="flex gap-1 pl-1">
@@ -387,7 +469,7 @@ export const ChatWidget = () => {
                     <div className="flex justify-start animate-fade-in">
                       <div className="flex items-center gap-2">
                         <div className="h-5 w-5 rounded-md bg-primary/10 flex items-center justify-center">
-                          <Sparkles className="h-3 w-3 text-primary" />
+                          <Zap className="h-3 w-3 text-primary" />
                         </div>
                         <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl rounded-tl-sm px-3.5 py-2.5">
                           <div className="flex gap-1">
@@ -415,7 +497,7 @@ export const ChatWidget = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder="Ask about trading, prop firms, strategies..."
+                  placeholder="Ask Johnny anything about this site..."
                   disabled={isLoading}
                   className={cn(
                     "w-full border-0 bg-background/50 backdrop-blur-sm",
@@ -434,14 +516,13 @@ export const ChatWidget = () => {
                     "bg-gradient-to-br from-primary to-primary/80",
                     "hover:from-primary/90 hover:to-primary/70",
                     "shadow-md hover:shadow-lg transition-all duration-200",
-                    "disabled:opacity-50 disabled:cursor-not-allowed",
                     isMobile ? "h-8 w-8" : "h-9 w-9"
                   )}
                 >
                   {isLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className={cn("animate-spin", isMobile ? "h-4 w-4" : "h-5 w-5")} />
                   ) : (
-                    <Send className="h-4 w-4" />
+                    <Send className={isMobile ? "h-4 w-4" : "h-5 w-5"} />
                   )}
                 </Button>
               </div>
