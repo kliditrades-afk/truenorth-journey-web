@@ -794,44 +794,54 @@ export default function DetailedStats() {
               </CardHeader>
               <CardContent>
                 <div className="h-72">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ScatterChart>
-                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                      <XAxis 
-                        dataKey="time" 
-                        name="Time (Hours)"
-                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
-                        axisLine={{ stroke: "hsl(var(--border))" }}
-                        label={{ 
-                          value: "Time to Receive (Hours)", 
-                          position: "bottom",
-                          style: { fontSize: 10, fill: "hsl(var(--muted-foreground))" }
-                        }}
-                      />
-                      <YAxis 
-                        dataKey="amount"
-                        name="Amount"
-                        tickFormatter={formatCurrency}
-                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
-                        axisLine={{ stroke: "hsl(var(--border))" }}
-                      />
-                      <Tooltip 
-                        contentStyle={{ 
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
-                        }}
-                        formatter={(value: number, name: string) => [
-                          name === "amount" ? formatLargeCurrency(value) : `${value}h`,
-                          name === "amount" ? "Payout" : "Processing Time"
-                        ]}
-                      />
-                      <Scatter 
-                        data={scatterData} 
-                        fill="hsl(241, 100%, 40%)"
-                      />
-                    </ScatterChart>
-                  </ResponsiveContainer>
+                  {scatterData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <ScatterChart>
+                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                        <XAxis 
+                          dataKey="time" 
+                          name="Time (Hours)"
+                          type="number"
+                          tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                          axisLine={{ stroke: "hsl(var(--border))" }}
+                          label={{ 
+                            value: "Time to Receive (Hours)", 
+                            position: "bottom",
+                            style: { fontSize: 10, fill: "hsl(var(--muted-foreground))" }
+                          }}
+                        />
+                        <YAxis 
+                          dataKey="amount"
+                          name="Amount"
+                          type="number"
+                          tickFormatter={formatCurrency}
+                          tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                          axisLine={{ stroke: "hsl(var(--border))" }}
+                        />
+                        <Tooltip 
+                          contentStyle={{ 
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                          formatter={(value: number, name: string) => [
+                            name === "amount" ? formatLargeCurrency(value) : `${value}h`,
+                            name === "amount" ? "Payout" : "Processing Time"
+                          ]}
+                        />
+                        <Scatter 
+                          data={scatterData} 
+                          fill="hsl(241, 100%, 40%)"
+                        />
+                      </ScatterChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="h-full flex flex-col items-center justify-center text-center">
+                      <Target className="w-12 h-12 text-muted-foreground/30 mb-4" />
+                      <p className="text-muted-foreground text-sm">No payout timing data available</p>
+                      <p className="text-muted-foreground/60 text-xs mt-1">Data will appear when payout processing times are recorded</p>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
