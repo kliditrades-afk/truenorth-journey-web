@@ -57,6 +57,7 @@ export type Database = {
           image_url: string | null
           is_system_upload: boolean | null
           payout_amount: number | null
+          payout_processing_hours: number | null
           status: string
           uploaded_at: string
           user_id: string
@@ -73,6 +74,7 @@ export type Database = {
           image_url?: string | null
           is_system_upload?: boolean | null
           payout_amount?: number | null
+          payout_processing_hours?: number | null
           status?: string
           uploaded_at?: string
           user_id: string
@@ -89,6 +91,7 @@ export type Database = {
           image_url?: string | null
           is_system_upload?: boolean | null
           payout_amount?: number | null
+          payout_processing_hours?: number | null
           status?: string
           uploaded_at?: string
           user_id?: string

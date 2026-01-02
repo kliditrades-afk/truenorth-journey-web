@@ -44,6 +44,8 @@ import {
   Legend
 } from "recharts";
 
+import tntLogo from "@/assets/tnt-logo.png";
+
 interface Certificate {
   id: string;
   certificate_type: string;
@@ -52,6 +54,7 @@ interface Certificate {
   capital_allocation: number | null;
   payout_amount: number | null;
   challenge_account_spend: number | null;
+  payout_processing_hours: number | null;
   status: string;
   description: string | null;
 }
@@ -166,13 +169,9 @@ export default function DetailedStats() {
     (c) => c.payout_amount && c.payout_amount > 0
   ).length;
 
-  // Pass rates (mock calculations based on available data)
-  const phase1PassRate = totalEvaluations > 0 
-    ? Math.round((activeEvaluations / totalEvaluations) * 100) 
-    : 0;
-  
-  const phase2PassRate = activeEvaluations > 0 
-    ? Math.round((activeFundedAccs / activeEvaluations) * 100) 
+  // Pass rates - Complete Challenge Pass Rate replaces Phase 1/2
+  const completeChallengePassRate = totalEvaluations > 0 
+    ? Math.round((activeFundedAccs / totalEvaluations) * 100) 
     : 0;
   
   const reachedFundedPercent = totalEvaluations > 0 
@@ -199,18 +198,31 @@ export default function DetailedStats() {
     netChange: cert.payout_amount 
       ? cert.payout_amount 
       : -(cert.challenge_account_spend || 0),
-    propFirm: extractPropFirm(cert.file_name, cert.description),
+    propFirm: extractPropFirm(cert.file_name),
   }));
 
-  function extractPropFirm(fileName: string, description: string | null): string {
-    const text = (fileName + " " + (description || "")).toLowerCase();
-    const firms = [
-      "Alpha Capital", "ATFunded", "Blue Guardian", "E8", "Exclusive",
-      "FundedNext", "FunderPro", "FundingPips", "Quant Tekel", "FTMO",
-      "The5ers", "MyForexFunds", "True Forex Funds", "For Traders"
+  function extractPropFirm(fileName: string): string {
+    const text = fileName.toLowerCase();
+    const firmPatterns: { pattern: RegExp; name: string }[] = [
+      { pattern: /alpha\s*capital/i, name: "Alpha Capital" },
+      { pattern: /atfunded/i, name: "ATFunded" },
+      { pattern: /blue\s*guardian/i, name: "Blue Guardian" },
+      { pattern: /\be8\b/i, name: "E8" },
+      { pattern: /exclusive/i, name: "Exclusive" },
+      { pattern: /funded\s*next/i, name: "FundedNext" },
+      { pattern: /funder\s*pro/i, name: "FunderPro" },
+      { pattern: /funding\s*pips/i, name: "FundingPips" },
+      { pattern: /quant\s*tekel/i, name: "Quant Tekel" },
+      { pattern: /ftmo/i, name: "FTMO" },
+      { pattern: /the\s*5\s*ers|the5ers/i, name: "The5ers" },
+      { pattern: /my\s*forex\s*funds/i, name: "MyForexFunds" },
+      { pattern: /true\s*forex\s*funds/i, name: "True Forex Funds" },
+      { pattern: /for\s*traders/i, name: "For Traders" },
+      { pattern: /topstep/i, name: "Topstep" },
+      { pattern: /apex/i, name: "Apex" },
     ];
-    for (const firm of firms) {
-      if (text.toLowerCase().includes(firm.toLowerCase())) return firm;
+    for (const { pattern, name } of firmPatterns) {
+      if (pattern.test(text)) return name;
     }
     return "Unknown";
   }
@@ -267,10 +279,10 @@ export default function DetailedStats() {
     color: ACCOUNT_SIZE_COLORS[name] || "hsl(241, 100%, 40%)",
   }));
 
-  // Payouts by prop firm bar chart
+  // Payouts by prop firm bar chart - extract from file_name
   const payoutsByFirm = certificates.reduce((acc, cert) => {
     if (cert.payout_amount && cert.payout_amount > 0) {
-      const firm = extractPropFirm(cert.file_name, cert.description);
+      const firm = extractPropFirm(cert.file_name);
       if (!acc[firm]) acc[firm] = 0;
       acc[firm] += cert.payout_amount;
     }
@@ -283,13 +295,13 @@ export default function DetailedStats() {
     fill: CHART_COLORS[i % CHART_COLORS.length],
   }));
 
-  // Scatter chart data (payout amount vs time to receive - simulated)
+  // Scatter chart data - uses actual payout_processing_hours from DB
   const scatterData = certificates
-    .filter((c) => c.payout_amount && c.payout_amount > 0)
+    .filter((c) => c.payout_amount && c.payout_amount > 0 && c.payout_processing_hours)
     .map((cert) => ({
       amount: cert.payout_amount || 0,
-      time: Math.floor(Math.random() * 48) + 1, // Simulated processing time in hours
-      firm: extractPropFirm(cert.file_name, cert.description),
+      time: cert.payout_processing_hours || 0,
+      firm: extractPropFirm(cert.file_name),
     }));
 
   const formatCurrency = (value: number) => {
@@ -429,8 +441,8 @@ export default function DetailedStats() {
               <Link to="/more-achievements" className="text-muted-foreground hover:text-foreground transition-colors">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
-              <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center overflow-hidden">
-                <Activity className="w-5 h-5 text-primary" />
+              <div className="w-9 h-9 rounded-lg overflow-hidden">
+                <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
               </div>
               <div>
                 <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono">truenorthtradr</h1>
@@ -541,16 +553,14 @@ export default function DetailedStats() {
           {/* Metrics Row - 10 metrics */}
           <Card className="stat-card mb-8 overflow-x-auto">
             <CardContent className="p-4 sm:p-6">
-              <div className="grid grid-cols-5 lg:grid-cols-10 gap-4 min-w-[600px] lg:min-w-0">
+              <div className="grid grid-cols-4 lg:grid-cols-8 gap-4 min-w-[500px] lg:min-w-0">
                 <MetricItem label="Total Evaluations" value={totalEvaluations} />
                 <MetricItem label="Active Evaluations" value={activeEvaluations} />
                 <MetricItem label="Active Funded Accs" value={activeFundedAccs} />
                 <MetricItem label="Failed Challenges" value={failedChallenges} />
                 <MetricItem label="Failed Funded Accs" value={failedFundedAccs} />
                 <MetricItem label="Total Payouts" value={totalPayoutCount} />
-                <MetricItem label="Phase 1 Pass Rate" value={`${phase1PassRate}%`} subLabel="of evals" />
-                <MetricItem label="Phase 2 Pass Rate" value={`${phase2PassRate}%`} subLabel="of P1" />
-                <MetricItem label="Reached Funded %" value={`${reachedFundedPercent}%`} subLabel="overall" />
+                <MetricItem label="Challenge Pass Rate" value={`${completeChallengePassRate}%`} subLabel="overall" />
                 <MetricItem label="Reached Payout %" value={`${reachedPayoutPercent}%`} subLabel="of funded" />
               </div>
             </CardContent>
@@ -582,16 +592,17 @@ export default function DetailedStats() {
                   <table className="w-full text-sm">
                     <thead className="sticky top-0 bg-card border-b border-border">
                       <tr className="text-left text-xs text-muted-foreground uppercase tracking-wider">
-                        <th className="px-4 py-2">Date</th>
-                        <th className="px-4 py-2">Event</th>
-                        <th className="px-4 py-2 text-right">Net $</th>
+                        <th className="px-3 py-2">Date</th>
+                        <th className="px-3 py-2">Event</th>
+                        <th className="px-3 py-2">Prop Firm</th>
+                        <th className="px-3 py-2 text-right">Net $</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border/50">
                       {filteredTransactions.slice(0, 20).map((t, i) => (
                         <tr key={i} className="hover:bg-muted/50 transition-colors">
-                          <td className="px-4 py-2 font-mono text-xs">{t.date}</td>
-                          <td className="px-4 py-2">
+                          <td className="px-3 py-2 font-mono text-xs">{t.date}</td>
+                          <td className="px-3 py-2">
                             <Badge 
                               variant="secondary"
                               className={
@@ -605,7 +616,10 @@ export default function DetailedStats() {
                               {t.event}
                             </Badge>
                           </td>
-                          <td className={`px-4 py-2 text-right font-mono font-semibold ${
+                          <td className="px-3 py-2 text-xs text-muted-foreground truncate max-w-[100px]">
+                            {t.propFirm}
+                          </td>
+                          <td className={`px-3 py-2 text-right font-mono font-semibold ${
                             t.netChange >= 0 ? "text-success" : "text-destructive"
                           }`}>
                             {t.netChange >= 0 ? "+" : ""}{formatLargeCurrency(t.netChange)}
@@ -837,8 +851,8 @@ export default function DetailedStats() {
         >
           {/* Export Header */}
           <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
-            <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
-              <Activity className="w-6 h-6" style={{ color: "hsl(241, 100%, 60%)" }} />
+            <div className="w-10 h-10 rounded-lg overflow-hidden">
+              <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-white font-mono">truenorthtradr</h2>
