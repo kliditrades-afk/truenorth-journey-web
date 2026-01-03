@@ -178,15 +178,36 @@ export default function DetailedStats() {
     ? Math.round((activeFundedAccs / totalEvaluations) * 100) 
     : 0;
   
-  // Reached Payout % = (unique funded accounts that got at least one payout / total funded accounts) * 100
-  const fundedAccountsWithPayout = certificates.filter(
-    (c) => c.certificate_type === "funding" && c.payout_amount && c.payout_amount > 0
-  ).length;
-  const totalFundedAccounts = certificates.filter(
-    (c) => c.certificate_type === "funding"
-  ).length;
-  const reachedPayoutPercent = totalFundedAccounts > 0 
-    ? Math.round((fundedAccountsWithPayout / totalFundedAccounts) * 100) 
+  // Reached Payout % (logical with current schema):
+  // A payout is stored as its own certificate row, so we "match" payout rows to funded accounts.
+  // We treat each FUNDING certificate row as one funded account, and assign each PAYOUT row to the
+  // earliest funded account from the same firm that hasn't already received a payout.
+  const fundingAccounts = certificates
+    .filter((c) => c.certificate_type === "funding")
+    .slice()
+    .sort((a, b) => new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime());
+
+  const payoutEvents = certificates
+    .filter((c) => c.certificate_type === "payout" && (c.payout_amount || 0) > 0)
+    .slice()
+    .sort((a, b) => new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime());
+
+  const fundedReceivedPayout = new Set<string>();
+  for (const payout of payoutEvents) {
+    const payoutFirm = extractPropFirm(payout.file_name);
+    const match = fundingAccounts.find(
+      (fa) =>
+        !fundedReceivedPayout.has(fa.id) &&
+        extractPropFirm(fa.file_name) === payoutFirm &&
+        new Date(fa.uploaded_at).getTime() <= new Date(payout.uploaded_at).getTime()
+    );
+    if (match) fundedReceivedPayout.add(match.id);
+  }
+
+  const totalFundedAccounts = fundingAccounts.length;
+  const fundedAccountsWithPayout = fundedReceivedPayout.size;
+  const reachedPayoutPercent = totalFundedAccounts > 0
+    ? Math.round((fundedAccountsWithPayout / totalFundedAccounts) * 100)
     : 0;
 
   // Transaction data for table
