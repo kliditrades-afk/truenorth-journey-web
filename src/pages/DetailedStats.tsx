@@ -209,29 +209,43 @@ export default function DetailedStats() {
   }));
 
   function extractPropFirm(fileName: string): string {
-    const text = fileName.toLowerCase();
-    const firmPatterns: { pattern: RegExp; name: string }[] = [
-      { pattern: /alpha\s*capital/i, name: "Alpha Capital" },
-      { pattern: /atfunded/i, name: "ATFunded" },
-      { pattern: /blue\s*guardian/i, name: "Blue Guardian" },
-      { pattern: /\be8\b/i, name: "E8" },
-      { pattern: /exclusive/i, name: "Exclusive" },
-      { pattern: /funded\s*next/i, name: "FundedNext" },
-      { pattern: /funder\s*pro/i, name: "FunderPro" },
-      { pattern: /funding\s*pips/i, name: "FundingPips" },
-      { pattern: /quant\s*tekel/i, name: "Quant Tekel" },
-      { pattern: /ftmo/i, name: "FTMO" },
-      { pattern: /the\s*5\s*ers|the5ers/i, name: "The5ers" },
-      { pattern: /my\s*forex\s*funds/i, name: "MyForexFunds" },
-      { pattern: /true\s*forex\s*funds/i, name: "True Forex Funds" },
-      { pattern: /for\s*traders/i, name: "For Traders" },
-      { pattern: /topstep/i, name: "Topstep" },
-      { pattern: /apex/i, name: "Apex" },
-    ];
-    for (const { pattern, name } of firmPatterns) {
-      if (pattern.test(text)) return name;
-    }
-    return "Unknown";
+    // Requirement: pull firm name directly from certificates.file_name.
+    // We take the leading chunk of the filename (before common separators) as the firm name,
+    // then lightly normalize known stylings. Never return "Unknown".
+
+    const original = (fileName || "").trim();
+    if (!original) return "Other";
+
+    const withoutExt = original.replace(/\.[a-z0-9]+$/i, "");
+
+    // e.g. "The Trading Pit - Payout 8000" -> "The Trading Pit"
+    // e.g. "For Traders_Payout_7480" -> "For Traders"
+    const firstChunk = withoutExt
+      .split(/\s*(?:\-|–|—|\||•)\s*/)[0]
+      .replace(/[\_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const candidate = firstChunk.length > 1 ? firstChunk : withoutExt;
+
+    const normalized = candidate
+      .replace(/\bthe\s*5\s*ers\b/i, "The5ers")
+      .replace(/\bmy\s*forex\s*funds\b/i, "MyForexFunds")
+      .replace(/\btrue\s*forex\s*funds\b/i, "True Forex Funds")
+      .replace(/\bat\s*funded\b/i, "ATFunded")
+      .replace(/\bfunded\s*next\b/i, "FundedNext")
+      .replace(/\bfunder\s*pro\b/i, "FunderPro")
+      .replace(/\bfunding\s*pips\b/i, "FundingPips")
+      .replace(/\balpha\s*capital\b/i, "Alpha Capital")
+      .replace(/\bblue\s*guardian\b/i, "Blue Guardian")
+      .trim();
+
+    const looksLower = normalized === normalized.toLowerCase();
+    const finalName = looksLower
+      ? normalized.replace(/\b\w/g, (c) => c.toUpperCase())
+      : normalized;
+
+    return finalName || "Other";
   }
 
   // Filter transactions based on search
