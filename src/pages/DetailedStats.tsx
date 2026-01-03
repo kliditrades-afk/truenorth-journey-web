@@ -178,8 +178,15 @@ export default function DetailedStats() {
     ? Math.round((activeFundedAccs / totalEvaluations) * 100) 
     : 0;
   
-  const reachedPayoutPercent = activeFundedAccs > 0 
-    ? Math.round((totalPayoutCount / activeFundedAccs) * 100) 
+  // Reached Payout % = (unique funded accounts that got at least one payout / total funded accounts) * 100
+  const fundedAccountsWithPayout = certificates.filter(
+    (c) => c.certificate_type === "funding" && c.payout_amount && c.payout_amount > 0
+  ).length;
+  const totalFundedAccounts = certificates.filter(
+    (c) => c.certificate_type === "funding"
+  ).length;
+  const reachedPayoutPercent = totalFundedAccounts > 0 
+    ? Math.round((fundedAccountsWithPayout / totalFundedAccounts) * 100) 
     : 0;
 
   // Transaction data for table
@@ -258,8 +265,9 @@ export default function DetailedStats() {
     item.cumulative = cumulative;
   });
 
-  // Account types pie chart
-  const accountSizes = certificates.reduce((acc, cert) => {
+  // Account types pie chart - FUNDING ONLY (not payouts)
+  const fundingCertificates = certificates.filter((c) => c.certificate_type === "funding");
+  const accountSizes = fundingCertificates.reduce((acc, cert) => {
     const size = cert.capital_allocation || 0;
     let label = "$5K";
     if (size >= 200000) label = "$200K";
@@ -714,8 +722,8 @@ export default function DetailedStats() {
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="text-center">
-                      <div className="text-2xl font-bold font-mono">{totalEvaluations}</div>
-                      <div className="text-xs text-muted-foreground">Total</div>
+                      <div className="text-2xl font-bold font-mono">{fundingCertificates.length}</div>
+                      <div className="text-xs text-muted-foreground">Funded</div>
                     </div>
                   </div>
                 </div>
@@ -824,10 +832,23 @@ export default function DetailedStats() {
                             border: "1px solid hsl(var(--border))",
                             borderRadius: "8px",
                           }}
-                          formatter={(value: number, name: string) => [
-                            name === "amount" ? formatLargeCurrency(value) : `${value}h`,
-                            name === "amount" ? "Payout" : "Processing Time"
-                          ]}
+                          content={({ active, payload }) => {
+                            if (active && payload && payload.length) {
+                              const data = payload[0].payload;
+                              return (
+                                <div className="bg-card border border-border rounded-lg p-3 shadow-lg">
+                                  <p className="font-semibold text-foreground mb-1">{data.firm}</p>
+                                  <p className="text-sm text-muted-foreground">
+                                    Payout: <span className="text-foreground font-mono">{formatLargeCurrency(data.amount)}</span>
+                                  </p>
+                                  <p className="text-sm text-muted-foreground">
+                                    Processing: <span className="text-foreground font-mono">{data.time}h</span>
+                                  </p>
+                                </div>
+                              );
+                            }
+                            return null;
+                          }}
                         />
                         <Scatter 
                           data={scatterData} 
