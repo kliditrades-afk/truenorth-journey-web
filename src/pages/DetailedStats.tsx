@@ -178,36 +178,9 @@ export default function DetailedStats() {
     ? Math.round((activeFundedAccs / totalEvaluations) * 100) 
     : 0;
   
-  // Reached Payout % (logical with current schema):
-  // A payout is stored as its own certificate row, so we "match" payout rows to funded accounts.
-  // We treat each FUNDING certificate row as one funded account, and assign each PAYOUT row to the
-  // earliest funded account from the same firm that hasn't already received a payout.
-  const fundingAccounts = certificates
-    .filter((c) => c.certificate_type === "funding")
-    .slice()
-    .sort((a, b) => new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime());
-
-  const payoutEvents = certificates
-    .filter((c) => c.certificate_type === "payout" && (c.payout_amount || 0) > 0)
-    .slice()
-    .sort((a, b) => new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime());
-
-  const fundedReceivedPayout = new Set<string>();
-  for (const payout of payoutEvents) {
-    const payoutFirm = extractPropFirm(payout.file_name);
-    const match = fundingAccounts.find(
-      (fa) =>
-        !fundedReceivedPayout.has(fa.id) &&
-        extractPropFirm(fa.file_name) === payoutFirm &&
-        new Date(fa.uploaded_at).getTime() <= new Date(payout.uploaded_at).getTime()
-    );
-    if (match) fundedReceivedPayout.add(match.id);
-  }
-
-  const totalFundedAccounts = fundingAccounts.length;
-  const fundedAccountsWithPayout = fundedReceivedPayout.size;
-  const reachedPayoutPercent = totalFundedAccounts > 0
-    ? Math.round((fundedAccountsWithPayout / totalFundedAccounts) * 100)
+  // ROI % = (Total Payouts / Total Challenge Spend) * 100
+  const roiPercent = totalChallengeSpend > 0
+    ? Math.round((totalPayouts / totalChallengeSpend) * 100)
     : 0;
 
   // Transaction data for table
@@ -604,7 +577,7 @@ export default function DetailedStats() {
                 <MetricItem label="Failed Funded Accs" value={failedFundedAccs} />
                 <MetricItem label="Total Payouts" value={totalPayoutCount} />
                 <MetricItem label="Challenge Pass Rate" value={`${completeChallengePassRate}%`} subLabel="overall" />
-                <MetricItem label="Reached Payout %" value={`${reachedPayoutPercent}%`} subLabel="of funded" />
+                <MetricItem label="ROI %" value={`${roiPercent}%`} subLabel="return on spend" />
               </div>
             </CardContent>
           </Card>

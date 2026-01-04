@@ -2,18 +2,9 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Gift, ExternalLink, Crown } from "lucide-react";
+import { ArrowRight, Gift, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import Autoplay from "embla-carousel-autoplay";
-import goldenPassBanner from "@/assets/banners/trading-pit-golden-pass-1080x1920.png";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 
 interface Discount {
   id: string;
@@ -26,7 +17,6 @@ interface Discount {
 export const DiscountsSection = () => {
   const [discounts, setDiscounts] = useState<Discount[]>([]);
   const [loading, setLoading] = useState(true);
-  const goldenPassLink = "https://affiliate.thetradingpit.com/visit/?bta=35884&nci=5911";
 
   useEffect(() => {
     const fetchDiscounts = async () => {
@@ -68,44 +58,9 @@ export const DiscountsSection = () => {
         </div>
 
         {/* Grid Layout */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
-          {/* Golden Pass - Featured Card (spans 2 rows) */}
-          <div className="col-span-2 row-span-2">
-            <a 
-              href={goldenPassLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block relative group h-full"
-            >
-              <div className="absolute -inset-1 bg-gradient-to-br from-yellow-500/20 via-yellow-600/10 to-transparent rounded-2xl blur-lg" />
-              <div className="relative bg-card/50 backdrop-blur-sm border border-yellow-500/20 rounded-xl p-4 shadow-xl overflow-hidden h-full flex flex-col">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 mb-3 w-fit">
-                  <Crown className="w-3 h-3 text-yellow-500" />
-                  <span className="text-xs font-medium text-yellow-500">Premium Offer</span>
-                </div>
-                
-                <div className="overflow-hidden rounded-lg border-2 border-yellow-500/20 shadow-lg transition-all duration-300 group-hover:border-yellow-500/50 group-hover:shadow-yellow-500/20 flex-1">
-                  <img 
-                    src={goldenPassBanner} 
-                    alt="The Trading Pit - Golden Pass"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    loading="lazy"
-                  />
-                </div>
-                
-                <div className="mt-3 flex items-center justify-center">
-                  <span className="flex items-center gap-2 px-4 py-2 bg-yellow-500 text-black font-semibold rounded-full shadow-lg text-sm group-hover:bg-yellow-400 transition-colors">
-                    <Crown className="w-3 h-3" />
-                    Get Golden Pass
-                    <ExternalLink className="w-3 h-3" />
-                  </span>
-                </div>
-              </div>
-            </a>
-          </div>
-
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
           {/* Discount Cards */}
-          {discounts.slice(0, 4).map((discount) => (
+          {discounts.slice(0, 8).map((discount) => (
             <Card 
               key={discount.id} 
               className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
