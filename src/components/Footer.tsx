@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Twitter, Instagram, Youtube, ArrowUp } from "lucide-react";
 import { Link } from "react-router-dom";
-import tntLogo from "@/assets/tnt-logo-new.png";
+import tntLogo from "@/assets/tnt-logo-blue.png";
 
 export const Footer = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -184,12 +184,12 @@ export const Footer = () => {
         </div>
       </div>
 
-      {/* Floating Logo - Right Side - Centered Vertically */}
-      <div className="absolute right-4 lg:right-12 top-1/2 -translate-y-1/2 flex items-center justify-center">
+      {/* Floating Logo - Right Side - Upper Quadrant */}
+      <div className="absolute right-4 lg:right-12 top-1/4 -translate-y-1/2 flex items-center justify-center">
         <img 
           src={tntLogo} 
           alt="TNT Logo" 
-          className="w-48 lg:w-64 h-auto opacity-80 hover:opacity-100 transition-opacity drop-shadow-[0_0_20px_hsl(var(--primary)/0.3)] dark:drop-shadow-[0_0_20px_rgba(34,211,238,0.3)] dark:invert-0 invert"
+          className="w-72 lg:w-[28rem] h-auto opacity-90 hover:opacity-100 hover:scale-110 transition-all duration-300 drop-shadow-[0_0_30px_rgba(0,0,255,0.4)]"
         />
       </div>
     </footer>
