@@ -2,9 +2,17 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Gift, ExternalLink } from "lucide-react";
+import { ArrowRight, Gift, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 interface Discount {
   id: string;
@@ -24,8 +32,7 @@ export const DiscountsSection = () => {
         const { data, error } = await supabase
           .from('discounts')
           .select('*')
-          .order('created_at', { ascending: false })
-          .limit(6);
+          .order('created_at', { ascending: false });
 
         if (error) throw error;
         setDiscounts(data || []);
@@ -57,53 +64,71 @@ export const DiscountsSection = () => {
           </h2>
         </div>
 
-        {/* Grid Layout */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          {/* Discount Cards */}
-          {discounts.slice(0, 8).map((discount) => (
-            <Card 
-              key={discount.id} 
-              className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 group cursor-pointer"
-              onClick={() => window.open(discount.affiliate_link, '_blank')}
-            >
-              <CardContent className="p-4 text-center flex flex-col justify-between h-full">
-                <div className="mb-3">
-                  {discount.logo_url ? (
-                    <img 
-                      src={discount.logo_url} 
-                      alt={`${discount.partner_name} logo`}
-                      className="w-12 h-12 object-contain mx-auto rounded-lg"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  ) : (
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
-                      <span className="text-lg font-bold text-primary">
-                        {discount.partner_name.charAt(0)}
-                      </span>
-                    </div>
-                  )}
-                </div>
-                
-                <h3 className="text-sm font-bold text-foreground mb-3">
-                  {discount.partner_name}
-                </h3>
+        {/* Carousel */}
+        <div className="max-w-5xl mx-auto px-12">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            plugins={[
+              Autoplay({
+                delay: 3000,
+                stopOnInteraction: true,
+              }),
+            ]}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {discounts.map((discount) => (
+                <CarouselItem key={discount.id} className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4">
+                  <Card 
+                    className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 group cursor-pointer h-full"
+                    onClick={() => window.open(discount.affiliate_link, '_blank')}
+                  >
+                    <CardContent className="p-4 text-center flex flex-col justify-between h-full min-h-[180px]">
+                      <div className="mb-3">
+                        {discount.logo_url ? (
+                          <img 
+                            src={discount.logo_url} 
+                            alt={`${discount.partner_name} logo`}
+                            className="w-14 h-14 object-contain mx-auto rounded-lg"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        ) : (
+                          <div className="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mx-auto">
+                            <span className="text-xl font-bold text-primary">
+                              {discount.partner_name.charAt(0)}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      
+                      <h3 className="text-sm font-bold text-foreground mb-3 line-clamp-2">
+                        {discount.partner_name}
+                      </h3>
 
-                <Button 
-                  size="sm"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground group-hover:shadow-glow transition-all duration-300 w-full text-xs"
-                >
-                  Code: {discount.promo_code}
-                  <ExternalLink className="w-3 h-3 ml-1" />
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+                      <Button 
+                        size="sm"
+                        className="bg-primary hover:bg-primary/90 text-primary-foreground group-hover:shadow-glow transition-all duration-300 w-full text-xs"
+                      >
+                        Code: {discount.promo_code}
+                        <ExternalLink className="w-3 h-3 ml-1" />
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-0" />
+            <CarouselNext className="right-0" />
+          </Carousel>
         </div>
 
         {/* View All Button */}
-        <div className="text-center mt-6">
+        <div className="text-center mt-8">
           <Link to="/discounts">
             <Button 
               variant="outline" 

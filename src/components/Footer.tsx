@@ -51,17 +51,15 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-[#0a0a0f] border-t border-cyan-500/20 overflow-hidden">
+    <footer className="relative bg-background dark:bg-[#0a0a0f] border-t border-primary/20 dark:border-cyan-500/20 overflow-hidden">
       {/* Background gradient effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 dark:from-cyan-500/5 via-transparent to-accent/5 dark:to-blue-500/5 pointer-events-none" />
       
-      <div className="container mx-auto px-6 py-16 relative">
+      <div className="container mx-auto px-6 py-16 relative pr-40 lg:pr-80">
         {/* Top Section - Tagline */}
         <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-            FROM <span className="text-cyan-400">PROP TO PROFIT</span>: MASTERING THE
-            <br />
-            ART OF FUNDED TRADING.
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground dark:text-white tracking-tight">
+            FROM <span className="text-primary dark:text-cyan-400">PROP TO PROFIT</span>
           </h2>
         </div>
 
@@ -69,47 +67,47 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {/* Local Time */}
           <div>
-            <p className="text-xs text-gray-500 uppercase tracking-widest mb-2">LOCAL TIME</p>
-            <p className="text-xs text-gray-600 mb-4">YOUR TIMEZONE</p>
+            <p className="text-xs text-muted-foreground/60 dark:text-gray-500 uppercase tracking-widest mb-2">LOCAL TIME</p>
+            <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">YOUR TIMEZONE</p>
             
             <div className="relative w-20 h-20 mb-4">
-              <div className="absolute inset-0 border-2 border-cyan-500/30 rounded-full" />
-              <div className="absolute inset-2 border border-cyan-500/20 rounded-full" />
+              <div className="absolute inset-0 border-2 border-primary/30 dark:border-cyan-500/30 rounded-full" />
+              <div className="absolute inset-2 border border-primary/20 dark:border-cyan-500/20 rounded-full" />
               {/* Clock hands */}
               <div 
-                className="absolute top-1/2 left-1/2 w-0.5 h-5 bg-cyan-400 origin-bottom rounded-full"
+                className="absolute top-1/2 left-1/2 w-0.5 h-5 bg-primary dark:bg-cyan-400 origin-bottom rounded-full"
                 style={{ 
                   transform: `translate(-50%, -100%) rotate(${(currentTime.getHours() % 12) * 30 + currentTime.getMinutes() * 0.5}deg)` 
                 }}
               />
               <div 
-                className="absolute top-1/2 left-1/2 w-0.5 h-7 bg-white origin-bottom rounded-full"
+                className="absolute top-1/2 left-1/2 w-0.5 h-7 bg-foreground dark:bg-white origin-bottom rounded-full"
                 style={{ 
                   transform: `translate(-50%, -100%) rotate(${currentTime.getMinutes() * 6}deg)` 
                 }}
               />
               <div 
-                className="absolute top-1/2 left-1/2 w-0.5 h-7 bg-red-500 origin-bottom rounded-full"
+                className="absolute top-1/2 left-1/2 w-0.5 h-7 bg-destructive dark:bg-red-500 origin-bottom rounded-full"
                 style={{ 
                   transform: `translate(-50%, -100%) rotate(${currentTime.getSeconds() * 6}deg)` 
                 }}
               />
-              <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-cyan-400 rounded-full -translate-x-1/2 -translate-y-1/2" />
+              <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary dark:bg-cyan-400 rounded-full -translate-x-1/2 -translate-y-1/2" />
             </div>
             
-            <p className="text-white font-mono text-lg">{formatTime(currentTime)}</p>
-            <p className="text-xs text-gray-500">
+            <p className="text-foreground dark:text-white font-mono text-lg">{formatTime(currentTime)}</p>
+            <p className="text-xs text-muted-foreground/60 dark:text-gray-500">
               {Intl.DateTimeFormat().resolvedOptions().timeZone.split("/").pop()?.replace("_", " ")}
             </p>
           </div>
 
           {/* Trading Session */}
           <div>
-            <p className="text-xs text-gray-500 uppercase tracking-widest mb-2">MARKET SESSION</p>
-            <p className="text-xs text-gray-600 mb-4">ACTIVE</p>
-            <div className="h-0.5 bg-gradient-to-r from-cyan-500 to-transparent mb-4 max-w-[200px]" />
+            <p className="text-xs text-muted-foreground/60 dark:text-gray-500 uppercase tracking-widest mb-2">MARKET SESSION</p>
+            <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">ACTIVE</p>
+            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-cyan-500 to-transparent mb-4 max-w-[200px]" />
             
-            <p className="text-cyan-400 font-mono text-sm mb-1">
+            <p className="text-primary dark:text-cyan-400 font-mono text-sm mb-1">
               {(() => {
                 const hour = currentTime.getUTCHours();
                 if (hour >= 0 && hour < 8) return "ASIAN SESSION";
@@ -118,27 +116,27 @@ export const Footer = () => {
                 return "PACIFIC SESSION";
               })()}
             </p>
-            <p className="text-gray-500 font-mono text-xs">
+            <p className="text-muted-foreground/60 dark:text-gray-500 font-mono text-xs">
               {formatTime(currentTime)} UTC
             </p>
           </div>
 
           {/* Trading Stats */}
           <div>
-            <p className="text-xs text-gray-500 uppercase tracking-widest mb-2">TRADING FOCUS</p>
-            <p className="text-xs text-gray-600 mb-4">PHILOSOPHY</p>
-            <div className="h-0.5 bg-gradient-to-r from-cyan-500 to-transparent mb-4 max-w-[200px]" />
+            <p className="text-xs text-muted-foreground/60 dark:text-gray-500 uppercase tracking-widest mb-2">TRADING FOCUS</p>
+            <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">PHILOSOPHY</p>
+            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-cyan-500 to-transparent mb-4 max-w-[200px]" />
             
-            <p className="text-cyan-400 font-mono text-sm mb-1">TRADE YOUR EDGE</p>
-            <p className="text-gray-500 font-mono text-xs">CONSISTENCY OVER PERFECTION</p>
+            <p className="text-primary dark:text-cyan-400 font-mono text-sm mb-1">TRADE YOUR EDGE</p>
+            <p className="text-muted-foreground/60 dark:text-gray-500 font-mono text-xs">CONSISTENCY OVER PERFECTION</p>
           </div>
         </div>
 
         {/* Bottom Navigation */}
-        <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-gray-800/50">
+        <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border/50 dark:border-gray-800/50">
           {/* Logo */}
           <div className="mb-6 md:mb-0">
-            <span className="text-white font-bold text-lg tracking-wider">truenorthtradr</span>
+            <span className="text-foreground dark:text-white font-bold text-lg tracking-wider">truenorthtradr</span>
           </div>
 
           {/* Nav Links */}
@@ -147,7 +145,7 @@ export const Footer = () => {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-xs text-gray-400 hover:text-cyan-400 transition-colors tracking-widest"
+                className="text-xs text-muted-foreground hover:text-primary dark:text-gray-400 dark:hover:text-cyan-400 transition-colors tracking-widest"
               >
                 {link.label}
               </a>
@@ -162,7 +160,7 @@ export const Footer = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="text-gray-500 hover:text-cyan-400 transition-colors"
+                className="text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-cyan-400 transition-colors"
                 aria-label={social.label}
               >
                 <social.icon className="w-4 h-4" />
@@ -170,7 +168,7 @@ export const Footer = () => {
             ))}
             <button
               onClick={scrollToTop}
-              className="ml-4 p-2 border border-gray-700 hover:border-cyan-500/50 rounded-lg text-gray-500 hover:text-cyan-400 transition-all"
+              className="ml-4 p-2 border border-border hover:border-primary/50 dark:border-gray-700 dark:hover:border-cyan-500/50 rounded-lg text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-cyan-400 transition-all"
               aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4" />
@@ -180,18 +178,18 @@ export const Footer = () => {
 
         {/* Copyright */}
         <div className="text-center mt-8">
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-muted-foreground/40 dark:text-gray-600">
             Copyright © 2025 truenorthtradr. The performance museum.
           </p>
         </div>
       </div>
 
-      {/* Floating Logo - Right Side */}
-      <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:block">
+      {/* Floating Logo - Right Side - Centered Vertically */}
+      <div className="absolute right-4 lg:right-12 top-1/2 -translate-y-1/2 flex items-center justify-center">
         <img 
           src={tntLogo} 
           alt="TNT Logo" 
-          className="w-32 h-auto opacity-80 hover:opacity-100 transition-opacity drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]"
+          className="w-48 lg:w-64 h-auto opacity-80 hover:opacity-100 transition-opacity drop-shadow-[0_0_20px_hsl(var(--primary)/0.3)] dark:drop-shadow-[0_0_20px_rgba(34,211,238,0.3)] dark:invert-0 invert"
         />
       </div>
     </footer>
