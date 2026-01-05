@@ -752,45 +752,83 @@ export default function DetailedStats() {
           {/* Charts Row 2 */}
           <div className="grid lg:grid-cols-2 gap-6 mb-12">
             {/* Bar Chart */}
-            <Card className="stat-card">
-              <CardHeader className="pb-3">
+            <Card className="stat-card overflow-hidden">
+              <CardHeader className="pb-2">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                   <BarChart3 className="w-4 h-4 text-primary" />
                   Payouts By Prop Firm
                 </CardTitle>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Total payouts received from each prop trading firm
+                </p>
               </CardHeader>
-              <CardContent>
-                <div className="h-72">
+              <CardContent className="pt-2">
+                <div className="h-80">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={barChartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <BarChart 
+                      data={barChartData} 
+                      margin={{ top: 20, right: 20, bottom: 60, left: 10 }}
+                      barCategoryGap="20%"
+                    >
+                      <defs>
+                        {barChartData.map((entry, index) => (
+                          <linearGradient key={`gradient-${index}`} id={`barGradient-${index}`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor={entry.fill} stopOpacity={1} />
+                            <stop offset="100%" stopColor={entry.fill} stopOpacity={0.6} />
+                          </linearGradient>
+                        ))}
+                      </defs>
+                      <CartesianGrid 
+                        strokeDasharray="3 3" 
+                        stroke="hsl(var(--border))" 
+                        opacity={0.4}
+                        vertical={false}
+                      />
                       <XAxis 
                         dataKey="firm" 
-                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
-                        angle={-45}
+                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))", fontWeight: 500 }}
+                        angle={-35}
                         textAnchor="end"
-                        height={80}
-                        axisLine={{ stroke: "hsl(var(--border))" }}
+                        height={60}
+                        axisLine={false}
+                        tickLine={false}
+                        interval={0}
                       />
                       <YAxis 
                         tickFormatter={formatCurrency}
-                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
-                        axisLine={{ stroke: "hsl(var(--border))" }}
+                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                        axisLine={false}
+                        tickLine={false}
+                        width={45}
                       />
                       <Tooltip 
+                        cursor={{ fill: "hsl(var(--muted))", opacity: 0.3, radius: 4 }}
                         contentStyle={{ 
                           backgroundColor: "hsl(var(--card))",
                           border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
+                          borderRadius: "12px",
+                          boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+                          padding: "12px 16px",
                         }}
-                        formatter={(value: number) => [formatLargeCurrency(value), "Payouts"]}
+                        labelStyle={{ fontWeight: 600, marginBottom: 4, color: "hsl(var(--foreground))" }}
+                        formatter={(value: number) => [
+                          <span key="value" className="font-mono font-bold text-primary">{formatLargeCurrency(value)}</span>, 
+                          "Total Payouts"
+                        ]}
                       />
                       <Bar 
                         dataKey="amount" 
-                        radius={[4, 4, 0, 0]}
+                        radius={[6, 6, 0, 0]}
+                        maxBarSize={50}
                       >
                         {barChartData.map((entry, index) => (
-                          <Cell key={`bar-${index}`} fill={entry.fill} />
+                          <Cell 
+                            key={`bar-${index}`} 
+                            fill={`url(#barGradient-${index})`}
+                            stroke={entry.fill}
+                            strokeWidth={1}
+                            style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.2))" }}
+                          />
                         ))}
                       </Bar>
                     </BarChart>
