@@ -89,7 +89,7 @@ export const Hero = () => {
                 <div className="relative z-10">
                   <TrendingUp className="w-12 h-12 text-accent mb-6 icon-hover" />
                   <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 group-hover:text-accent transition-colors">
-                    <AnimatedCounter value="2.5+" />
+                    <AnimatedCounter value="3+" />
                   </div>
                   <div className="text-base text-muted-foreground font-semibold mb-2">Years Experience</div>
                   <div className="text-sm text-muted-foreground/70">Continuous growth</div>

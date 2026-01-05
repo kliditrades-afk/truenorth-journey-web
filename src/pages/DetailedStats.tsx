@@ -178,9 +178,9 @@ export default function DetailedStats() {
     ? Math.round((activeFundedAccs / totalEvaluations) * 100) 
     : 0;
   
-  // ROI % = (Total Payouts / Total Challenge Spend) * 100
+  // ROI % = (Total Payouts / Total Challenge Spend)
   const roiPercent = totalChallengeSpend > 0
-    ? Math.round((totalPayouts / totalChallengeSpend) * 100)
+    ? Math.round(totalPayouts / totalChallengeSpend)
     : 0;
 
   // Transaction data for table
