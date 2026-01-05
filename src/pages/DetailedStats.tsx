@@ -249,28 +249,32 @@ export default function DetailedStats() {
     t.date.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // PnL chart data (monthly aggregation)
+  // PnL chart data (monthly aggregation) - sorted chronologically
   const monthlyPnL = certificates.reduce((acc, cert) => {
-    const month = new Date(cert.uploaded_at).toLocaleDateString("en-US", {
+    const date = new Date(cert.uploaded_at);
+    // Use YYYY-MM format for proper sorting
+    const sortKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    const displayMonth = date.toLocaleDateString("en-US", {
       month: "short",
       year: "2-digit",
     });
-    if (!acc[month]) acc[month] = 0;
-    acc[month] += (cert.payout_amount || 0) - (cert.challenge_account_spend || 0);
+    if (!acc[sortKey]) acc[sortKey] = { display: displayMonth, pnl: 0 };
+    acc[sortKey].pnl += (cert.payout_amount || 0) - (cert.challenge_account_spend || 0);
     return acc;
-  }, {} as Record<string, number>);
+  }, {} as Record<string, { display: string; pnl: number }>);
 
-  const pnlChartData = Object.entries(monthlyPnL).map(([month, value]) => ({
-    month,
-    pnl: value,
-    cumulative: 0,
-  }));
-
-  // Calculate cumulative
+  // Sort by date key (ascending) and build chart data
+  const sortedMonths = Object.keys(monthlyPnL).sort((a, b) => a.localeCompare(b));
+  
   let cumulative = 0;
-  pnlChartData.forEach((item) => {
-    cumulative += item.pnl;
-    item.cumulative = cumulative;
+  const pnlChartData = sortedMonths.map((sortKey) => {
+    const { display, pnl } = monthlyPnL[sortKey];
+    cumulative += pnl;
+    return {
+      month: display,
+      pnl,
+      cumulative,
+    };
   });
 
   // Account types pie chart - FUNDING ONLY (not payouts)
