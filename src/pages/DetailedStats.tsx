@@ -249,31 +249,21 @@ export default function DetailedStats() {
     t.date.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // PnL chart data (monthly aggregation) - sorted chronologically
-  const monthlyPnL = certificates.reduce((acc, cert) => {
-    const date = new Date(cert.uploaded_at);
-    // Use YYYY-MM format for proper sorting
-    const sortKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-    const displayMonth = date.toLocaleDateString("en-US", {
-      month: "short",
-      year: "2-digit",
-    });
-    if (!acc[sortKey]) acc[sortKey] = { display: displayMonth, pnl: 0 };
-    acc[sortKey].pnl += (cert.payout_amount || 0) - (cert.challenge_account_spend || 0);
-    return acc;
-  }, {} as Record<string, { display: string; pnl: number }>);
-
-  // Sort by date key (ascending) and build chart data
-  const sortedMonths = Object.keys(monthlyPnL).sort((a, b) => a.localeCompare(b));
+  // PnL chart data - individual entries sorted chronologically for cumulative line
+  const sortedCertificates = [...certificates].sort(
+    (a, b) => new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime()
+  );
   
-  let cumulative = 0;
-  const pnlChartData = sortedMonths.map((sortKey) => {
-    const { display, pnl } = monthlyPnL[sortKey];
-    cumulative += pnl;
+  let runningTotal = 0;
+  const pnlChartData = sortedCertificates.map((cert) => {
+    const change = (cert.payout_amount || 0) - (cert.challenge_account_spend || 0);
+    runningTotal += change;
+    const date = new Date(cert.uploaded_at);
     return {
-      month: display,
-      pnl,
-      cumulative,
+      date: date.toLocaleDateString("en-US", { month: "short", year: "numeric" }),
+      fullDate: date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+      cumulative: runningTotal,
+      change,
     };
   });
 
@@ -665,32 +655,37 @@ export default function DetailedStats() {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={pnlChartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.5} />
                       <XAxis 
-                        dataKey="month" 
-                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                        dataKey="date" 
+                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
                         axisLine={{ stroke: "hsl(var(--border))" }}
+                        interval="preserveStartEnd"
+                        tickMargin={8}
                       />
                       <YAxis 
                         tickFormatter={formatCurrency}
-                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
                         axisLine={{ stroke: "hsl(var(--border))" }}
+                        width={50}
                       />
                       <Tooltip 
                         contentStyle={{ 
                           backgroundColor: "hsl(var(--card))",
                           border: "1px solid hsl(var(--border))",
                           borderRadius: "8px",
+                          fontSize: "12px",
                         }}
-                        formatter={(value: number) => [formatLargeCurrency(value), "PnL"]}
+                        labelFormatter={(_, payload) => payload?.[0]?.payload?.fullDate || ""}
+                        formatter={(value: number) => [formatLargeCurrency(value), "Cumulative PnL"]}
                       />
                       <Line 
                         type="monotone" 
                         dataKey="cumulative" 
-                        stroke="hsl(241, 100%, 40%)"
+                        stroke="hsl(210, 70%, 50%)"
                         strokeWidth={2}
-                        dot={{ fill: "hsl(241, 100%, 40%)", strokeWidth: 2, r: 4 }}
-                        activeDot={{ r: 6, fill: "hsl(241, 100%, 60%)" }}
+                        dot={{ fill: "hsl(210, 70%, 50%)", strokeWidth: 0, r: 3 }}
+                        activeDot={{ r: 5, fill: "hsl(210, 70%, 60%)", strokeWidth: 2, stroke: "white" }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
