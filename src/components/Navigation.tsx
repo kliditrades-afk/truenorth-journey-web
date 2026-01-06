@@ -1,8 +1,109 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle } from "lucide-react";
+import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
+
+interface DropdownItem {
+  name: string;
+  href: string;
+  icon: React.ElementType;
+  description?: string;
+}
+
+interface NavGroup {
+  label: string;
+  items: DropdownItem[];
+}
+
+const NavDropdown = ({ 
+  label, 
+  items, 
+  isActive 
+}: { 
+  label: string; 
+  items: DropdownItem[]; 
+  isActive: (href: string) => boolean;
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout>();
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setIsOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => setIsOpen(false), 150);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const hasActiveItem = items.some(item => isActive(item.href));
+
+  return (
+    <div 
+      ref={dropdownRef}
+      className="relative"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <button
+        className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+          hasActiveItem 
+            ? 'text-primary bg-primary/10' 
+            : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+        }`}
+      >
+        {label}
+        <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {/* Dropdown Panel */}
+      <div 
+        className={`absolute top-full left-0 pt-2 z-50 transition-all duration-200 ${
+          isOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
+        }`}
+      >
+        <div className="bg-popover border border-border rounded-xl shadow-lg p-2 min-w-[200px]">
+          {items.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.href);
+            const isExternal = item.href.includes('#');
+            
+            const className = `flex items-center gap-3 px-3 py-2.5 rounded-lg w-full text-left transition-colors ${
+              active 
+                ? 'bg-primary/10 text-primary' 
+                : 'text-foreground hover:bg-muted/80'
+            }`;
+
+            const content = (
+              <>
+                <Icon className="w-4 h-4 flex-shrink-0" />
+                <span className="text-sm font-medium">{item.name}</span>
+              </>
+            );
+
+            return isExternal ? (
+              <a key={item.name} href={item.href} className={className}>
+                {content}
+              </a>
+            ) : (
+              <Link key={item.name} to={item.href} className={className}>
+                {content}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -10,12 +111,47 @@ export const Navigation = () => {
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
-    return location.pathname === path || location.hash === path;
+    if (path.includes('#')) return location.hash === path.split('/')[1];
+    return location.pathname === path;
   };
 
-  const menuItems = [
+  const navGroups: NavGroup[] = [
+    {
+      label: "Trading",
+      items: [
+        { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp },
+        { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3 },
+        { name: "Platforms", href: "/trading-platforms", icon: LineChart },
+      ]
+    },
+    {
+      label: "Prop Firms",
+      items: [
+        { name: "Experience", href: "/prop-experience", icon: Building2 },
+        { name: "Bad Rules", href: "/bad-prop-rules", icon: AlertTriangle },
+        { name: "Achievements", href: "/#achievements", icon: Award },
+      ]
+    },
+    {
+      label: "Resources",
+      items: [
+        { name: "Discounts", href: "/discounts", icon: Tag },
+        { name: "Skills", href: "/#skills", icon: Target },
+      ]
+    }
+  ];
+
+  const singleItems = [
+    { name: "Home", href: "/", icon: Home },
+    { name: "About", href: "/#about", icon: User },
+    { name: "Contact", href: "/#contact", icon: Mail },
+  ];
+
+  // Mobile menu items - flatten all for mobile
+  const allMobileItems = [
     { name: "Home", href: "/", icon: Home },
     { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp },
+    { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3 },
     { name: "Achievements", href: "/#achievements", icon: Award },
     { name: "Platforms", href: "/trading-platforms", icon: LineChart },
     { name: "Prop Experience", href: "/prop-experience", icon: Building2 },
@@ -29,139 +165,125 @@ export const Navigation = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-morphism border-b border-primary/10 shadow-glow">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Enhanced Logo with Gradient */}
-          <Link to="/" className="flex items-center group mr-8">
-            <div className="relative">
-              <span className="text-2xl lg:text-3xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
-                truenorthtradr
-              </span>
-              <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link to="/" className="flex items-center group">
+            <span className="text-xl lg:text-2xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent">
+              truenorthtradr
+            </span>
           </Link>
 
-          {/* Desktop Menu with Icons */}
-          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.href);
-              
-              return item.href.startsWith('/') && !item.href.includes('#') ? (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={`group relative px-2 xl:px-3 py-2 rounded-lg transition-all duration-300 flex items-center gap-1.5 ${
-                    active 
-                      ? 'bg-primary/10 text-primary' 
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 flex-shrink-0 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
-                  <span className="font-medium text-xs xl:text-sm whitespace-nowrap">{item.name}</span>
-                  {active && (
-                    <div className="absolute inset-0 rounded-lg bg-gradient-primary opacity-5"></div>
-                  )}
-                </Link>
-              ) : (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className={`group relative px-2 xl:px-3 py-2 rounded-lg transition-all duration-300 flex items-center gap-1.5 ${
-                    active 
-                      ? 'bg-primary/10 text-primary' 
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 flex-shrink-0 transition-transform duration-300 ${active ? 'scale-110' : 'group-hover:scale-110'}`} />
-                  <span className="font-medium text-xs xl:text-sm whitespace-nowrap">{item.name}</span>
-                  {active && (
-                    <div className="absolute inset-0 rounded-lg bg-gradient-primary opacity-5"></div>
-                  )}
-                </a>
-              );
-            })}
-            <ThemeToggle />
+          {/* Desktop Menu */}
+          <div className="hidden lg:flex items-center gap-1">
+            {/* Home link */}
+            <Link
+              to="/"
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive('/') 
+                  ? 'text-primary bg-primary/10' 
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+              }`}
+            >
+              <Home className="w-4 h-4" />
+              Home
+            </Link>
+
+            {/* Dropdowns */}
+            {navGroups.map((group) => (
+              <NavDropdown 
+                key={group.label} 
+                label={group.label} 
+                items={group.items} 
+                isActive={isActive}
+              />
+            ))}
+
+            {/* About & Contact */}
+            <a
+              href="/#about"
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive('/#about') 
+                  ? 'text-primary bg-primary/10' 
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+              }`}
+            >
+              About
+            </a>
+            <a
+              href="/#contact"
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive('/#contact') 
+                  ? 'text-primary bg-primary/10' 
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+              }`}
+            >
+              Contact
+            </a>
+
+            <div className="ml-2 pl-2 border-l border-border">
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center gap-2">
+            <ThemeToggle />
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="relative p-2 hover:bg-primary/10"
+              className="p-2 hover:bg-primary/10"
             >
-              <div className="relative w-6 h-6">
-                <Menu 
-                  className={`absolute inset-0 w-6 h-6 transition-all duration-300 ${
-                    isMenuOpen ? 'opacity-0 rotate-90' : 'opacity-100 rotate-0'
-                  }`} 
-                />
-                <X 
-                  className={`absolute inset-0 w-6 h-6 transition-all duration-300 ${
-                    isMenuOpen ? 'opacity-100 rotate-0' : 'opacity-0 -rotate-90'
-                  }`} 
-                />
-              </div>
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </Button>
           </div>
         </div>
 
-        {/* Mobile Menu - Enhanced with Scroll */}
-        <div 
-          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            isMenuOpen ? 'max-h-[70vh] opacity-100' : 'max-h-0 opacity-0'
-          }`}
-        >
-          <div className="py-4 space-y-2 border-t border-primary/10 max-h-[calc(70vh-2rem)] overflow-y-auto scrollbar-thin relative">
-            {/* Scroll indicator gradient at bottom */}
-            <div className="pointer-events-none sticky bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-background/90 to-transparent -mt-8 z-10"></div>
-            <div className="flex items-center justify-between px-4 py-2 mb-2">
-              <span className="text-sm font-medium text-muted-foreground">Theme</span>
-              <ThemeToggle />
+        {/* Mobile Menu - No animations for speed */}
+        {isMenuOpen && (
+          <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur-sm">
+            <div className="py-3 max-h-[70vh] overflow-y-auto">
+              {allMobileItems.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.href);
+                const isExternal = item.href.includes('#');
+                
+                const className = `flex items-center gap-3 px-4 py-3 ${
+                  active 
+                    ? 'bg-primary/10 text-primary' 
+                    : 'text-foreground'
+                }`;
+
+                const content = (
+                  <>
+                    <Icon className="w-5 h-5" />
+                    <span className="font-medium">{item.name}</span>
+                  </>
+                );
+
+                return isExternal ? (
+                  <a 
+                    key={item.name} 
+                    href={item.href} 
+                    className={className}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <Link 
+                    key={item.name} 
+                    to={item.href} 
+                    className={className}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {content}
+                  </Link>
+                );
+              })}
             </div>
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.href);
-              
-              return item.href.startsWith('/') && !item.href.includes('#') ? (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
-                    active 
-                      ? 'bg-primary/10 text-primary shadow-subtle' 
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="font-medium">{item.name}</span>
-                  {active && (
-                    <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
-                  )}
-                </Link>
-              ) : (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
-                    active 
-                      ? 'bg-primary/10 text-primary shadow-subtle' 
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="font-medium">{item.name}</span>
-                  {active && (
-                    <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
-                  )}
-                </a>
-              );
-            })}
           </div>
-        </div>
+        )}
       </div>
     </nav>
   );
