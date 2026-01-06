@@ -560,10 +560,10 @@ export default function DetailedStats() {
             />
           </div>
 
-          {/* Metrics Row - 10 metrics */}
-          <Card className="stat-card mb-8 overflow-x-auto">
+          {/* Metrics Row - 8 metrics */}
+          <Card className="stat-card mb-8">
             <CardContent className="p-4 sm:p-6">
-              <div className="grid grid-cols-4 lg:grid-cols-8 gap-4 min-w-[500px] lg:min-w-0">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
                 <MetricItem label="Total Evaluations" value={totalEvaluations} />
                 <MetricItem label="Active Evaluations" value={activeEvaluations} />
                 <MetricItem label="Active Funded Accs" value={activeFundedAccs} />
@@ -1028,11 +1028,11 @@ function MetricItem({
   subLabel?: string 
 }) {
   return (
-    <div className="text-center border-r border-border/30 last:border-r-0 px-2">
-      <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mb-1 leading-tight">
+    <div className="text-center p-2 sm:p-3 rounded-lg bg-muted/30 border border-border/20">
+      <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mb-1 leading-tight line-clamp-2">
         {label}
       </p>
-      <p className="text-lg sm:text-xl lg:text-2xl font-bold font-mono text-foreground">
+      <p className="text-base sm:text-lg lg:text-2xl font-bold font-mono text-foreground">
         {value}
       </p>
       {subLabel && (
