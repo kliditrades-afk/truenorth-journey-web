@@ -71,11 +71,11 @@ export const Hero = () => {
               style={{ animationDelay: '0.6s' }}
             >
               {/* Large stat card - Win Rate */}
-              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 lg:p-10 interactive-card border border-primary/20 overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 lg:p-10 md:interactive-card border border-primary/20 overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 md:group-hover:opacity-20 transition-opacity"></div>
                 <div className="relative z-10">
-                  <Target className="w-14 h-14 text-primary mb-6 icon-hover" />
-                  <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 group-hover:text-primary transition-colors">
+                  <Target className="w-14 h-14 text-primary mb-6" />
+                  <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 md:group-hover:text-primary transition-colors">
                     <AnimatedCounter value="70%" />
                   </div>
                   <div className="text-lg text-muted-foreground font-semibold mb-2">Win Rate</div>
@@ -84,11 +84,11 @@ export const Hero = () => {
               </div>
 
               {/* Medium stat card - Experience */}
-              <div className="md:col-span-5 group relative glass-morphism rounded-3xl p-8 lg:p-10 interactive-card border border-accent/20 overflow-hidden">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-accent rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+              <div className="md:col-span-5 group relative glass-morphism rounded-3xl p-8 lg:p-10 md:interactive-card border border-accent/20 overflow-hidden">
+                <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-accent rounded-full blur-3xl opacity-10 md:group-hover:opacity-20 transition-opacity"></div>
                 <div className="relative z-10">
-                  <TrendingUp className="w-12 h-12 text-accent mb-6 icon-hover" />
-                  <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 group-hover:text-accent transition-colors">
+                  <TrendingUp className="w-12 h-12 text-accent mb-6" />
+                  <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 md:group-hover:text-accent transition-colors">
                     <AnimatedCounter value="3+" />
                   </div>
                   <div className="text-base text-muted-foreground font-semibold mb-2">Years Experience</div>
@@ -97,20 +97,20 @@ export const Hero = () => {
               </div>
 
               {/* Small accent cards */}
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 interactive-card border border-success/20">
-                <Trophy className="w-10 h-10 text-success mb-3 icon-hover" />
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 md:interactive-card border border-success/20">
+                <Trophy className="w-10 h-10 text-success mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Funded Trader</div>
                 <div className="text-sm text-muted-foreground">Prop Firm Trader</div>
               </div>
 
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 interactive-card border border-warning/20">
-                <Zap className="w-10 h-10 text-warning mb-3 icon-hover" />
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 md:interactive-card border border-warning/20">
+                <Zap className="w-10 h-10 text-warning mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Active</div>
                 <div className="text-sm text-muted-foreground">Daily Personal Analysis</div>
               </div>
 
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 interactive-card border border-primary/20">
-                <BarChart3 className="w-10 h-10 text-primary mb-3 icon-hover" />
+              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 md:interactive-card border border-primary/20">
+                <BarChart3 className="w-10 h-10 text-primary mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Building a Verified</div>
                 <div className="text-sm text-muted-foreground">Track Record</div>
               </div>
@@ -125,20 +125,20 @@ export const Hero = () => {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Button 
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-glow hover:shadow-floating hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl ripple-effect"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-glow md:hover:shadow-floating transition-all duration-500 w-full sm:w-auto rounded-2xl"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span>Explore My Journey</span>
-                  <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform" />
+                  <ArrowRight className="w-5 h-5 ml-3 md:group-hover:translate-x-2 transition-transform" />
                 </Button>
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="glass-morphism px-12 py-6 text-xl font-bold border-2 border-primary/40 hover:border-primary hover-magnetic transition-all duration-500 w-full sm:w-auto rounded-2xl ripple-effect"
+                  className="glass-morphism px-12 py-6 text-xl font-bold border-2 border-primary/40 hover:border-primary transition-all duration-500 w-full sm:w-auto rounded-2xl"
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span>View Performance</span>
-                  <BarChart3 className="w-5 h-5 ml-3 group-hover:scale-110 transition-transform" />
+                  <BarChart3 className="w-5 h-5 ml-3 md:group-hover:scale-110 transition-transform" />
                 </Button>
               </div>
             </div>

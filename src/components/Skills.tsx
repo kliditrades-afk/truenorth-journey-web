@@ -45,12 +45,12 @@ export const Skills = () => {
             return (
               <div 
                 key={index} 
-                className={`group relative glass-morphism rounded-2xl p-8 interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
+                className={`group relative glass-morphism rounded-2xl p-8 md:interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-primary rounded-full blur-2xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-primary rounded-full blur-2xl opacity-0 md:group-hover:opacity-10 transition-opacity"></div>
                 <div className="relative z-10">
-                  <Icon className="w-12 h-12 text-primary mb-4 icon-hover" />
-                  <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">{category.title}</h3>
+                  <Icon className="w-12 h-12 text-primary mb-4" />
+                  <h3 className="text-xl font-bold text-foreground md:group-hover:text-primary transition-colors">{category.title}</h3>
                 </div>
               </div>
             );
@@ -93,14 +93,14 @@ export const Skills = () => {
               return (
                 <div 
                   key={index}
-                  className={`${getGridClasses()} group relative glass-morphism rounded-2xl p-6 interactive-card cursor-pointer border border-primary/10 overflow-hidden ripple-effect scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
+                  className={`${getGridClasses()} group relative glass-morphism rounded-2xl p-6 md:interactive-card cursor-pointer border border-primary/10 overflow-hidden scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
                   onClick={handleClick}
                 >
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-primary rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                  <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-primary rounded-full blur-3xl opacity-0 md:group-hover:opacity-10 transition-opacity"></div>
                   
                   <div className="relative z-10">
                     <div className="flex items-start gap-4 mb-4">
-                      <div className="w-16 h-16 glass-morphism rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors border border-primary/20">
+                      <div className="w-16 h-16 glass-morphism rounded-xl flex items-center justify-center md:group-hover:bg-primary/20 transition-colors border border-primary/20">
                         {tool.logo ? (
                           <img 
                             src={tool.logo} 
@@ -114,7 +114,7 @@ export const Skills = () => {
                       
                       {index === 0 && (
                         <div className="flex-1">
-                          <h4 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
+                          <h4 className="text-2xl font-bold text-foreground md:group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
                           <p className="text-muted-foreground">{tool.description}</p>
                         </div>
                       )}
@@ -122,7 +122,7 @@ export const Skills = () => {
                     
                     {index !== 0 && (
                       <>
-                        <h4 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
+                        <h4 className="text-lg font-bold text-foreground md:group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
                         <p className="text-sm text-muted-foreground">{tool.description}</p>
                       </>
                     )}
