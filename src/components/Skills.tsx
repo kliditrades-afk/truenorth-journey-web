@@ -29,7 +29,7 @@ export const Skills = () => {
           ref={headerAnimation.elementRef}
           className={`text-center mb-16 scroll-fade-up ${headerAnimation.isVisible ? 'visible' : ''}`}
         >
-          <Badge variant="secondary" className="mb-4 glass-morphism border border-primary/30">Expertise & Skills</Badge>
+          <Badge variant="secondary" className="mb-4 bg-primary/10 border border-primary/20">Expertise & Skills</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Expertise</span>
           </h2>
@@ -45,9 +45,9 @@ export const Skills = () => {
             return (
               <div 
                 key={index} 
-                className={`group relative glass-morphism rounded-2xl p-8 md:interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
+                className={`group relative bg-card/80 rounded-2xl p-8 md:interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-primary rounded-full blur-2xl opacity-0 md:group-hover:opacity-10 transition-opacity"></div>
+                <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full"></div>
                 <div className="relative z-10">
                   <Icon className="w-12 h-12 text-primary mb-4" />
                   <h3 className="text-xl font-bold text-foreground md:group-hover:text-primary transition-colors">{category.title}</h3>
@@ -93,14 +93,14 @@ export const Skills = () => {
               return (
                 <div 
                   key={index}
-                  className={`${getGridClasses()} group relative glass-morphism rounded-2xl p-6 md:interactive-card cursor-pointer border border-primary/10 overflow-hidden scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
+                  className={`${getGridClasses()} group relative bg-card/80 rounded-2xl p-6 md:interactive-card cursor-pointer border border-primary/10 overflow-hidden scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
                   onClick={handleClick}
                 >
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-primary rounded-full blur-3xl opacity-0 md:group-hover:opacity-10 transition-opacity"></div>
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full"></div>
                   
                   <div className="relative z-10">
                     <div className="flex items-start gap-4 mb-4">
-                      <div className="w-16 h-16 glass-morphism rounded-xl flex items-center justify-center md:group-hover:bg-primary/20 transition-colors border border-primary/20">
+                      <div className="w-16 h-16 bg-muted/50 rounded-xl flex items-center justify-center md:group-hover:bg-primary/10 transition-colors border border-primary/10">
                         {tool.logo ? (
                           <img 
                             src={tool.logo} 
