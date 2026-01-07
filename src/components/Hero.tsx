@@ -28,10 +28,8 @@ export const Hero = () => {
         />
       </div>
 
-      {/* Subtle gradient orbs - reduced opacity for less distraction */}
-      <div className="absolute inset-0 bg-gradient-mesh opacity-60"></div>
-      <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-primary rounded-full blur-[100px] opacity-10"></div>
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-gradient-accent rounded-full blur-[100px] opacity-8"></div>
+      {/* Light gradient overlay - no blur for performance */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-accent/[0.02]"></div>
 
       <div className="relative z-10 min-h-screen flex flex-col pt-20 md:pt-20">
         {/* Top Section - Brand */}
@@ -40,7 +38,7 @@ export const Hero = () => {
             <div className="mb-12 md:mb-16 space-y-8 md:space-y-10">
               <div className="inline-flex items-center gap-4 mb-6 animate-fade-in">
                 <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
-                <Badge variant="secondary" className="text-sm md:text-base px-6 py-3 font-bold glass-morphism border-2 border-primary/50 shadow-glow bg-primary/10 text-primary animate-pulse-glow">
+                <Badge variant="secondary" className="text-sm md:text-base px-6 py-3 font-bold bg-primary/10 border-2 border-primary/30 text-primary">
                   EST. DEC 27, 2022
                 </Badge>
                 <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
@@ -71,8 +69,8 @@ export const Hero = () => {
               style={{ animationDelay: '0.6s' }}
             >
               {/* Large stat card - Win Rate */}
-              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 lg:p-10 md:interactive-card border border-primary/20 overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 md:group-hover:opacity-20 transition-opacity"></div>
+              <div className="md:col-span-7 group relative bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-primary/20 overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full"></div>
                 <div className="relative z-10">
                   <Target className="w-14 h-14 text-primary mb-6" />
                   <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 md:group-hover:text-primary transition-colors">
@@ -84,8 +82,8 @@ export const Hero = () => {
               </div>
 
               {/* Medium stat card - Experience */}
-              <div className="md:col-span-5 group relative glass-morphism rounded-3xl p-8 lg:p-10 md:interactive-card border border-accent/20 overflow-hidden">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-accent rounded-full blur-3xl opacity-10 md:group-hover:opacity-20 transition-opacity"></div>
+              <div className="md:col-span-5 group relative bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-accent/20 overflow-hidden">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full"></div>
                 <div className="relative z-10">
                   <TrendingUp className="w-12 h-12 text-accent mb-6" />
                   <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 md:group-hover:text-accent transition-colors">
@@ -97,19 +95,19 @@ export const Hero = () => {
               </div>
 
               {/* Small accent cards */}
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 md:interactive-card border border-success/20">
+              <div className="md:col-span-4 group relative bg-card/80 rounded-3xl p-6 md:interactive-card border border-success/20">
                 <Trophy className="w-10 h-10 text-success mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Funded Trader</div>
                 <div className="text-sm text-muted-foreground">Prop Firm Trader</div>
               </div>
 
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 md:interactive-card border border-warning/20">
+              <div className="md:col-span-4 group relative bg-card/80 rounded-3xl p-6 md:interactive-card border border-warning/20">
                 <Zap className="w-10 h-10 text-warning mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Active</div>
                 <div className="text-sm text-muted-foreground">Daily Personal Analysis</div>
               </div>
 
-              <div className="md:col-span-4 group relative glass-morphism rounded-3xl p-6 md:interactive-card border border-primary/20">
+              <div className="md:col-span-4 group relative bg-card/80 rounded-3xl p-6 md:interactive-card border border-primary/20">
                 <BarChart3 className="w-10 h-10 text-primary mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Building a Verified</div>
                 <div className="text-sm text-muted-foreground">Track Record</div>
@@ -125,7 +123,7 @@ export const Hero = () => {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Button 
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-glow md:hover:shadow-floating transition-all duration-500 w-full sm:w-auto rounded-2xl"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-md md:hover:shadow-lg transition-all duration-300 w-full sm:w-auto rounded-2xl"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span>Explore My Journey</span>
@@ -134,7 +132,7 @@ export const Hero = () => {
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="glass-morphism px-12 py-6 text-xl font-bold border-2 border-primary/40 hover:border-primary transition-all duration-500 w-full sm:w-auto rounded-2xl"
+                  className="bg-card/80 px-12 py-6 text-xl font-bold border-2 border-primary/30 hover:border-primary/50 hover:bg-card transition-all duration-300 w-full sm:w-auto rounded-2xl"
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span>View Performance</span>
