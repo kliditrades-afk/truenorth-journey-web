@@ -21,7 +21,9 @@ import {
   Target,
   Activity,
   BarChart3,
-  PieChart as PieChartIcon
+  PieChart as PieChartIcon,
+  Clock,
+  AlertCircle
 } from "lucide-react";
 import { toast } from "sonner";
 import { toPng } from "html-to-image";
@@ -86,6 +88,14 @@ const ACCOUNT_SIZE_COLORS: Record<string, string> = {
   "$25K": "hsl(48, 96%, 53%)",
   "$10K": "hsl(180, 70%, 45%)",
   "$5K": "hsl(0, 84%, 60%)",
+};
+
+// Status colors for the status distribution pie chart
+const STATUS_COLORS: Record<string, string> = {
+  "Active": "hsl(142, 76%, 36%)",
+  "Lost": "hsl(0, 84%, 60%)",
+  "Withdrawn": "hsl(48, 96%, 53%)",
+  "Under Process": "hsl(30, 90%, 55%)",
 };
 
 export default function DetailedStats() {
@@ -301,10 +311,28 @@ export default function DetailedStats() {
     return acc;
   }, {} as Record<string, number>);
 
-  const pieChartData = Object.entries(accountSizes).map(([name, value]) => ({
+  const accountSizePieData = Object.entries(accountSizes).map(([name, value]) => ({
     name,
     value,
     color: ACCOUNT_SIZE_COLORS[name] || "hsl(241, 100%, 40%)",
+  }));
+
+  // Status distribution pie chart - shows Active, Lost, Withdrawn, Under Process
+  const statusDistribution = fundingCertificates.reduce((acc, cert) => {
+    let label = "Active";
+    if (cert.status === "lost") label = "Lost";
+    else if (cert.status === "withdrawn") label = "Withdrawn";
+    else if (cert.status === "under_process") label = "Under Process";
+    
+    if (!acc[label]) acc[label] = 0;
+    acc[label]++;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const statusPieChartData = Object.entries(statusDistribution).map(([name, value]) => ({
+    name,
+    value,
+    color: STATUS_COLORS[name] || "hsl(241, 100%, 40%)",
   }));
 
   // Payouts by prop firm bar chart - extract from file_name
@@ -554,8 +582,8 @@ export default function DetailedStats() {
             </div>
           </header>
 
-          {/* Hero Stats Section - 4 cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {/* Hero Stats Section - 5 cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
             <StatCard 
               label="Current Funded Amount" 
               value={formatLargeCurrency(currentFundedAmount)}
@@ -576,6 +604,24 @@ export default function DetailedStats() {
               value={formatLargeCurrency(currentPnL)}
               variant="primary"
             />
+            {/* Under Process KPI Card */}
+            <div className="relative group">
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-xl blur-sm opacity-75 group-hover:opacity-100 transition-opacity" />
+              <Card className="relative stat-card border-amber-500/30 bg-gradient-to-br from-amber-500/5 to-orange-500/5">
+                <CardContent className="p-4 sm:p-6">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Clock className="w-4 h-4 text-amber-500" />
+                    <span className="text-xs font-medium text-amber-500 uppercase tracking-wider">Pending</span>
+                  </div>
+                  <div className="text-3xl sm:text-4xl font-bold font-mono text-amber-400">
+                    {underProcessCount}
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Evaluations Under Process
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
 
           {/* Metrics Row - 8 metrics */}
@@ -638,6 +684,8 @@ export default function DetailedStats() {
                                   ? "bg-success/10 text-success border-success/20" 
                                   : t.event === "Failed"
                                   ? "bg-destructive/10 text-destructive border-destructive/20"
+                                  : t.event === "Under Process"
+                                  ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
                                   : ""
                               }
                             >
@@ -711,20 +759,21 @@ export default function DetailedStats() {
               </CardContent>
             </Card>
 
-            {/* Pie Chart */}
+            {/* Status Distribution Pie Chart */}
             <Card className="stat-card lg:col-span-3">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                   <PieChartIcon className="w-4 h-4 text-primary" />
-                  Account Types
+                  Account Status Distribution
                 </CardTitle>
+                <p className="text-xs text-muted-foreground">Active vs Lost vs Withdrawn vs Under Process</p>
               </CardHeader>
               <CardContent>
                 <div className="h-52 relative">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
-                        data={pieChartData}
+                        data={statusPieChartData}
                         cx="50%"
                         cy="50%"
                         innerRadius={50}
@@ -732,7 +781,7 @@ export default function DetailedStats() {
                         paddingAngle={2}
                         dataKey="value"
                       >
-                        {pieChartData.map((entry, index) => (
+                        {statusPieChartData.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
                       </Pie>
@@ -742,24 +791,25 @@ export default function DetailedStats() {
                           border: "1px solid hsl(var(--border))",
                           borderRadius: "8px",
                         }}
+                        formatter={(value: number, name: string) => [value, name]}
                       />
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="text-center">
                       <div className="text-2xl font-bold font-mono">{fundingCertificates.length}</div>
-                      <div className="text-xs text-muted-foreground">Funded</div>
+                      <div className="text-xs text-muted-foreground">Total</div>
                     </div>
                   </div>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3 mt-4">
-                  {pieChartData.map((entry) => (
+                  {statusPieChartData.map((entry) => (
                     <div key={entry.name} className="flex items-center gap-1.5 text-xs">
                       <div 
                         className="w-2.5 h-2.5 rounded-full" 
                         style={{ backgroundColor: entry.color }}
                       />
-                      <span className="text-muted-foreground">{entry.name}</span>
+                      <span className="text-muted-foreground">{entry.name} ({entry.value})</span>
                     </div>
                   ))}
                 </div>
