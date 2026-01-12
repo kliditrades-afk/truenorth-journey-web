@@ -47,7 +47,6 @@ export const Skills = () => {
                 key={index} 
                 className={`group relative bg-card/80 rounded-2xl p-8 md:interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
               >
-                <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full"></div>
                 <div className="relative z-10">
                   <Icon className="w-12 h-12 text-primary mb-4" />
                   <h3 className="text-xl font-bold text-foreground md:group-hover:text-primary transition-colors">{category.title}</h3>
@@ -96,7 +95,6 @@ export const Skills = () => {
                   className={`${getGridClasses()} group relative bg-card/80 rounded-2xl p-6 md:interactive-card cursor-pointer border border-primary/10 overflow-hidden scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
                   onClick={handleClick}
                 >
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full"></div>
                   
                   <div className="relative z-10">
                     <div className="flex items-start gap-4 mb-4">

@@ -70,7 +70,6 @@ export const Hero = () => {
             >
               {/* Large stat card - Win Rate */}
               <div className="md:col-span-7 group relative bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-primary/20 overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full"></div>
                 <div className="relative z-10">
                   <Target className="w-14 h-14 text-primary mb-6" />
                   <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 md:group-hover:text-primary transition-colors">
@@ -83,7 +82,6 @@ export const Hero = () => {
 
               {/* Medium stat card - Experience */}
               <div className="md:col-span-5 group relative bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-accent/20 overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-full"></div>
                 <div className="relative z-10">
                   <TrendingUp className="w-12 h-12 text-accent mb-6" />
                   <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 md:group-hover:text-accent transition-colors">
