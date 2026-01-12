@@ -129,6 +129,13 @@ export default function DetailedStats() {
   };
 
   // Derived statistics
+  // IMPORTANT: 'under_process' status is EXCLUDED from:
+  // - Current Funded Amount (only 'active' counts)
+  // - Pass Rate calculations (only resolved statuses count)
+  // But INCLUDED in:
+  // - Challenge Spend (all purchases count for cost tracking)
+  // - Transaction table display
+
   const currentFundedAmount = certificates
     .filter((c) => c.status === "active" && c.certificate_type === "funding")
     .reduce((sum, c) => sum + (c.capital_allocation || 0), 0);
@@ -138,6 +145,7 @@ export default function DetailedStats() {
     0
   );
 
+  // Challenge spend includes ALL statuses including 'under_process'
   const totalChallengeSpend = certificates.reduce(
     (sum, c) => sum + (c.challenge_account_spend || 0),
     0
@@ -145,9 +153,12 @@ export default function DetailedStats() {
 
   const currentPnL = totalPayouts - totalChallengeSpend;
 
-  const totalEvaluations = certificates.filter(
-    (c) => c.certificate_type === "funding"
-  ).length;
+  // For pass rate calculations, EXCLUDE 'under_process' - only count resolved evaluations
+  const resolvedFundingCerts = certificates.filter(
+    (c) => c.certificate_type === "funding" && c.status !== "under_process"
+  );
+  
+  const totalEvaluations = resolvedFundingCerts.length;
 
   const activeEvaluations = certificates.filter(
     (c) => c.certificate_type === "funding" && c.status === "active"
@@ -169,7 +180,12 @@ export default function DetailedStats() {
     (c) => c.payout_amount && c.payout_amount > 0
   ).length;
 
-  // Pass rates - Complete Challenge Pass Rate replaces Phase 1/2
+  // Count of under_process evaluations (for reference)
+  const underProcessCount = certificates.filter(
+    (c) => c.certificate_type === "funding" && c.status === "under_process"
+  ).length;
+
+  // Pass rates - ONLY based on resolved evaluations (excludes 'under_process')
   const completeChallengePassRate = totalEvaluations > 0 
     ? Math.round((activeFundedAccs / totalEvaluations) * 100) 
     : 0;
