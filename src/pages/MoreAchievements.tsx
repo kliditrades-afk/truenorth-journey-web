@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft } from "lucide-react";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
@@ -31,6 +31,7 @@ export default function MoreAchievements() {
   const [lostCapital, setLostCapital] = useState(0);
   const [totalPayouts, setTotalPayouts] = useState(0);
   const [totalChallengeSpend, setTotalChallengeSpend] = useState(0);
+  const [underProcessCount, setUnderProcessCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
@@ -51,13 +52,11 @@ export default function MoreAchievements() {
         return;
       }
 
-      // Store all certificates for calculations, but filter for display
+      // Store all certificates including under_process for display
       const allCertificates = (data || []) as Certificate[];
-      // Only show certificates that are NOT 'under_process' in the achievements display
-      const visibleCertificates = allCertificates.filter(cert => cert.status !== 'under_process');
-      setCertificates(visibleCertificates);
+      setCertificates(allCertificates);
       
-      // Calculate totals based on status - use allCertificates for complete accounting
+      // Calculate totals based on status
       const active = allCertificates.reduce((sum, cert) => {
         return cert.status === 'active' ? sum + (cert.capital_allocation || 0) : sum;
       }, 0);
@@ -71,10 +70,14 @@ export default function MoreAchievements() {
       // Include under_process in challenge spend calculation
       const challengeSpend = allCertificates.reduce((sum, cert) => sum + (cert.challenge_account_spend || 0), 0);
       
+      // Count under_process certificates
+      const underProcess = allCertificates.filter(cert => cert.status === 'under_process').length;
+      
       setActiveCapital(active);
       setLostCapital(lost);
       setTotalPayouts(payouts);
       setTotalChallengeSpend(challengeSpend);
+      setUnderProcessCount(underProcess);
     } catch (error) {
       console.error("Error fetching certificates:", error);
     } finally {
@@ -82,7 +85,10 @@ export default function MoreAchievements() {
     }
   };
 
-  const getCertificateIcon = (type: string) => {
+  const getCertificateIcon = (type: string, status?: string) => {
+    if (status === "under_process") {
+      return Clock;
+    }
     switch (type) {
       case "funding":
         return DollarSign;
@@ -128,10 +134,15 @@ export default function MoreAchievements() {
       case 'withdrawn':
         return "bg-muted text-muted-foreground border-muted";
       case 'under_process':
-        return "bg-warning/10 text-warning border-warning/20";
+        return "bg-amber-500/10 text-amber-500 border-amber-500/20";
       default:
         return "bg-muted text-muted-foreground border-muted";
     }
+  };
+
+  const getStatusLabel = (status: string) => {
+    if (status === 'under_process') return 'Under Process';
+    return status.charAt(0).toUpperCase() + status.slice(1);
   };
 
   const getTypeColor = (type: string) => {
@@ -145,9 +156,10 @@ export default function MoreAchievements() {
     }
   };
 
-  const getTypeIcon = (type: string) => {
-    const Icon = getCertificateIcon(type);
-    return <Icon className="w-5 h-5" />;
+  const getTypeIcon = (type: string, status?: string) => {
+    const Icon = getCertificateIcon(type, status);
+    const iconColor = status === 'under_process' ? 'text-amber-500' : '';
+    return <Icon className={`w-5 h-5 ${iconColor}`} />;
   };
 
   const getCertificateImageUrl = (certificate: Certificate): string => {
@@ -219,74 +231,84 @@ export default function MoreAchievements() {
           </div>
 
           {/* Financial Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4 mb-12">
             <Card className="bg-gradient-card shadow-card">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Award className="w-6 h-6 text-primary" />
+              <CardContent className="p-4 text-center">
+                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Award className="w-5 h-5 text-primary" />
                 </div>
-                <div className="text-2xl font-bold text-foreground mb-1">{certificates.length}</div>
-                <div className="text-sm text-muted-foreground">Total Achievements</div>
+                <div className="text-xl font-bold text-foreground mb-1">{certificates.filter(c => c.status !== 'under_process').length}</div>
+                <div className="text-xs text-muted-foreground">Achievements</div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-gradient-card shadow-card border-amber-500/20">
+              <CardContent className="p-4 text-center">
+                <div className="w-10 h-10 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Clock className="w-5 h-5 text-amber-500" />
+                </div>
+                <div className="text-xl font-bold text-amber-500 mb-1">{underProcessCount}</div>
+                <div className="text-xs text-muted-foreground">Under Process</div>
               </CardContent>
             </Card>
             
             <Card className="bg-gradient-card shadow-card">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <DollarSign className="w-6 h-6 text-success" />
+              <CardContent className="p-4 text-center">
+                <div className="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <DollarSign className="w-5 h-5 text-success" />
                 </div>
-                <div className="text-2xl font-bold text-success mb-1">
+                <div className="text-xl font-bold text-success mb-1">
                   {formatCurrency(activeCapital)}
                 </div>
-                <div className="text-sm text-muted-foreground">Active Capital</div>
+                <div className="text-xs text-muted-foreground">Active Capital</div>
               </CardContent>
             </Card>
             
             <Card className="bg-gradient-card shadow-card border-destructive/20">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Target className="w-6 h-6 text-destructive" />
+              <CardContent className="p-4 text-center">
+                <div className="w-10 h-10 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <Target className="w-5 h-5 text-destructive" />
                 </div>
-                <div className="text-2xl font-bold text-destructive mb-1">
+                <div className="text-xl font-bold text-destructive mb-1">
                   {formatCurrency(lostCapital)}
                 </div>
-                <div className="text-sm text-muted-foreground">Lost Capital</div>
+                <div className="text-xs text-muted-foreground">Lost Capital</div>
               </CardContent>
             </Card>
             
             <Card className="bg-gradient-card shadow-card">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <TrendingUp className="w-6 h-6 text-primary" />
+              <CardContent className="p-4 text-center">
+                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <TrendingUp className="w-5 h-5 text-primary" />
                 </div>
-                <div className="text-2xl font-bold text-foreground mb-1">
+                <div className="text-xl font-bold text-foreground mb-1">
                   {formatCurrency(totalPayouts)}
                 </div>
-                <div className="text-sm text-muted-foreground">Total Payouts</div>
+                <div className="text-xs text-muted-foreground">Total Payouts</div>
               </CardContent>
             </Card>
             
             <Card className="bg-gradient-card shadow-card border-primary/20">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <DollarSign className="w-6 h-6 text-primary" />
+              <CardContent className="p-4 text-center">
+                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <DollarSign className="w-5 h-5 text-primary" />
                 </div>
-                <div className="text-2xl font-bold text-primary mb-1">
+                <div className="text-xl font-bold text-primary mb-1">
                   {formatCurrency(totalChallengeSpend)}
                 </div>
-                <div className="text-sm text-muted-foreground">Total Challenge Spend</div>
+                <div className="text-xs text-muted-foreground">Challenge Spend</div>
               </CardContent>
             </Card>
             
             <Card className="bg-gradient-card shadow-card border-success/20">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <TrendingUp className="w-6 h-6 text-success" />
+              <CardContent className="p-4 text-center">
+                <div className="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <TrendingUp className="w-5 h-5 text-success" />
                 </div>
-                <div className="text-2xl font-bold text-success mb-1">
+                <div className="text-xl font-bold text-success mb-1">
                   {formatCurrency(totalPayouts - totalChallengeSpend)}
                 </div>
-                <div className="text-sm text-muted-foreground">Net Profit</div>
+                <div className="text-xs text-muted-foreground">Net Profit</div>
               </CardContent>
             </Card>
           </div>
@@ -311,6 +333,7 @@ export default function MoreAchievements() {
               <option value="funding">Funding</option>
               <option value="payout">Payouts</option>
               <option value="lost">Lost Allocation</option>
+              <option value="under_process">Under Process</option>
             </select>
             <select
               value={sortBy}
@@ -328,7 +351,9 @@ export default function MoreAchievements() {
               const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
               const matchesType = filterType === "all" || 
-                                  (filterType === "lost" ? cert.status === "lost" : cert.certificate_type.toLowerCase() === filterType.toLowerCase());
+                                  (filterType === "lost" ? cert.status === "lost" : 
+                                   filterType === "under_process" ? cert.status === "under_process" :
+                                   cert.certificate_type.toLowerCase() === filterType.toLowerCase());
               return matchesSearch && matchesType;
             })
             .sort((a, b) => {
@@ -355,7 +380,9 @@ export default function MoreAchievements() {
                   const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                       (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
                   const matchesType = filterType === "all" || 
-                                      (filterType === "lost" ? cert.status === "lost" : cert.certificate_type.toLowerCase() === filterType.toLowerCase());
+                                      (filterType === "lost" ? cert.status === "lost" : 
+                                       filterType === "under_process" ? cert.status === "under_process" :
+                                       cert.certificate_type.toLowerCase() === filterType.toLowerCase());
                   return matchesSearch && matchesType;
                 })
                 .sort((a, b) => {
@@ -365,8 +392,10 @@ export default function MoreAchievements() {
                     return new Date(a.uploaded_at).getTime() - new Date(b.uploaded_at).getTime();
                   }
                 })
-                .map((certificate) => (
-                <Card key={certificate.id} className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 group">
+                .map((certificate) => {
+                  const isUnderProcess = certificate.status === 'under_process';
+                  return (
+                <Card key={certificate.id} className={`bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 group ${isUnderProcess ? 'border-amber-500/30' : ''}`}>
                   <CardContent className="p-6">
                     <div className="flex flex-col lg:flex-row gap-6">
                       {/* Certificate Image/Preview */}
@@ -378,7 +407,7 @@ export default function MoreAchievements() {
                                 <img 
                                   src={getCertificateImageUrl(certificate)}
                                   alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                  className="w-full h-48 lg:h-64 object-cover rounded-lg border border-border group-hover:opacity-90 transition-opacity"
+                                  className={`w-full h-48 lg:h-64 object-cover rounded-lg border ${isUnderProcess ? 'border-amber-500/30 opacity-80' : 'border-border'} group-hover:opacity-90 transition-opacity`}
                                   onError={(e) => {
                                     console.log('Image failed to load:', getCertificateImageUrl(certificate));
                                     e.currentTarget.src = '/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png';
@@ -389,6 +418,15 @@ export default function MoreAchievements() {
                                     <ExternalLink className="w-5 h-5" />
                                   </div>
                                 </div>
+                                {/* Under Process Overlay Badge */}
+                                {isUnderProcess && (
+                                  <div className="absolute top-3 right-3">
+                                    <Badge className="bg-amber-500/90 text-white border-amber-600">
+                                      <Clock className="w-3 h-3 mr-1" />
+                                      Under Process
+                                    </Badge>
+                                  </div>
+                                )}
                               </div>
                             </DialogTrigger>
                             <DialogContent className="max-w-5xl max-h-[95vh] p-4 overflow-auto">
@@ -411,8 +449,8 @@ export default function MoreAchievements() {
                       {/* Certificate Details */}
                       <div className="flex-1">
                         <div className="flex items-start space-x-4">
-                          <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
-                            {getTypeIcon(certificate.certificate_type)}
+                          <div className={`p-3 ${isUnderProcess ? 'bg-amber-500/10' : 'bg-primary/10'} rounded-lg group-hover:bg-primary/20 transition-colors duration-300`}>
+                            {getTypeIcon(certificate.certificate_type, certificate.status)}
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center space-x-3 mb-2 flex-wrap">
@@ -423,7 +461,7 @@ export default function MoreAchievements() {
                                 {certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)}
                               </Badge>
                               <Badge className={getStatusColor(certificate.status)}>
-                                {certificate.status.charAt(0).toUpperCase() + certificate.status.slice(1)}
+                                {getStatusLabel(certificate.status)}
                               </Badge>
                             </div>
                             
@@ -495,7 +533,8 @@ export default function MoreAchievements() {
                     </div>
                   </CardContent>
                 </Card>
-              ))}
+                  );
+                })}
             </div>
           )}
         </div>
