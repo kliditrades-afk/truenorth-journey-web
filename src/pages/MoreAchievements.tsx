@@ -21,7 +21,7 @@ interface Certificate {
   capital_allocation: number | null;
   payout_amount: number | null;
   challenge_account_spend: number | null;
-  status: 'active' | 'lost' | 'withdrawn';
+  status: 'active' | 'lost' | 'withdrawn' | 'under_process';
 }
 
 export default function MoreAchievements() {
@@ -51,20 +51,25 @@ export default function MoreAchievements() {
         return;
       }
 
-      setCertificates((data || []) as Certificate[]);
+      // Store all certificates for calculations, but filter for display
+      const allCertificates = (data || []) as Certificate[];
+      // Only show certificates that are NOT 'under_process' in the achievements display
+      const visibleCertificates = allCertificates.filter(cert => cert.status !== 'under_process');
+      setCertificates(visibleCertificates);
       
-      // Calculate totals based on status
-      const active = data?.reduce((sum, cert) => {
+      // Calculate totals based on status - use allCertificates for complete accounting
+      const active = allCertificates.reduce((sum, cert) => {
         return cert.status === 'active' ? sum + (cert.capital_allocation || 0) : sum;
-      }, 0) || 0;
+      }, 0);
       
-      const lost = data?.reduce((sum, cert) => {
+      const lost = allCertificates.reduce((sum, cert) => {
         return cert.status === 'lost' ? sum + (cert.capital_allocation || 0) : sum;
-      }, 0) || 0;
+      }, 0);
       
-      const payouts = data?.reduce((sum, cert) => sum + (cert.payout_amount || 0), 0) || 0;
+      const payouts = allCertificates.reduce((sum, cert) => sum + (cert.payout_amount || 0), 0);
       
-      const challengeSpend = data?.reduce((sum, cert) => sum + (cert.challenge_account_spend || 0), 0) || 0;
+      // Include under_process in challenge spend calculation
+      const challengeSpend = allCertificates.reduce((sum, cert) => sum + (cert.challenge_account_spend || 0), 0);
       
       setActiveCapital(active);
       setLostCapital(lost);
@@ -122,6 +127,8 @@ export default function MoreAchievements() {
         return "bg-destructive/10 text-destructive border-destructive/20";
       case 'withdrawn':
         return "bg-muted text-muted-foreground border-muted";
+      case 'under_process':
+        return "bg-warning/10 text-warning border-warning/20";
       default:
         return "bg-muted text-muted-foreground border-muted";
     }

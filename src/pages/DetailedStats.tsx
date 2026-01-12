@@ -55,7 +55,7 @@ interface Certificate {
   payout_amount: number | null;
   challenge_account_spend: number | null;
   payout_processing_hours: number | null;
-  status: string;
+  status: 'active' | 'lost' | 'withdrawn' | 'under_process';
   description: string | null;
 }
 
@@ -183,7 +183,7 @@ export default function DetailedStats() {
     ? Math.round(((totalPayouts - totalChallengeSpend) / totalChallengeSpend) * 100)
     : 0;
 
-  // Transaction data for table
+  // Transaction data for table - includes all statuses including 'under_process'
   const transactions: TransactionRow[] = certificates.map((cert) => ({
     date: new Date(cert.uploaded_at).toLocaleDateString("en-US", {
       month: "short",
@@ -192,9 +192,11 @@ export default function DetailedStats() {
     }),
     event: cert.status === "lost" 
       ? "Failed" 
-      : cert.payout_amount && cert.payout_amount > 0 
-        ? "Payout" 
-        : "Purchase",
+      : cert.status === "under_process"
+        ? "Under Process"
+        : cert.payout_amount && cert.payout_amount > 0 
+          ? "Payout" 
+          : "Purchase",
     accSize: cert.capital_allocation || 0,
     netChange: cert.payout_amount 
       ? cert.payout_amount 
