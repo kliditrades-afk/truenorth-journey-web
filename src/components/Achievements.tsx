@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowRight, Trophy, Zap } from "lucide-react";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowRight, Trophy, Zap, Clock } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -20,6 +20,7 @@ interface Certificate {
   capital_allocation: number | null;
   payout_amount: number | null;
   challenge_account_spend: number | null;
+  status: 'active' | 'lost' | 'withdrawn' | 'under_process';
 }
 
 export const Achievements = () => {
@@ -36,14 +37,14 @@ export const Achievements = () => {
         .from("certificates")
         .select("*")
         .order("uploaded_at", { ascending: true })
-        .limit(3);
+        .limit(6); // Fetch more to account for filtering
 
       if (error) {
         console.error("Error fetching certificates:", error);
         return;
       }
 
-      setCertificates(data || []);
+      setCertificates((data || []) as Certificate[]);
     } catch (error) {
       console.error("Error fetching certificates:", error);
     } finally {
@@ -51,7 +52,10 @@ export const Achievements = () => {
     }
   };
 
-  const getCertificateIcon = (type: string) => {
+  const getCertificateIcon = (type: string, status?: string) => {
+    if (status === "under_process") {
+      return Clock;
+    }
     switch (type) {
       case "funding":
         return DollarSign;
@@ -92,8 +96,15 @@ export const Achievements = () => {
     return data.publicUrl;
   };
 
-  const fundingCertificates = certificates.filter(cert => cert.certificate_type === "funding");
-  const payoutCertificates = certificates.filter(cert => cert.certificate_type === "payout");
+  // Only count active certificates as achievements
+  const activeCertificates = certificates.filter(cert => cert.status === "active");
+  const underProcessCertificates = certificates.filter(cert => cert.status === "under_process");
+  
+  // For display, show active first (as achievements), then under_process (pending)
+  const displayCertificates = [...activeCertificates, ...underProcessCertificates].slice(0, 3);
+  
+  const fundingCertificates = activeCertificates.filter(cert => cert.certificate_type === "funding");
+  const payoutCertificates = activeCertificates.filter(cert => cert.certificate_type === "payout");
 
   if (loading) {
     return (
@@ -147,7 +158,7 @@ export const Achievements = () => {
           </p>
         </div>
 
-        {certificates.length === 0 ? (
+        {displayCertificates.length === 0 ? (
           <div className="text-center py-12">
             <div className="w-24 h-24 glass-morphism rounded-full flex items-center justify-center mx-auto mb-6 border border-primary/20">
               <Award className="w-12 h-12 text-primary" />
@@ -164,11 +175,10 @@ export const Achievements = () => {
 
               {/* Large summary card */}
               <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 interactive-card border border-primary/20 overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
                 <div className="relative z-10">
                   <Award className="w-14 h-14 text-primary mb-6 group-hover:scale-110 transition-transform" />
                   <div className="text-6xl font-black text-foreground mb-4 group-hover:text-primary transition-colors">
-                    {certificates.length}
+                    {activeCertificates.length}
                   </div>
                   <div className="text-lg text-muted-foreground font-semibold mb-2">Verified Achievements</div>
                   <div className="text-sm text-muted-foreground/70">Documented trading milestones</div>
@@ -178,7 +188,6 @@ export const Achievements = () => {
               {/* Medium cards */}
               <div className="md:col-span-5 space-y-4">
                 <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-success/20 overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-success/20 rounded-full blur-2xl opacity-0 group-hover:opacity-30 transition-opacity"></div>
                   <div className="relative z-10 flex items-center gap-4">
                     <DollarSign className="w-12 h-12 text-success group-hover:scale-110 transition-transform" />
                     <div>
@@ -189,7 +198,6 @@ export const Achievements = () => {
                 </div>
 
                 <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-accent/20 overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl opacity-0 group-hover:opacity-30 transition-opacity"></div>
                   <div className="relative z-10 flex items-center gap-4">
                     <TrendingUp className="w-12 h-12 text-accent group-hover:scale-110 transition-transform" />
                     <div>
@@ -198,22 +206,35 @@ export const Achievements = () => {
                     </div>
                   </div>
                 </div>
+
+                {/* Under Process Counter */}
+                {underProcessCertificates.length > 0 && (
+                  <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-amber-500/20 overflow-hidden">
+                    <div className="relative z-10 flex items-center gap-4">
+                      <Clock className="w-12 h-12 text-amber-500 group-hover:scale-110 transition-transform" />
+                      <div>
+                        <div className="text-3xl font-bold text-foreground">{underProcessCertificates.length}</div>
+                        <div className="text-sm text-muted-foreground">Under Process</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
             {/* Achievement Cards Bento Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
-              {certificates.map((certificate, index) => {
-                const Icon = getCertificateIcon(certificate.certificate_type);
+              {displayCertificates.map((certificate, index) => {
+                const isUnderProcess = certificate.status === "under_process";
+                const Icon = getCertificateIcon(certificate.certificate_type, certificate.status);
+                const borderColor = isUnderProcess ? "border-amber-500/30" : "border-primary/10";
                 
                 return (
                   <div 
                     key={certificate.id} 
-                    className={`group relative glass-morphism rounded-3xl p-6 interactive-card border border-primary/10 overflow-hidden animate-fade-in ${index === 0 ? 'lg:col-span-2' : ''}`}
+                    className={`group relative glass-morphism rounded-3xl p-6 interactive-card ${borderColor} overflow-hidden animate-fade-in ${index === 0 ? 'lg:col-span-2' : ''}`}
                     style={{ animationDelay: `${200 + index * 150}ms` }}
                   >
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-primary rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity"></div>
-                    
                     <div className={`relative z-10 ${index === 0 ? 'flex flex-col lg:flex-row gap-6' : ''}`}>
                       {/* Certificate Image */}
                       <Dialog>
@@ -223,7 +244,7 @@ export const Achievements = () => {
                               <img 
                                 src={getCertificateImageUrl(certificate)}
                                 alt={getCertificateTitle(certificate.file_name, certificate.certificate_type)}
-                                className="w-full h-64 object-cover rounded-2xl border border-primary/20 group-hover/img:opacity-90 transition-opacity"
+                                className={`w-full h-64 object-cover rounded-2xl border ${isUnderProcess ? 'border-amber-500/30 opacity-80' : 'border-primary/20'} group-hover/img:opacity-90 transition-opacity`}
                                 loading="lazy"
                                 onError={(e) => e.currentTarget.style.display = 'none'}
                               />
@@ -232,6 +253,15 @@ export const Achievements = () => {
                                   <ExternalLink className="w-6 h-6 text-primary" />
                                 </div>
                               </div>
+                              {/* Under Process Overlay Badge */}
+                              {isUnderProcess && (
+                                <div className="absolute top-3 right-3">
+                                  <Badge className="bg-amber-500/90 text-white border-amber-600">
+                                    <Clock className="w-3 h-3 mr-1" />
+                                    Under Process
+                                  </Badge>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </DialogTrigger>
@@ -254,15 +284,21 @@ export const Achievements = () => {
                       {/* Certificate Details */}
                       <div className={`${index === 0 ? 'lg:w-1/2' : ''} mt-4 ${index === 0 ? 'lg:mt-0' : ''}`}>
                         <div className="flex items-start gap-4 mb-4">
-                          <div className="p-3 glass-morphism rounded-xl border border-primary/20 group-hover:bg-primary/10 transition-colors">
-                            <Icon className="w-6 h-6 text-primary" />
+                          <div className={`p-3 glass-morphism rounded-xl border ${isUnderProcess ? 'border-amber-500/30' : 'border-primary/20'} group-hover:bg-primary/10 transition-colors`}>
+                            <Icon className={`w-6 h-6 ${isUnderProcess ? 'text-amber-500' : 'text-primary'}`} />
                           </div>
                           <div className="flex-1">
                             <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                               {getCertificateTitle(certificate.file_name, certificate.certificate_type)}
                             </h3>
-                            <Badge className="bg-success/10 text-success border-success/20">
-                              {certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)}
+                            <Badge className={isUnderProcess 
+                              ? "bg-amber-500/10 text-amber-500 border-amber-500/20" 
+                              : "bg-success/10 text-success border-success/20"
+                            }>
+                              {isUnderProcess 
+                                ? "Under Process" 
+                                : certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)
+                              }
                             </Badge>
                           </div>
                         </div>

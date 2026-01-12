@@ -759,59 +759,112 @@ export default function DetailedStats() {
               </CardContent>
             </Card>
 
-            {/* Status Distribution Pie Chart */}
+            {/* Account Status & Sizes Pie Charts - Combined Card */}
             <Card className="stat-card lg:col-span-3">
-              <CardHeader className="pb-3">
+              <CardHeader className="pb-2">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                   <PieChartIcon className="w-4 h-4 text-primary" />
-                  Account Status Distribution
+                  Account Distribution
                 </CardTitle>
-                <p className="text-xs text-muted-foreground">Active vs Lost vs Withdrawn vs Under Process</p>
+                <p className="text-xs text-muted-foreground">Status & Capital Allocation Sizes</p>
               </CardHeader>
-              <CardContent>
-                <div className="h-52 relative">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={statusPieChartData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={50}
-                        outerRadius={75}
-                        paddingAngle={2}
-                        dataKey="value"
-                      >
-                        {statusPieChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
-                        ))}
-                      </Pie>
-                      <Tooltip 
-                        contentStyle={{ 
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "8px",
-                        }}
-                        formatter={(value: number, name: string) => [value, name]}
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold font-mono">{fundingCertificates.length}</div>
-                      <div className="text-xs text-muted-foreground">Total</div>
+              <CardContent className="space-y-6">
+                {/* Status Distribution */}
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">By Status</p>
+                  <div className="h-40 relative">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={statusPieChartData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={35}
+                          outerRadius={55}
+                          paddingAngle={2}
+                          dataKey="value"
+                        >
+                          {statusPieChartData.map((entry, index) => (
+                            <Cell key={`status-cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          contentStyle={{ 
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                          formatter={(value: number, name: string) => [value, name]}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <div className="text-center">
+                        <div className="text-lg font-bold font-mono">{fundingCertificates.length}</div>
+                        <div className="text-[10px] text-muted-foreground">Total</div>
+                      </div>
                     </div>
                   </div>
+                  <div className="flex flex-wrap justify-center gap-2 mt-2">
+                    {statusPieChartData.map((entry) => (
+                      <div key={entry.name} className="flex items-center gap-1 text-[10px]">
+                        <div 
+                          className="w-2 h-2 rounded-full" 
+                          style={{ backgroundColor: entry.color }}
+                        />
+                        <span className="text-muted-foreground">{entry.name} ({entry.value})</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex flex-wrap justify-center gap-3 mt-4">
-                  {statusPieChartData.map((entry) => (
-                    <div key={entry.name} className="flex items-center gap-1.5 text-xs">
-                      <div 
-                        className="w-2.5 h-2.5 rounded-full" 
-                        style={{ backgroundColor: entry.color }}
-                      />
-                      <span className="text-muted-foreground">{entry.name} ({entry.value})</span>
+
+                {/* Capital Allocation Sizes */}
+                <div className="border-t border-border/50 pt-4">
+                  <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">By Account Size</p>
+                  <div className="h-40 relative">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={accountSizePieData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={35}
+                          outerRadius={55}
+                          paddingAngle={2}
+                          dataKey="value"
+                        >
+                          {accountSizePieData.map((entry, index) => (
+                            <Cell key={`size-cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          contentStyle={{ 
+                            backgroundColor: "hsl(var(--card))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "8px",
+                          }}
+                          formatter={(value: number, name: string) => [value, name]}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <div className="text-center">
+                        <div className="text-lg font-bold font-mono">{fundingCertificates.length}</div>
+                        <div className="text-[10px] text-muted-foreground">Evals</div>
+                      </div>
                     </div>
-                  ))}
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-2 mt-2">
+                    {accountSizePieData.map((entry) => (
+                      <div key={entry.name} className="flex items-center gap-1 text-[10px]">
+                        <div 
+                          className="w-2 h-2 rounded-full" 
+                          style={{ backgroundColor: entry.color }}
+                        />
+                        <span className="text-muted-foreground">{entry.name} ({entry.value})</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </CardContent>
             </Card>
