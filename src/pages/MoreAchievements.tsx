@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock } from "lucide-react";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock, BarChart3 } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
@@ -225,9 +225,15 @@ export default function MoreAchievements() {
             <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
               All Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
               Complete collection of verified trading achievements and performance metrics
             </p>
+            <Link to="/detailed-stats">
+              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                <BarChart3 className="w-4 h-4 mr-2" />
+                View Detailed Statistics
+              </Button>
+            </Link>
           </div>
 
           {/* Financial Overview */}
