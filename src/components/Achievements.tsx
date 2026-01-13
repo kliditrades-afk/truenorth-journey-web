@@ -174,7 +174,7 @@ export const Achievements = () => {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-12 animate-fade-in" style={{ animationDelay: '100ms' }}>
 
               {/* Large summary card */}
-              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 interactive-card border border-primary/20 overflow-hidden">
+              <div className="md:col-span-7 group relative glass-morphism rounded-3xl p-8 md:interactive-card border border-primary/20 overflow-hidden">
                 <div className="relative z-10">
                   <Award className="w-14 h-14 text-primary mb-6 group-hover:scale-110 transition-transform" />
                   <div className="text-6xl font-black text-foreground mb-4 group-hover:text-primary transition-colors">
@@ -187,7 +187,7 @@ export const Achievements = () => {
 
               {/* Medium cards */}
               <div className="md:col-span-5 space-y-4">
-                <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-success/20 overflow-hidden">
+                <div className="group relative glass-morphism rounded-2xl p-6 md:interactive-card border border-success/20 overflow-hidden">
                   <div className="relative z-10 flex items-center gap-4">
                     <DollarSign className="w-12 h-12 text-success group-hover:scale-110 transition-transform" />
                     <div>
@@ -197,7 +197,7 @@ export const Achievements = () => {
                   </div>
                 </div>
 
-                <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-accent/20 overflow-hidden">
+                <div className="group relative glass-morphism rounded-2xl p-6 md:interactive-card border border-accent/20 overflow-hidden">
                   <div className="relative z-10 flex items-center gap-4">
                     <TrendingUp className="w-12 h-12 text-accent group-hover:scale-110 transition-transform" />
                     <div>
@@ -209,7 +209,7 @@ export const Achievements = () => {
 
                 {/* Under Process Counter */}
                 {underProcessCertificates.length > 0 && (
-                  <div className="group relative glass-morphism rounded-2xl p-6 interactive-card border border-amber-500/20 overflow-hidden">
+                  <div className="group relative glass-morphism rounded-2xl p-6 md:interactive-card border border-amber-500/20 overflow-hidden">
                     <div className="relative z-10 flex items-center gap-4">
                       <Clock className="w-12 h-12 text-amber-500 group-hover:scale-110 transition-transform" />
                       <div>
@@ -232,7 +232,7 @@ export const Achievements = () => {
                 return (
                   <div 
                     key={certificate.id} 
-                    className={`group relative glass-morphism rounded-3xl p-6 interactive-card ${borderColor} overflow-hidden animate-fade-in ${index === 0 ? 'lg:col-span-2' : ''}`}
+                    className={`group relative glass-morphism rounded-3xl p-6 md:interactive-card ${borderColor} overflow-hidden animate-fade-in ${index === 0 ? 'lg:col-span-2' : ''}`}
                     style={{ animationDelay: `${200 + index * 150}ms` }}
                   >
                     <div className={`relative z-10 ${index === 0 ? 'flex flex-col lg:flex-row gap-6' : ''}`}>
