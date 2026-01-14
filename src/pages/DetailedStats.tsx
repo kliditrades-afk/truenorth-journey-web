@@ -737,11 +737,15 @@ export default function DetailedStats() {
                       />
                       <Tooltip 
                         contentStyle={{ 
-                          backgroundColor: "hsl(var(--card))",
+                          backgroundColor: "hsl(var(--popover))",
                           border: "1px solid hsl(var(--border))",
                           borderRadius: "8px",
                           fontSize: "12px",
+                          color: "hsl(var(--popover-foreground))",
+                          padding: "8px 12px",
                         }}
+                        itemStyle={{ color: "hsl(var(--popover-foreground))" }}
+                        labelStyle={{ color: "hsl(var(--popover-foreground))", fontWeight: 600 }}
                         labelFormatter={(_, payload) => payload?.[0]?.payload?.fullDate || ""}
                         formatter={(value: number) => [formatLargeCurrency(value), "Cumulative PnL"]}
                       />
@@ -790,10 +794,14 @@ export default function DetailedStats() {
                         </Pie>
                         <Tooltip 
                           contentStyle={{ 
-                            backgroundColor: "hsl(var(--card))",
+                            backgroundColor: "hsl(var(--popover))",
                             border: "1px solid hsl(var(--border))",
                             borderRadius: "8px",
+                            color: "hsl(var(--popover-foreground))",
+                            padding: "8px 12px",
                           }}
+                          itemStyle={{ color: "hsl(var(--popover-foreground))" }}
+                          labelStyle={{ color: "hsl(var(--popover-foreground))", fontWeight: 600 }}
                           formatter={(value: number, name: string) => [value, name]}
                         />
                       </PieChart>
@@ -839,10 +847,14 @@ export default function DetailedStats() {
                         </Pie>
                         <Tooltip 
                           contentStyle={{ 
-                            backgroundColor: "hsl(var(--card))",
+                            backgroundColor: "hsl(var(--popover))",
                             border: "1px solid hsl(var(--border))",
                             borderRadius: "8px",
+                            color: "hsl(var(--popover-foreground))",
+                            padding: "8px 12px",
                           }}
+                          itemStyle={{ color: "hsl(var(--popover-foreground))" }}
+                          labelStyle={{ color: "hsl(var(--popover-foreground))", fontWeight: 600 }}
                           formatter={(value: number, name: string) => [value, name]}
                         />
                       </PieChart>
@@ -885,75 +897,84 @@ export default function DetailedStats() {
               </CardHeader>
               <CardContent className="pt-2">
                 <div className="h-80">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart 
-                      data={barChartData} 
-                      margin={{ top: 20, right: 20, bottom: 60, left: 10 }}
-                      barCategoryGap="20%"
-                    >
-                      <defs>
-                        {barChartData.map((entry, index) => (
-                          <linearGradient key={`gradient-${index}`} id={`barGradient-${index}`} x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor={entry.fill} stopOpacity={1} />
-                            <stop offset="100%" stopColor={entry.fill} stopOpacity={0.6} />
-                          </linearGradient>
-                        ))}
-                      </defs>
-                      <CartesianGrid 
-                        strokeDasharray="3 3" 
-                        stroke="hsl(var(--border))" 
-                        opacity={0.4}
-                        vertical={false}
-                      />
-                      <XAxis 
-                        dataKey="firm" 
-                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))", fontWeight: 500 }}
-                        angle={-35}
-                        textAnchor="end"
-                        height={60}
-                        axisLine={false}
-                        tickLine={false}
-                        interval={0}
-                      />
-                      <YAxis 
-                        tickFormatter={formatCurrency}
-                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
-                        axisLine={false}
-                        tickLine={false}
-                        width={45}
-                      />
-                      <Tooltip 
-                        cursor={{ fill: "hsl(var(--muted))", opacity: 0.3, radius: 4 }}
-                        contentStyle={{ 
-                          backgroundColor: "hsl(var(--card))",
-                          border: "1px solid hsl(var(--border))",
-                          borderRadius: "12px",
-                          boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
-                          padding: "12px 16px",
-                        }}
-                        labelStyle={{ fontWeight: 600, marginBottom: 4, color: "hsl(var(--foreground))" }}
-                        formatter={(value: number) => [
-                          <span key="value" className="font-mono font-bold text-primary">{formatLargeCurrency(value)}</span>, 
-                          "Total Payouts"
-                        ]}
-                      />
-                      <Bar 
-                        dataKey="amount" 
-                        radius={[6, 6, 0, 0]}
-                        maxBarSize={50}
+                  {barChartData.length > 0 ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart 
+                        data={barChartData} 
+                        margin={{ top: 20, right: 20, bottom: 60, left: 10 }}
+                        barCategoryGap="20%"
                       >
-                        {barChartData.map((entry, index) => (
-                          <Cell 
-                            key={`bar-${index}`} 
-                            fill={`url(#barGradient-${index})`}
-                            stroke={entry.fill}
-                            strokeWidth={1}
-                            style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.2))" }}
-                          />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
+                        <defs>
+                          {barChartData.map((entry, index) => (
+                            <linearGradient key={`gradient-${index}`} id={`barGradient-${index}`} x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor={entry.fill} stopOpacity={1} />
+                              <stop offset="100%" stopColor={entry.fill} stopOpacity={0.6} />
+                            </linearGradient>
+                          ))}
+                        </defs>
+                        <CartesianGrid 
+                          strokeDasharray="3 3" 
+                          stroke="hsl(var(--border))" 
+                          opacity={0.4}
+                          vertical={false}
+                        />
+                        <XAxis 
+                          dataKey="firm" 
+                          tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))", fontWeight: 500 }}
+                          angle={-35}
+                          textAnchor="end"
+                          height={60}
+                          axisLine={false}
+                          tickLine={false}
+                          interval={0}
+                        />
+                        <YAxis 
+                          tickFormatter={formatCurrency}
+                          tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                          axisLine={false}
+                          tickLine={false}
+                          width={45}
+                        />
+                        <Tooltip 
+                          cursor={{ fill: "hsl(var(--muted))", opacity: 0.3, radius: 4 }}
+                          contentStyle={{ 
+                            backgroundColor: "hsl(var(--popover))",
+                            border: "1px solid hsl(var(--border))",
+                            borderRadius: "12px",
+                            boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+                            padding: "12px 16px",
+                            color: "hsl(var(--popover-foreground))",
+                          }}
+                          labelStyle={{ fontWeight: 600, marginBottom: 4, color: "hsl(var(--popover-foreground))" }}
+                          formatter={(value: number) => [
+                            <span key="value" className="font-mono font-bold" style={{ color: "hsl(var(--primary))" }}>{formatLargeCurrency(value)}</span>, 
+                            "Total Payouts"
+                          ]}
+                        />
+                        <Bar 
+                          dataKey="amount" 
+                          radius={[6, 6, 0, 0]}
+                          maxBarSize={50}
+                        >
+                          {barChartData.map((entry, index) => (
+                            <Cell 
+                              key={`bar-${index}`} 
+                              fill={`url(#barGradient-${index})`}
+                              stroke={entry.fill}
+                              strokeWidth={1}
+                              style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.2))" }}
+                            />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="h-full flex flex-col items-center justify-center text-center">
+                      <BarChart3 className="w-12 h-12 text-muted-foreground/30 mb-4" />
+                      <p className="text-muted-foreground text-sm">No payout data available</p>
+                      <p className="text-muted-foreground/60 text-xs mt-1">Data will appear when payouts are recorded</p>
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -1126,12 +1147,12 @@ function StatCard({
   };
 
   return (
-    <Card className="stat-card overflow-hidden group">
+    <Card className="stat-card overflow-hidden group hover:border-border/60 transition-all duration-200">
       <CardContent className="p-4 sm:p-6">
         <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wider mb-2">
           {label}
         </p>
-        <p className={`text-2xl sm:text-3xl lg:text-4xl font-bold font-mono ${colorClasses[variant]} group-hover:scale-105 transition-transform`}>
+        <p className={`text-2xl sm:text-3xl lg:text-4xl font-bold font-mono ${colorClasses[variant]} group-hover:scale-[1.02] transition-transform duration-200`}>
           {value}
         </p>
       </CardContent>
@@ -1149,15 +1170,15 @@ function MetricItem({
   subLabel?: string 
 }) {
   return (
-    <div className="text-center p-2 sm:p-3 rounded-lg bg-muted/30 border border-border/20">
-      <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mb-1 leading-tight line-clamp-2">
+    <div className="text-center p-3 sm:p-4 rounded-lg bg-muted/40 dark:bg-secondary/50 border border-border/30 hover:border-border/50 hover:bg-muted/60 dark:hover:bg-secondary/70 transition-all duration-200">
+      <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5 leading-tight line-clamp-2">
         {label}
       </p>
       <p className="text-base sm:text-lg lg:text-2xl font-bold font-mono text-foreground">
         {value}
       </p>
       {subLabel && (
-        <p className="text-[8px] text-muted-foreground/70">{subLabel}</p>
+        <p className="text-[8px] text-muted-foreground/70 mt-0.5">{subLabel}</p>
       )}
     </div>
   );
