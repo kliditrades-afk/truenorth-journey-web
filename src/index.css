@@ -373,21 +373,52 @@ All colors MUST be HSL.
 .animate-text-glow { animation: text-glow 3s ease-in-out infinite; }
 .animate-magnetic-pull { animation: magnetic-pull 4s ease-in-out infinite; }
 
-/* Glass morphism utility */
+/* Glass morphism utility - Enhanced with depth layers */
 .glass-morphism {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 0 hsl(var(--border) / 0.1);
 }
 
 .glass-morphism-strong {
   background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1.5px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 0 hsl(var(--border) / 0.15);
+}
+
+/* Glass morphism elevation layers - for nested elements */
+.glass-surface-0 {
+  background: hsl(var(--background) / 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-surface-1 {
+  background: hsl(var(--card) / 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(var(--border) / 0.4);
+  box-shadow: 0 4px 16px -4px hsl(var(--background) / 0.5);
+}
+
+.glass-surface-2 {
+  background: hsl(var(--secondary) / 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--border) / 0.5);
+  box-shadow: 0 8px 24px -6px hsl(var(--background) / 0.6), inset 0 1px 0 0 hsl(0 0% 100% / 0.05);
+}
+
+.glass-surface-3 {
+  background: hsl(var(--popover) / 0.95);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1.5px solid var(--glass-border-strong);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid hsl(var(--border) / 0.6);
+  box-shadow: 0 12px 32px -8px hsl(var(--background) / 0.7), inset 0 1px 0 0 hsl(0 0% 100% / 0.08);
 }
 
 /* Section separator */
@@ -759,10 +790,10 @@ All colors MUST be HSL.
   animation: scale-in 0.3s ease-out, fade-in 0.3s ease-out;
 }
 
-/* Stat card styling for detailed stats dashboard */
+/* Stat card styling for detailed stats dashboard - Enhanced glass effect */
 .stat-card {
   background: var(--gradient-card);
-  border: 1px solid hsl(var(--border));
+  border: 1px solid hsl(var(--border) / 0.6);
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
@@ -770,13 +801,37 @@ All colors MUST be HSL.
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.stat-card::before {
+/* Dark mode gradient border effect */
+.dark .stat-card::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.3), transparent 50%, hsl(var(--primary) / 0.1));
+  background: linear-gradient(
+    135deg, 
+    hsl(var(--primary) / 0.4) 0%, 
+    hsl(var(--primary) / 0.15) 25%,
+    transparent 50%,
+    hsl(var(--primary) / 0.1) 75%,
+    hsl(var(--primary) / 0.25) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Light mode subtle gradient border */
+:root .stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.2), transparent 50%, hsl(var(--primary) / 0.1));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -792,6 +847,58 @@ All colors MUST be HSL.
 .stat-card:hover {
   box-shadow: var(--shadow-elegant);
   transform: translateY(-2px);
+  border-color: hsl(var(--border) / 0.8);
+}
+
+/* Nested card styling for depth separation */
+.nested-card {
+  background: hsl(var(--muted) / 0.4);
+  border: 1px solid hsl(var(--border) / 0.4);
+  border-radius: calc(var(--radius) - 4px);
+  transition: all 0.2s ease;
+}
+
+.dark .nested-card {
+  background: hsl(var(--secondary) / 0.5);
+  border: 1px solid hsl(var(--border) / 0.5);
+  box-shadow: inset 0 1px 0 0 hsl(0 0% 100% / 0.03);
+}
+
+.nested-card:hover {
+  background: hsl(var(--muted) / 0.6);
+  border-color: hsl(var(--border) / 0.6);
+}
+
+.dark .nested-card:hover {
+  background: hsl(var(--secondary) / 0.7);
+  border-color: hsl(var(--border) / 0.7);
+}
+
+/* Gradient border card variant for dark mode */
+.dark .gradient-border-card {
+  position: relative;
+  background: var(--gradient-card);
+  border: none;
+}
+
+.dark .gradient-border-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    hsl(var(--primary) / 0.5) 0%,
+    hsl(var(--primary) / 0.2) 30%,
+    hsl(var(--accent) / 0.15) 50%,
+    hsl(var(--primary) / 0.2) 70%,
+    hsl(var(--primary) / 0.4) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* Subtle pulse animation for background glows */

@@ -457,12 +457,84 @@ export default function DetailedStats() {
         <Navigation />
         <main className="pt-20">
           <div className="container mx-auto px-4 py-12">
-            <div className="animate-pulse space-y-6">
-              <div className="h-16 bg-muted rounded-xl w-1/3"></div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                {[...Array(4)].map((_, i) => (
-                  <div key={i} className="h-40 bg-muted rounded-xl"></div>
+            <div className="space-y-8">
+              {/* Header skeleton */}
+              <div className="flex items-center gap-4 pb-6 border-b border-border/50">
+                <div className="w-9 h-9 rounded-lg bg-muted animate-pulse" />
+                <div className="space-y-2">
+                  <div className="h-6 w-40 bg-muted rounded animate-pulse" />
+                  <div className="h-4 w-28 bg-muted/70 rounded animate-pulse" />
+                </div>
+              </div>
+              
+              {/* Hero stats skeleton */}
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                {[...Array(5)].map((_, i) => (
+                  <div key={i} className="stat-card p-4 sm:p-6" style={{ animationDelay: `${i * 100}ms` }}>
+                    <div className="h-3 w-24 bg-muted rounded animate-pulse mb-3" />
+                    <div className="h-8 sm:h-10 w-32 bg-muted rounded animate-pulse" />
+                  </div>
                 ))}
+              </div>
+              
+              {/* Metrics row skeleton */}
+              <div className="stat-card p-4 sm:p-6">
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+                  {[...Array(8)].map((_, i) => (
+                    <div key={i} className="text-center p-3 sm:p-4 rounded-lg bg-muted/40 dark:bg-secondary/50 border border-border/30">
+                      <div className="h-2.5 w-16 bg-muted rounded animate-pulse mx-auto mb-2" />
+                      <div className="h-6 w-12 bg-muted rounded animate-pulse mx-auto" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              {/* Charts row skeleton */}
+              <div className="grid lg:grid-cols-12 gap-6">
+                {/* Transaction table skeleton */}
+                <div className="stat-card lg:col-span-4 p-4">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="h-5 w-24 bg-muted rounded animate-pulse" />
+                    <div className="h-5 w-16 bg-muted rounded animate-pulse" />
+                  </div>
+                  <div className="h-9 w-full bg-muted/60 rounded animate-pulse mb-4" />
+                  <div className="space-y-2">
+                    {[...Array(6)].map((_, i) => (
+                      <div key={i} className="flex gap-3 py-2" style={{ animationDelay: `${i * 50}ms` }}>
+                        <div className="h-4 w-16 bg-muted rounded animate-pulse" />
+                        <div className="h-4 w-14 bg-muted rounded animate-pulse" />
+                        <div className="h-4 flex-1 bg-muted rounded animate-pulse" />
+                        <div className="h-4 w-16 bg-muted rounded animate-pulse" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Line chart skeleton */}
+                <div className="stat-card lg:col-span-5 p-4">
+                  <div className="h-5 w-32 bg-muted rounded animate-pulse mb-2" />
+                  <div className="h-3 w-48 bg-muted/60 rounded animate-pulse mb-4" />
+                  <div className="h-64 relative">
+                    <div className="absolute inset-0 bg-gradient-to-r from-muted/30 via-muted/50 to-muted/30 rounded-lg animate-pulse" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="p-3 rounded-full bg-muted/50 animate-pulse">
+                        <TrendingUp className="w-6 h-6 text-muted-foreground/40" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Pie chart skeleton */}
+                <div className="stat-card lg:col-span-3 p-4">
+                  <div className="h-5 w-36 bg-muted rounded animate-pulse mb-2" />
+                  <div className="h-3 w-44 bg-muted/60 rounded animate-pulse mb-4" />
+                  <div className="h-40 relative flex items-center justify-center">
+                    <div className="relative">
+                      <div className="w-28 h-28 rounded-full bg-muted animate-pulse" />
+                      <div className="absolute inset-4 rounded-full bg-card" />
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
