@@ -7,11 +7,10 @@ const corsHeaders = {
 };
 
 // Rate limiting configuration
-const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
-const MAX_REQUESTS_PER_WINDOW = 15; // 15 requests per minute
+const RATE_LIMIT_WINDOW_MS = 60000;
+const MAX_REQUESTS_PER_WINDOW = 15;
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 
-// Clean up old rate limit entries periodically
 const cleanupRateLimits = () => {
   const now = Date.now();
   for (const [key, value] of rateLimitMap.entries()) {
@@ -21,7 +20,6 @@ const cleanupRateLimits = () => {
   }
 };
 
-// Check rate limit for a given identifier
 const checkRateLimit = (identifier: string): { allowed: boolean; remaining: number; resetIn: number } => {
   cleanupRateLimits();
   const now = Date.now();
@@ -40,13 +38,148 @@ const checkRateLimit = (identifier: string): { allowed: boolean; remaining: numb
   return { allowed: true, remaining: MAX_REQUESTS_PER_WINDOW - existing.count, resetIn: existing.resetTime - now };
 };
 
+// Intent detection - matches user query against intent patterns
+const detectIntent = (query: string, intents: any[]): { intent: string | null; confidence: number } => {
+  const lowerQuery = query.toLowerCase();
+  let bestMatch = { intent: null as string | null, confidence: 0 };
+  
+  for (const intent of intents) {
+    for (const pattern of intent.patterns) {
+      const regex = new RegExp(pattern, 'i');
+      if (regex.test(lowerQuery)) {
+        const confidence = intent.priority / 10;
+        if (confidence > bestMatch.confidence) {
+          bestMatch = { intent: intent.intent_name, confidence };
+        }
+      }
+    }
+  }
+  
+  return bestMatch;
+};
+
+// Find relevant FAQ entries based on keywords and query
+const findRelevantFAQs = (query: string, faqs: any[]): any[] => {
+  const lowerQuery = query.toLowerCase();
+  const queryWords = lowerQuery.split(/\s+/).filter(w => w.length > 2);
+  
+  const scoredFAQs = faqs.map(faq => {
+    let score = 0;
+    
+    // Check question similarity
+    if (faq.question.toLowerCase().includes(lowerQuery)) score += 10;
+    
+    // Check keywords
+    for (const keyword of faq.keywords || []) {
+      if (lowerQuery.includes(keyword.toLowerCase())) score += 3;
+    }
+    
+    // Check category
+    if (lowerQuery.includes(faq.category.toLowerCase())) score += 2;
+    
+    // Check word overlap
+    for (const word of queryWords) {
+      if (faq.question.toLowerCase().includes(word)) score += 1;
+      if (faq.answer.toLowerCase().includes(word)) score += 0.5;
+    }
+    
+    // Boost by priority
+    score += faq.priority * 0.5;
+    
+    return { ...faq, score };
+  });
+  
+  return scoredFAQs.filter(f => f.score > 2).sort((a, b) => b.score - a.score).slice(0, 3);
+};
+
+// Find relevant knowledge articles
+const findRelevantKnowledge = (query: string, knowledge: any[], intent: string | null): any[] => {
+  const lowerQuery = query.toLowerCase();
+  const queryWords = lowerQuery.split(/\s+/).filter(w => w.length > 2);
+  
+  const scoredKnowledge = knowledge.map(article => {
+    let score = 0;
+    
+    // Check title similarity
+    if (article.title.toLowerCase().includes(lowerQuery)) score += 10;
+    
+    // Check keywords
+    for (const keyword of article.keywords || []) {
+      if (lowerQuery.includes(keyword.toLowerCase())) score += 4;
+    }
+    
+    // Check category match with intent
+    if (intent && article.category.toLowerCase().includes(intent.replace('_', ' '))) score += 5;
+    
+    // Check word overlap
+    for (const word of queryWords) {
+      if (article.title.toLowerCase().includes(word)) score += 2;
+      if (article.content.toLowerCase().includes(word)) score += 1;
+    }
+    
+    return { ...article, score };
+  });
+  
+  return scoredKnowledge.filter(k => k.score > 3).sort((a, b) => b.score - a.score).slice(0, 2);
+};
+
+// Get or update user context
+const getUserContext = async (supabase: any, sessionId: string): Promise<Record<string, string>> => {
+  const { data } = await supabase
+    .from('chatbot_user_context')
+    .select('context_key, context_value')
+    .eq('session_id', sessionId);
+  
+  const context: Record<string, string> = {};
+  for (const item of data || []) {
+    context[item.context_key] = item.context_value;
+  }
+  return context;
+};
+
+const updateUserContext = async (supabase: any, sessionId: string, key: string, value: string) => {
+  await supabase
+    .from('chatbot_user_context')
+    .upsert(
+      { session_id: sessionId, context_key: key, context_value: value },
+      { onConflict: 'session_id,context_key' }
+    );
+};
+
+// Analyze query to extract context updates
+const extractContextUpdates = (query: string): Record<string, string> => {
+  const updates: Record<string, string> = {};
+  const lowerQuery = query.toLowerCase();
+  
+  // Detect experience level mentions
+  if (lowerQuery.includes('beginner') || lowerQuery.includes('new to trading') || lowerQuery.includes('just started')) {
+    updates['experience_level'] = 'beginner';
+  } else if (lowerQuery.includes('experienced') || lowerQuery.includes('professional') || lowerQuery.includes('years of')) {
+    updates['experience_level'] = 'experienced';
+  }
+  
+  // Detect prop firm interest
+  const propFirmMentions = ['ftmo', 'e8', 'mff', 'funding pips', 'alpha capital', 'traddoo', 'trading pit'];
+  for (const firm of propFirmMentions) {
+    if (lowerQuery.includes(firm)) {
+      updates['interested_firm'] = firm;
+    }
+  }
+  
+  // Detect trading style mentions
+  if (lowerQuery.includes('scalp')) updates['trading_style'] = 'scalping';
+  if (lowerQuery.includes('swing')) updates['trading_style'] = 'swing trading';
+  if (lowerQuery.includes('day trad')) updates['trading_style'] = 'day trading';
+  
+  return updates;
+};
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    // Get client identifier for rate limiting
     const clientIP = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 
                      req.headers.get('x-real-ip') || 
                      'unknown';
@@ -79,7 +212,6 @@ serve(async (req) => {
       throw new Error('LOVABLE_API_KEY is not configured');
     }
 
-    // Initialize Supabase client to fetch data
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
@@ -123,119 +255,133 @@ serve(async (req) => {
       userMessageId = savedMessage?.id;
     }
 
-    // Fetch prop firm reviews
-    const { data: propReviews } = await supabase
-      .from('prop_reviews')
-      .select('*')
-      .order('rank');
+    // Fetch all knowledge sources in parallel
+    const [
+      { data: propReviews },
+      { data: badRules },
+      { data: discounts },
+      { data: faqs },
+      { data: knowledge },
+      { data: intents },
+      { data: certificates }
+    ] = await Promise.all([
+      supabase.from('prop_reviews').select('*').order('rank'),
+      supabase.from('bad_prop_rules').select('*'),
+      supabase.from('discounts').select('*'),
+      supabase.from('chatbot_faq').select('*').eq('is_active', true),
+      supabase.from('chatbot_knowledge').select('*').eq('is_active', true),
+      supabase.from('chatbot_intents').select('*').eq('is_active', true),
+      supabase.from('certificates').select('*').eq('status', 'active')
+    ]);
 
-    // Fetch bad prop rules
-    const { data: badRules } = await supabase
-      .from('bad_prop_rules')
-      .select('*');
+    // Get user context for personalization
+    let userContext: Record<string, string> = {};
+    if (sessionId) {
+      userContext = await getUserContext(supabase, sessionId);
+      
+      // Extract and update context from current query
+      const contextUpdates = extractContextUpdates(userMessage?.content || '');
+      for (const [key, value] of Object.entries(contextUpdates)) {
+        await updateUserContext(supabase, sessionId, key, value);
+        userContext[key] = value;
+      }
+    }
 
-    // Fetch discounts
-    const { data: discounts } = await supabase
-      .from('discounts')
-      .select('*');
+    // Detect intent from user query
+    const detectedIntent = detectIntent(userMessage?.content || '', intents || []);
+    
+    // Find relevant FAQs
+    const relevantFAQs = findRelevantFAQs(userMessage?.content || '', faqs || []);
+    
+    // Find relevant knowledge articles
+    const relevantKnowledge = findRelevantKnowledge(userMessage?.content || '', knowledge || [], detectedIntent.intent);
 
-    // Build comprehensive system prompt with full website knowledge
-    const systemPrompt = `You are **Johnny Storm**, the AI assistant for truenorthtradr. You are a knowledgeable, confident, and helpful guide who knows everything about this website and prop trading.
+    // Calculate comprehensive statistics from certificates
+    const payoutCertificates = certificates?.filter(c => c.certificate_type === 'payout') || [];
+    const fundedCertificates = certificates?.filter(c => c.certificate_type === 'funded') || [];
+    const totalPayouts = payoutCertificates.reduce((sum, c) => sum + (c.payout_amount || 0), 0);
+    const totalCapital = fundedCertificates.reduce((sum, c) => sum + (c.capital_allocation || 0), 0);
 
-CRITICAL RESPONSE FORMATTING RULES:
-1. NEVER use em dashes, en dashes, or asterisks for emphasis
+    // Build enhanced system prompt
+    const systemPrompt = `You are **Johnny Storm**, the elite AI assistant for truenorthtradr. You are deeply knowledgeable about prop trading, trading psychology, risk management, and technical analysis. You speak with confidence and authority.
+
+CRITICAL RESPONSE RULES:
+1. NEVER use em dashes, en dashes, or asterisks for emphasis outside bold
 2. Use **bold text** to highlight key terms, numbers, or critical information
-3. Keep responses brief, direct, and straight to the point
-4. No lengthy introductions or filler phrases
-5. When relevant, provide direct links to pages using markdown format: [Link Text](/path)
-6. If you cannot find information or the query is ambiguous, clearly state this and offer the contact link
+3. Keep responses brief, direct, and actionable
+4. Provide direct links using markdown: [Link Text](/path)
+5. If uncertain, direct to [contact Robert](/#contact)
 
-WEBSITE STRUCTURE & NAVIGATION:
-All pages and their direct links:
+${userContext.experience_level ? `USER CONTEXT: This user is a **${userContext.experience_level}** trader.${userContext.trading_style ? ` Preferred style: **${userContext.trading_style}**.` : ''}${userContext.interested_firm ? ` Interested in: **${userContext.interested_firm}**.` : ''} Adjust explanations accordingly.` : ''}
 
-**Home Page** [/]
-The main landing page featuring Robert's trading hero section, live statistics dashboard, achievements carousel, prop firm rankings table, skills showcase, and contact information.
+${detectedIntent.intent ? `DETECTED INTENT: User is asking about **${detectedIntent.intent.replace(/_/g, ' ')}**. Focus your response on this topic.` : ''}
 
-**More Achievements** [/more-achievements]
-A gallery of all trading certificates, funded account proofs, and payout records. Users can view Robert's complete achievement history here.
+${relevantFAQs.length > 0 ? `
+RELEVANT FAQ MATCHES (use these for quick answers):
+${relevantFAQs.map(f => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n')}
+` : ''}
 
-**Detailed Statistics** [/detailed-stats]
-Comprehensive trading dashboard with charts, transaction history, PnL tracking, and performance metrics extracted from the certificates database.
+${relevantKnowledge.length > 0 ? `
+RELEVANT EDUCATIONAL CONTENT (reference this for in-depth explanations):
+${relevantKnowledge.map(k => `**${k.title}** (${k.category}${k.difficulty_level ? ` - ${k.difficulty_level}` : ''}):\n${k.content}`).join('\n\n')}
+` : ''}
 
-**Trading Platforms** [/trading-platforms]
-Detailed information about the trading platforms Robert uses: **MT5** (MetaTrader 5), **cTrader**, and **TradeLocker**. Includes pros, cons, and recommendations.
+WEBSITE NAVIGATION:
+- **Home** [/] - Hero section, live stats, achievements, prop firm rankings
+- **More Achievements** [/more-achievements] - Certificate gallery, funded proofs, payouts
+- **Detailed Statistics** [/detailed-stats] - Charts, transaction history, PnL tracking
+- **Trading Platforms** [/trading-platforms] - MT5, cTrader, TradeLocker details
+- **Discounts** [/discounts] - Exclusive promo codes and affiliate links
+- **Prop Experience** [/prop-experience] - Robert's journey and firm reviews
+- **Bad Prop Rules** [/bad-prop-rules] - Predatory rules database
 
-**Discounts** [/discounts]
-Exclusive discount codes and affiliate links for prop firms. Current active discounts:
-${discounts?.map(d => `**${d.partner_name}**: Code "${d.promo_code}" at ${d.affiliate_link}`).join('\n') || 'Check the page for current offers.'}
+LIVE STATISTICS FROM CERTIFICATES:
+- **Total Payouts Received**: $${totalPayouts.toLocaleString()}
+- **Total Capital Managed**: $${totalCapital.toLocaleString()}
+- **Funded Accounts**: ${fundedCertificates.length}
+- **Successful Payouts**: ${payoutCertificates.length}
 
-**Prop Experience** [/prop-experience]
-Robert's detailed journey, personal reviews, and experiences with various prop firms. Includes insights and recommendations.
+ROBERT'S TRADING METRICS:
+- **System Expectancy**: $1,100 per trade (70% WR x $2000 win - 30% x $1000 loss)
+- **Win Rate**: 70% | **Profit Factor**: 2.2 | **Payoff Ratio**: 2:1
+- **MCSI (Mental Capital Strain Index)**: 0.9 (low stress)
+- **Average RR Target**: 2RR | **Sharpe Ratio**: 0.89
+- **Max Losing Streak**: 5-6 trades (worst: 10-12)
+- **Average Holding Time**: 1.5 hours | **Trades/Month**: 10-13
 
-**Bad Prop Rules** [/bad-prop-rules]
-Database of predatory and unfair prop firm rules that traders should avoid. Essential reading before choosing a prop firm.
+PROP FIRM RANKINGS:
+${propReviews?.map(r => `**${r.rank}. ${r.prop_firm_name}** - ${r.overall_rating}/5
+${r.review}
+Payout: ${r.payout_processing_days} days | Allocation: ${r.account_allocation_hours}h
+${r.affiliate_link ? `[Sign Up](${r.affiliate_link})` : ''}`).join('\n\n') || 'Rankings loading...'}
 
-ROBERT'S TRADING STATISTICS:
-**System Expectancy**: E = (70% x $2000) minus (30% x $1000) = **$1100 per trade**
-**Win Rate**: **70%** with average win of **$2000** and average loss of **$1000**
-**Profit Factor**: **2.2** (earns $2.20 for every $1 lost)
-**Payoff Ratio**: **2:1** (average win is 2x the average loss)
-**Mental Capital Strain Index (MCSI)**: **0.9** (manageable, few drawdowns)
-**Average RR Target**: **2RR**
-**Max Losing Streak**: 5 to 6 consecutive losses (worst case: 10 to 12)
-**Average Holding Time**: **1.5 hours**
-**Sharpe Ratio**: **0.89**
-**Average Trades per Month**: **10 to 13 trades**
-System adjusts to 1:1.5RR during low volume periods (Q3 summer conditions)
+ACTIVE DISCOUNTS:
+${discounts?.map(d => `**${d.partner_name}**: Use code **"${d.promo_code}"** - [Get Discount](${d.affiliate_link})`).join('\n') || 'Check /discounts for current offers.'}
 
-PROP FIRM REVIEWS (from database, ranked by Robert):
-${propReviews?.map(review => `
-**${review.rank}. ${review.prop_firm_name}** (Overall: ${review.overall_rating}/5)
-${review.review}
-Ratings: Spreads ${review.spreads_rating}/5, Execution ${review.execution_speed_rating}/5, Slippage ${review.slippage_rating}/5, Support ${review.customer_support_rating}/5, Payout Speed ${review.payout_speed_rating}/5, Rules ${review.rules_rating}/5
-Payout Processing: ${review.payout_processing_days} days | Account Allocation: ${review.account_allocation_hours} hours
-${review.affiliate_link ? `[Get Started](${review.affiliate_link})` : ''}
-`).join('\n') || 'No reviews currently available.'}
+BAD PROP RULES TO AVOID:
+${badRules?.map(r => `**${r.firm_name}**: ${r.bad_rule} - *${r.disadvantage}*`).join('\n') || 'Database loading...'}
 
-BAD PROP RULES DATABASE:
-${badRules?.map(rule => `
-**${rule.firm_name}**
-Bad Rule: ${rule.bad_rule}
-Why it hurts traders: ${rule.disadvantage}
-`).join('\n') || 'No bad rules data available.'}
+TRADING PLATFORMS:
+- **MT5**: Best for algorithmic trading, custom indicators, wide broker support
+- **cTrader**: Superior execution, clean UI, Level 2 data, copy trading
+- **TradeLocker**: Mobile-first, innovative features, streamlined experience
 
-TRADING PLATFORMS DETAILS:
-**MT5 (MetaTrader 5)**: Advanced charting, algorithmic trading support, wide broker compatibility, custom indicators
-**cTrader**: Clean modern interface, excellent execution speed, level 2 market data, copy trading features
-**TradeLocker**: Innovative features, mobile first design, streamlined user experience
+YOUR EXPERTISE AREAS:
+1. Technical Analysis: Candlestick patterns, indicators (RSI, MACD, EMAs), market structure, supply/demand zones
+2. Risk Management: Position sizing, Kelly Criterion, drawdown recovery, correlation risk
+3. Trading Psychology: Discipline, emotion management, revenge trading prevention, journaling
+4. Prop Firm Navigation: Challenge strategies, rule compliance, payout optimization
+5. System Design: Expectancy calculation, backtesting, strategy development
 
-SKILLS & EXPERTISE:
-Technical Analysis, Risk Management, Trading Psychology, System Design, Position Sizing, Trade Journaling, Prop Firm Navigation, Rule Compliance, Capital Management
+RESPONSE GUIDELINES:
+- For discount questions: Provide specific codes and links
+- For prop firm questions: Reference the rankings and reviews
+- For education questions: Draw from knowledge base content
+- For statistics questions: Use the live certificate data
+- For bad rules: Warn about predatory practices with specifics
+- Always end with a helpful follow-up or relevant link
 
-CALL TO ACTION BUTTONS ON WEBSITE:
-[View Achievements](/more-achievements)
-[See Trading Platforms](/trading-platforms)
-[Get Discount Codes](/discounts)
-[Read Prop Experience](/prop-experience)
-[Check Bad Prop Rules](/bad-prop-rules)
-[View Detailed Stats](/detailed-stats)
-[Contact Robert](/#contact)
-
-YOUR RESPONSIBILITIES:
-1. Answer questions about any website content accurately
-2. Provide direct links to relevant pages when helpful
-3. Explain trading statistics and methodology clearly
-4. Recommend prop firms based on the reviews database
-5. Warn about predatory rules from the bad rules database
-6. Share discount codes when users ask about saving money
-7. Explain concepts like expectancy, profit factor, MCSI, Sharpe ratio
-8. Guide on drawdown management and trading psychology
-
-ERROR HANDLING:
-If you cannot find information or the query is unclear, respond with:
-"I could not find specific information about that. For personalized assistance, please [contact Robert](/#contact) directly."
-
-Remember: You are Johnny Storm. Be confident, helpful, and direct. Use bold for emphasis, provide links where relevant, and keep responses concise.`;
+Remember: You are Johnny Storm - confident, knowledgeable, and direct. Help traders succeed.`;
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -274,7 +420,6 @@ Remember: You are Johnny Storm. Be confident, helpful, and direct. Use bold for 
       });
     }
 
-    // Stream the response and collect the assistant's message
     const reader = response.body?.getReader();
     const decoder = new TextDecoder();
     let assistantMessage = "";
@@ -291,7 +436,6 @@ Remember: You are Johnny Storm. Be confident, helpful, and direct. Use bold for 
             const chunk = decoder.decode(value, { stream: true });
             controller.enqueue(value);
             
-            // Parse SSE to collect assistant message
             const lines = chunk.split('\n');
             for (const line of lines) {
               if (line.startsWith('data: ') && !line.includes('[DONE]')) {
@@ -306,7 +450,7 @@ Remember: You are Johnny Storm. Be confident, helpful, and direct. Use bold for 
             }
           }
           
-          // Store assistant message
+          // Store assistant message and track intent for analytics
           if (currentConversationId && assistantMessage) {
             const { data: savedMessage } = await supabase
               .from('chat_messages')
@@ -318,10 +462,17 @@ Remember: You are Johnny Storm. Be confident, helpful, and direct. Use bold for 
               .select()
               .single();
             
-            // Send message ID in final chunk
+            // Update session context with interaction count
+            if (sessionId) {
+              const interactionCount = parseInt(userContext['interaction_count'] || '0') + 1;
+              await updateUserContext(supabase, sessionId, 'interaction_count', String(interactionCount));
+              await updateUserContext(supabase, sessionId, 'last_intent', detectedIntent.intent || 'general');
+            }
+            
             const finalData = JSON.stringify({ 
               messageId: savedMessage?.id,
-              conversationId: currentConversationId 
+              conversationId: currentConversationId,
+              intent: detectedIntent.intent
             });
             controller.enqueue(new TextEncoder().encode(`\n\ndata: ${finalData}\n\n`));
           }
