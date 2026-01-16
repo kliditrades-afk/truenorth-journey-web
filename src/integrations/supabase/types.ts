@@ -180,6 +180,141 @@ export type Database = {
           },
         ]
       }
+      chatbot_faq: {
+        Row: {
+          answer: string
+          category: string
+          created_at: string
+          id: string
+          is_active: boolean
+          keywords: string[]
+          priority: number
+          question: string
+          updated_at: string
+        }
+        Insert: {
+          answer: string
+          category: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          keywords?: string[]
+          priority?: number
+          question: string
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          category?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          keywords?: string[]
+          priority?: number
+          question?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      chatbot_intents: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          intent_name: string
+          is_active: boolean
+          patterns: string[]
+          priority: number
+          response_template: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          intent_name: string
+          is_active?: boolean
+          patterns?: string[]
+          priority?: number
+          response_template?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          intent_name?: string
+          is_active?: boolean
+          patterns?: string[]
+          priority?: number
+          response_template?: string | null
+        }
+        Relationships: []
+      }
+      chatbot_knowledge: {
+        Row: {
+          category: string
+          content: string
+          created_at: string
+          difficulty_level: string | null
+          id: string
+          is_active: boolean
+          keywords: string[]
+          subcategory: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          content: string
+          created_at?: string
+          difficulty_level?: string | null
+          id?: string
+          is_active?: boolean
+          keywords?: string[]
+          subcategory?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          content?: string
+          created_at?: string
+          difficulty_level?: string | null
+          id?: string
+          is_active?: boolean
+          keywords?: string[]
+          subcategory?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      chatbot_user_context: {
+        Row: {
+          context_key: string
+          context_value: string
+          created_at: string
+          id: string
+          session_id: string
+          updated_at: string
+        }
+        Insert: {
+          context_key: string
+          context_value: string
+          created_at?: string
+          id?: string
+          session_id: string
+          updated_at?: string
+        }
+        Update: {
+          context_key?: string
+          context_value?: string
+          created_at?: string
+          id?: string
+          session_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       discounts: {
         Row: {
           affiliate_link: string
