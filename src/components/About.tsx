@@ -62,6 +62,9 @@ export const About = () => {
                 <p className="text-muted-foreground leading-relaxed">
                   This site is where I share it all: the process, progress, pitfalls, and breakthroughs. Trading is no longer just something I do; it's who I am becoming.
                 </p>
+                <p className="text-muted-foreground leading-relaxed font-medium">
+                  This is the official and only home of truenorthtradr.
+                </p>
               </CardContent>
             </Card>
 
@@ -150,6 +153,21 @@ export const About = () => {
                 <h4 className="font-semibold text-foreground">Risk Management First</h4>
                 <p className="text-muted-foreground text-sm">Protecting capital is paramount - profits follow when risks are properly managed</p>
               </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Entity Distinction FAQ */}
+        <Card className="bg-gradient-card shadow-card mt-8">
+          <CardHeader>
+            <CardTitle className="text-xl text-foreground">Frequently Asked Questions</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <h4 className="font-semibold text-foreground mb-2">Is this truenorthtrader?</h4>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                No. This is <strong className="text-foreground">truenorthtradr</strong> (spelled without the 'e'). This is a private personal portfolio for documenting trading achievements and is not affiliated with any commercial "trader" domains.
+              </p>
             </div>
           </CardContent>
         </Card>

@@ -176,10 +176,13 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="text-center mt-8">
+        {/* Copyright & Disclaimer */}
+        <div className="text-center mt-8 space-y-2">
           <p className="text-xs text-muted-foreground/40 dark:text-gray-600">
             Copyright © 2025 truenorthtradr. The performance museum.
+          </p>
+          <p className="text-xs text-muted-foreground/30 dark:text-gray-700 max-w-2xl mx-auto leading-relaxed">
+            truenorthtradr is a personal achievement portfolio. It is not a proprietary trading firm, brokerage, or financial service provider. We are not affiliated with truenorthtrader.com.
           </p>
         </div>
       </div>
@@ -188,7 +191,7 @@ export const Footer = () => {
       <div className="absolute right-0 lg:right-4 top-1/4 -translate-y-1/2 flex items-center justify-center">
         <img 
           src={tntLogo} 
-          alt="TNT Logo" 
+          alt="truenorthtradr logo" 
           className="w-72 lg:w-[28rem] h-auto opacity-90 drop-shadow-[0_0_30px_rgba(0,0,255,0.4)]"
         />
       </div>
