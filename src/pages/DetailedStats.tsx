@@ -593,28 +593,29 @@ export default function DetailedStats() {
                     <span className="hidden sm:inline">Share</span>
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-md">
+                <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md mx-auto max-h-[85vh] overflow-y-auto">
                   <DialogHeader>
-                    <DialogTitle>Share Your Stats</DialogTitle>
+                    <DialogTitle className="text-lg">Share Your Stats</DialogTitle>
                   </DialogHeader>
-                  <div className="space-y-6 py-4">
+                  <div className="space-y-4 sm:space-y-6 py-2 sm:py-4">
                     {/* QR Code */}
-                    <div className="flex flex-col items-center gap-4">
+                    <div className="flex flex-col items-center gap-3">
                       <div 
                         ref={qrRef} 
-                        className="bg-white p-4 rounded-xl"
+                        className="bg-white p-3 sm:p-4 rounded-xl"
                       >
                         <QRCodeSVG
                           value={currentUrl}
-                          size={180}
+                          size={140}
                           level="H"
                           fgColor="#000000"
                           bgColor="#ffffff"
+                          className="w-[120px] h-[120px] sm:w-[180px] sm:h-[180px]"
                         />
                       </div>
-                      <p className="text-sm text-muted-foreground">Scan to view on mobile</p>
-                      <Button variant="outline" onClick={handleDownloadQR} className="gap-2">
-                        <Download className="w-4 h-4" />
+                      <p className="text-xs sm:text-sm text-muted-foreground">Scan to view on mobile</p>
+                      <Button variant="outline" size="sm" onClick={handleDownloadQR} className="gap-2">
+                        <Download className="w-3.5 h-3.5" />
                         Download QR Code
                       </Button>
                     </div>
@@ -624,11 +625,12 @@ export default function DetailedStats() {
                       <Input 
                         value={currentUrl} 
                         readOnly 
-                        className="font-mono text-sm"
+                        className="font-mono text-xs sm:text-sm min-w-0"
                       />
                       <Button 
                         variant="outline" 
                         size="icon"
+                        className="shrink-0"
                         onClick={handleCopyUrl}
                       >
                         {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
@@ -636,14 +638,14 @@ export default function DetailedStats() {
                     </div>
 
                     {/* Share buttons */}
-                    <div className="flex justify-center gap-3">
+                    <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-3">
                       {typeof navigator !== "undefined" && navigator.share && (
-                        <Button variant="outline" onClick={handleNativeShare} className="gap-2">
+                        <Button variant="outline" onClick={handleNativeShare} className="gap-2 w-full sm:w-auto">
                           <Share2 className="w-4 h-4" />
                           Share
                         </Button>
                       )}
-                      <Button variant="outline" onClick={handleTwitterShare} className="gap-2">
+                      <Button variant="outline" onClick={handleTwitterShare} className="gap-2 w-full sm:w-auto">
                         <Twitter className="w-4 h-4" />
                         Twitter/X
                       </Button>
