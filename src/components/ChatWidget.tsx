@@ -253,10 +253,22 @@ export const ChatWidget = () => {
     <>
       {/* TNT ASSIST Floating Button */}
       {!isOpen && (
+        <div
+          className={cn(
+            "fixed z-[9999]",
+            // Mobile: right-4, bottom with safe-area, scale 0.85
+            "right-4 bottom-[calc(16px+env(safe-area-inset-bottom))] scale-[0.85]",
+            // Tablet: right-6, bottom-8, scale 1
+            "md:right-6 md:bottom-8 md:scale-100",
+            // Desktop: right-10, bottom-10
+            "lg:right-10 lg:bottom-10",
+            "origin-bottom-right"
+          )}
+        >
         <button
           onClick={() => setIsOpen(true)}
           className={cn(
-            "fixed z-[9999] group cursor-pointer",
+            "group cursor-pointer",
             "flex items-center gap-2",
             "glass-morphism-strong rounded-full",
             "border border-primary/30 hover:border-primary/60",
@@ -266,8 +278,8 @@ export const ChatWidget = () => {
             "hover:scale-105",
             "overflow-hidden",
             isMobile 
-              ? "bottom-6 right-4 px-4 py-3" 
-              : "bottom-8 right-8 px-5 py-3.5"
+              ? "px-4 py-3" 
+              : "px-5 py-3.5"
           )}
           aria-label="Open TNT Assist chat"
         >
@@ -299,15 +311,19 @@ export const ChatWidget = () => {
             <span className="h-2 w-2 rounded-full bg-green-500" />
           </div>
         </button>
+        </div>
       )}
 
       {/* Horizontal Chat Bar */}
       {isOpen && (
         <div className={cn(
           "fixed z-[9999] transition-all duration-500 ease-out",
-          isMobile 
-            ? "bottom-4 left-3 right-3" 
-            : "bottom-8 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl"
+          // Mobile
+          "bottom-[calc(16px+env(safe-area-inset-bottom))] left-3 right-3",
+          // Tablet
+          "md:bottom-8 md:left-auto md:right-auto md:left-1/2 md:-translate-x-1/2 md:w-[90vw] md:max-w-4xl",
+          // Desktop
+          "lg:bottom-10"
         )}>
           {/* Glass morphism container */}
           <div className={cn(
