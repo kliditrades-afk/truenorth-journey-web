@@ -370,7 +370,7 @@ const PropExperience = () => {
 
       {/* Detailed Rating Dialog */}
       <Dialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)}>
-        <DialogContent className="w-[calc(100vw-2rem)] max-w-2xl max-h-[85vh] overflow-y-auto sm:w-full">
+        <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3">
               {selectedReview?.logo_url && (
