@@ -220,8 +220,14 @@ export const Navigation = () => {
               Contact
             </a>
 
-            <div className="ml-2 pl-2 border-l border-border">
+            <div className="ml-2 pl-2 border-l border-border flex items-center gap-2">
               <ThemeToggle />
+              <Link to="/detailed-stats">
+                <Button size="sm" className="bg-primary hover:bg-primary/85 text-primary-foreground font-bold px-4 py-2 rounded-lg text-sm">
+                  <BarChart3 className="w-4 h-4 mr-1.5" />
+                  View My Stats
+                </Button>
+              </Link>
             </div>
           </div>
 
