@@ -563,6 +563,11 @@ export default function DetailedStats() {
       <main className="pt-20 relative z-10">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
           
+          {/* SEO Intro Paragraph */}
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl mb-10">
+            Welcome to my trading statistics dashboard. Every funded account, challenge pass rate, payout, and ROI across multiple prop firms—documented with full transparency. Follow my real-time performance, capital allocation, and verified payout results.
+          </p>
+          
           {/* Header */}
           <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-border/50">
             <div className="flex items-center gap-4">
