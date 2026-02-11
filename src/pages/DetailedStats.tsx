@@ -593,24 +593,24 @@ export default function DetailedStats() {
                     <span className="hidden sm:inline">Share</span>
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-md">
+                <DialogContent className="max-w-[85vw] sm:max-w-md">
                   <DialogHeader>
                     <DialogTitle className="text-lg">Share Your Stats</DialogTitle>
                   </DialogHeader>
-                  <div className="space-y-4 sm:space-y-6 py-2 sm:py-4">
+                  <div className="space-y-3 sm:space-y-6 py-1 sm:py-4">
                     {/* QR Code */}
                     <div className="flex flex-col items-center gap-3">
                       <div 
                         ref={qrRef} 
-                        className="bg-white p-3 sm:p-4 rounded-xl"
+                        className="bg-white p-2 sm:p-4 rounded-xl"
                       >
                         <QRCodeSVG
                           value={currentUrl}
-                          size={140}
+                          size={120}
                           level="H"
                           fgColor="#000000"
                           bgColor="#ffffff"
-                          className="w-[120px] h-[120px] sm:w-[180px] sm:h-[180px]"
+                          className="w-[100px] h-[100px] sm:w-[180px] sm:h-[180px]"
                         />
                       </div>
                       <p className="text-xs sm:text-sm text-muted-foreground">Scan to view on mobile</p>
