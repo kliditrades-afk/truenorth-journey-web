@@ -53,8 +53,33 @@ export const Hero = () => {
               <p className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
                 <span className="text-foreground font-semibold">Mastering market nuances</span>
                 <span className="text-muted-foreground mx-2">with disciplined precision</span>
-                <span className="text-primary font-bold block mt-2">Sharing insights for consistent growth</span>
               </p>
+
+              <p className="text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+                I'm Robert, a funded prop trader documenting my journey to consistent profitability. Follow my verified track record, trading stats, and prop firm reviews to learn what actually works.
+              </p>
+
+              {/* Hero CTA Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+                <Button
+                  size="lg"
+                  className="bg-primary hover:bg-primary/85 text-primary-foreground px-10 sm:px-14 py-7 sm:py-8 text-lg sm:text-2xl font-black group shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto rounded-xl"
+                  onClick={() => window.location.href = '/detailed-stats'}
+                >
+                  <BarChart3 className="w-6 h-6 mr-2" />
+                  <span>View My Trading Stats</span>
+                  <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="px-10 sm:px-14 py-7 sm:py-8 text-lg sm:text-2xl font-bold border-2 border-primary/40 hover:border-primary/70 hover:bg-primary/5 transition-all duration-300 w-full sm:w-auto rounded-xl"
+                  onClick={() => document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' })}
+                >
+                  <Trophy className="w-6 h-6 mr-2" />
+                  <span>See My Funded Accounts</span>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -112,29 +137,29 @@ export const Hero = () => {
               </div>
             </div>
 
-            {/* CTA Buttons */}
+            {/* Secondary CTA */}
             <div 
               ref={ctaAnimation.elementRef}
               className={`text-center scroll-scale-in ${ctaAnimation.isVisible ? 'visible' : ''}`}
               style={{ animationDelay: '1s' }}
             >
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button 
                   size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-xl font-bold group shadow-md md:hover:shadow-lg transition-all duration-300 w-full sm:w-auto rounded-2xl"
-                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-5 text-lg font-bold group shadow-md hover:shadow-lg transition-all duration-300 w-full sm:w-auto rounded-xl"
+                  onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <span>Explore My Journey</span>
-                  <ArrowRight className="w-5 h-5 ml-3 md:group-hover:translate-x-2 transition-transform" />
+                  <span>View Performance</span>
+                  <BarChart3 className="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" />
                 </Button>
                 <Button 
                   variant="outline" 
                   size="lg" 
-                  className="bg-card/80 px-12 py-6 text-xl font-bold border-2 border-primary/30 hover:border-primary/50 hover:bg-card transition-all duration-300 w-full sm:w-auto rounded-2xl"
-                  onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="px-10 py-5 text-lg font-bold border-2 border-primary/30 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 w-full sm:w-auto rounded-xl"
+                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <span>View Performance</span>
-                  <BarChart3 className="w-5 h-5 ml-3 md:group-hover:scale-110 transition-transform" />
+                  <span>About Me</span>
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </div>
             </div>
