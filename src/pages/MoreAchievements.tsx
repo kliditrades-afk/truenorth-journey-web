@@ -435,7 +435,7 @@ export default function MoreAchievements() {
                                 )}
                               </div>
                             </DialogTrigger>
-                            <DialogContent className="max-w-5xl max-h-[95vh] p-4 overflow-auto">
+                            <DialogContent className="sm:max-w-2xl md:max-w-5xl">
                               <DialogHeader>
                                 <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
                                 <DialogDescription>Certificate Image</DialogDescription>
@@ -510,7 +510,7 @@ export default function MoreAchievements() {
                                   View Certificate
                                 </Button>
                               </DialogTrigger>
-                              <DialogContent className="max-w-4xl max-h-[90vh] p-2">
+                              <DialogContent className="sm:max-w-2xl md:max-w-4xl">
                                 <DialogHeader>
                                   <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
                                   <DialogDescription>Certificate Image</DialogDescription>
