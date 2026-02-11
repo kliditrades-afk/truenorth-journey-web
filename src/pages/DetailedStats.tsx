@@ -565,7 +565,7 @@ export default function DetailedStats() {
           
           {/* SEO Intro Paragraph */}
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl mb-10">
-            Welcome to my trading statistics dashboard. Every funded account, challenge pass rate, payout, and ROI across multiple prop firms—documented with full transparency. Follow my real-time performance, capital allocation, and verified payout results.
+            Welcome to my trading statistics dashboard. Every funded account, challenge pass rate, payout, and ROI across multiple prop firms, all documented with full transparency. Follow my real-time performance, capital allocation, and verified payout results.
           </p>
           
           {/* Header */}

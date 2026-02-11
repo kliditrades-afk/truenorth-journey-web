@@ -56,7 +56,7 @@ export const Hero = () => {
               </p>
 
               <p className="text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                I'm Robert, a funded prop trader documenting my journey to consistent profitability. Follow my verified track record, trading stats, and prop firm reviews to learn what actually works.
+                truenorthtradr is a personal trading portfolio that documents my journey as a funded trader, providing insights and analytics to help aspiring traders improve their performance.
               </p>
 
               {/* Hero CTA Buttons */}
