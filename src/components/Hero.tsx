@@ -1,8 +1,9 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { ArrowRight, TrendingUp, Target, BarChart3, Trophy, Zap } from "lucide-react";
+import { ArrowRight, TrendingUp, Target, BarChart3, Trophy, Zap, Star, ShieldCheck, Tag, AlertTriangle } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { Link } from "react-router-dom";
 
 export const Hero = () => {
   const statsAnimation = useScrollAnimation({ threshold: 0.2, delay: 200 });
@@ -51,13 +52,29 @@ export const Hero = () => {
               </h1>
               
               <p className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                <span className="text-foreground font-semibold">Mastering market nuances</span>
-                <span className="text-muted-foreground mx-2">with disciplined precision</span>
+                <span className="text-foreground font-semibold">Honest Prop Firm Reviews</span>
+                <span className="text-muted-foreground mx-2">from a Funded Trader</span>
               </p>
 
               <p className="text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                truenorthtradr is a personal trading portfolio that documents my journey as a funded trader, providing insights and analytics to help aspiring traders improve their performance.
+                Looking for the best proprietary trading firm? I'm a funded trader since 2022, and I've tested dozens of prop firms so you don't have to. Get unbiased reviews, exclusive discount codes, and real trader insights to help you choose the right prop firm and avoid costly mistakes.
               </p>
+
+              {/* Quick Navigation Links */}
+              <div className="flex flex-wrap items-center justify-center gap-3 animate-fade-in-up" style={{ animationDelay: '0.55s' }}>
+                <span className="text-sm text-muted-foreground">Explore:</span>
+                <Link to="/prop-experience" className="text-sm font-semibold text-primary hover:text-primary/80 underline underline-offset-4 transition-colors">
+                  Prop Firm Reviews
+                </Link>
+                <span className="text-muted-foreground/40">|</span>
+                <Link to="/discounts" className="text-sm font-semibold text-primary hover:text-primary/80 underline underline-offset-4 transition-colors">
+                  Discount Codes
+                </Link>
+                <span className="text-muted-foreground/40">|</span>
+                <Link to="/bad-prop-rules" className="text-sm font-semibold text-primary hover:text-primary/80 underline underline-offset-4 transition-colors">
+                  Bad Prop Rules to Avoid
+                </Link>
+              </div>
 
               {/* Hero CTA Buttons */}
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
@@ -80,6 +97,56 @@ export const Hero = () => {
                   <span>See My Funded Accounts</span>
                 </Button>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Why Trust Section */}
+        <div className="px-4 sm:px-6 lg:px-8 pb-10">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-card/60 border border-primary/20 rounded-2xl p-6 md:p-8 animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6 text-center">Why Trust My Prop Firm Reviews?</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-start gap-3">
+                  <ShieldCheck className="w-5 h-5 text-success mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground">Funded trader with 3+ years experience</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Star className="w-5 h-5 text-warning mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground">Tested 10+ prop firms personally</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground">No BS. I call out bad rules and scams</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Tag className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-muted-foreground">Updated discount codes that actually work</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Top-Rated Quick Links */}
+        <div className="px-4 sm:px-6 lg:px-8 pb-10">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
+              <Link to="/prop-experience" className="group bg-card/60 border border-success/20 hover:border-success/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
+                <Trophy className="w-8 h-8 text-success mx-auto mb-2" />
+                <h3 className="font-bold text-foreground mb-1">Top-Rated Prop Firms for 2025</h3>
+                <p className="text-xs text-muted-foreground">See my honest rankings</p>
+              </Link>
+              <Link to="/bad-prop-rules" className="group bg-card/60 border border-destructive/20 hover:border-destructive/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
+                <AlertTriangle className="w-8 h-8 text-destructive mx-auto mb-2" />
+                <h3 className="font-bold text-foreground mb-1">Prop Firms to Avoid</h3>
+                <p className="text-xs text-muted-foreground">Bad rules that hurt traders</p>
+              </Link>
+              <Link to="/discounts" className="group bg-card/60 border border-primary/20 hover:border-primary/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
+                <Tag className="w-8 h-8 text-primary mx-auto mb-2" />
+                <h3 className="font-bold text-foreground mb-1">Exclusive Discount Codes</h3>
+                <p className="text-xs text-muted-foreground">Save on your next challenge</p>
+              </Link>
             </div>
           </div>
         </div>
@@ -149,7 +216,7 @@ export const Hero = () => {
                   className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-5 text-lg font-bold group shadow-md hover:shadow-lg transition-all duration-300 w-full sm:w-auto rounded-xl"
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <span>View Performance</span>
+                  <span>My Verified Trading Performance</span>
                   <BarChart3 className="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" />
                 </Button>
                 <Button 

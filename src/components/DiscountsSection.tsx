@@ -57,10 +57,10 @@ export const DiscountsSection = () => {
         <div className="text-center mb-10">
           <Badge variant="secondary" className="mb-4">
             <Gift className="w-4 h-4 mr-2" />
-            Exclusive Offers
+            Exclusive Prop Firm Discount Codes
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-            Partner <span className="bg-gradient-primary bg-clip-text text-transparent">Deals</span>
+            Exclusive Prop Firm <span className="bg-gradient-primary bg-clip-text text-transparent">Discount Codes</span>
           </h2>
         </div>
 

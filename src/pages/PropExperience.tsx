@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -162,6 +163,21 @@ const PropExperience = () => {
   }
 
   return (
+    <>
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Prop Firm Reviews from a Funded Trader",
+            "description": "Honest prop firm reviews and ratings based on personal experience. Compare spreads, execution speed, payout processing, and customer support.",
+            "author": { "@type": "Organization", "name": "truenorthtradr" },
+            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "datePublished": "2024-01-15",
+            "dateModified": "2025-01-15"
+          })}
+        </script>
+      </Helmet>
     <div className="min-h-screen bg-background page-transition">
       <Navigation />
       
@@ -437,6 +453,7 @@ const PropExperience = () => {
       </Dialog>
       <Footer />
     </div>
+    </>
   );
 };
 

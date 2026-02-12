@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -207,6 +208,21 @@ export default function MoreAchievements() {
   }
 
   return (
+    <>
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "All Trading Achievements",
+            "description": "Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms.",
+            "author": { "@type": "Organization", "name": "truenorthtradr" },
+            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "datePublished": "2024-01-15",
+            "dateModified": "2025-01-15"
+          })}
+        </script>
+      </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
       
@@ -548,5 +564,6 @@ export default function MoreAchievements() {
       
       <Footer />
     </div>
+    </>
   );
 }

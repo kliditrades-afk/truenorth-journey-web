@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Navigation } from "@/components/Navigation";
@@ -545,6 +546,21 @@ export default function DetailedStats() {
   }
 
   return (
+    <>
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Detailed Breakdown of Funded Accounts & Payouts",
+            "description": "Real-time trading statistics dashboard tracking funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms.",
+            "author": { "@type": "Organization", "name": "truenorthtradr" },
+            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "datePublished": "2024-01-15",
+            "dateModified": "2025-01-15"
+          })}
+        </script>
+      </Helmet>
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Background glow effects */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -1205,6 +1221,7 @@ export default function DetailedStats() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 
