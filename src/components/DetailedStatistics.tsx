@@ -19,7 +19,7 @@ export const DetailedStatistics = () => {
     <section id="detailed-statistics" className="py-20 bg-background">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <Badge variant="secondary" className="mb-4">Comprehensive Analytics</Badge>
+          <Badge variant="secondary" className="mb-4">My Verified Trading Performance</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Statistics</span>
           </h2>

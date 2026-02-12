@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -72,6 +73,21 @@ export default function BadPropRules() {
   }
 
   return (
+    <>
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Bad Prop Firm Rules to Avoid",
+            "description": "A list of predatory and questionable prop firm rules that can hurt your trading success. Know what to watch out for before signing up.",
+            "author": { "@type": "Organization", "name": "truenorthtradr" },
+            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "datePublished": "2024-01-15",
+            "dateModified": "2025-01-15"
+          })}
+        </script>
+      </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
       
@@ -186,5 +202,6 @@ export default function BadPropRules() {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

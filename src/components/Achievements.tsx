@@ -149,7 +149,7 @@ export const Achievements = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16 animate-fade-in">
 
-          <Badge variant="secondary" className="mb-4 glass-morphism border border-primary/30">Achievement Gallery</Badge>
+          <Badge variant="secondary" className="mb-4 glass-morphism border border-primary/30">Funded Account Milestones</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
             Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
           </h2>
