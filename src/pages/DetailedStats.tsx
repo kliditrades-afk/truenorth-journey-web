@@ -565,7 +565,7 @@ export default function DetailedStats() {
           
           {/* SEO Intro Paragraph */}
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl mb-10">
-            Welcome to my trading statistics dashboard. Every funded account, challenge pass rate, payout, and ROI across multiple prop firms, all documented with full transparency. Follow my real-time performance, capital allocation, and verified payout results.
+            This page documents my trading journey, showcasing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms. Follow my real-time performance, capital allocation, and verified payout results to see what consistent, transparent trading looks like in practice.
           </p>
           
           {/* Header */}
@@ -1153,7 +1153,7 @@ export default function DetailedStats() {
             </div>
             <div>
               <h2 className="text-lg font-bold text-white font-mono">truenorthtradr</h2>
-              <p className="text-xs text-white/60">Trading Statistics Overview</p>
+              <p className="text-xs text-white/60">Detailed Breakdown of Funded Accounts & Payouts</p>
             </div>
             <div className="ml-auto text-right">
               <p className="text-xs text-white/60">Generated</p>
