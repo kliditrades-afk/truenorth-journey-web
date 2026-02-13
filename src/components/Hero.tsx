@@ -12,31 +12,46 @@ const ROTATING_PHRASES = [
   "Real Trading Statistics",
 ];
 
-const useTypingEffect = (phrases: string[], typingSpeed = 80, deletingSpeed = 40, pauseDuration = 2000) => {
+const useTypingEffect = (phrases: string[], typingSpeed = 60, deletingSpeed = 30, pauseDuration = 2500) => {
   const [displayText, setDisplayText] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
+
     const currentPhrase = phrases[phraseIndex];
 
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        setDisplayText(currentPhrase.slice(0, displayText.length + 1));
-        if (displayText.length + 1 === currentPhrase.length) {
-          setTimeout(() => setIsDeleting(true), pauseDuration);
-        }
-      } else {
-        setDisplayText(currentPhrase.slice(0, displayText.length - 1));
-        if (displayText.length === 0) {
-          setIsDeleting(false);
-          setPhraseIndex((prev) => (prev + 1) % phrases.length);
-        }
-      }
-    }, isDeleting ? deletingSpeed : typingSpeed);
+    if (!isDeleting && displayText === currentPhrase) {
+      setIsPaused(true);
+      const pauseTimer = setTimeout(() => {
+        setIsPaused(false);
+        setIsDeleting(true);
+      }, pauseDuration);
+      return () => clearTimeout(pauseTimer);
+    }
 
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, phraseIndex, phrases, typingSpeed, deletingSpeed, pauseDuration]);
+    if (isDeleting && displayText === "") {
+      setIsDeleting(false);
+      setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      return;
+    }
+
+    const speed = isDeleting ? deletingSpeed : typingSpeed;
+    // Add slight randomness for natural feel
+    const jitter = Math.random() * 30;
+
+    const timer = setTimeout(() => {
+      if (isDeleting) {
+        setDisplayText((prev) => prev.slice(0, -1));
+      } else {
+        setDisplayText(currentPhrase.slice(0, displayText.length + 1));
+      }
+    }, speed + jitter);
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, isPaused, phraseIndex, phrases, typingSpeed, deletingSpeed, pauseDuration]);
 
   return displayText;
 };

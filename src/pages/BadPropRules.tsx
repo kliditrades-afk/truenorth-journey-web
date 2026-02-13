@@ -87,6 +87,16 @@ export default function BadPropRules() {
             "dateModified": "2025-01-15"
           })}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://truenorthtradr.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Bad Prop Firm Rules", "item": "https://truenorthtradr.com/bad-prop-rules" }
+            ]
+          })}
+        </script>
       </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />

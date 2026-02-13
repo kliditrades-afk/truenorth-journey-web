@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -34,6 +35,18 @@ const platforms = [
 const TradingPlatforms = () => {
   return (
     <div className="min-h-screen bg-background page-transition">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://truenorthtradr.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Trading Platforms", "item": "https://truenorthtradr.com/trading-platforms" }
+            ]
+          })}
+        </script>
+      </Helmet>
       {/* Header */}
       <header className="border-b bg-card/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4 sm:px-6 py-4">
