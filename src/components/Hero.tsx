@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
@@ -5,9 +6,45 @@ import { ArrowRight, TrendingUp, Target, BarChart3, Trophy, Zap, Star, ShieldChe
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Link } from "react-router-dom";
 
+const ROTATING_PHRASES = [
+  "Honest Prop Firm Reviews",
+  "Transparent Performance Stats",
+  "Real Trading Statistics",
+];
+
+const useTypingEffect = (phrases: string[], typingSpeed = 80, deletingSpeed = 40, pauseDuration = 2000) => {
+  const [displayText, setDisplayText] = useState("");
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = phrases[phraseIndex];
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        setDisplayText(currentPhrase.slice(0, displayText.length + 1));
+        if (displayText.length + 1 === currentPhrase.length) {
+          setTimeout(() => setIsDeleting(true), pauseDuration);
+        }
+      } else {
+        setDisplayText(currentPhrase.slice(0, displayText.length - 1));
+        if (displayText.length === 0) {
+          setIsDeleting(false);
+          setPhraseIndex((prev) => (prev + 1) % phrases.length);
+        }
+      }
+    }, isDeleting ? deletingSpeed : typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [displayText, isDeleting, phraseIndex, phrases, typingSpeed, deletingSpeed, pauseDuration]);
+
+  return displayText;
+};
+
 export const Hero = () => {
   const statsAnimation = useScrollAnimation({ threshold: 0.2, delay: 200 });
   const ctaAnimation = useScrollAnimation({ threshold: 0.2, delay: 400 });
+  const typedText = useTypingEffect(ROTATING_PHRASES);
 
   return (
     <section className="min-h-screen relative overflow-hidden bg-background w-full">
@@ -52,12 +89,13 @@ export const Hero = () => {
               </h1>
               
               <p className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                <span className="text-foreground font-semibold">Honest Prop Firm Reviews</span>
+                <span className="text-foreground font-semibold">{typedText}</span>
+                <span className="inline-block w-[2px] h-[1.1em] bg-primary align-middle ml-0.5 animate-pulse" />
                 <span className="text-muted-foreground mx-2">from a Funded Trader</span>
               </p>
 
               <p className="text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                Looking for the best proprietary trading firm? I'm a funded trader since 2022, and I've tested dozens of prop firms so you don't have to. Get unbiased reviews, exclusive discount codes, and real trader insights to help you choose the right prop firm and avoid costly mistakes.
+                Searching for the right prop firm? I've been navigating the prop firm space since 2022 and now, I'm testing the top players, so you don't have to. Get unbiased reviews based on my personal trading journey, exclusive discount codes, and real insights to help you avoid costly mistakes and find the firm that actually pays.
               </p>
 
               {/* Quick Navigation Links */}
