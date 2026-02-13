@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -53,6 +54,18 @@ const Discounts = () => {
 
   return (
     <div className="min-h-screen bg-background page-transition">
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://truenorthtradr.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Discount Codes", "item": "https://truenorthtradr.com/discounts" }
+            ]
+          })}
+        </script>
+      </Helmet>
       <Navigation />
       
       {/* Spacer for fixed navigation */}

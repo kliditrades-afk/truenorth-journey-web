@@ -560,6 +560,16 @@ export default function DetailedStats() {
             "dateModified": "2025-01-15"
           })}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://truenorthtradr.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Detailed Trading Statistics", "item": "https://truenorthtradr.com/detailed-stats" }
+            ]
+          })}
+        </script>
       </Helmet>
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Background glow effects */}

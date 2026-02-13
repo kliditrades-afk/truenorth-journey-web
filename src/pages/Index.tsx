@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -16,9 +17,65 @@ const PropFameButton = lazy(() => import("@/components/PropFameButton").then(mod
 const BadPropRulesButton = lazy(() => import("@/components/BadPropRulesButton").then(module => ({ default: module.BadPropRulesButton })));
 const PartnerBanner = lazy(() => import("@/components/PartnerBanner"));
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best prop firm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The best prop firm depends on your trading style, preferred platform, and risk tolerance. I've personally tested over 10 prop firms since 2022 and rank them based on payout speed, rules fairness, spreads, and customer support. Check my prop firm reviews for detailed, unbiased rankings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do prop firm challenges work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prop firm challenges require you to hit a profit target (usually 8-10%) within a set period while staying within drawdown limits. Once you pass, you trade a funded account and keep a share of the profits (typically 70-90%). Each firm has different rules, and some have hidden catches. I document these in my bad prop rules section."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are prop firm discount codes legitimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, many prop firms offer legitimate discount codes that can save you 10-20% on challenge fees. I verify and update my discount codes regularly to ensure they work. Check my exclusive discount codes page for current deals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which prop firms should I avoid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some prop firms have unfair rules, hidden fees, or poor payout practices. I maintain a list of bad prop firm rules based on my personal experience and community feedback. Visit my Prop Firms to Avoid page for details on which firms have problematic policies."
+      }
+    }
+  ]
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://truenorthtradr.com/"
+    }
+  ]
+};
+
 const Index = () => {
   return (
     <div className="min-h-screen overflow-x-hidden w-full">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      </Helmet>
       <Navigation />
       <main>
         <Hero />

@@ -222,6 +222,16 @@ export default function MoreAchievements() {
             "dateModified": "2025-01-15"
           })}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://truenorthtradr.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Trading Achievements", "item": "https://truenorthtradr.com/more-achievements" }
+            ]
+          })}
+        </script>
       </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
