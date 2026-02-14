@@ -112,6 +112,13 @@ export const ChatWidget = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
+  // Listen for external open trigger (from Navigation on mobile)
+  useEffect(() => {
+    const handler = () => setIsOpen(true);
+    window.addEventListener('tnt-assist-open', handler);
+    return () => window.removeEventListener('tnt-assist-open', handler);
+  }, []);
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -251,13 +258,13 @@ export const ChatWidget = () => {
 
   return (
     <>
-      {/* TNT ASSIST Floating Button */}
+      {/* TNT ASSIST Floating Button — hidden on mobile (moved to nav header) */}
       {!isOpen && (
         <div
           className={cn(
             "fixed z-[9999]",
-            // Mobile: right-4, bottom with safe-area, scale 0.85
-            "right-4 bottom-[calc(16px+env(safe-area-inset-bottom))] scale-[0.85]",
+            // Hidden on mobile — button is in the nav header instead
+            "hidden md:block",
             // Tablet: right-6, bottom-8, scale 1
             "md:right-6 md:bottom-8 md:scale-100",
             // Desktop: right-10, bottom-10
@@ -277,9 +284,7 @@ export const ChatWidget = () => {
             "transition-all duration-500 ease-out",
             "hover:scale-105",
             "overflow-hidden",
-            isMobile 
-              ? "px-4 py-3" 
-              : "px-5 py-3.5"
+            "px-5 py-3.5"
           )}
           aria-label="Open TNT Assist chat"
         >
@@ -289,19 +294,11 @@ export const ChatWidget = () => {
           {/* Lightning icon with glow */}
           <div className="relative">
             <div className="absolute inset-0 bg-primary/40 blur-md rounded-full" />
-            <Zap className={cn(
-              "relative text-primary fill-primary/20",
-              "transition-transform duration-300 group-hover:scale-110",
-              isMobile ? "h-5 w-5" : "h-6 w-6"
-            )} />
+            <Zap className="relative text-primary fill-primary/20 transition-transform duration-300 group-hover:scale-110 h-6 w-6" />
           </div>
           
           {/* TNT ASSIST text */}
-          <span className={cn(
-            "relative font-bold tracking-wide text-foreground",
-            "bg-gradient-to-r from-primary via-primary to-primary/70 bg-clip-text",
-            isMobile ? "text-sm" : "text-base"
-          )}>
+          <span className="relative font-bold tracking-wide text-foreground bg-gradient-to-r from-primary via-primary to-primary/70 bg-clip-text text-base">
             TNT ASSIST
           </span>
           
