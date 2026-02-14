@@ -75,16 +75,24 @@ export default function BadPropRules() {
   return (
     <>
       <Helmet>
+        <title>Bad Prop Firm Rules to Avoid in 2026 | truenorthtradr</title>
+        <meta name="description" content="A list of predatory and questionable prop firm rules that can hurt your trading success. Know what to watch out for before signing up with any prop firm." />
+        <link rel="canonical" href="https://truenorthtradr.com/bad-prop-rules" />
+        <meta property="og:title" content="Bad Prop Firm Rules to Avoid | truenorthtradr" />
+        <meta property="og:description" content="Predatory prop firm rules that hurt traders. Know what to avoid before signing up." />
+        <meta property="og:url" content="https://truenorthtradr.com/bad-prop-rules" />
+        <meta property="og:type" content="article" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
             "headline": "Bad Prop Firm Rules to Avoid",
             "description": "A list of predatory and questionable prop firm rules that can hurt your trading success. Know what to watch out for before signing up.",
-            "author": { "@type": "Organization", "name": "truenorthtradr" },
-            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "author": { "@type": "Person", "name": "truenorthtradr", "url": "https://truenorthtradr.com" },
+            "publisher": { "@type": "Person", "name": "truenorthtradr" },
             "datePublished": "2024-01-15",
-            "dateModified": "2025-01-15"
+            "dateModified": "2026-02-14",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://truenorthtradr.com/bad-prop-rules" }
           })}
         </script>
         <script type="application/ld+json">

@@ -548,16 +548,24 @@ export default function DetailedStats() {
   return (
     <>
       <Helmet>
+        <title>Detailed Trading Statistics & Funded Account Payouts | truenorthtradr</title>
+        <meta name="description" content="Real-time trading statistics dashboard showing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms. Verified data from a funded trader since 2022." />
+        <link rel="canonical" href="https://truenorthtradr.com/detailed-stats" />
+        <meta property="og:title" content="Detailed Trading Statistics & Funded Account Payouts | truenorthtradr" />
+        <meta property="og:description" content="Real-time trading statistics dashboard showing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms." />
+        <meta property="og:url" content="https://truenorthtradr.com/detailed-stats" />
+        <meta property="og:type" content="article" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
             "headline": "Detailed Breakdown of Funded Accounts & Payouts",
             "description": "Real-time trading statistics dashboard tracking funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms.",
-            "author": { "@type": "Organization", "name": "truenorthtradr" },
-            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "author": { "@type": "Person", "name": "truenorthtradr", "url": "https://truenorthtradr.com" },
+            "publisher": { "@type": "Person", "name": "truenorthtradr" },
             "datePublished": "2024-01-15",
-            "dateModified": "2025-01-15"
+            "dateModified": "2026-02-14",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://truenorthtradr.com/detailed-stats" }
           })}
         </script>
         <script type="application/ld+json">

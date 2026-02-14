@@ -210,16 +210,24 @@ export default function MoreAchievements() {
   return (
     <>
       <Helmet>
+        <title>Funded Account Milestones & Trading Achievements | truenorthtradr</title>
+        <meta name="description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms. Browse all certificates with proof." />
+        <link rel="canonical" href="https://truenorthtradr.com/more-achievements" />
+        <meta property="og:title" content="Funded Account Milestones & Trading Achievements | truenorthtradr" />
+        <meta property="og:description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms." />
+        <meta property="og:url" content="https://truenorthtradr.com/more-achievements" />
+        <meta property="og:type" content="article" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            "headline": "All Trading Achievements",
+            "headline": "Funded Account Milestones & Trading Achievements",
             "description": "Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms.",
-            "author": { "@type": "Organization", "name": "truenorthtradr" },
-            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "author": { "@type": "Person", "name": "truenorthtradr", "url": "https://truenorthtradr.com" },
+            "publisher": { "@type": "Person", "name": "truenorthtradr" },
             "datePublished": "2024-01-15",
-            "dateModified": "2025-01-15"
+            "dateModified": "2026-02-14",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://truenorthtradr.com/more-achievements" }
           })}
         </script>
         <script type="application/ld+json">

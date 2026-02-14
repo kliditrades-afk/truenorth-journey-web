@@ -55,6 +55,26 @@ const Discounts = () => {
   return (
     <div className="min-h-screen bg-background page-transition">
       <Helmet>
+        <title>Exclusive Prop Firm Discount Codes & Promo Codes | truenorthtradr</title>
+        <meta name="description" content="Save on prop firm challenges with verified, exclusive discount codes and promo codes. Updated regularly with working codes from trusted trading partners." />
+        <link rel="canonical" href="https://truenorthtradr.com/discounts" />
+        <meta property="og:title" content="Exclusive Prop Firm Discount Codes | truenorthtradr" />
+        <meta property="og:description" content="Save on prop firm challenges with verified, exclusive discount codes from trusted partners." />
+        <meta property="og:url" content="https://truenorthtradr.com/discounts" />
+        <meta property="og:type" content="article" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Exclusive Prop Firm Discount Codes",
+            "description": "Save on prop firm challenges with verified, exclusive discount codes and promo codes from trusted trading partners.",
+            "author": { "@type": "Person", "name": "truenorthtradr", "url": "https://truenorthtradr.com" },
+            "publisher": { "@type": "Person", "name": "truenorthtradr" },
+            "datePublished": "2024-01-15",
+            "dateModified": "2026-02-14",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://truenorthtradr.com/discounts" }
+          })}
+        </script>
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
