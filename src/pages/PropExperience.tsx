@@ -165,16 +165,24 @@ const PropExperience = () => {
   return (
     <>
       <Helmet>
+        <title>Honest Prop Firm Reviews & Ratings from a Funded Trader | truenorthtradr</title>
+        <meta name="description" content="Unbiased prop firm reviews and ratings based on personal trading experience. Compare spreads, execution speed, payout processing, slippage, and customer support across top prop firms." />
+        <link rel="canonical" href="https://truenorthtradr.com/prop-experience" />
+        <meta property="og:title" content="Honest Prop Firm Reviews & Ratings | truenorthtradr" />
+        <meta property="og:description" content="Unbiased prop firm reviews based on personal trading experience. Compare spreads, execution, payouts, and support." />
+        <meta property="og:url" content="https://truenorthtradr.com/prop-experience" />
+        <meta property="og:type" content="article" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            "headline": "Prop Firm Reviews from a Funded Trader",
-            "description": "Honest prop firm reviews and ratings based on personal experience. Compare spreads, execution speed, payout processing, and customer support.",
-            "author": { "@type": "Organization", "name": "truenorthtradr" },
-            "publisher": { "@type": "Organization", "name": "truenorthtradr", "logo": { "@type": "ImageObject", "url": "https://truenorthtradr.com/favicon.png" } },
+            "headline": "Honest Prop Firm Reviews from a Funded Trader",
+            "description": "Unbiased prop firm reviews and ratings based on personal experience. Compare spreads, execution speed, payout processing, and customer support.",
+            "author": { "@type": "Person", "name": "truenorthtradr", "url": "https://truenorthtradr.com" },
+            "publisher": { "@type": "Person", "name": "truenorthtradr" },
             "datePublished": "2024-01-15",
-            "dateModified": "2025-01-15"
+            "dateModified": "2026-02-14",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://truenorthtradr.com/prop-experience" }
           })}
         </script>
         <script type="application/ld+json">

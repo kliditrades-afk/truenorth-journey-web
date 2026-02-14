@@ -3,6 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
 import tradingGraphBg from "@/assets/trading-graph-bg.jpg";
 
 const platforms = [
@@ -36,6 +38,26 @@ const TradingPlatforms = () => {
   return (
     <div className="min-h-screen bg-background page-transition">
       <Helmet>
+        <title>Best Trading Platforms for Prop Firm Traders | truenorthtradr</title>
+        <meta name="description" content="Compare the best trading platforms for prop firm trading: MetaTrader 5, cTrader, and TradeLocker. Features, pros, and which platform suits your style." />
+        <link rel="canonical" href="https://truenorthtradr.com/trading-platforms" />
+        <meta property="og:title" content="Best Trading Platforms for Prop Firm Traders | truenorthtradr" />
+        <meta property="og:description" content="Compare MetaTrader 5, cTrader, and TradeLocker for prop firm trading." />
+        <meta property="og:url" content="https://truenorthtradr.com/trading-platforms" />
+        <meta property="og:type" content="article" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Best Trading Platforms for Prop Firm Traders",
+            "description": "Compare the best trading platforms for prop firm trading: MetaTrader 5, cTrader, and TradeLocker.",
+            "author": { "@type": "Person", "name": "truenorthtradr", "url": "https://truenorthtradr.com" },
+            "publisher": { "@type": "Person", "name": "truenorthtradr" },
+            "datePublished": "2024-01-15",
+            "dateModified": "2026-02-14",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://truenorthtradr.com/trading-platforms" }
+          })}
+        </script>
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -47,24 +69,10 @@ const TradingPlatforms = () => {
           })}
         </script>
       </Helmet>
-      {/* Header */}
-      <header className="border-b bg-card/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
-        <div className="container mx-auto px-4 sm:px-6 py-4">
-          <div className="flex items-center gap-4">
-            <Link 
-              to="/" 
-              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-all duration-200 hover:gap-3 group"
-            >
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              <span className="hidden sm:block">Back to Home</span>
-              <span className="sm:hidden">Back</span>
-            </Link>
-          </div>
-        </div>
-      </header>
-
+      <Navigation />
+      
       {/* Content */}
-      <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 relative">
+      <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 pt-28 relative">
         {/* Network Background - Desktop Only */}
         <div className="hidden lg:block absolute inset-0 pointer-events-none overflow-hidden">
           <div 
@@ -145,6 +153,7 @@ const TradingPlatforms = () => {
           </p>
         </div>
       </main>
+      <Footer />
     </div>
   );
 };

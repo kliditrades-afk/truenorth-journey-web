@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
@@ -12,46 +12,54 @@ const ROTATING_PHRASES = [
   "Real Trading Statistics",
 ];
 
-const useTypingEffect = (phrases: string[], typingSpeed = 60, deletingSpeed = 30, pauseDuration = 2500) => {
+const useTypingEffect = (phrases: string[], typingSpeed = 55, deletingSpeed = 25, pauseDuration = 2500) => {
   const [displayText, setDisplayText] = useState("");
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const phraseIndexRef = useRef(0);
+  const charIndexRef = useRef(0);
+  const isDeletingRef = useRef(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+
+  const tick = useCallback(() => {
+    const currentPhrase = phrases[phraseIndexRef.current];
+
+    if (!isDeletingRef.current) {
+      // Typing
+      charIndexRef.current++;
+      setDisplayText(currentPhrase.slice(0, charIndexRef.current));
+
+      if (charIndexRef.current === currentPhrase.length) {
+        // Pause before deleting
+        timerRef.current = setTimeout(() => {
+          isDeletingRef.current = true;
+          tick();
+        }, pauseDuration);
+        return;
+      }
+
+      const jitter = Math.random() * 40;
+      timerRef.current = setTimeout(tick, typingSpeed + jitter);
+    } else {
+      // Deleting
+      charIndexRef.current--;
+      setDisplayText(currentPhrase.slice(0, charIndexRef.current));
+
+      if (charIndexRef.current === 0) {
+        isDeletingRef.current = false;
+        phraseIndexRef.current = (phraseIndexRef.current + 1) % phrases.length;
+        timerRef.current = setTimeout(tick, 300);
+        return;
+      }
+
+      timerRef.current = setTimeout(tick, deletingSpeed);
+    }
+  }, [phrases, typingSpeed, deletingSpeed, pauseDuration]);
 
   useEffect(() => {
-    if (isPaused) return;
-
-    const currentPhrase = phrases[phraseIndex];
-
-    if (!isDeleting && displayText === currentPhrase) {
-      setIsPaused(true);
-      const pauseTimer = setTimeout(() => {
-        setIsPaused(false);
-        setIsDeleting(true);
-      }, pauseDuration);
-      return () => clearTimeout(pauseTimer);
-    }
-
-    if (isDeleting && displayText === "") {
-      setIsDeleting(false);
-      setPhraseIndex((prev) => (prev + 1) % phrases.length);
-      return;
-    }
-
-    const speed = isDeleting ? deletingSpeed : typingSpeed;
-    // Add slight randomness for natural feel
-    const jitter = Math.random() * 30;
-
-    const timer = setTimeout(() => {
-      if (isDeleting) {
-        setDisplayText((prev) => prev.slice(0, -1));
-      } else {
-        setDisplayText(currentPhrase.slice(0, displayText.length + 1));
-      }
-    }, speed + jitter);
-
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, isPaused, phraseIndex, phrases, typingSpeed, deletingSpeed, pauseDuration]);
+    timerRef.current = setTimeout(tick, typingSpeed);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [tick, typingSpeed]);
 
   return displayText;
 };

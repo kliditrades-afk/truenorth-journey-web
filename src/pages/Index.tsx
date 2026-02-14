@@ -73,6 +73,13 @@ const Index = () => {
   return (
     <div className="min-h-screen overflow-x-hidden w-full">
       <Helmet>
+        <title>truenorthtradr | Honest Prop Firm Reviews, Discount Codes & Trading Stats</title>
+        <meta name="description" content="Honest prop firm reviews from a funded trader since 2022. Get unbiased ratings, exclusive discount codes, bad rules to avoid, and verified trading statistics." />
+        <link rel="canonical" href="https://truenorthtradr.com/" />
+        <meta property="og:title" content="truenorthtradr | Honest Prop Firm Reviews & Discount Codes" />
+        <meta property="og:description" content="Honest prop firm reviews from a funded trader. Unbiased ratings, exclusive discount codes, and verified trading stats." />
+        <meta property="og:url" content="https://truenorthtradr.com/" />
+        <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
