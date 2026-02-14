@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3 } from "lucide-react";
+import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3, Zap } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -232,7 +232,25 @@ export const Navigation = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-1.5">
+            {/* TNT ASSIST — mobile nav trigger */}
+            <button
+              onClick={() => window.dispatchEvent(new Event('tnt-assist-open'))}
+              className="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-primary/25 bg-primary/5 hover:bg-primary/10 transition-all duration-300 group"
+              aria-label="Open TNT Assist"
+            >
+              <div className="relative">
+                <Zap className="h-4 w-4 text-primary transition-transform duration-300 group-hover:scale-110" />
+              </div>
+              <span className="text-xs font-bold tracking-wide text-primary">
+                AI
+              </span>
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
+              </span>
+            </button>
+
             <ThemeToggle />
             <Button
               variant="ghost"
