@@ -315,12 +315,12 @@ export const ChatWidget = () => {
       {isOpen && (
         <div className={cn(
           "fixed z-[9999] transition-all duration-500 ease-out",
-          // Mobile
-          "bottom-[calc(16px+env(safe-area-inset-bottom))] left-3 right-3",
+          // Mobile: centered on screen
+          "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-24px)] max-h-[85vh]",
           // Tablet
-          "md:bottom-8 md:left-auto md:right-auto md:left-1/2 md:-translate-x-1/2 md:w-[90vw] md:max-w-4xl",
+          "md:w-[90vw] md:max-w-4xl",
           // Desktop
-          "lg:bottom-10"
+          "lg:max-w-5xl"
         )}>
           {/* Glass morphism container */}
           <div className={cn(
