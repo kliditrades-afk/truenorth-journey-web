@@ -315,8 +315,8 @@ export const ChatWidget = () => {
       {isOpen && (
         <div className={cn(
           "fixed z-[9999] transition-all duration-500 ease-out",
-          // Mobile: centered on screen
-          "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-24px)] max-h-[85vh]",
+          // Mobile: top section, below nav header
+          "top-20 left-1/2 -translate-x-1/2 w-[calc(100vw-24px)] max-h-[calc(100vh-6rem)]",
           // Tablet
           "md:w-[90vw] md:max-w-4xl",
           // Desktop
