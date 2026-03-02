@@ -352,6 +352,24 @@ export default function DetailedStats() {
     fill: CHART_COLORS[i % CHART_COLORS.length],
   }));
 
+  // Fees (challenge spend) by prop firm
+  const feesByFirm = certificates.reduce((acc, cert) => {
+    if (cert.challenge_account_spend && cert.challenge_account_spend > 0) {
+      const firm = extractPropFirm(cert.file_name);
+      if (!acc[firm]) acc[firm] = 0;
+      acc[firm] += cert.challenge_account_spend;
+    }
+    return acc;
+  }, {} as Record<string, number>);
+
+  const feesBarChartData = Object.entries(feesByFirm)
+    .sort((a, b) => b[1] - a[1])
+    .map(([firm, amount], i) => ({
+      firm,
+      amount,
+      fill: CHART_COLORS[i % CHART_COLORS.length],
+    }));
+
   // Scatter chart data - uses actual payout_processing_hours from DB
   const scatterData = certificates
     .filter((c) => c.payout_amount && c.payout_amount > 0 && c.payout_processing_hours)
@@ -994,6 +1012,82 @@ export default function DetailedStats() {
               </CardContent>
             </Card>
           </div>
+
+          {/* Fees by Prop Firm */}
+          <Card className="stat-card overflow-hidden mb-8">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base font-semibold flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-destructive" />
+                Fees By Prop Firm
+              </CardTitle>
+              <p className="text-xs text-muted-foreground mt-1">
+                Total challenge fees spent per prop firm
+              </p>
+            </CardHeader>
+            <CardContent className="pt-2">
+              <div className="h-72">
+                {feesBarChartData.length > 0 ? (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart 
+                      data={feesBarChartData} 
+                      margin={{ top: 20, right: 20, bottom: 60, left: 10 }}
+                      barCategoryGap="20%"
+                    >
+                      <defs>
+                        {feesBarChartData.map((entry, index) => (
+                          <linearGradient key={`fees-gradient-${index}`} id={`feesGradient-${index}`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor={entry.fill} stopOpacity={1} />
+                            <stop offset="100%" stopColor={entry.fill} stopOpacity={0.6} />
+                          </linearGradient>
+                        ))}
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} vertical={false} />
+                      <XAxis 
+                        dataKey="firm" 
+                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))", fontWeight: 500 }}
+                        angle={-35}
+                        textAnchor="end"
+                        height={60}
+                        axisLine={false}
+                        tickLine={false}
+                        interval={0}
+                      />
+                      <YAxis 
+                        tickFormatter={formatCurrency}
+                        tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                        axisLine={false}
+                        tickLine={false}
+                        width={45}
+                      />
+                      <Tooltip 
+                        contentStyle={{ 
+                          backgroundColor: "hsl(var(--popover))",
+                          border: "1px solid hsl(var(--border))",
+                          borderRadius: "8px",
+                          fontSize: "12px",
+                          color: "hsl(var(--popover-foreground))",
+                          padding: "8px 12px",
+                        }}
+                        itemStyle={{ color: "hsl(var(--popover-foreground))" }}
+                        labelStyle={{ color: "hsl(var(--popover-foreground))", fontWeight: 600 }}
+                        formatter={(value: number) => [formatLargeCurrency(value), "Fees Spent"]}
+                      />
+                      <Bar dataKey="amount" radius={[6, 6, 0, 0]}>
+                        {feesBarChartData.map((_, index) => (
+                          <Cell key={`fees-cell-${index}`} fill={`url(#feesGradient-${index})`} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                ) : (
+                  <div className="h-full flex flex-col items-center justify-center text-center">
+                    <DollarSign className="w-12 h-12 text-muted-foreground/30 mb-4" />
+                    <p className="text-muted-foreground text-sm">No fee data available yet</p>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Charts Row 2 */}
           <div className="grid lg:grid-cols-2 gap-6 mb-12">

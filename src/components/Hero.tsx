@@ -197,7 +197,7 @@ export const Hero = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
               <Link to="/prop-experience" className="group bg-card/60 border border-success/20 hover:border-success/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
                 <Trophy className="w-8 h-8 text-success mx-auto mb-2" />
-                <h3 className="font-bold text-foreground mb-1">Top-Rated Prop Firms for 2025</h3>
+                <h3 className="font-bold text-foreground mb-1">Top-Rated Prop Firms for 2026</h3>
                 <p className="text-xs text-muted-foreground">See my honest rankings</p>
               </Link>
               <Link to="/bad-prop-rules" className="group bg-card/60 border border-destructive/20 hover:border-destructive/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">

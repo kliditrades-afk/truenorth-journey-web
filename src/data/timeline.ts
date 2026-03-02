@@ -7,7 +7,7 @@ import {
 
 export const timeline = [
   {
-    date: "2025",
+    date: "2025 and Beyond",
     title: "Implementation & Growth",
     description: "Implementing lessons learned and continuing growth for consistent profitability using a proven system",
     icon: TrendingUp,
