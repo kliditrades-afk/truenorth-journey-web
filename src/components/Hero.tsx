@@ -111,11 +111,13 @@ export const Hero = () => {
                 </span>
               </h1>
               
-              <p className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                <span className="text-foreground font-semibold">{typedText}</span>
-                <span className="inline-block w-[2px] h-[1.1em] bg-primary align-middle ml-0.5 animate-pulse" />
-                <span className="text-muted-foreground mx-2">from a Funded Trader</span>
-              </p>
+              <div className="min-h-[3.5rem] md:min-h-[2.5rem] flex items-center justify-center animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                <p className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed">
+                  <span className="text-foreground font-semibold">{typedText}</span>
+                  <span className="inline-block w-[2px] h-[1.1em] bg-primary align-middle ml-0.5 animate-pulse" />
+                  <span className="text-muted-foreground mx-2">from a Funded Trader</span>
+                </p>
+              </div>
 
               <p className="text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
                 Searching for the right prop firm? I've been navigating the prop firm space since 2022 and now, I'm testing the top players, so you don't have to. Get unbiased reviews based on my personal trading journey, exclusive discount codes, and real insights to help you avoid costly mistakes and find the firm that actually pays.

@@ -117,7 +117,7 @@ export const Footer = () => {
               })()}
             </p>
             <p className="text-muted-foreground/60 dark:text-gray-500 font-mono text-xs">
-              {formatTime(currentTime)} UTC
+              {formatTime(currentTime)} {Intl.DateTimeFormat().resolvedOptions().timeZone.split("/").pop()?.replace("_", " ")}
             </p>
           </div>
 
