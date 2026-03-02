@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
@@ -51,6 +52,46 @@ const faqSchema = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Some prop firms have unfair rules, hidden fees, or poor payout practices. I maintain a list of bad prop firm rules based on my personal experience and community feedback. Visit my Prop Firms to Avoid page for details on which firms have problematic policies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I look for in a prop firm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for transparent rules, reasonable drawdown limits, no hidden fees, and verified payout history. Check the Prop Firm Reviews at truenorthtradr.com/prop-experience for detailed breakdowns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I choose the right trading strategy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Match your strategy to your psychology and schedule. This is only but a block that makes up an edge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are prop firm challenges worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you pick firms with fair rules. Avoid firms with bad prop rules that set you up to fail. Use discount codes to reduce challenge costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to get funded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depends on your skill and the firm. With a solid strategy and risk management, most traders pass in 2-8 weeks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do prop firms actually pay out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reputable ones do. truenorthtradr only recommends firms that have been personally tested or have verified payout proof. See the Top-Rated Prop Firms for 2026."
       }
     }
   ]
@@ -118,6 +159,46 @@ const Index = () => {
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading about..." />}>
           <About />
         </Suspense>
+        <SectionSeparator />
+        {/* FAQ Section */}
+        <section id="faq" className="py-20 bg-background">
+          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+            <h2 className="text-3xl font-bold text-foreground text-center mb-2">Frequently Asked Questions</h2>
+            <p className="text-muted-foreground text-center mb-10">Common questions about prop trading, answered honestly.</p>
+            <div className="space-y-4">
+              {[
+                {
+                  q: "What should I look for in a prop firm?",
+                  a: <>Look for transparent rules, reasonable drawdown limits, no hidden fees, and verified payout history. Check my <Link to="/prop-experience" className="text-primary underline">Prop Firm Reviews</Link> for detailed breakdowns.</>
+                },
+                {
+                  q: "How do I choose the right trading strategy?",
+                  a: "Match your strategy to your psychology and schedule. This is only but a block that makes up an edge."
+                },
+                {
+                  q: "Are prop firm challenges worth it?",
+                  a: <>Yes, if you pick firms with fair rules. Avoid firms with <Link to="/bad-prop-rules" className="text-primary underline">Bad Prop Rules</Link> that set you up to fail. Use my discount codes to reduce challenge costs.</>
+                },
+                {
+                  q: "How long does it take to get funded?",
+                  a: "Depends on your skill and the firm. With a solid strategy and risk management, most traders pass in 2-8 weeks."
+                },
+                {
+                  q: "Do prop firms actually pay out?",
+                  a: "Reputable ones do. I only recommend firms I've tested personally or have verified payout proof. See my Top-Rated Prop Firms for 2026."
+                },
+              ].map((item, i) => (
+                <details key={i} className="group glass-morphism rounded-2xl border border-primary/10 overflow-hidden">
+                  <summary className="cursor-pointer list-none flex items-center justify-between p-5 font-semibold text-foreground hover:text-primary transition-colors">
+                    {item.q}
+                    <svg className="w-5 h-5 shrink-0 ml-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div className="px-5 pb-5 text-muted-foreground">{item.a}</div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
         <SectionSeparator />
         <Suspense fallback={<LoadingSpinner variant="default" text="Loading contact..." />}>
           <Contact />

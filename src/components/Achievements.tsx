@@ -146,6 +146,18 @@ export const Achievements = () => {
         />
       </div>
 
+      {/* Mobile: remove heavy background pattern */}
+      <style>{`
+        @media (max-width: 767px) {
+          #achievements .absolute.inset-0.opacity-20 { display: none !important; }
+          #achievements .interactive-card { transform: none !important; transition: none !important; }
+          #achievements .interactive-card::before { display: none !important; }
+          #achievements .interactive-card:hover { transform: none !important; }
+          #achievements .group-hover\\:scale-110 { transform: none !important; }
+          #achievements img { content-visibility: auto; }
+        }
+      `}</style>
+
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16 animate-fade-in">
 
