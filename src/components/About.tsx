@@ -157,26 +157,6 @@ export const About = () => {
           </CardContent>
         </Card>
 
-        {/* Entity Distinction FAQ */}
-        <Card className="bg-gradient-card shadow-card mt-8">
-          <CardHeader>
-            <CardTitle className="text-xl text-foreground">Frequently Asked Questions</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div>
-              <h4 className="font-semibold text-foreground mb-2">Is this truenorthtrader?</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                No. This is <strong className="text-foreground">truenorthtradr</strong> (spelled without the 'e'). This is a private personal portfolio for documenting trading achievements and is not affiliated with any commercial "trader" domains.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-foreground mb-2">What is TNT ASSIST?</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                TNT ASSIST is our built-in AI assistant powered by <strong className="text-foreground">Johnny Storm</strong>. You can find the floating button in the bottom-right corner of every page. Click it to ask questions about Robert's trading stats, prop firm reviews, discount codes, platform comparisons, and anything else on this site. It works on mobile, tablet, and desktop.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </section>
   );
