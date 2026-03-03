@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, BookOpen, Users } from "lucide-react";
+import { Compass, Lightbulb, ShieldHalf } from "lucide-react";
 import { timeline } from "@/data/timeline";
 import abstractWavesBg from "@/assets/abstract-waves-bg.jpg";
 import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
@@ -15,14 +15,11 @@ export const About = () => {
     <section id="about" className="py-12 sm:py-20 bg-background relative overflow-hidden">
       {/* Abstract Waves Background - Desktop Only */}
       <div className="hidden lg:block absolute inset-0 pointer-events-none">
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-50"
-          style={{
-            backgroundImage: `url(${abstractWavesBg})`,
-            maskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 60%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 60%, transparent 100%)',
-          }}
-        />
+        <div className="absolute inset-0 bg-cover bg-center opacity-50" style={{
+          backgroundImage: `url(${abstractWavesBg})`,
+          maskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 60%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 60%, transparent 100%)',
+        }} />
       </div>
       
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
@@ -32,7 +29,7 @@ export const About = () => {
         >
           <Badge variant="secondary" className="mb-4 text-sm sm:text-base">About Me</Badge>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            My Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Journey</span>
+            My Trading <span className="metallic-accent">Journey</span>
           </h2>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             From curious beginner to professional trader - the path of continuous learning and market mastery
@@ -45,7 +42,7 @@ export const About = () => {
             ref={storyAnimation.elementRef}
             className={`space-y-6 scroll-slide-left ${storyAnimation.isVisible ? 'visible' : ''}`}
           >
-            <Card className="bg-gradient-card shadow-card interactive-card will-change-transform">
+            <Card className="metallic-surface bg-gradient-card shadow-card interactive-card will-change-transform overflow-hidden">
               <CardHeader>
                 <CardTitle className="text-xl sm:text-2xl text-foreground">My Story</CardTitle>
               </CardHeader>
@@ -67,7 +64,6 @@ export const About = () => {
                 </p>
               </CardContent>
             </Card>
-
           </div>
 
           {/* Enhanced Timeline */}
@@ -76,11 +72,10 @@ export const About = () => {
             className={`space-y-6 scroll-slide-right ${timelineAnimation.isVisible ? 'visible' : ''}`}
           >
             <div className="text-center mb-8">
-              <h3 className="text-2xl font-bold text-foreground mb-2">Trading Journey Timeline</h3>
+              <h3 className="text-2xl font-bold text-foreground mb-2">Trading Journey <span className="metallic-accent">Timeline</span></h3>
               <p className="text-muted-foreground">From beginner to professional trader</p>
             </div>
             <div className="relative">
-              {/* Timeline line */}
               <div className="absolute left-8 top-6 bottom-6 w-0.5 bg-gradient-to-b from-primary via-success to-primary"></div>
               
               <div className="space-y-8">
@@ -88,17 +83,14 @@ export const About = () => {
                   const Icon = item.icon;
                   return (
                     <div key={index} className="relative">
-                      {/* Timeline dot */}
                       <div className="absolute left-6 w-4 h-4 bg-background border-2 border-primary rounded-full shadow-lg"></div>
-                      
-                      {/* Timeline content */}
                       <div className="ml-16">
-                        <Card className={`${item.bgColor} border-l-4 ${item.color} shadow-elegant interactive-card`}>
+                        <Card className={`metallic-surface ${item.bgColor} border-l-4 ${item.color} shadow-elegant interactive-card overflow-hidden`}>
                           <CardContent className="p-6">
                             <div className="flex items-start space-x-4">
                               <div className="flex-shrink-0">
                                 <div className={`w-14 h-14 ${item.bgColor} rounded-xl flex items-center justify-center border ${item.color}`}>
-                                  <Icon className="w-7 h-7 text-primary" />
+                                  <Icon className="w-7 h-7 metallic-icon" />
                                 </div>
                               </div>
                               <div className="flex-1">
@@ -126,29 +118,29 @@ export const About = () => {
         </div>
 
         {/* Trading Philosophy */}
-        <Card className="bg-gradient-card shadow-card" ref={philosophyRef}>
+        <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden" ref={philosophyRef}>
           <CardHeader>
-            <CardTitle className="text-2xl text-foreground text-center">Trading Philosophy</CardTitle>
+            <CardTitle className="text-2xl text-foreground text-center">Trading <span className="metallic-accent">Philosophy</span></CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
               <div className={`space-y-3 scroll-scale-in ${visiblePhilosophy.has(0) ? 'visible' : ''}`}>
                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto icon-hover">
-                  <TrendingUp className="w-8 h-8 text-primary" />
+                  <Compass className="w-8 h-8 metallic-icon" />
                 </div>
                 <h4 className="font-semibold text-foreground">Systematic Approach</h4>
                 <p className="text-muted-foreground text-sm">Every trade follows a proven methodology based on technical analysis and risk assessment</p>
               </div>
               <div className={`space-y-3 scroll-scale-in ${visiblePhilosophy.has(1) ? 'visible' : ''}`}>
                 <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto icon-hover">
-                  <Users className="w-8 h-8 text-success" />
+                  <Lightbulb className="w-8 h-8 metallic-icon" />
                 </div>
                 <h4 className="font-semibold text-foreground">Continuous Learning</h4>
                 <p className="text-muted-foreground text-sm">Markets evolve constantly, and so must trading strategies and risk management techniques</p>
               </div>
               <div className={`space-y-3 scroll-scale-in ${visiblePhilosophy.has(2) ? 'visible' : ''}`}>
                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto icon-hover">
-                  <BookOpen className="w-8 h-8 text-primary" />
+                  <ShieldHalf className="w-8 h-8 metallic-icon" />
                 </div>
                 <h4 className="font-semibold text-foreground">Risk Management First</h4>
                 <p className="text-muted-foreground text-sm">Protecting capital is paramount - profits follow when risks are properly managed</p>
@@ -156,7 +148,6 @@ export const About = () => {
             </div>
           </CardContent>
         </Card>
-
       </div>
     </section>
   );
