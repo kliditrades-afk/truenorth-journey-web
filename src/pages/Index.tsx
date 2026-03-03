@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { Search, Bot, ShieldCheck, Brain, BadgeDollarSign, Clock, Landmark } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -176,50 +177,115 @@ const Index = () => {
           <About />
         </Suspense>
         <SectionSeparator />
-        {/* FAQ Section */}
-        <section id="faq" className="py-20 bg-background">
-          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
-            <h2 className="text-3xl font-bold text-foreground text-center mb-2">Frequently Asked Questions</h2>
-            <p className="text-muted-foreground text-center mb-10">Common questions about prop trading, answered honestly.</p>
-            <div className="space-y-4">
-              {[
-                {
-                  q: "Is this truenorthtrader?",
-                  a: <>No. This is <strong className="text-foreground">truenorthtradr</strong> (spelled without the 'e'). This is a private personal portfolio for documenting trading achievements and is not affiliated with any commercial "trader" domains.</>
-                },
-                {
-                  q: "What is TNT ASSIST?",
-                  a: <>TNT ASSIST is our built-in AI assistant powered by <strong className="text-foreground">Johnny Storm</strong>. You can find the floating button in the bottom-right corner of every page. Click it to ask questions about Robert's trading stats, prop firm reviews, discount codes, platform comparisons, and anything else on this site. It works on mobile, tablet, and desktop.</>
-                },
-                {
-                  q: "What should I look for in a prop firm?",
-                  a: <>Look for transparent rules, reasonable drawdown limits, no hidden fees, and verified payout history. Check my <Link to="/prop-experience" className="text-primary underline">Prop Firm Reviews</Link> for detailed breakdowns.</>
-                },
-                {
-                  q: "How do I choose the right trading strategy?",
-                  a: "Match your strategy to your psychology and schedule. This is only but a block that makes up an edge."
-                },
-                {
-                  q: "Are prop firm challenges worth it?",
-                  a: <>Yes, if you pick firms with fair rules. Avoid firms with <Link to="/bad-prop-rules" className="text-primary underline">Bad Prop Rules</Link> that set you up to fail. Use my discount codes to reduce challenge costs.</>
-                },
-                {
-                  q: "How long does it take to get funded?",
-                  a: "Depends on your skill and the firm. With a solid strategy and risk management, most traders pass in 2-8 weeks."
-                },
-                {
-                  q: "Do prop firms actually pay out?",
-                  a: "Reputable ones do. I only recommend firms I've tested personally or have verified payout proof. See my Top-Rated Prop Firms for 2026."
-                },
-              ].map((item, i) => (
-                <details key={i} className="group glass-morphism rounded-2xl border border-primary/10 overflow-hidden">
-                  <summary className="cursor-pointer list-none flex items-center justify-between p-5 font-semibold text-foreground hover:text-primary transition-colors">
-                    {item.q}
-                    <svg className="w-5 h-5 shrink-0 ml-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+        {/* FAQ Section - Jigsaw Bento Grid */}
+        <section id="faq" className="py-20 bg-background relative overflow-hidden">
+          {/* Metallic background shimmer */}
+          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'var(--pattern-grid)', backgroundSize: '60px 60px' }} />
+          
+          <div className="container mx-auto px-4 sm:px-6 relative z-10">
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground text-center mb-2">
+              Frequently Asked <span className="metallic-accent">Questions</span>
+            </h2>
+            <p className="text-muted-foreground text-center mb-12 max-w-xl mx-auto">Common questions about prop trading, answered honestly.</p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 max-w-6xl mx-auto">
+              {/* Q1 - Large L-shape left */}
+              <div className="md:col-span-6 lg:col-span-7 lg:row-span-2 group">
+                <details className="h-full metallic-surface glass-morphism rounded-2xl border border-primary/10 overflow-hidden transition-all duration-300 hover:border-primary/25">
+                  <summary className="cursor-pointer list-none p-6 flex items-start gap-4 font-semibold text-foreground hover:text-primary transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-muted/60 border border-primary/10 flex items-center justify-center shrink-0">
+                      <Search className="w-5 h-5 metallic-icon" />
+                    </div>
+                    <span className="pt-1.5">What should I look for in a prop firm?</span>
+                    <svg className="w-5 h-5 shrink-0 ml-auto mt-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                   </summary>
-                  <div className="px-5 pb-5 text-muted-foreground">{item.a}</div>
+                  <div className="px-6 pb-6 text-muted-foreground">Look for transparent rules, reasonable drawdown limits, no hidden fees, and verified payout history. Check my <Link to="/prop-experience" className="text-primary underline">Prop Firm Reviews</Link> for detailed breakdowns.</div>
                 </details>
-              ))}
+              </div>
+
+              {/* Q2 - Square top-right */}
+              <div className="md:col-span-3 lg:col-span-5 group">
+                <details className="h-full metallic-surface glass-morphism rounded-2xl border border-primary/10 overflow-hidden transition-all duration-300 hover:border-primary/25">
+                  <summary className="cursor-pointer list-none p-6 flex items-start gap-4 font-semibold text-foreground hover:text-primary transition-colors">
+                    <div className="w-10 h-10 rounded-lg bg-muted/60 border border-primary/10 flex items-center justify-center shrink-0 rotate-3">
+                      <Bot className="w-5 h-5 metallic-icon" />
+                    </div>
+                    <span className="pt-1.5">What is TNT ASSIST?</span>
+                    <svg className="w-5 h-5 shrink-0 ml-auto mt-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div className="px-6 pb-6 text-muted-foreground text-sm">TNT ASSIST is our built-in AI assistant powered by <strong className="text-foreground">Johnny Storm</strong>. Click the floating button in the bottom-right corner to ask about trading stats, reviews, discount codes, and more.</div>
+                </details>
+              </div>
+
+              {/* Q3 - Compact mid-right */}
+              <div className="md:col-span-3 lg:col-span-5 group">
+                <details className="h-full metallic-surface glass-morphism rounded-2xl border border-primary/10 overflow-hidden transition-all duration-300 hover:border-primary/25">
+                  <summary className="cursor-pointer list-none p-6 flex items-start gap-4 font-semibold text-foreground hover:text-primary transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-muted/60 border border-primary/10 flex items-center justify-center shrink-0">
+                      <Brain className="w-5 h-5 metallic-icon" />
+                    </div>
+                    <span className="pt-1.5">How do I choose a trading strategy?</span>
+                    <svg className="w-5 h-5 shrink-0 ml-auto mt-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div className="px-6 pb-6 text-muted-foreground text-sm">Match your strategy to your psychology and schedule. This is only but a block that makes up an edge.</div>
+                </details>
+              </div>
+
+              {/* Q4 - Wide bar */}
+              <div className="md:col-span-6 lg:col-span-4 group">
+                <details className="h-full metallic-surface glass-morphism rounded-2xl border border-primary/10 overflow-hidden transition-all duration-300 hover:border-primary/25">
+                  <summary className="cursor-pointer list-none p-6 flex items-start gap-4 font-semibold text-foreground hover:text-primary transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-muted/60 border border-primary/10 flex items-center justify-center shrink-0 -rotate-3">
+                      <ShieldCheck className="w-5 h-5 metallic-icon" />
+                    </div>
+                    <span className="pt-1.5">Is this truenorthtrader?</span>
+                    <svg className="w-5 h-5 shrink-0 ml-auto mt-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div className="px-6 pb-6 text-muted-foreground text-sm">No. This is <strong className="text-foreground">truenorthtradr</strong> (without the 'e'). A private portfolio for documenting trading achievements — not affiliated with any commercial "trader" domains.</div>
+                </details>
+              </div>
+
+              {/* Q5 - Medium */}
+              <div className="md:col-span-6 lg:col-span-4 group">
+                <details className="h-full metallic-surface glass-morphism rounded-2xl border border-primary/10 overflow-hidden transition-all duration-300 hover:border-primary/25">
+                  <summary className="cursor-pointer list-none p-6 flex items-start gap-4 font-semibold text-foreground hover:text-primary transition-colors">
+                    <div className="w-10 h-10 rounded-lg bg-muted/60 border border-primary/10 flex items-center justify-center shrink-0 rotate-6">
+                      <BadgeDollarSign className="w-5 h-5 metallic-icon" />
+                    </div>
+                    <span className="pt-1.5">Are prop firm challenges worth it?</span>
+                    <svg className="w-5 h-5 shrink-0 ml-auto mt-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div className="px-6 pb-6 text-muted-foreground text-sm">Yes, if you pick firms with fair rules. Avoid firms with <Link to="/bad-prop-rules" className="text-primary underline">Bad Prop Rules</Link> that set you up to fail. Use my discount codes to reduce challenge costs.</div>
+                </details>
+              </div>
+
+              {/* Q6 - Tall narrow */}
+              <div className="md:col-span-3 lg:col-span-4 group">
+                <details className="h-full metallic-surface glass-morphism rounded-2xl border border-primary/10 overflow-hidden transition-all duration-300 hover:border-primary/25">
+                  <summary className="cursor-pointer list-none p-6 flex items-start gap-4 font-semibold text-foreground hover:text-primary transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-muted/60 border border-primary/10 flex items-center justify-center shrink-0 -rotate-6">
+                      <Clock className="w-5 h-5 metallic-icon" />
+                    </div>
+                    <span className="pt-1.5">How long to get funded?</span>
+                    <svg className="w-5 h-5 shrink-0 ml-auto mt-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div className="px-6 pb-6 text-muted-foreground text-sm">Depends on your skill and the firm. With a solid strategy and risk management, most traders pass in 2-8 weeks.</div>
+                </details>
+              </div>
+
+              {/* Q7 - Wide bottom bar */}
+              <div className="md:col-span-6 lg:col-span-8 group">
+                <details className="h-full metallic-surface glass-morphism rounded-2xl border border-primary/10 overflow-hidden transition-all duration-300 hover:border-primary/25">
+                  <summary className="cursor-pointer list-none p-6 flex items-start gap-4 font-semibold text-foreground hover:text-primary transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-muted/60 border border-primary/10 flex items-center justify-center shrink-0 rotate-2">
+                      <Landmark className="w-5 h-5 metallic-icon" />
+                    </div>
+                    <span className="pt-1.5">Do prop firms actually pay out?</span>
+                    <svg className="w-5 h-5 shrink-0 ml-auto mt-2 transition-transform group-open:rotate-180 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
+                  <div className="px-6 pb-6 text-muted-foreground">Reputable ones do. I only recommend firms I've tested personally or have verified payout proof. See my Top-Rated Prop Firms for 2026.</div>
+                </details>
+              </div>
             </div>
           </div>
         </section>
