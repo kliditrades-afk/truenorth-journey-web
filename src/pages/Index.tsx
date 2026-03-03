@@ -24,6 +24,22 @@ const faqSchema = {
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Is this truenorthtrader?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is truenorthtradr (spelled without the 'e'). This is a private personal portfolio for documenting trading achievements and is not affiliated with any commercial 'trader' domains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is TNT ASSIST?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TNT ASSIST is our built-in AI assistant powered by Johnny Storm. You can find the floating button in the bottom-right corner of every page. Click it to ask questions about Robert's trading stats, prop firm reviews, discount codes, platform comparisons, and anything else on this site. It works on mobile, tablet, and desktop."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is the best prop firm?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -167,6 +183,14 @@ const Index = () => {
             <p className="text-muted-foreground text-center mb-10">Common questions about prop trading, answered honestly.</p>
             <div className="space-y-4">
               {[
+                {
+                  q: "Is this truenorthtrader?",
+                  a: <>No. This is <strong className="text-foreground">truenorthtradr</strong> (spelled without the 'e'). This is a private personal portfolio for documenting trading achievements and is not affiliated with any commercial "trader" domains.</>
+                },
+                {
+                  q: "What is TNT ASSIST?",
+                  a: <>TNT ASSIST is our built-in AI assistant powered by <strong className="text-foreground">Johnny Storm</strong>. You can find the floating button in the bottom-right corner of every page. Click it to ask questions about Robert's trading stats, prop firm reviews, discount codes, platform comparisons, and anything else on this site. It works on mobile, tablet, and desktop.</>
+                },
                 {
                   q: "What should I look for in a prop firm?",
                   a: <>Look for transparent rules, reasonable drawdown limits, no hidden fees, and verified payout history. Check my <Link to="/prop-experience" className="text-primary underline">Prop Firm Reviews</Link> for detailed breakdowns.</>
