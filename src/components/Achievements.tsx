@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
-import { Medal, ArrowUpFromLine, Banknote, Calendar, FileText, Crosshair, ExternalLink, ArrowRight, Crown, Flame, Clock } from "lucide-react";
+import { Medal, ArrowUpFromLine, Banknote, Calendar, FileText, Crosshair, ExternalLink, ArrowRight, Crown, Flame, Clock, ChartSpline } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
