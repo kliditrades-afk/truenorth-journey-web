@@ -15,13 +15,7 @@ export const Skills = () => {
     <section id="skills" className="py-20 bg-background relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-20">
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundImage: 'var(--pattern-grid)',
-            backgroundSize: '40px 40px',
-          }}
-        />
+        <div className="absolute inset-0" style={{ backgroundImage: 'var(--pattern-grid)', backgroundSize: '40px 40px' }} />
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
@@ -31,7 +25,7 @@ export const Skills = () => {
         >
           <Badge variant="secondary" className="mb-4 bg-primary/10 border border-primary/20">Expertise & Skills</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Expertise</span>
+            Trading <span className="metallic-accent">Expertise</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Comprehensive skill set built through years of market experience
@@ -45,10 +39,10 @@ export const Skills = () => {
             return (
               <div 
                 key={index} 
-                className={`group relative bg-card/80 rounded-2xl p-8 md:interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
+                className={`group relative metallic-surface bg-card/80 rounded-2xl p-8 md:interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
               >
                 <div className="relative z-10">
-                  <Icon className="w-12 h-12 text-primary mb-4" />
+                  <Icon className="w-12 h-12 metallic-icon mb-4" />
                   <h3 className="text-xl font-bold text-foreground md:group-hover:text-primary transition-colors">{category.title}</h3>
                 </div>
               </div>
@@ -62,10 +56,9 @@ export const Skills = () => {
             ref={platformsAnimation.elementRef}
             className={`text-3xl font-bold text-foreground mb-8 text-center scroll-fade-up ${platformsAnimation.isVisible ? 'visible' : ''}`}
           >
-            Trading <span className="bg-gradient-accent bg-clip-text text-transparent">Platforms</span>
+            Trading <span className="metallic-accent">Platforms</span>
           </h3>
           
-          {/* Bento Grid Layout */}
           <div ref={toolsRef} className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4">
             {tradingTools.map((tool, index) => {
               const Icon = tool.icon;
@@ -81,21 +74,19 @@ export const Skills = () => {
                 }
               };
 
-              // Bento layout pattern: varied sizes
               const getGridClasses = () => {
-                if (index === 0) return "md:col-span-6 lg:col-span-7"; // Large card
-                if (index === 1) return "md:col-span-6 lg:col-span-5"; // Medium card
-                if (index === 2) return "md:col-span-3 lg:col-span-4"; // Small card
-                return "md:col-span-3 lg:col-span-4"; // Default
+                if (index === 0) return "md:col-span-6 lg:col-span-7";
+                if (index === 1) return "md:col-span-6 lg:col-span-5";
+                if (index === 2) return "md:col-span-3 lg:col-span-4";
+                return "md:col-span-3 lg:col-span-4";
               };
 
               return (
                 <div 
                   key={index}
-                  className={`${getGridClasses()} group relative bg-card/80 rounded-2xl p-6 md:interactive-card cursor-pointer border border-primary/10 overflow-hidden scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
+                  className={`${getGridClasses()} group relative metallic-surface bg-card/80 rounded-2xl p-6 md:interactive-card cursor-pointer border border-primary/10 overflow-hidden scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
                   onClick={handleClick}
                 >
-                  
                   <div className="relative z-10">
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-16 h-16 bg-muted/50 rounded-xl flex items-center justify-center md:group-hover:bg-primary/10 transition-colors border border-primary/10">
@@ -106,7 +97,7 @@ export const Skills = () => {
                             className="w-12 h-12 object-contain"
                           />
                         ) : (
-                          <Icon className="w-10 h-10 text-primary" />
+                          <Icon className="w-10 h-10 metallic-icon" />
                         )}
                       </div>
                       

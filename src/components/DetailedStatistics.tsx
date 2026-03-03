@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TrendingUp, TrendingDown, Target, BarChart3, Calculator, Clock, Shield } from "lucide-react";
+import { Sigma, Crosshair, ChartSpline, ScanEye, Clock, ShieldHalf, Brain } from "lucide-react";
 import { 
   systemExpectancy,
   mentalCapitalStrain,
@@ -21,7 +21,7 @@ export const DetailedStatistics = () => {
         <div className="text-center mb-16">
           <Badge variant="secondary" className="mb-4">My Verified Trading Performance</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Statistics</span>
+            Trading <span className="metallic-accent">Statistics</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             In-depth analysis of trading performance, system mechanics, and psychology resilience metrics
@@ -46,7 +46,7 @@ export const DetailedStatistics = () => {
 
           <TabsContent value="system" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gradient-card shadow-card relative">
+              <Card className="metallic-surface bg-gradient-card shadow-card relative overflow-hidden">
                 <div className="absolute top-3 right-3 z-10">
                   <div className="bg-primary/20 backdrop-blur-sm text-primary-foreground text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
                     (over 100+ trades)
@@ -54,7 +54,7 @@ export const DetailedStatistics = () => {
                 </div>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Calculator className="w-5 h-5 text-primary" />
+                    <Sigma className="w-5 h-5 metallic-icon" />
                     System Expectancy
                   </CardTitle>
                 </CardHeader>
@@ -75,10 +75,10 @@ export const DetailedStatistics = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-card shadow-card">
+              <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Target className="w-5 h-5 text-primary" />
+                    <Crosshair className="w-5 h-5 metallic-icon" />
                     Mental Capital Strain Index (MCSI)
                   </CardTitle>
                 </CardHeader>
@@ -100,10 +100,10 @@ export const DetailedStatistics = () => {
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-              <Card className="bg-gradient-card shadow-card">
+              <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <BarChart3 className="w-5 h-5 text-primary" />
+                    <ChartSpline className="w-5 h-5 metallic-icon" />
                     Profitability Durability Metrics
                   </CardTitle>
                 </CardHeader>
@@ -116,10 +116,10 @@ export const DetailedStatistics = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-card shadow-card">
+              <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-primary" />
+                    <ScanEye className="w-5 h-5 metallic-icon" />
                     System Mechanical Analysis
                   </CardTitle>
                 </CardHeader>
@@ -135,7 +135,7 @@ export const DetailedStatistics = () => {
 
           <TabsContent value="performance" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gradient-card shadow-card relative">
+              <Card className="metallic-surface bg-gradient-card shadow-card relative overflow-hidden">
                 <div className="absolute top-3 right-3 z-10">
                   <div className="bg-primary/20 backdrop-blur-sm text-primary-foreground text-xs font-medium px-2 py-1 rounded-full border border-primary/30">
                     (over 100+ trades)
@@ -166,7 +166,7 @@ export const DetailedStatistics = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-card shadow-card">
+              <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden">
                 <CardHeader>
                   <CardTitle>Model Profitability Stats</CardTitle>
                 </CardHeader>
@@ -185,10 +185,10 @@ export const DetailedStatistics = () => {
 
           <TabsContent value="psychology" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gradient-card shadow-card">
+              <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Shield className="w-5 h-5 text-primary" />
+                    <Brain className="w-5 h-5 metallic-icon" />
                     Psychology Resilience Metrics
                   </CardTitle>
                 </CardHeader>
@@ -211,7 +211,7 @@ export const DetailedStatistics = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-card shadow-card">
+              <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden">
                 <CardHeader>
                   <CardTitle>System Mechanics Metrics</CardTitle>
                 </CardHeader>

@@ -17,21 +17,21 @@ export const Contact = () => {
       name: "X",
       handle: "@truenorthtradr",
       url: "https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09",
-      color: "text-primary"
+      color: "metallic-icon"
     },
     {
       icon: Instagram,
       name: "Instagram",
       handle: "truenorthtradr",
       url: "https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg==",
-      color: "text-primary"
+      color: "metallic-icon"
     },
     {
       icon: Youtube,
       name: "YouTube",
       handle: "@truenorthtradr",
       url: "https://youtube.com/@truenorthtradr?si=hhXUJ3TRZA0eMu0e",
-      color: "text-destructive"
+      color: "metallic-icon"
     }
   ];
 
@@ -44,7 +44,7 @@ export const Contact = () => {
         >
           <Badge variant="secondary" className="mb-4">Connect</Badge>
           <h2 className="text-4xl font-bold text-foreground mb-4">
-            Follow My <span className="bg-gradient-primary bg-clip-text text-transparent">Journey</span>
+            Follow My <span className="metallic-accent">Journey</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Stay updated with my trading insights and market analysis through social media.
@@ -60,7 +60,7 @@ export const Contact = () => {
                   key={index}
                   variant="outline"
                   size="lg"
-                  className={`flex flex-col items-center space-y-2 p-6 h-auto interactive-card ripple-effect scroll-scale-in ${visibleSocial.has(index) ? 'visible' : ''}`}
+                  className={`flex flex-col items-center space-y-2 p-6 h-auto metallic-surface interactive-card ripple-effect overflow-hidden scroll-scale-in ${visibleSocial.has(index) ? 'visible' : ''}`}
                   onClick={() => window.open(social.url, '_blank', 'noopener,noreferrer,nofollow')}
                 >
                   <Icon className={`w-8 h-8 ${social.color} icon-hover`} />

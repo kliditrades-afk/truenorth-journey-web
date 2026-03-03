@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { ArrowRight, TrendingUp, Target, BarChart3, Trophy, Zap, Star, ShieldCheck, Tag, AlertTriangle } from "lucide-react";
+import { ArrowRight, Crosshair, Gauge, ChartSpline, Crown, Flame, Fingerprint, Gem, ShieldAlert, Ticket } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Link } from "react-router-dom";
 
@@ -23,12 +23,10 @@ const useTypingEffect = (phrases: string[], typingSpeed = 55, deletingSpeed = 25
     const currentPhrase = phrases[phraseIndexRef.current];
 
     if (!isDeletingRef.current) {
-      // Typing
       charIndexRef.current++;
       setDisplayText(currentPhrase.slice(0, charIndexRef.current));
 
       if (charIndexRef.current === currentPhrase.length) {
-        // Pause before deleting
         timerRef.current = setTimeout(() => {
           isDeletingRef.current = true;
           tick();
@@ -39,7 +37,6 @@ const useTypingEffect = (phrases: string[], typingSpeed = 55, deletingSpeed = 25
       const jitter = Math.random() * 40;
       timerRef.current = setTimeout(tick, typingSpeed + jitter);
     } else {
-      // Deleting
       charIndexRef.current--;
       setDisplayText(currentPhrase.slice(0, charIndexRef.current));
 
@@ -89,7 +86,7 @@ export const Hero = () => {
         />
       </div>
 
-      {/* Light gradient overlay - no blur for performance */}
+      {/* Light gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-accent/[0.02]"></div>
 
       <div className="relative z-10 min-h-screen flex flex-col pt-20 md:pt-20">
@@ -106,7 +103,7 @@ export const Hero = () => {
               </div>
               
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-black mb-6 animate-fade-in leading-[0.95] tracking-tight break-words" style={{ animationDelay: '0.2s' }}>
-                <span className="bg-gradient-primary bg-clip-text text-transparent relative block">
+                <span className="metallic-accent relative block" style={{ WebkitTextFillColor: 'transparent' }}>
                   TRUENORTHTRADR
                 </span>
               </h1>
@@ -146,7 +143,7 @@ export const Hero = () => {
                   className="bg-primary hover:bg-primary/85 text-primary-foreground px-10 sm:px-14 py-7 sm:py-8 text-lg sm:text-2xl font-black group shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto rounded-xl"
                   onClick={() => window.location.href = '/detailed-stats'}
                 >
-                  <BarChart3 className="w-6 h-6 mr-2" />
+                  <ChartSpline className="w-6 h-6 mr-2" />
                   <span>View My Trading Stats</span>
                   <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -156,7 +153,7 @@ export const Hero = () => {
                   className="px-10 sm:px-14 py-7 sm:py-8 text-lg sm:text-2xl font-bold border-2 border-primary/40 hover:border-primary/70 hover:bg-primary/5 transition-all duration-300 w-full sm:w-auto rounded-xl"
                   onClick={() => document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <Trophy className="w-6 h-6 mr-2" />
+                  <Crown className="w-6 h-6 mr-2" />
                   <span>See My Funded Accounts</span>
                 </Button>
               </div>
@@ -167,23 +164,25 @@ export const Hero = () => {
         {/* Why Trust Section */}
         <div className="px-4 sm:px-6 lg:px-8 pb-10">
           <div className="max-w-4xl mx-auto">
-            <div className="bg-card/60 border border-primary/20 rounded-2xl p-6 md:p-8 animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
-              <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6 text-center">Why Trust My Prop Firm Reviews?</h2>
+            <div className="metallic-surface bg-card/60 border border-primary/20 rounded-2xl p-6 md:p-8 animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
+              <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6 text-center">
+                Why Trust My Prop Firm <span className="metallic-accent">Reviews?</span>
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="w-5 h-5 text-success mt-0.5 flex-shrink-0" />
+                  <Fingerprint className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-muted-foreground">Funded trader with 3+ years experience</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Star className="w-5 h-5 text-warning mt-0.5 flex-shrink-0" />
+                  <Gem className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-muted-foreground">Tested 10+ prop firms personally</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
+                  <ShieldAlert className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-muted-foreground">No BS. I call out bad rules and scams</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Tag className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <Ticket className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-muted-foreground">Updated discount codes that actually work</span>
                 </div>
               </div>
@@ -195,18 +194,18 @@ export const Hero = () => {
         <div className="px-4 sm:px-6 lg:px-8 pb-10">
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-              <Link to="/prop-experience" className="group bg-card/60 border border-success/20 hover:border-success/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
-                <Trophy className="w-8 h-8 text-success mx-auto mb-2" />
+              <Link to="/prop-experience" className="group metallic-surface bg-card/60 border border-success/20 hover:border-success/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
+                <Crown className="w-8 h-8 metallic-icon mx-auto mb-2" />
                 <h3 className="font-bold text-foreground mb-1">Top-Rated Prop Firms for 2026</h3>
                 <p className="text-xs text-muted-foreground">See my honest rankings</p>
               </Link>
-              <Link to="/bad-prop-rules" className="group bg-card/60 border border-destructive/20 hover:border-destructive/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
-                <AlertTriangle className="w-8 h-8 text-destructive mx-auto mb-2" />
+              <Link to="/bad-prop-rules" className="group metallic-surface bg-card/60 border border-destructive/20 hover:border-destructive/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
+                <ShieldAlert className="w-8 h-8 metallic-icon mx-auto mb-2" />
                 <h3 className="font-bold text-foreground mb-1">Prop Firms to Avoid</h3>
                 <p className="text-xs text-muted-foreground">Bad rules that hurt traders</p>
               </Link>
-              <Link to="/discounts" className="group bg-card/60 border border-primary/20 hover:border-primary/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
-                <Tag className="w-8 h-8 text-primary mx-auto mb-2" />
+              <Link to="/discounts" className="group metallic-surface bg-card/60 border border-primary/20 hover:border-primary/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
+                <Ticket className="w-8 h-8 metallic-icon mx-auto mb-2" />
                 <h3 className="font-bold text-foreground mb-1">Exclusive Discount Codes</h3>
                 <p className="text-xs text-muted-foreground">Save on your next challenge</p>
               </Link>
@@ -217,16 +216,15 @@ export const Hero = () => {
         {/* Bento Grid Stats */}
         <div className="px-4 sm:px-6 lg:px-8 pb-16 md:pb-20">
           <div className="max-w-7xl mx-auto">
-            {/* Bento Grid Layout */}
             <div 
               ref={statsAnimation.elementRef}
               className={`grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 mb-12 scroll-fade-up ${statsAnimation.isVisible ? 'visible' : ''}`}
               style={{ animationDelay: '0.6s' }}
             >
               {/* Large stat card - Win Rate */}
-              <div className="md:col-span-7 group relative bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-primary/20 overflow-hidden">
+              <div className="md:col-span-7 group relative metallic-surface bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-primary/20 overflow-hidden">
                 <div className="relative z-10">
-                  <Target className="w-14 h-14 text-primary mb-6" />
+                  <Crosshair className="w-14 h-14 metallic-icon mb-6" />
                   <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 md:group-hover:text-primary transition-colors">
                     <AnimatedCounter value="70%" />
                   </div>
@@ -236,9 +234,9 @@ export const Hero = () => {
               </div>
 
               {/* Medium stat card - Experience */}
-              <div className="md:col-span-5 group relative bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-accent/20 overflow-hidden">
+              <div className="md:col-span-5 group relative metallic-surface bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-accent/20 overflow-hidden">
                 <div className="relative z-10">
-                  <TrendingUp className="w-12 h-12 text-accent mb-6" />
+                  <Gauge className="w-12 h-12 metallic-icon mb-6" />
                   <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 md:group-hover:text-accent transition-colors">
                     <AnimatedCounter value="3+" />
                   </div>
@@ -248,20 +246,20 @@ export const Hero = () => {
               </div>
 
               {/* Small accent cards */}
-              <div className="md:col-span-4 group relative bg-card/80 rounded-3xl p-6 md:interactive-card border border-success/20">
-                <Trophy className="w-10 h-10 text-success mb-3" />
+              <div className="md:col-span-4 group relative metallic-surface bg-card/80 rounded-3xl p-6 md:interactive-card border border-success/20">
+                <Crown className="w-10 h-10 metallic-icon mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Funded Trader</div>
                 <div className="text-sm text-muted-foreground">Prop Firm Trader</div>
               </div>
 
-              <div className="md:col-span-4 group relative bg-card/80 rounded-3xl p-6 md:interactive-card border border-warning/20">
-                <Zap className="w-10 h-10 text-warning mb-3" />
+              <div className="md:col-span-4 group relative metallic-surface bg-card/80 rounded-3xl p-6 md:interactive-card border border-warning/20">
+                <Flame className="w-10 h-10 metallic-icon mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Active</div>
                 <div className="text-sm text-muted-foreground">Daily Personal Analysis</div>
               </div>
 
-              <div className="md:col-span-4 group relative bg-card/80 rounded-3xl p-6 md:interactive-card border border-primary/20">
-                <BarChart3 className="w-10 h-10 text-primary mb-3" />
+              <div className="md:col-span-4 group relative metallic-surface bg-card/80 rounded-3xl p-6 md:interactive-card border border-primary/20">
+                <ChartSpline className="w-10 h-10 metallic-icon mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">Building a Verified</div>
                 <div className="text-sm text-muted-foreground">Track Record</div>
               </div>
@@ -280,7 +278,7 @@ export const Hero = () => {
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   <span>My Verified Trading Performance</span>
-                  <BarChart3 className="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" />
+                  <ChartSpline className="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" />
                 </Button>
                 <Button 
                   variant="outline" 
