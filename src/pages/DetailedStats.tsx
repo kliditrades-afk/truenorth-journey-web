@@ -1018,7 +1018,7 @@ export default function DetailedStats() {
           </div>
 
           {/* Fees by Prop Firm */}
-          <Card className="stat-card overflow-hidden mb-8">
+          <Card className="stat-card overflow-hidden mb-8 metallic-surface">
             <CardHeader className="pb-2">
               <CardTitle className="text-base font-semibold flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-destructive" />
