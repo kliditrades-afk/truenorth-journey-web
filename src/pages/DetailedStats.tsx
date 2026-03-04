@@ -1021,8 +1021,8 @@ export default function DetailedStats() {
           <Card className="stat-card overflow-hidden mb-8 metallic-surface">
             <CardHeader className="pb-2">
               <CardTitle className="text-base font-semibold flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-destructive" />
-                Fees By Prop Firm
+                <DollarSign className="w-4 h-4 text-destructive metallic-icon" />
+                <span className="metallic-accent">Fees By Prop Firm</span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-1">
                 Total challenge fees spent per prop firm
