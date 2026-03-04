@@ -1191,11 +1191,11 @@ export default function DetailedStats() {
             </Card>
 
             {/* Scatter Chart */}
-            <Card className="stat-card">
+            <Card className="stat-card metallic-surface">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <Target className="w-4 h-4 text-primary" />
-                  Payout Amount vs Time to Receive
+                  <Target className="w-4 h-4 text-primary metallic-icon" />
+                  <span className="metallic-accent">Payout Amount vs Time to Receive</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
