@@ -844,7 +844,7 @@ export default function DetailedStats() {
             </Card>
 
             {/* PnL Line Chart */}
-            <Card className="stat-card lg:col-span-5">
+            <Card className="stat-card lg:col-span-5 metallic-surface">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                   <TrendingUp className="w-4 h-4 text-primary" />
