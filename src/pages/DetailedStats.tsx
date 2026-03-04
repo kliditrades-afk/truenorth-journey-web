@@ -760,7 +760,7 @@ export default function DetailedStats() {
           </div>
 
           {/* Metrics Row - 8 metrics */}
-          <Card className="stat-card mb-8">
+          <Card className="stat-card mb-8 metallic-surface">
             <CardContent className="p-4 sm:p-6">
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
                 <MetricItem label="Total Evaluations" value={totalEvaluations} />
