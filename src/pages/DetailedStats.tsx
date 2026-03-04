@@ -847,8 +847,8 @@ export default function DetailedStats() {
             <Card className="stat-card lg:col-span-5 metallic-surface">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-primary" />
-                  Current PnL in $USD
+                  <TrendingUp className="w-4 h-4 text-primary metallic-icon" />
+                  <span className="metallic-accent">Current PnL in $USD</span>
                 </CardTitle>
                 <p className="text-xs text-muted-foreground">Payouts - Challenge Fees</p>
               </CardHeader>
