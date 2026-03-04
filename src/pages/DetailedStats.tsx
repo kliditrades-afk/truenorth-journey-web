@@ -778,7 +778,7 @@ export default function DetailedStats() {
           {/* Charts Row 1 */}
           <div className="grid lg:grid-cols-12 gap-6 mb-8">
             {/* Transaction Table */}
-            <Card className="stat-card lg:col-span-4">
+            <Card className="stat-card lg:col-span-4 metallic-surface">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center justify-between">
                   <span>Transactions</span>
