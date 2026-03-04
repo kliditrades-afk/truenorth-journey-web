@@ -1096,11 +1096,11 @@ export default function DetailedStats() {
           {/* Charts Row 2 */}
           <div className="grid lg:grid-cols-2 gap-6 mb-12">
             {/* Bar Chart */}
-            <Card className="stat-card overflow-hidden">
+            <Card className="stat-card overflow-hidden metallic-surface">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-primary" />
-                  Payouts By Prop Firm
+                  <BarChart3 className="w-4 h-4 text-primary metallic-icon" />
+                  <span className="metallic-accent">Payouts By Prop Firm</span>
                 </CardTitle>
                 <p className="text-xs text-muted-foreground mt-1">
                   Total payouts received from each prop trading firm
