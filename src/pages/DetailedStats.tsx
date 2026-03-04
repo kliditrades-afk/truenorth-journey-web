@@ -1359,7 +1359,7 @@ function StatCard({
   };
 
   return (
-    <Card className="stat-card overflow-hidden group hover:border-border/60 transition-all duration-200">
+    <Card className="stat-card overflow-hidden group hover:border-border/60 transition-all duration-200 metallic-surface">
       <CardContent className="p-4 sm:p-6">
         <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wider mb-2">
           {label}
