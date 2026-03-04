@@ -3,8 +3,9 @@ import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { AlertTriangle, Search, TrendingDown, ArrowLeft } from "lucide-react";
+import { AlertTriangle, Search, TrendingDown, ArrowLeft, ShieldAlert, Skull, Ban } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -119,14 +120,17 @@ export default function BadPropRules() {
                 <span className="hidden sm:block">Back to Home</span>
                 <span className="sm:hidden">Back</span>
               </Link>
-              <Badge variant="destructive" className="text-sm px-4 py-2">
-                <AlertTriangle className="w-4 h-4 mr-2" />
+              <Badge variant="destructive" className="text-sm px-4 py-2 metallic-surface border-destructive/40">
+                <ShieldAlert className="w-4 h-4 mr-2 metallic-icon" />
                 Predatory Rules
               </Badge>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              Bad Prop <span className="bg-gradient-to-r from-destructive to-orange-500 bg-clip-text text-transparent">Rules</span>
-            </h1>
+            <div className="inline-flex items-center gap-3 mb-4">
+              <Skull className="w-7 h-7 metallic-icon" />
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
+                Bad Prop <span className="metallic-accent">Rules</span>
+              </h1>
+            </div>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Watch out for these questionable rules that can hurt your trading success
             </p>
@@ -141,7 +145,7 @@ export default function BadPropRules() {
                 placeholder="Search by firm name, rule, or disadvantage..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 py-6 text-base"
+                className="pl-12 py-6 text-base metallic-surface"
               />
             </div>
           </div>
@@ -162,7 +166,7 @@ export default function BadPropRules() {
               {filteredRules.map((rule, index) => (
                 <Card 
                   key={rule.id} 
-                  className="interactive-card bg-gradient-card shadow-card hover:shadow-elegant border-destructive/20 hover:border-destructive/40 transition-all duration-300"
+                  className="metallic-surface shadow-card hover:shadow-elegant border-destructive/20 hover:border-destructive/40 transition-all duration-300"
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
                   <CardContent className="p-6">
@@ -188,15 +192,18 @@ export default function BadPropRules() {
                         {/* Firm Name */}
                         <div className="flex items-start justify-between gap-4">
                           <h3 className="text-xl font-bold text-foreground">{rule.firm_name}</h3>
-                          <Badge variant="destructive" className="shrink-0">
-                            <AlertTriangle className="w-3 h-3 mr-1" />
+                          <Badge variant="destructive" className="shrink-0 metallic-surface border-destructive/40">
+                            <Ban className="w-3 h-3 mr-1 metallic-icon" />
                             Warning
                           </Badge>
                         </div>
 
                         {/* Bad Rule */}
                         <div className="space-y-2">
-                          <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Bad Rule</h4>
+                          <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-2">
+                            <AlertTriangle className="w-3.5 h-3.5 metallic-icon" />
+                            Bad Rule
+                          </h4>
                           <p className="text-base text-foreground leading-relaxed">
                             {rule.bad_rule}
                           </p>
@@ -204,7 +211,10 @@ export default function BadPropRules() {
 
                         {/* Disadvantage */}
                         <div className="space-y-2">
-                          <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Why This Hurts You</h4>
+                          <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide flex items-center gap-2">
+                            <TrendingDown className="w-3.5 h-3.5 metallic-icon" />
+                            Why This Hurts You
+                          </h4>
                           <p className="text-base text-destructive leading-relaxed">
                             {rule.disadvantage}
                           </p>

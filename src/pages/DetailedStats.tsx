@@ -24,7 +24,11 @@ import {
   BarChart3,
   PieChart as PieChartIcon,
   Clock,
-  AlertCircle
+  AlertCircle,
+  Sigma,
+  ScanEye,
+  Wallet,
+  Gem
 } from "lucide-react";
 import { toast } from "sonner";
 import { toPng } from "html-to-image";
@@ -630,7 +634,7 @@ export default function DetailedStats() {
                 <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono">truenorthtradr</h1>
+                <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono"><span className="metallic-accent">truenorthtradr</span></h1>
                 <p className="text-sm text-muted-foreground">Updated {currentDate}</p>
               </div>
             </div>
@@ -638,15 +642,15 @@ export default function DetailedStats() {
               <Button 
                 variant="secondary" 
                 onClick={handleDownloadCard}
-                className="gap-2"
+                className="gap-2 metallic-surface border border-border/50 hover:border-primary/40 hover:shadow-glow transition-all duration-300"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 metallic-icon" />
                 <span className="hidden sm:inline">Download</span>
               </Button>
               <Dialog open={shareDialogOpen} onOpenChange={setShareDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button className="gap-2">
-                    <Share2 className="w-4 h-4" />
+                  <Button className="gap-2 metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300">
+                    <Share2 className="w-4 h-4 metallic-icon" />
                     <span className="hidden sm:inline">Share</span>
                   </Button>
                 </DialogTrigger>
@@ -671,8 +675,8 @@ export default function DetailedStats() {
                         />
                       </div>
                       <p className="text-xs sm:text-sm text-muted-foreground">Scan to view on mobile</p>
-                      <Button variant="outline" size="sm" onClick={handleDownloadQR} className="gap-2">
-                        <Download className="w-3.5 h-3.5" />
+                      <Button variant="outline" size="sm" onClick={handleDownloadQR} className="gap-2 metallic-surface border-primary/30 hover:border-primary/60">
+                        <Download className="w-3.5 h-3.5 metallic-icon" />
                         Download QR Code
                       </Button>
                     </div>
@@ -697,15 +701,15 @@ export default function DetailedStats() {
                     {/* Share buttons */}
                     <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-3">
                       {typeof navigator !== "undefined" && navigator.share && (
-                        <Button variant="outline" onClick={handleNativeShare} className="gap-2 w-full sm:w-auto">
-                          <Share2 className="w-4 h-4" />
-                          Share
-                        </Button>
-                      )}
-                      <Button variant="outline" onClick={handleTwitterShare} className="gap-2 w-full sm:w-auto">
-                        <Twitter className="w-4 h-4" />
-                        Twitter/X
-                      </Button>
+                        <Button variant="outline" onClick={handleNativeShare} className="gap-2 w-full sm:w-auto metallic-surface border-primary/30 hover:border-primary/60">
+                           <Share2 className="w-4 h-4 metallic-icon" />
+                           Share
+                         </Button>
+                       )}
+                       <Button variant="outline" onClick={handleTwitterShare} className="gap-2 w-full sm:w-auto metallic-surface border-primary/30 hover:border-primary/60">
+                         <Twitter className="w-4 h-4 metallic-icon" />
+                         Twitter/X
+                       </Button>
                     </div>
                   </div>
                 </DialogContent>
@@ -756,7 +760,7 @@ export default function DetailedStats() {
           </div>
 
           {/* Metrics Row - 8 metrics */}
-          <Card className="stat-card mb-8">
+          <Card className="stat-card mb-8 metallic-surface">
             <CardContent className="p-4 sm:p-6">
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
                 <MetricItem label="Total Evaluations" value={totalEvaluations} />
@@ -774,7 +778,7 @@ export default function DetailedStats() {
           {/* Charts Row 1 */}
           <div className="grid lg:grid-cols-12 gap-6 mb-8">
             {/* Transaction Table */}
-            <Card className="stat-card lg:col-span-4">
+            <Card className="stat-card lg:col-span-4 metallic-surface">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center justify-between">
                   <span>Transactions</span>
@@ -840,11 +844,11 @@ export default function DetailedStats() {
             </Card>
 
             {/* PnL Line Chart */}
-            <Card className="stat-card lg:col-span-5">
+            <Card className="stat-card lg:col-span-5 metallic-surface">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-primary" />
-                  Current PnL in $USD
+                  <TrendingUp className="w-4 h-4 text-primary metallic-icon" />
+                  <span className="metallic-accent">Current PnL in $USD</span>
                 </CardTitle>
                 <p className="text-xs text-muted-foreground">Payouts - Challenge Fees</p>
               </CardHeader>
@@ -1014,11 +1018,11 @@ export default function DetailedStats() {
           </div>
 
           {/* Fees by Prop Firm */}
-          <Card className="stat-card overflow-hidden mb-8">
+          <Card className="stat-card overflow-hidden mb-8 metallic-surface">
             <CardHeader className="pb-2">
               <CardTitle className="text-base font-semibold flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-destructive" />
-                Fees By Prop Firm
+                <DollarSign className="w-4 h-4 text-destructive metallic-icon" />
+                <span className="metallic-accent">Fees By Prop Firm</span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-1">
                 Total challenge fees spent per prop firm
@@ -1092,11 +1096,11 @@ export default function DetailedStats() {
           {/* Charts Row 2 */}
           <div className="grid lg:grid-cols-2 gap-6 mb-12">
             {/* Bar Chart */}
-            <Card className="stat-card overflow-hidden">
+            <Card className="stat-card overflow-hidden metallic-surface">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-primary" />
-                  Payouts By Prop Firm
+                  <BarChart3 className="w-4 h-4 text-primary metallic-icon" />
+                  <span className="metallic-accent">Payouts By Prop Firm</span>
                 </CardTitle>
                 <p className="text-xs text-muted-foreground mt-1">
                   Total payouts received from each prop trading firm
@@ -1187,11 +1191,11 @@ export default function DetailedStats() {
             </Card>
 
             {/* Scatter Chart */}
-            <Card className="stat-card">
+            <Card className="stat-card metallic-surface">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <Target className="w-4 h-4 text-primary" />
-                  Payout Amount vs Time to Receive
+                  <Target className="w-4 h-4 text-primary metallic-icon" />
+                  <span className="metallic-accent">Payout Amount vs Time to Receive</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -1355,7 +1359,7 @@ function StatCard({
   };
 
   return (
-    <Card className="stat-card overflow-hidden group hover:border-border/60 transition-all duration-200">
+    <Card className="stat-card overflow-hidden group hover:border-border/60 transition-all duration-200 metallic-surface">
       <CardContent className="p-4 sm:p-6">
         <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wider mb-2">
           {label}
@@ -1378,7 +1382,7 @@ function MetricItem({
   subLabel?: string 
 }) {
   return (
-    <div className="text-center p-3 sm:p-4 rounded-lg bg-muted/40 dark:bg-secondary/50 border border-border/30 hover:border-border/50 hover:bg-muted/60 dark:hover:bg-secondary/70 transition-all duration-200">
+    <div className="text-center p-3 sm:p-4 rounded-lg bg-muted/40 dark:bg-secondary/50 border border-border/30 hover:border-border/50 hover:bg-muted/60 dark:hover:bg-secondary/70 transition-all duration-200 metallic-surface">
       <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5 leading-tight line-clamp-2">
         {label}
       </p>

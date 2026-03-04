@@ -1,8 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, ExternalLink } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ExternalLink, Monitor, Cpu, Globe, BarChart2 } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import tradingGraphBg from "@/assets/trading-graph-bg.jpg";
@@ -14,7 +13,8 @@ const platforms = [
     description: "Professional trading platform with advanced charting and automated trading capabilities",
     link: "https://www.metatrader5.com",
     logo: "/lovable-uploads/mt5-logo.jpeg",
-    features: ["Advanced Charts", "Expert Advisors", "Multiple Asset Classes", "Mobile Trading"]
+    features: ["Advanced Charts", "Expert Advisors", "Multiple Asset Classes", "Mobile Trading"],
+    icon: <Cpu className="w-5 h-5 metallic-icon" />,
   },
   {
     name: "TradeLocker",
@@ -22,7 +22,8 @@ const platforms = [
     description: "Modern cloud-based trading platform with intuitive interface and powerful tools",
     link: "https://tradelocker.com",
     logo: "/lovable-uploads/tradelocker-logo.jpeg",
-    features: ["Cloud-Based", "Multi-Device Sync", "Social Trading", "Risk Management"]
+    features: ["Cloud-Based", "Multi-Device Sync", "Social Trading", "Risk Management"],
+    icon: <Globe className="w-5 h-5 metallic-icon" />,
   },
   {
     name: "cTrader",
@@ -30,7 +31,8 @@ const platforms = [
     description: "Professional ECN trading platform with transparent pricing and advanced features",
     link: "https://ctrader.com",
     logo: "/lovable-uploads/ctrader-logo.jpeg",
-    features: ["ECN Trading", "Level II Pricing", "cBots", "Copy Trading"]
+    features: ["ECN Trading", "Level II Pricing", "cBots", "Copy Trading"],
+    icon: <BarChart2 className="w-5 h-5 metallic-icon" />,
   }
 ];
 
@@ -85,9 +87,12 @@ const TradingPlatforms = () => {
           />
         </div>
         <div className="text-center mb-8 sm:mb-12 animate-fade-in">
-          <Badge variant="secondary" className="mb-4 text-sm sm:text-base px-3 py-1">Trading Platforms</Badge>
+          <Badge variant="secondary" className="mb-4 text-sm sm:text-base px-3 py-1 metallic-surface">
+            <Monitor className="w-4 h-4 mr-1.5 metallic-icon" />
+            Trading Platforms
+          </Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Professional <span className="bg-gradient-primary bg-clip-text text-transparent">Trading Terminals</span>
+            Professional <span className="metallic-accent">Trading Terminals</span>
           </h1>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Choose from the industry's leading trading platforms, each offering unique features and capabilities
@@ -99,13 +104,13 @@ const TradingPlatforms = () => {
           {platforms.map((platform, index) => (
             <Card 
               key={platform.name} 
-              className="bg-gradient-card shadow-elegant hover:shadow-floating transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] group cursor-pointer border border-border/50 backdrop-blur-sm card-entrance will-change-transform"
+              className="metallic-surface shadow-elegant hover:shadow-floating transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] group cursor-pointer border border-border/50 backdrop-blur-sm card-entrance will-change-transform"
               style={{ animationDelay: `${index * 100}ms` }}
               onClick={() => window.open(platform.link, '_blank')}
             >
               <CardContent className="p-6 sm:p-8">
                 <div className="text-center mb-6">
-                  <div className="w-20 h-20 bg-gradient-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gradient-primary/20 transition-all duration-300 group-hover:scale-110 shadow-subtle">
+                  <div className="w-20 h-20 bg-gradient-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gradient-primary/20 transition-all duration-300 group-hover:scale-110 shadow-subtle metallic-surface">
                     <img 
                       src={platform.logo} 
                       alt={`${platform.name} logo`} 
@@ -113,7 +118,8 @@ const TradingPlatforms = () => {
                       loading="lazy"
                     />
                   </div>
-                  <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">{platform.name}</h3>
+                  <h3 className="text-2xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">{platform.name}</h3>
+                  <div className="flex items-center justify-center gap-1 mb-3">{platform.icon}</div>
                   <p className="text-muted-foreground mb-6 leading-relaxed">{platform.description}</p>
                 </div>
 
@@ -128,7 +134,7 @@ const TradingPlatforms = () => {
                       <Badge 
                         key={feature} 
                         variant="outline" 
-                        className="text-xs bg-background/50 border-primary/20 text-foreground hover:bg-primary/10 hover:border-primary/40 transition-all duration-200"
+                        className="text-xs bg-background/50 border-primary/20 text-foreground hover:bg-primary/10 hover:border-primary/40 transition-all duration-200 metallic-surface"
                       >
                         {feature}
                       </Badge>
@@ -137,9 +143,9 @@ const TradingPlatforms = () => {
                 </div>
 
                 {/* CTA */}
-                <div className="flex items-center justify-center gap-2 text-primary font-semibold group-hover:text-primary/90 transition-all duration-200 bg-primary/5 rounded-lg py-3 px-4 group-hover:bg-primary/10">
+                <div className="flex items-center justify-center gap-2 text-primary font-semibold group-hover:text-primary/90 transition-all duration-200 metallic-surface rounded-lg py-3 px-4 border border-primary/20 group-hover:border-primary/40 group-hover:shadow-glow">
                   <span className="text-sm">Visit Platform</span>
-                  <ExternalLink className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
+                  <ExternalLink className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300 metallic-icon" />
                 </div>
               </CardContent>
             </Card>
@@ -147,7 +153,7 @@ const TradingPlatforms = () => {
         </div>
 
         {/* Additional Info */}
-        <div className="text-center mt-12 p-8 bg-muted/30 rounded-2xl">
+        <div className="text-center mt-12 p-8 metallic-surface rounded-2xl border border-border/30">
           <p className="text-muted-foreground">
             Each platform offers unique advantages. Consider your trading style, preferred features, and broker compatibility when choosing.
           </p>
