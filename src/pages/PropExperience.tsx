@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Search, SlidersHorizontal, Clock, ExternalLink } from "lucide-react";
+import { ArrowLeft, Search, SlidersHorizontal, Clock, ExternalLink, Radar, ShieldCheck, Gauge, Zap, HeartPulse, ScrollText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -71,17 +71,17 @@ const PropExperience = () => {
     fetchReviews();
   }, []);
 
-  const renderRatingBar = (rating: number, label: string) => {
+  const renderRatingBar = (rating: number, label: string, icon: React.ReactNode) => {
     const percentage = (rating / 5) * 100;
     return (
       <div className="space-y-2">
         <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground">{label}</span>
-          <span className="font-medium">{rating.toFixed(1)}/5</span>
+          <span className="text-muted-foreground flex items-center gap-2">{icon}{label}</span>
+          <span className="font-medium metallic-accent">{rating.toFixed(1)}/5</span>
         </div>
         <div className="h-2 bg-secondary rounded-full overflow-hidden">
           <div
-            className="h-full bg-primary transition-all duration-300"
+            className="h-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-300"
             style={{ width: `${percentage}%` }}
           />
         </div>
@@ -205,9 +205,12 @@ const PropExperience = () => {
       {/* Content */}
       <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="text-center mb-8 sm:mb-12 animate-fade-in">
-          <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Prop <span className="bg-gradient-primary bg-clip-text text-transparent">Experience</span>
-          </h1>
+          <div className="inline-flex items-center gap-2 mb-4">
+            <Radar className="w-6 h-6 metallic-icon" />
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
+              Prop <span className="metallic-accent">Experience</span>
+            </h1>
+          </div>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-4">
             Best, Good, Bad, and Worst Experiences
           </p>
@@ -226,14 +229,14 @@ const PropExperience = () => {
                 placeholder="Search by firm name or review content..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
+                className="pl-10 metallic-surface"
               />
             </div>
 
             {/* Filter by Rating */}
             <Select value={filterRating} onValueChange={setFilterRating}>
-              <SelectTrigger className="w-full sm:w-[180px]">
-                <SlidersHorizontal className="w-4 h-4 mr-2" />
+              <SelectTrigger className="w-full sm:w-[180px] metallic-surface">
+                <SlidersHorizontal className="w-4 h-4 mr-2 metallic-icon" />
                 <SelectValue placeholder="Filter by rating" />
               </SelectTrigger>
               <SelectContent>
@@ -248,7 +251,7 @@ const PropExperience = () => {
 
             {/* Sort */}
             <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectTrigger className="w-full sm:w-[180px] metallic-surface">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent>
@@ -278,7 +281,7 @@ const PropExperience = () => {
               return (
                 <Card 
                   key={review.id} 
-                  className={`bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)}`}
+                  className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)}`}
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <CardContent className="p-6 sm:p-8">
@@ -337,13 +340,13 @@ const PropExperience = () => {
                       <div className="flex gap-4 mb-4 text-sm flex-wrap">
                         {review.payout_processing_days && (
                           <div className="flex items-center gap-1 text-muted-foreground">
-                            <Clock className="h-3.5 w-3.5" />
+                            <Clock className="h-3.5 w-3.5 metallic-icon" />
                             <span>Payout: {review.payout_processing_days} days</span>
                           </div>
                         )}
                         {review.account_allocation_hours && (
                           <div className="flex items-center gap-1 text-muted-foreground">
-                            <Clock className="h-3.5 w-3.5" />
+                            <Clock className="h-3.5 w-3.5 metallic-icon" />
                             <span>Allocation: {review.account_allocation_hours} hours</span>
                           </div>
                         )}
@@ -363,9 +366,10 @@ const PropExperience = () => {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="w-full"
+                      className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
                       onClick={() => setSelectedReview(review)}
                     >
+                      <Gauge className="w-4 h-4 mr-2 metallic-icon" />
                       View Detailed Rating
                     </Button>
                   </CardContent>
@@ -382,6 +386,7 @@ const PropExperience = () => {
             </p>
             <Button
               variant="outline"
+              className="metallic-surface border-primary/30 hover:border-primary/60"
               onClick={() => {
                 setSearchQuery("");
                 setFilterRating("all");
@@ -404,7 +409,7 @@ const PropExperience = () => {
 
       {/* Detailed Rating Dialog */}
       <Dialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)}>
-        <DialogContent className="sm:max-w-2xl">
+        <DialogContent className="sm:max-w-2xl metallic-surface">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3">
               {selectedReview?.logo_url && (
@@ -414,7 +419,7 @@ const PropExperience = () => {
                   className="w-12 h-12 object-contain rounded bg-background p-1"
                 />
               )}
-              {selectedReview?.prop_firm_name}
+              <span className="metallic-accent">{selectedReview?.prop_firm_name}</span>
             </DialogTitle>
             <DialogDescription>
               Detailed performance ratings across key trading metrics
@@ -424,9 +429,9 @@ const PropExperience = () => {
           {selectedReview && (
             <div className="space-y-6 py-4">
               {/* Overall Rating */}
-              <div className="text-center p-6 bg-muted/50 rounded-lg">
+              <div className="text-center p-6 bg-muted/50 rounded-lg metallic-surface">
                 <p className="text-sm text-muted-foreground mb-2">Overall Rating</p>
-                <p className="text-4xl font-bold text-foreground">
+                <p className="text-4xl font-bold metallic-accent">
                   {(selectedReview.overall_rating || selectedReview.rank).toFixed(1)}
                   <span className="text-xl text-muted-foreground">/5.0</span>
                 </p>
@@ -446,22 +451,22 @@ const PropExperience = () => {
 
               {/* Detailed Ratings */}
               <div className="space-y-4">
-                {selectedReview.spreads_rating && renderRatingBar(selectedReview.spreads_rating, "Spreads")}
-                {selectedReview.execution_speed_rating && renderRatingBar(selectedReview.execution_speed_rating, "Execution Speed")}
-                {selectedReview.slippage_rating && renderRatingBar(selectedReview.slippage_rating, "Slippage")}
-                {selectedReview.customer_support_rating && renderRatingBar(selectedReview.customer_support_rating, "Customer Support")}
-                {selectedReview.payout_speed_rating && renderRatingBar(selectedReview.payout_speed_rating, "Payout Speed")}
-                {selectedReview.rules_rating && renderRatingBar(selectedReview.rules_rating, "Rules & Policies")}
+                {selectedReview.spreads_rating && renderRatingBar(selectedReview.spreads_rating, "Spreads", <Gauge className="w-3.5 h-3.5 metallic-icon" />)}
+                {selectedReview.execution_speed_rating && renderRatingBar(selectedReview.execution_speed_rating, "Execution Speed", <Zap className="w-3.5 h-3.5 metallic-icon" />)}
+                {selectedReview.slippage_rating && renderRatingBar(selectedReview.slippage_rating, "Slippage", <HeartPulse className="w-3.5 h-3.5 metallic-icon" />)}
+                {selectedReview.customer_support_rating && renderRatingBar(selectedReview.customer_support_rating, "Customer Support", <ShieldCheck className="w-3.5 h-3.5 metallic-icon" />)}
+                {selectedReview.payout_speed_rating && renderRatingBar(selectedReview.payout_speed_rating, "Payout Speed", <Clock className="w-3.5 h-3.5 metallic-icon" />)}
+                {selectedReview.rules_rating && renderRatingBar(selectedReview.rules_rating, "Rules & Policies", <ScrollText className="w-3.5 h-3.5 metallic-icon" />)}
               </div>
 
               {/* CTA Button */}
               {selectedReview.affiliate_link && (
                 <Button
-                  className="w-full"
+                  className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
                   size="lg"
                   onClick={() => window.open(selectedReview.affiliate_link, '_blank')}
                 >
-                  <ExternalLink className="mr-2 h-4 w-4" />
+                  <ExternalLink className="mr-2 h-4 w-4 metallic-icon" />
                   Trade with {selectedReview.prop_firm_name}
                 </Button>
               )}

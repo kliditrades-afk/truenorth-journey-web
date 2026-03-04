@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock, BarChart3 } from "lucide-react";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock, BarChart3, Trophy, Gem, Flame, Banknote, Wallet } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
@@ -53,11 +53,9 @@ export default function MoreAchievements() {
         return;
       }
 
-      // Store all certificates including under_process for display
       const allCertificates = (data || []) as Certificate[];
       setCertificates(allCertificates);
       
-      // Calculate totals based on status
       const active = allCertificates.reduce((sum, cert) => {
         return cert.status === 'active' ? sum + (cert.capital_allocation || 0) : sum;
       }, 0);
@@ -67,11 +65,7 @@ export default function MoreAchievements() {
       }, 0);
       
       const payouts = allCertificates.reduce((sum, cert) => sum + (cert.payout_amount || 0), 0);
-      
-      // Include under_process in challenge spend calculation
       const challengeSpend = allCertificates.reduce((sum, cert) => sum + (cert.challenge_account_spend || 0), 0);
-      
-      // Count under_process certificates
       const underProcess = allCertificates.filter(cert => cert.status === 'under_process').length;
       
       setActiveCapital(active);
@@ -87,16 +81,11 @@ export default function MoreAchievements() {
   };
 
   const getCertificateIcon = (type: string, status?: string) => {
-    if (status === "under_process") {
-      return Clock;
-    }
+    if (status === "under_process") return Clock;
     switch (type) {
-      case "funding":
-        return DollarSign;
-      case "payout":
-        return TrendingUp;
-      default:
-        return Award;
+      case "funding": return DollarSign;
+      case "payout": return TrendingUp;
+      default: return Award;
     }
   };
 
@@ -105,39 +94,29 @@ export default function MoreAchievements() {
       .replace(/\.[^/.]+$/, "")
       .replace(/[-_]/g, " ")
       .replace(/\b\w/g, (l) => l.toUpperCase());
-    
     return cleanName || `${type.charAt(0).toUpperCase() + type.slice(1)} Certificate`;
   };
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric"
+      year: "numeric", month: "long", day: "numeric"
     });
   };
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
+      style: "currency", currency: "USD",
+      minimumFractionDigits: 0, maximumFractionDigits: 0,
     }).format(amount);
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active':
-        return "bg-success/10 text-success border-success/20";
-      case 'lost':
-        return "bg-destructive/10 text-destructive border-destructive/20";
-      case 'withdrawn':
-        return "bg-muted text-muted-foreground border-muted";
-      case 'under_process':
-        return "bg-amber-500/10 text-amber-500 border-amber-500/20";
-      default:
-        return "bg-muted text-muted-foreground border-muted";
+      case 'active': return "bg-success/10 text-success border-success/20";
+      case 'lost': return "bg-destructive/10 text-destructive border-destructive/20";
+      case 'withdrawn': return "bg-muted text-muted-foreground border-muted";
+      case 'under_process': return "bg-amber-500/10 text-amber-500 border-amber-500/20";
+      default: return "bg-muted text-muted-foreground border-muted";
     }
   };
 
@@ -148,33 +127,23 @@ export default function MoreAchievements() {
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'funding':
-        return "bg-primary/10 text-primary border-primary/20";
-      case 'payout':
-        return "bg-success/10 text-success border-success/20";
-      default:
-        return "bg-muted text-muted-foreground border-muted";
+      case 'funding': return "bg-primary/10 text-primary border-primary/20";
+      case 'payout': return "bg-success/10 text-success border-success/20";
+      default: return "bg-muted text-muted-foreground border-muted";
     }
   };
 
   const getTypeIcon = (type: string, status?: string) => {
     const Icon = getCertificateIcon(type, status);
     const iconColor = status === 'under_process' ? 'text-amber-500' : '';
-    return <Icon className={`w-5 h-5 ${iconColor}`} />;
+    return <Icon className={`w-5 h-5 ${iconColor} metallic-icon`} />;
   };
 
   const getCertificateImageUrl = (certificate: Certificate): string => {
-    // If we have a direct image URL, use it
-    if (certificate.image_url) {
-      return certificate.image_url;
-    }
-    
-    // For FOR TRADERS P1 certificates, show the sample certificate
+    if (certificate.image_url) return certificate.image_url;
     if (certificate.file_path.includes("FOR TRADERS P1") || certificate.file_name.includes("FOR TRADERS P1")) {
       return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png";
     }
-    
-    // For certificates stored in specific buckets, construct the proper URL
     if (certificate.certificate_type === 'funding') {
       const { data } = supabase.storage.from("funding-certificates").getPublicUrl(certificate.file_path);
       return data.publicUrl;
@@ -182,8 +151,6 @@ export default function MoreAchievements() {
       const { data } = supabase.storage.from("payout-certificates").getPublicUrl(certificate.file_path);
       return data.publicUrl;
     }
-    
-    // Default to general certificates bucket
     const { data } = supabase.storage.from("certificates").getPublicUrl(certificate.file_path);
     return data.publicUrl;
   };
@@ -254,17 +221,23 @@ export default function MoreAchievements() {
                 <span className="hidden sm:block">Back to Home</span>
                 <span className="sm:hidden">Back</span>
               </Link>
-              <Badge variant="secondary" className="text-sm px-4 py-2">Complete Achievement Gallery</Badge>
+              <Badge variant="secondary" className="text-sm px-4 py-2 metallic-surface">
+                <Trophy className="w-4 h-4 mr-1.5 metallic-icon" />
+                Complete Achievement Gallery
+              </Badge>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              All Trading <span className="bg-gradient-primary bg-clip-text text-transparent">Achievements</span>
-            </h1>
+            <div className="inline-flex items-center gap-3 mb-4">
+              <Gem className="w-7 h-7 metallic-icon" />
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
+                All Trading <span className="metallic-accent">Achievements</span>
+              </h1>
+            </div>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
               Complete collection of verified trading achievements and performance metrics
             </p>
             <Link to="/detailed-stats">
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <BarChart3 className="w-4 h-4 mr-2" />
+              <Button className="metallic-surface border border-primary/30 hover:border-primary/60 bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-glow transition-all duration-300">
+                <BarChart3 className="w-4 h-4 mr-2 metallic-icon" />
                 View Detailed Statistics
               </Button>
             </Link>
@@ -272,30 +245,30 @@ export default function MoreAchievements() {
 
           {/* Financial Overview */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4 mb-12">
-            <Card className="bg-gradient-card shadow-card">
+            <Card className="metallic-surface shadow-card">
               <CardContent className="p-4 text-center">
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Award className="w-5 h-5 text-primary" />
+                  <Award className="w-5 h-5 metallic-icon" />
                 </div>
                 <div className="text-xl font-bold text-foreground mb-1">{certificates.filter(c => c.status !== 'under_process').length}</div>
                 <div className="text-xs text-muted-foreground">Achievements</div>
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-card shadow-card border-amber-500/20">
+            <Card className="metallic-surface shadow-card border-amber-500/20">
               <CardContent className="p-4 text-center">
                 <div className="w-10 h-10 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Clock className="w-5 h-5 text-amber-500" />
+                  <Clock className="w-5 h-5 text-amber-500 metallic-icon" />
                 </div>
                 <div className="text-xl font-bold text-amber-500 mb-1">{underProcessCount}</div>
                 <div className="text-xs text-muted-foreground">Under Process</div>
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-card shadow-card">
+            <Card className="metallic-surface shadow-card">
               <CardContent className="p-4 text-center">
                 <div className="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <DollarSign className="w-5 h-5 text-success" />
+                  <Banknote className="w-5 h-5 text-success metallic-icon" />
                 </div>
                 <div className="text-xl font-bold text-success mb-1">
                   {formatCurrency(activeCapital)}
@@ -304,10 +277,10 @@ export default function MoreAchievements() {
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-card shadow-card border-destructive/20">
+            <Card className="metallic-surface shadow-card border-destructive/20">
               <CardContent className="p-4 text-center">
                 <div className="w-10 h-10 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Target className="w-5 h-5 text-destructive" />
+                  <Target className="w-5 h-5 text-destructive metallic-icon" />
                 </div>
                 <div className="text-xl font-bold text-destructive mb-1">
                   {formatCurrency(lostCapital)}
@@ -316,10 +289,10 @@ export default function MoreAchievements() {
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-card shadow-card">
+            <Card className="metallic-surface shadow-card">
               <CardContent className="p-4 text-center">
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <TrendingUp className="w-5 h-5 text-primary" />
+                  <Flame className="w-5 h-5 text-primary metallic-icon" />
                 </div>
                 <div className="text-xl font-bold text-foreground mb-1">
                   {formatCurrency(totalPayouts)}
@@ -328,10 +301,10 @@ export default function MoreAchievements() {
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-card shadow-card border-primary/20">
+            <Card className="metallic-surface shadow-card border-primary/20">
               <CardContent className="p-4 text-center">
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <DollarSign className="w-5 h-5 text-primary" />
+                  <Wallet className="w-5 h-5 text-primary metallic-icon" />
                 </div>
                 <div className="text-xl font-bold text-primary mb-1">
                   {formatCurrency(totalChallengeSpend)}
@@ -340,10 +313,10 @@ export default function MoreAchievements() {
               </CardContent>
             </Card>
             
-            <Card className="bg-gradient-card shadow-card border-success/20">
+            <Card className="metallic-surface shadow-card border-success/20">
               <CardContent className="p-4 text-center">
                 <div className="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <TrendingUp className="w-5 h-5 text-success" />
+                  <TrendingUp className="w-5 h-5 text-success metallic-icon" />
                 </div>
                 <div className="text-xl font-bold text-success mb-1">
                   {formatCurrency(totalPayouts - totalChallengeSpend)}
@@ -361,13 +334,13 @@ export default function MoreAchievements() {
                 placeholder="Search achievements..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary metallic-surface"
               />
             </div>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+              className="px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary metallic-surface"
             >
               <option value="all">All Types</option>
               <option value="funding">Funding</option>
@@ -378,7 +351,7 @@ export default function MoreAchievements() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+              className="px-4 py-2 bg-card border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary metallic-surface"
             >
               <option value="date-desc">Newest First</option>
               <option value="date-asc">Oldest First</option>
@@ -406,7 +379,7 @@ export default function MoreAchievements() {
             .length === 0 ? (
             <div className="text-center py-12">
               <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
-                <Award className="w-12 h-12 text-muted-foreground" />
+                <Award className="w-12 h-12 text-muted-foreground metallic-icon" />
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-2">No Achievements Found</h3>
               <p className="text-muted-foreground max-w-md mx-auto">
@@ -435,7 +408,7 @@ export default function MoreAchievements() {
                 .map((certificate) => {
                   const isUnderProcess = certificate.status === 'under_process';
                   return (
-                <Card key={certificate.id} className={`bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 group ${isUnderProcess ? 'border-amber-500/30' : ''}`}>
+                <Card key={certificate.id} className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 group ${isUnderProcess ? 'border-amber-500/30' : ''}`}>
                   <CardContent className="p-6">
                     <div className="flex flex-col lg:flex-row gap-6">
                       {/* Certificate Image/Preview */}
@@ -458,7 +431,6 @@ export default function MoreAchievements() {
                                     <ExternalLink className="w-5 h-5" />
                                   </div>
                                 </div>
-                                {/* Under Process Overlay Badge */}
                                 {isUnderProcess && (
                                   <div className="absolute top-3 right-3">
                                     <Badge className="bg-amber-500/90 text-white border-amber-600">
@@ -512,7 +484,7 @@ export default function MoreAchievements() {
                             {/* Financial Metrics */}
                             <div className="grid grid-cols-2 gap-4 mb-4">
                               {certificate.capital_allocation && (
-                                 <div className="p-3 bg-muted/30 rounded-lg">
+                                 <div className="p-3 bg-muted/30 rounded-lg metallic-surface">
                                    <div className="text-sm text-muted-foreground">Capital Allocation</div>
                                     <div className="text-lg font-semibold text-foreground">
                                       {formatCurrency(certificate.capital_allocation)}
@@ -520,7 +492,7 @@ export default function MoreAchievements() {
                                  </div>
                               )}
                               {certificate.payout_amount && certificate.payout_amount > 0 && (
-                                 <div className="p-3 bg-success/10 rounded-lg">
+                                 <div className="p-3 bg-success/10 rounded-lg metallic-surface">
                                    <div className="text-sm text-muted-foreground">Payout Amount</div>
                                     <div className="text-lg font-semibold text-success">
                                       {formatCurrency(certificate.payout_amount)}
@@ -528,7 +500,7 @@ export default function MoreAchievements() {
                                  </div>
                               )}
                               {certificate.challenge_account_spend && certificate.challenge_account_spend > 0 && (
-                                 <div className="p-3 bg-primary/10 rounded-lg">
+                                 <div className="p-3 bg-primary/10 rounded-lg metallic-surface">
                                    <div className="text-sm text-muted-foreground">Challenge Spend</div>
                                     <div className="text-lg font-semibold text-primary">
                                       {formatCurrency(certificate.challenge_account_spend)}
@@ -539,8 +511,8 @@ export default function MoreAchievements() {
                             
                             <Dialog>
                               <DialogTrigger asChild>
-                                <Button variant="outline" size="sm" className="mb-4">
-                                  <ExternalLink className="w-4 h-4 mr-2" />
+                                <Button variant="outline" size="sm" className="mb-4 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300">
+                                  <ExternalLink className="w-4 h-4 mr-2 metallic-icon" />
                                   View Certificate
                                 </Button>
                               </DialogTrigger>
@@ -559,11 +531,11 @@ export default function MoreAchievements() {
                             
                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                               <div className="flex items-center space-x-1">
-                                <Calendar className="w-4 h-4" />
+                                <Calendar className="w-4 h-4 metallic-icon" />
                                 <span>{formatDate(certificate.uploaded_at)}</span>
                               </div>
                               <div className="flex items-center space-x-1">
-                                <FileText className="w-4 h-4" />
+                                <FileText className="w-4 h-4 metallic-icon" />
                                 <span>{certificate.file_name}</span>
                               </div>
                             </div>

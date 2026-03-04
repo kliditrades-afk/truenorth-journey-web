@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ExternalLink, Gift } from "lucide-react";
+import { ExternalLink, Gift, Ticket, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Navigation } from "@/components/Navigation";
@@ -94,9 +94,12 @@ const Discounts = () => {
       {/* Content */}
       <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="text-center mb-8 sm:mb-12 animate-fade-in">
-          <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Partner <span className="bg-gradient-primary bg-clip-text text-transparent">Discounts</span>
-          </h1>
+          <div className="inline-flex items-center gap-2 mb-4">
+            <Ticket className="w-6 h-6 metallic-icon" />
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
+              Partner <span className="metallic-accent">Discounts</span>
+            </h1>
+          </div>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Exclusive promo codes and discounts from our trusted trading partners
           </p>
@@ -108,7 +111,7 @@ const Discounts = () => {
             {discounts.map((discount, index) => (
               <Card 
                 key={discount.id} 
-                className="bg-gradient-card shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 group card-entrance will-change-transform"
+                className="metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 group card-entrance will-change-transform"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <CardContent className="p-6 sm:p-8 text-center">
@@ -132,14 +135,17 @@ const Discounts = () => {
                   </h3>
 
                   {/* Promo Code Display */}
-                  <div className="mb-6 p-4 bg-muted/50 rounded-lg border-2 border-dashed border-primary/30">
-                    <p className="text-sm text-muted-foreground mb-2">Promo Code:</p>
-                    <p className="text-lg font-mono font-bold text-primary">{discount.promo_code}</p>
+                  <div className="mb-6 p-4 bg-muted/50 rounded-lg border-2 border-dashed border-primary/30 metallic-surface">
+                    <p className="text-sm text-muted-foreground mb-2 flex items-center justify-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 metallic-icon" />
+                      Promo Code:
+                    </p>
+                    <p className="text-lg font-mono font-bold metallic-accent">{discount.promo_code}</p>
                   </div>
 
                   {/* CTA Button */}
                   <Button 
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground group-hover:shadow-glow transition-all duration-300"
+                    className="w-full metallic-surface border border-primary/30 hover:border-primary/60 bg-primary hover:bg-primary/90 text-primary-foreground group-hover:shadow-glow transition-all duration-300"
                     onClick={() => window.open(discount.affiliate_link, '_blank')}
                   >
                     <span>Use Code {discount.promo_code}</span>
@@ -151,7 +157,7 @@ const Discounts = () => {
           </div>
         ) : (
           <div className="text-center py-16">
-            <Gift className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <Gift className="w-16 h-16 text-muted-foreground mx-auto mb-4 metallic-icon" />
             <h3 className="text-xl font-semibold text-foreground mb-2">No Discounts Available</h3>
             <p className="text-muted-foreground">
               Check back soon for exclusive partner offers and discounts.
