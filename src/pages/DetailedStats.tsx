@@ -675,8 +675,8 @@ export default function DetailedStats() {
                         />
                       </div>
                       <p className="text-xs sm:text-sm text-muted-foreground">Scan to view on mobile</p>
-                      <Button variant="outline" size="sm" onClick={handleDownloadQR} className="gap-2">
-                        <Download className="w-3.5 h-3.5" />
+                      <Button variant="outline" size="sm" onClick={handleDownloadQR} className="gap-2 metallic-surface border-primary/30 hover:border-primary/60">
+                        <Download className="w-3.5 h-3.5 metallic-icon" />
                         Download QR Code
                       </Button>
                     </div>
