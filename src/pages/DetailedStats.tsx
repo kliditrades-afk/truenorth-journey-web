@@ -701,15 +701,15 @@ export default function DetailedStats() {
                     {/* Share buttons */}
                     <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-3">
                       {typeof navigator !== "undefined" && navigator.share && (
-                        <Button variant="outline" onClick={handleNativeShare} className="gap-2 w-full sm:w-auto">
-                          <Share2 className="w-4 h-4" />
-                          Share
-                        </Button>
-                      )}
-                      <Button variant="outline" onClick={handleTwitterShare} className="gap-2 w-full sm:w-auto">
-                        <Twitter className="w-4 h-4" />
-                        Twitter/X
-                      </Button>
+                        <Button variant="outline" onClick={handleNativeShare} className="gap-2 w-full sm:w-auto metallic-surface border-primary/30 hover:border-primary/60">
+                           <Share2 className="w-4 h-4 metallic-icon" />
+                           Share
+                         </Button>
+                       )}
+                       <Button variant="outline" onClick={handleTwitterShare} className="gap-2 w-full sm:w-auto metallic-surface border-primary/30 hover:border-primary/60">
+                         <Twitter className="w-4 h-4 metallic-icon" />
+                         Twitter/X
+                       </Button>
                     </div>
                   </div>
                 </DialogContent>
