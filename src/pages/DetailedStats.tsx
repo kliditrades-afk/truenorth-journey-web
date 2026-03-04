@@ -649,8 +649,8 @@ export default function DetailedStats() {
               </Button>
               <Dialog open={shareDialogOpen} onOpenChange={setShareDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button className="gap-2">
-                    <Share2 className="w-4 h-4" />
+                  <Button className="gap-2 metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300">
+                    <Share2 className="w-4 h-4 metallic-icon" />
                     <span className="hidden sm:inline">Share</span>
                   </Button>
                 </DialogTrigger>
