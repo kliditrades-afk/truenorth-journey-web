@@ -1382,7 +1382,7 @@ function MetricItem({
   subLabel?: string 
 }) {
   return (
-    <div className="text-center p-3 sm:p-4 rounded-lg bg-muted/40 dark:bg-secondary/50 border border-border/30 hover:border-border/50 hover:bg-muted/60 dark:hover:bg-secondary/70 transition-all duration-200">
+    <div className="text-center p-3 sm:p-4 rounded-lg bg-muted/40 dark:bg-secondary/50 border border-border/30 hover:border-border/50 hover:bg-muted/60 dark:hover:bg-secondary/70 transition-all duration-200 metallic-surface">
       <p className="text-[9px] sm:text-[10px] text-muted-foreground uppercase tracking-wider mb-1.5 leading-tight line-clamp-2">
         {label}
       </p>
