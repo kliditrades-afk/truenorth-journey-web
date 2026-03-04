@@ -24,7 +24,11 @@ import {
   BarChart3,
   PieChart as PieChartIcon,
   Clock,
-  AlertCircle
+  AlertCircle,
+  Sigma,
+  ScanEye,
+  Wallet,
+  Gem
 } from "lucide-react";
 import { toast } from "sonner";
 import { toPng } from "html-to-image";
