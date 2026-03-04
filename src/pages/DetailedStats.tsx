@@ -642,9 +642,9 @@ export default function DetailedStats() {
               <Button 
                 variant="secondary" 
                 onClick={handleDownloadCard}
-                className="gap-2"
+                className="gap-2 metallic-surface border border-border/50 hover:border-primary/40 hover:shadow-glow transition-all duration-300"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 metallic-icon" />
                 <span className="hidden sm:inline">Download</span>
               </Button>
               <Dialog open={shareDialogOpen} onOpenChange={setShareDialogOpen}>
