@@ -634,7 +634,7 @@ export default function DetailedStats() {
                 <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono">truenorthtradr</h1>
+                <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono"><span className="metallic-accent">truenorthtradr</span></h1>
                 <p className="text-sm text-muted-foreground">Updated {currentDate}</p>
               </div>
             </div>
