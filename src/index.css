@@ -1069,7 +1069,7 @@ All colors MUST be HSL.
 /* Subtle grid background utility */
 .grid-bg {
   background-image: var(--pattern-grid);
-  background-size: 40px 40px;
+  background-size: 24px 24px;
 }
 
 .grid-bg-subtle {
