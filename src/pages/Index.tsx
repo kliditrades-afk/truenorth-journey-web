@@ -129,7 +129,7 @@ const breadcrumbSchema = {
 
 const Index = () => {
   return (
-    <div className="min-h-screen overflow-x-hidden w-full">
+    <div className="min-h-screen overflow-x-hidden w-full grid-bg-subtle">
       <Helmet>
         <title>truenorthtradr | Honest Prop Firm Reviews, Discount Codes & Trading Stats</title>
         <meta name="description" content="Honest prop firm reviews from a funded trader since 2022. Get unbiased ratings, exclusive discount codes, bad rules to avoid, and verified trading statistics." />

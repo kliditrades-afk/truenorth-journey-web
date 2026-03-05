@@ -107,7 +107,7 @@ export default function BadPropRules() {
           })}
         </script>
       </Helmet>
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background grid-bg-subtle">
       <Navigation />
       
       <main className="pt-20">

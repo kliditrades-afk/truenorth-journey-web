@@ -601,7 +601,7 @@ export default function DetailedStats() {
           })}
         </script>
       </Helmet>
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-background relative overflow-hidden grid-bg-subtle">
       {/* Background glow effects */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div 

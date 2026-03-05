@@ -196,7 +196,7 @@ const PropExperience = () => {
           })}
         </script>
       </Helmet>
-    <div className="min-h-screen bg-background page-transition">
+    <div className="min-h-screen bg-background page-transition grid-bg-subtle">
       <Navigation />
       
       {/* Spacer for fixed navigation */}
