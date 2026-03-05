@@ -182,9 +182,9 @@ All colors MUST be HSL.
     --glass-border-strong: hsl(241 65% 50% / 0.35);
     
     /* Dark theme patterns */
-    --pattern-dots: radial-gradient(circle, hsl(220 12% 55% / 0.15) 1px, transparent 1px);
-    --pattern-grid: linear-gradient(hsl(220 15% 50% / 0.1) 1px, transparent 1px),
-                    linear-gradient(90deg, hsl(220 15% 50% / 0.1) 1px, transparent 1px);
+    --pattern-dots: radial-gradient(circle, hsl(220 12% 55% / 0.25) 1px, transparent 1px);
+    --pattern-grid: linear-gradient(hsl(220 15% 55% / 0.25) 1px, transparent 1px),
+                    linear-gradient(90deg, hsl(220 15% 55% / 0.25) 1px, transparent 1px);
 
     --sidebar-background: 241 50% 8%;
     --sidebar-foreground: 220 25% 92%;
