@@ -1081,7 +1081,7 @@ All colors MUST be HSL.
   position: absolute;
   inset: 0;
   background-image: var(--pattern-grid);
-  background-size: 44px 44px;
+  background-size: 24px 24px;
   opacity: 1;
   pointer-events: none;
   z-index: 0;
