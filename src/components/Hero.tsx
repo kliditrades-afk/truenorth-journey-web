@@ -96,8 +96,8 @@ export const Hero = () => {
             <div className="mb-12 md:mb-16 space-y-8 md:space-y-10">
               <div className="inline-flex items-center gap-4 mb-6 animate-fade-in">
                 <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
-                <Badge variant="secondary" className="text-sm md:text-base px-6 py-3 font-bold bg-primary/10 border-2 border-primary/30 text-primary">
-                  EST. DEC 27, 2022
+                <Badge variant="secondary" className="metallic-surface text-sm md:text-base px-8 py-4 font-bold border-2 border-[hsl(220_15%_70%/0.5)] dark:border-[hsl(220_15%_60%/0.4)] text-foreground shadow-[0_0_20px_hsl(220_15%_70%/0.15)] bg-gradient-to-br from-[hsl(220_10%_92%)] via-[hsl(220_8%_88%)] to-[hsl(220_10%_82%)] dark:from-[hsl(220_10%_25%)] dark:via-[hsl(220_8%_20%)] dark:to-[hsl(220_10%_15%)]">
+                  <span className="metallic-accent font-black tracking-wider">EST. DEC 27, 2022</span>
                 </Badge>
                 <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
               </div>
