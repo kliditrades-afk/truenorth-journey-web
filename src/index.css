@@ -87,9 +87,9 @@ All colors MUST be HSL.
     --glass-border-strong: hsl(241 50% 45% / 0.2);
     
     /* Light theme patterns */
-    --pattern-dots: radial-gradient(circle, hsl(241 60% 40% / 0.06) 1px, transparent 1px);
-    --pattern-grid: linear-gradient(hsl(241 40% 50% / 0.03) 1px, transparent 1px),
-                    linear-gradient(90deg, hsl(241 40% 50% / 0.03) 1px, transparent 1px);
+    --pattern-dots: radial-gradient(circle, hsl(220 8% 72% / 0.12) 1px, transparent 1px);
+    --pattern-grid: linear-gradient(hsl(220 10% 78% / 0.12) 1px, transparent 1px),
+                    linear-gradient(90deg, hsl(220 10% 78% / 0.12) 1px, transparent 1px);
 
     --sidebar-background: 241 25% 97%;
     --sidebar-foreground: 241 40% 20%;
@@ -182,9 +182,9 @@ All colors MUST be HSL.
     --glass-border-strong: hsl(241 65% 50% / 0.35);
     
     /* Dark theme patterns */
-    --pattern-dots: radial-gradient(circle, hsl(241 70% 55% / 0.08) 1px, transparent 1px);
-    --pattern-grid: linear-gradient(hsl(241 60% 50% / 0.04) 1px, transparent 1px),
-                    linear-gradient(90deg, hsl(241 60% 50% / 0.04) 1px, transparent 1px);
+    --pattern-dots: radial-gradient(circle, hsl(220 12% 55% / 0.15) 1px, transparent 1px);
+    --pattern-grid: linear-gradient(hsl(220 15% 50% / 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, hsl(220 15% 50% / 0.1) 1px, transparent 1px);
 
     --sidebar-background: 241 50% 8%;
     --sidebar-foreground: 220 25% 92%;
@@ -1081,8 +1081,8 @@ All colors MUST be HSL.
   position: absolute;
   inset: 0;
   background-image: var(--pattern-grid);
-  background-size: 48px 48px;
-  opacity: 0.5;
+  background-size: 44px 44px;
+  opacity: 1;
   pointer-events: none;
   z-index: 0;
 }
