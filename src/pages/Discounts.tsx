@@ -53,7 +53,7 @@ const Discounts = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background page-transition">
+    <div className="min-h-screen bg-background page-transition grid-bg-subtle">
       <Helmet>
         <title>Exclusive Prop Firm Discount Codes & Promo Codes | truenorthtradr</title>
         <meta name="description" content="Save on prop firm challenges with verified, exclusive discount codes and promo codes. Updated regularly with working codes from trusted trading partners." />

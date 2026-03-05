@@ -208,7 +208,7 @@ export default function MoreAchievements() {
           })}
         </script>
       </Helmet>
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background grid-bg-subtle">
       <Navigation />
       
       <main className="pt-20">

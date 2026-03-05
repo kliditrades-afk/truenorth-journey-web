@@ -38,7 +38,7 @@ const platforms = [
 
 const TradingPlatforms = () => {
   return (
-    <div className="min-h-screen bg-background page-transition">
+    <div className="min-h-screen bg-background page-transition grid-bg-subtle">
       <Helmet>
         <title>Best Trading Platforms for Prop Firm Traders | truenorthtradr</title>
         <meta name="description" content="Compare the best trading platforms for prop firm trading: MetaTrader 5, cTrader, and TradeLocker. Features, pros, and which platform suits your style." />
