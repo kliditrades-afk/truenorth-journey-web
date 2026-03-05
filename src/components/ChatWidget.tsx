@@ -155,7 +155,24 @@ export const ChatWidget = () => {
       );
 
       if (!response.ok) {
-        const errorData = await response.json();
+        const errorData = await response.json().catch(() => ({}));
+        if (response.status === 429) {
+          const resetIn = errorData.resetIn || 60;
+          toast({
+            title: "Rate limit reached",
+            description: `Too many messages. Please wait ${resetIn}s before trying again.`,
+            variant: "destructive",
+          });
+          throw new Error("rate_limited");
+        }
+        if (response.status === 402) {
+          toast({
+            title: "Service temporarily unavailable",
+            description: "AI credits exhausted. Please try again later.",
+            variant: "destructive",
+          });
+          throw new Error("payment_required");
+        }
         throw new Error(errorData.error || "Failed to get response");
       }
 
