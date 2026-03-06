@@ -328,6 +328,28 @@ export const Achievements = () => {
           </>
         )}
       </div>
+
+      {/* Certificate Viewer */}
+      <ResponsiveDialog 
+        open={!!viewingCertificate} 
+        onOpenChange={() => setViewingCertificate(null)} 
+        className="max-w-5xl max-h-[95vh] p-4 overflow-auto"
+      >
+        <DialogHeader>
+          <DialogTitle>{viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}</DialogTitle>
+          <DialogDescription>Certificate Image</DialogDescription>
+        </DialogHeader>
+        {viewingCertificate && (
+          <div className="flex items-center justify-center p-4">
+            <img 
+              src={getCertificateImageUrl(viewingCertificate)}
+              alt={viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}
+              className="w-full h-auto object-contain rounded-lg"
+              loading="lazy"
+            />
+          </div>
+        )}
+      </ResponsiveDialog>
     </section>
   );
 };
