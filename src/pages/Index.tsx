@@ -179,8 +179,18 @@ const Index = () => {
         <SectionSeparator />
         {/* FAQ Section - Jigsaw Bento Grid */}
         <section id="faq" className="py-20 bg-background relative overflow-hidden">
-          {/* Metallic background shimmer */}
-          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'var(--pattern-grid)', backgroundSize: '60px 60px' }} />
+          {/* Metallic background shimmer — hidden on mobile for perf */}
+          <div className="hidden md:block absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'var(--pattern-grid)', backgroundSize: '60px 60px' }} />
+          
+          {/* Mobile perf: disable heavy effects in FAQ */}
+          <style>{`
+            @media (max-width: 767px) {
+              #faq .metallic-surface::before,
+              #faq .metallic-surface::after { display: none !important; }
+              #faq .glass-morphism { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+              #faq details { transition: none !important; }
+            }
+          `}</style>
           
           <div className="container mx-auto px-4 sm:px-6 relative z-10">
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground text-center mb-2">
