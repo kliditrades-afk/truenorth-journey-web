@@ -412,73 +412,71 @@ const PropExperience = () => {
         )}
       </main>
 
-      {/* Detailed Rating Dialog */}
-      <Dialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)}>
-        <DialogContent className="sm:max-w-2xl metallic-surface">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-3">
-              {selectedReview?.logo_url && (
-                <img 
-                  src={selectedReview.logo_url} 
-                  alt={`${selectedReview.prop_firm_name} logo`}
-                  className="w-12 h-12 object-contain rounded bg-background p-1"
-                />
-              )}
-              <span className="metallic-accent">{selectedReview?.prop_firm_name}</span>
-            </DialogTitle>
-            <DialogDescription>
-              Detailed performance ratings across key trading metrics
-            </DialogDescription>
-          </DialogHeader>
+      {/* Detailed Rating Dialog/Sheet */}
+      <ResponsiveDialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)} className="sm:max-w-2xl metallic-surface">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-3">
+            {selectedReview?.logo_url && (
+              <img 
+                src={selectedReview.logo_url} 
+                alt={`${selectedReview.prop_firm_name} logo`}
+                className="w-12 h-12 object-contain rounded bg-background p-1"
+              />
+            )}
+            <span className="metallic-accent">{selectedReview?.prop_firm_name}</span>
+          </DialogTitle>
+          <DialogDescription>
+            Detailed performance ratings across key trading metrics
+          </DialogDescription>
+        </DialogHeader>
 
-          {selectedReview && (
-            <div className="space-y-6 py-4">
-              {/* Overall Rating */}
-              <div className="text-center p-6 bg-muted/50 rounded-lg metallic-surface">
-                <p className="text-sm text-muted-foreground mb-2">Overall Rating</p>
-                <p className="text-4xl font-bold metallic-accent">
-                  {(selectedReview.overall_rating || selectedReview.rank).toFixed(1)}
-                  <span className="text-xl text-muted-foreground">/5.0</span>
-                </p>
-                <div className="flex justify-center gap-1 mt-3">
-                  {[1, 2, 3, 4, 5].map((dot) => (
-                    <div
-                      key={dot}
-                      className={`w-3 h-3 rounded-full ${
-                        dot <= Math.round(selectedReview.overall_rating || selectedReview.rank)
-                          ? "bg-primary"
-                          : "bg-secondary"
-                      }`}
-                    />
-                  ))}
-                </div>
+        {selectedReview && (
+          <div className="space-y-6 py-4">
+            {/* Overall Rating */}
+            <div className="text-center p-6 bg-muted/50 rounded-lg metallic-surface">
+              <p className="text-sm text-muted-foreground mb-2">Overall Rating</p>
+              <p className="text-4xl font-bold metallic-accent">
+                {(selectedReview.overall_rating || selectedReview.rank).toFixed(1)}
+                <span className="text-xl text-muted-foreground">/5.0</span>
+              </p>
+              <div className="flex justify-center gap-1 mt-3">
+                {[1, 2, 3, 4, 5].map((dot) => (
+                  <div
+                    key={dot}
+                    className={`w-3 h-3 rounded-full ${
+                      dot <= Math.round(selectedReview.overall_rating || selectedReview.rank)
+                        ? "bg-primary"
+                        : "bg-secondary"
+                    }`}
+                  />
+                ))}
               </div>
-
-              {/* Detailed Ratings */}
-              <div className="space-y-4">
-                {selectedReview.spreads_rating && renderRatingBar(selectedReview.spreads_rating, "Spreads", <Gauge className="w-3.5 h-3.5 metallic-icon" />)}
-                {selectedReview.execution_speed_rating && renderRatingBar(selectedReview.execution_speed_rating, "Execution Speed", <Zap className="w-3.5 h-3.5 metallic-icon" />)}
-                {selectedReview.slippage_rating && renderRatingBar(selectedReview.slippage_rating, "Slippage", <HeartPulse className="w-3.5 h-3.5 metallic-icon" />)}
-                {selectedReview.customer_support_rating && renderRatingBar(selectedReview.customer_support_rating, "Customer Support", <ShieldCheck className="w-3.5 h-3.5 metallic-icon" />)}
-                {selectedReview.payout_speed_rating && renderRatingBar(selectedReview.payout_speed_rating, "Payout Speed", <Clock className="w-3.5 h-3.5 metallic-icon" />)}
-                {selectedReview.rules_rating && renderRatingBar(selectedReview.rules_rating, "Rules & Policies", <ScrollText className="w-3.5 h-3.5 metallic-icon" />)}
-              </div>
-
-              {/* CTA Button */}
-              {selectedReview.affiliate_link && (
-                <Button
-                  className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
-                  size="lg"
-                  onClick={() => window.open(selectedReview.affiliate_link, '_blank')}
-                >
-                  <ExternalLink className="mr-2 h-4 w-4 metallic-icon" />
-                  Trade with {selectedReview.prop_firm_name}
-                </Button>
-              )}
             </div>
-          )}
-        </DialogContent>
-      </Dialog>
+
+            {/* Detailed Ratings */}
+            <div className="space-y-4">
+              {selectedReview.spreads_rating && renderRatingBar(selectedReview.spreads_rating, "Spreads", <Gauge className="w-3.5 h-3.5 metallic-icon" />)}
+              {selectedReview.execution_speed_rating && renderRatingBar(selectedReview.execution_speed_rating, "Execution Speed", <Zap className="w-3.5 h-3.5 metallic-icon" />)}
+              {selectedReview.slippage_rating && renderRatingBar(selectedReview.slippage_rating, "Slippage", <HeartPulse className="w-3.5 h-3.5 metallic-icon" />)}
+              {selectedReview.customer_support_rating && renderRatingBar(selectedReview.customer_support_rating, "Customer Support", <ShieldCheck className="w-3.5 h-3.5 metallic-icon" />)}
+              {selectedReview.payout_speed_rating && renderRatingBar(selectedReview.payout_speed_rating, "Payout Speed", <Clock className="w-3.5 h-3.5 metallic-icon" />)}
+              {selectedReview.rules_rating && renderRatingBar(selectedReview.rules_rating, "Rules & Policies", <ScrollText className="w-3.5 h-3.5 metallic-icon" />)}
+            </div>
+
+            {/* CTA Button */}
+            {selectedReview.affiliate_link && (
+              <Button
+                className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
+                size="lg"
+                onClick={() => window.open(selectedReview.affiliate_link, '_blank')}
+              >
+                <ExternalLink className="mr-2 h-4 w-4 metallic-icon" />
+                Trade with {selectedReview.prop_firm_name}
+              </Button>
+            )}
+          </div>
+        )}
+      </ResponsiveDialog>
       <Footer />
     </div>
     </>
