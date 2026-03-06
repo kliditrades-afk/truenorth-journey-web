@@ -37,7 +37,7 @@ export default function MoreAchievements() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
-
+  const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
   useEffect(() => {
     fetchCertificates();
   }, []);
