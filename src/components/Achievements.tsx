@@ -222,9 +222,7 @@ export const Achievements = () => {
                     style={{ animationDelay: `${200 + index * 150}ms` }}
                   >
                     <div className={`relative z-10 ${index === 0 ? 'flex flex-col lg:flex-row gap-6' : ''}`}>
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <div className={`cursor-pointer ${index === 0 ? 'lg:w-1/2' : ''}`}>
+                      <div className={`cursor-pointer ${index === 0 ? 'lg:w-1/2' : ''}`} onClick={() => setViewingCertificate(certificate)}>
                             <div className="relative group/img">
                               <img 
                                 src={getCertificateImageUrl(certificate)}
@@ -248,22 +246,6 @@ export const Achievements = () => {
                               )}
                             </div>
                           </div>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-5xl max-h-[95vh] p-4 overflow-auto">
-                          <DialogHeader>
-                            <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
-                            <DialogDescription>Certificate Image</DialogDescription>
-                          </DialogHeader>
-                          <div className="flex items-center justify-center p-4">
-                            <img 
-                              src={getCertificateImageUrl(certificate)}
-                              alt={getCertificateTitle(certificate.file_name, certificate.certificate_type)}
-                              className="w-full h-auto object-contain rounded-lg"
-                              loading="lazy"
-                            />
-                          </div>
-                        </DialogContent>
-                      </Dialog>
 
                       <div className={`${index === 0 ? 'lg:w-1/2' : ''} mt-4 ${index === 0 ? 'lg:mt-0' : ''}`}>
                         <div className="flex items-start gap-4 mb-4">
