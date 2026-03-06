@@ -5,7 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock, BarChart3, Trophy, Gem, Flame, Banknote, Wallet } from "lucide-react";
-import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
+import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
+import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -36,7 +37,7 @@ export default function MoreAchievements() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
-
+  const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
   useEffect(() => {
     fetchCertificates();
   }, []);
@@ -414,9 +415,7 @@ export default function MoreAchievements() {
                       {/* Certificate Image/Preview */}
                       <div className="lg:w-1/3">
                         <div className="relative">
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <div className="cursor-pointer group">
+                          <div className="cursor-pointer group" onClick={() => setViewingCertificate(certificate)}>
                                 <img 
                                   src={getCertificateImageUrl(certificate)}
                                   alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
@@ -440,21 +439,6 @@ export default function MoreAchievements() {
                                   </div>
                                 )}
                               </div>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-2xl md:max-w-5xl">
-                              <DialogHeader>
-                                <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
-                                <DialogDescription>Certificate Image</DialogDescription>
-                              </DialogHeader>
-                              <div className="flex items-center justify-center p-4">
-                                <img 
-                                  src={getCertificateImageUrl(certificate)}
-                                  alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                  className="w-full h-auto object-contain rounded-lg"
-                                />
-                              </div>
-                            </DialogContent>
-                          </Dialog>
                         </div>
                       </div>
 
@@ -509,25 +493,10 @@ export default function MoreAchievements() {
                               )}
                             </div>
                             
-                            <Dialog>
-                              <DialogTrigger asChild>
-                                <Button variant="outline" size="sm" className="mb-4 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300">
+                            <Button variant="outline" size="sm" className="mb-4 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300" onClick={() => setViewingCertificate(certificate)}>
                                   <ExternalLink className="w-4 h-4 mr-2 metallic-icon" />
                                   View Certificate
                                 </Button>
-                              </DialogTrigger>
-                              <DialogContent className="sm:max-w-2xl md:max-w-4xl">
-                                <DialogHeader>
-                                  <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
-                                  <DialogDescription>Certificate Image</DialogDescription>
-                                </DialogHeader>
-                                <img 
-                                  src={getCertificateImageUrl(certificate)}
-                                  alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                  className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
-                                />
-                              </DialogContent>
-                            </Dialog>
                             
                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                               <div className="flex items-center space-x-1">
@@ -552,6 +521,27 @@ export default function MoreAchievements() {
         </div>
       </main>
       
+      {/* Certificate Viewer */}
+      <ResponsiveDialog 
+        open={!!viewingCertificate} 
+        onOpenChange={() => setViewingCertificate(null)} 
+        className="sm:max-w-2xl md:max-w-5xl"
+      >
+        <DialogHeader>
+          <DialogTitle>{viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}</DialogTitle>
+          <DialogDescription>Certificate Image</DialogDescription>
+        </DialogHeader>
+        {viewingCertificate && (
+          <div className="flex items-center justify-center p-4">
+            <img 
+              src={getCertificateImageUrl(viewingCertificate)}
+              alt={viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}
+              className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
+            />
+          </div>
+        )}
+      </ResponsiveDialog>
+
       <Footer />
     </div>
     </>

@@ -3,7 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { Medal, ArrowUpFromLine, Banknote, Calendar, FileText, Crosshair, ExternalLink, ArrowRight, Crown, Flame, Clock, ChartSpline } from "lucide-react";
-import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
+import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
+import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import tradingChartBg from "@/assets/trading-chart-bg.jpg";
@@ -26,6 +27,7 @@ interface Certificate {
 export const Achievements = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
+  const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
 
   useEffect(() => {
     fetchCertificates();
@@ -220,9 +222,7 @@ export const Achievements = () => {
                     style={{ animationDelay: `${200 + index * 150}ms` }}
                   >
                     <div className={`relative z-10 ${index === 0 ? 'flex flex-col lg:flex-row gap-6' : ''}`}>
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <div className={`cursor-pointer ${index === 0 ? 'lg:w-1/2' : ''}`}>
+                      <div className={`cursor-pointer ${index === 0 ? 'lg:w-1/2' : ''}`} onClick={() => setViewingCertificate(certificate)}>
                             <div className="relative group/img">
                               <img 
                                 src={getCertificateImageUrl(certificate)}
@@ -246,22 +246,6 @@ export const Achievements = () => {
                               )}
                             </div>
                           </div>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-5xl max-h-[95vh] p-4 overflow-auto">
-                          <DialogHeader>
-                            <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
-                            <DialogDescription>Certificate Image</DialogDescription>
-                          </DialogHeader>
-                          <div className="flex items-center justify-center p-4">
-                            <img 
-                              src={getCertificateImageUrl(certificate)}
-                              alt={getCertificateTitle(certificate.file_name, certificate.certificate_type)}
-                              className="w-full h-auto object-contain rounded-lg"
-                              loading="lazy"
-                            />
-                          </div>
-                        </DialogContent>
-                      </Dialog>
 
                       <div className={`${index === 0 ? 'lg:w-1/2' : ''} mt-4 ${index === 0 ? 'lg:mt-0' : ''}`}>
                         <div className="flex items-start gap-4 mb-4">
@@ -344,6 +328,28 @@ export const Achievements = () => {
           </>
         )}
       </div>
+
+      {/* Certificate Viewer */}
+      <ResponsiveDialog 
+        open={!!viewingCertificate} 
+        onOpenChange={() => setViewingCertificate(null)} 
+        className="max-w-5xl max-h-[95vh] p-4 overflow-auto"
+      >
+        <DialogHeader>
+          <DialogTitle>{viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}</DialogTitle>
+          <DialogDescription>Certificate Image</DialogDescription>
+        </DialogHeader>
+        {viewingCertificate && (
+          <div className="flex items-center justify-center p-4">
+            <img 
+              src={getCertificateImageUrl(viewingCertificate)}
+              alt={viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}
+              className="w-full h-auto object-contain rounded-lg"
+              loading="lazy"
+            />
+          </div>
+        )}
+      </ResponsiveDialog>
     </section>
   );
 };
