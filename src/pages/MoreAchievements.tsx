@@ -521,6 +521,27 @@ export default function MoreAchievements() {
         </div>
       </main>
       
+      {/* Certificate Viewer */}
+      <ResponsiveDialog 
+        open={!!viewingCertificate} 
+        onOpenChange={() => setViewingCertificate(null)} 
+        className="sm:max-w-2xl md:max-w-5xl"
+      >
+        <DialogHeader>
+          <DialogTitle>{viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}</DialogTitle>
+          <DialogDescription>Certificate Image</DialogDescription>
+        </DialogHeader>
+        {viewingCertificate && (
+          <div className="flex items-center justify-center p-4">
+            <img 
+              src={getCertificateImageUrl(viewingCertificate)}
+              alt={viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}
+              className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
+            />
+          </div>
+        )}
+      </ResponsiveDialog>
+
       <Footer />
     </div>
     </>
