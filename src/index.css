@@ -1085,6 +1085,8 @@ All colors MUST be HSL.
   opacity: 1;
   pointer-events: none;
   z-index: 0;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
 }
 
 /* Bento jigsaw shapes */
