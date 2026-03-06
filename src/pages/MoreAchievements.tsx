@@ -415,9 +415,7 @@ export default function MoreAchievements() {
                       {/* Certificate Image/Preview */}
                       <div className="lg:w-1/3">
                         <div className="relative">
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <div className="cursor-pointer group">
+                          <div className="cursor-pointer group" onClick={() => setViewingCertificate(certificate)}>
                                 <img 
                                   src={getCertificateImageUrl(certificate)}
                                   alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
@@ -441,21 +439,6 @@ export default function MoreAchievements() {
                                   </div>
                                 )}
                               </div>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-2xl md:max-w-5xl">
-                              <DialogHeader>
-                                <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
-                                <DialogDescription>Certificate Image</DialogDescription>
-                              </DialogHeader>
-                              <div className="flex items-center justify-center p-4">
-                                <img 
-                                  src={getCertificateImageUrl(certificate)}
-                                  alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                  className="w-full h-auto object-contain rounded-lg"
-                                />
-                              </div>
-                            </DialogContent>
-                          </Dialog>
                         </div>
                       </div>
 
