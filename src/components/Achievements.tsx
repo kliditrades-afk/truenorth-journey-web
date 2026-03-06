@@ -27,6 +27,7 @@ interface Certificate {
 export const Achievements = () => {
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
+  const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
 
   useEffect(() => {
     fetchCertificates();
