@@ -493,25 +493,10 @@ export default function MoreAchievements() {
                               )}
                             </div>
                             
-                            <Dialog>
-                              <DialogTrigger asChild>
-                                <Button variant="outline" size="sm" className="mb-4 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300">
+                            <Button variant="outline" size="sm" className="mb-4 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300" onClick={() => setViewingCertificate(certificate)}>
                                   <ExternalLink className="w-4 h-4 mr-2 metallic-icon" />
                                   View Certificate
                                 </Button>
-                              </DialogTrigger>
-                              <DialogContent className="sm:max-w-2xl md:max-w-4xl">
-                                <DialogHeader>
-                                  <DialogTitle>{getCertificateTitle(certificate.file_name, certificate.certificate_type)}</DialogTitle>
-                                  <DialogDescription>Certificate Image</DialogDescription>
-                                </DialogHeader>
-                                <img 
-                                  src={getCertificateImageUrl(certificate)}
-                                  alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
-                                  className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
-                                />
-                              </DialogContent>
-                            </Dialog>
                             
                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                               <div className="flex items-center space-x-1">
