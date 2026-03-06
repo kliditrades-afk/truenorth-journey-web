@@ -128,8 +128,12 @@ export const Achievements = () => {
           #achievements .interactive-card { transform: none !important; transition: none !important; }
           #achievements .interactive-card::before { display: none !important; }
           #achievements .interactive-card:hover { transform: none !important; }
-          #achievements .group-hover\:scale-110 { transform: none !important; }
+          #achievements .group-hover\\:scale-110 { transform: none !important; transition: none !important; }
+          #achievements .metallic-surface::before,
+          #achievements .metallic-surface::after { display: none !important; }
+          #achievements .glass-morphism { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
           #achievements img { content-visibility: auto; }
+          #achievements .animate-fade-in { animation: none !important; opacity: 1 !important; }
         }
       `}</style>
 
