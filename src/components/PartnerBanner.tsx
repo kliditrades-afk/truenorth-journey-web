@@ -25,8 +25,8 @@ const PartnerBanner = () => {
 
         {/* Billboard Container */}
         <div className="relative">
-          {/* Outer frame - billboard style */}
-          <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-primary/5 to-transparent rounded-3xl blur-xl" />
+      {/* Outer frame - billboard style */}
+          <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-primary/5 to-transparent rounded-3xl md:blur-xl" />
           
           <div className="relative bg-card/50 backdrop-blur-sm border border-border/50 rounded-2xl p-6 md:p-8 shadow-2xl">
             {/* Spotlight effect */}
