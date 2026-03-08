@@ -75,7 +75,7 @@ export const Footer = () => {
               <div className="absolute inset-2 border border-primary/20 dark:border-[#0400CD]/20 rounded-full" />
               {/* Clock hands */}
               <div 
-                className="absolute top-1/2 left-1/2 w-0.5 h-5 bg-primary dark:bg-cyan-400 origin-bottom rounded-full"
+                className="absolute top-1/2 left-1/2 w-0.5 h-5 bg-primary dark:bg-[#0400CD] origin-bottom rounded-full"
                 style={{ 
                   transform: `translate(-50%, -100%) rotate(${(currentTime.getHours() % 12) * 30 + currentTime.getMinutes() * 0.5}deg)` 
                 }}
