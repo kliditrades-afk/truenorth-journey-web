@@ -447,7 +447,7 @@ const PropExperience = () => {
                               setTimeout(() => {
                                 const el = document.getElementById(`review-card-${review.id}`);
                                 el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                              }, 550);
+                              }, 300);
                             }}
                           >
                             <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
