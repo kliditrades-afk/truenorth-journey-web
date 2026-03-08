@@ -519,9 +519,9 @@ export const ChatWidget = () => {
 
             {/* Input Bar */}
             <div className={cn(
-              "flex items-center gap-2 border-t border-border/30",
-              "bg-gradient-to-r from-muted/30 via-transparent to-muted/30",
-              isMobile ? "p-3" : "p-3.5"
+              "flex items-center gap-2.5 border-t border-border/30",
+              "bg-muted/20",
+              isMobile ? "p-2.5" : "p-3.5"
             )}>
               <div className="flex-1 relative">
                 <Input
@@ -529,14 +529,14 @@ export const ChatWidget = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder="Ask Johnny anything about this site..."
+                  placeholder={isMobile ? "Ask Johnny..." : "Ask Johnny anything about this site..."}
                   disabled={isLoading}
                   className={cn(
-                    "w-full border-0 bg-background/50 backdrop-blur-sm",
-                    "focus:ring-1 focus:ring-primary/50 focus-visible:ring-primary/50",
-                    "placeholder:text-muted-foreground/60",
+                    "w-full border border-border/40 bg-background/80",
+                    "focus:ring-2 focus:ring-primary/30 focus-visible:ring-primary/30 focus:border-primary/40",
+                    "placeholder:text-muted-foreground/50",
                     "rounded-xl transition-all",
-                    isMobile ? "text-sm h-10 pr-10" : "text-sm h-11 pr-12"
+                    isMobile ? "text-sm h-10 pr-11" : "text-sm h-11 pr-12"
                   )}
                 />
                 <Button
@@ -544,17 +544,17 @@ export const ChatWidget = () => {
                   disabled={!input.trim() || isLoading}
                   size="icon"
                   className={cn(
-                    "absolute right-1 top-1/2 -translate-y-1/2",
-                    "bg-gradient-to-br from-primary to-primary/80",
-                    "hover:from-primary/90 hover:to-primary/70",
-                    "shadow-md hover:shadow-lg transition-all duration-200",
-                    isMobile ? "h-8 w-8" : "h-9 w-9"
+                    "absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg",
+                    "bg-primary hover:bg-primary/90",
+                    "shadow-sm hover:shadow-md transition-all duration-200",
+                    "disabled:opacity-30",
+                    isMobile ? "h-7 w-7" : "h-8 w-8"
                   )}
                 >
                   {isLoading ? (
-                    <Loader2 className={cn("animate-spin", isMobile ? "h-4 w-4" : "h-5 w-5")} />
+                    <Loader2 className={cn("animate-spin", isMobile ? "h-3.5 w-3.5" : "h-4 w-4")} />
                   ) : (
-                    <Send className={isMobile ? "h-4 w-4" : "h-5 w-5"} />
+                    <Send className={isMobile ? "h-3.5 w-3.5" : "h-4 w-4"} />
                   )}
                 </Button>
               </div>
