@@ -280,7 +280,7 @@ export const Navigation = () => {
         title: "View My Stats",
         description: "Full trading performance breakdown",
         href: "/detailed-stats",
-        image: "/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png",
+        image: "/lovable-uploads/tnt-logo-featured.jpeg",
         badge: "Analytics"
       }
     },
