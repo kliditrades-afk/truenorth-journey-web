@@ -1282,63 +1282,63 @@ export default function DetailedStats() {
       <div className="fixed -left-[9999px] top-0">
         <div 
           ref={exportCardRef}
-          className="w-[600px] p-6 rounded-xl"
-          style={{ background: "hsl(222, 47%, 6%)" }}
+          className="w-[700px] p-0 rounded-2xl overflow-hidden"
+          style={{ background: "linear-gradient(145deg, hsl(222, 47%, 8%), hsl(222, 47%, 4%))" }}
         >
-          {/* Export Header */}
-          <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
-            <div className="w-10 h-10 rounded-lg overflow-hidden">
-              <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
+          {/* Top accent bar */}
+          <div className="h-1.5" style={{ background: "linear-gradient(90deg, hsl(241, 100%, 50%), hsl(280, 80%, 50%), hsl(241, 100%, 50%))" }} />
+          
+          <div className="p-8">
+            {/* Export Header */}
+            <div className="flex items-center gap-4 mb-8">
+              <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/10">
+                <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-xl font-bold text-white font-mono tracking-tight">truenorthtradr</h2>
+                <p className="text-xs text-white/50">Funded Account Statistics Dashboard</p>
+              </div>
+              <div className="text-right">
+                <p className="text-[10px] text-white/40 uppercase tracking-wider">Generated</p>
+                <p className="text-sm text-white/80 font-mono">{currentDate}</p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-lg font-bold text-white font-mono">truenorthtradr</h2>
-              <p className="text-xs text-white/60">Detailed Breakdown of Funded Accounts & Payouts</p>
+
+            {/* Hero stat */}
+            <div className="mb-6 p-5 rounded-xl text-center" style={{ background: "linear-gradient(135deg, hsl(241, 100%, 40% / 0.15), hsl(280, 80%, 50% / 0.1))" }}>
+              <p className="text-[10px] text-white/50 uppercase tracking-widest mb-1">Current PnL</p>
+              <p className={`text-4xl font-bold font-mono ${currentPnL >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                {formatLargeCurrency(currentPnL)}
+              </p>
+              <p className="text-xs text-white/40 mt-1">
+                ROI: <span className={`font-mono font-semibold ${roiPercent >= 0 ? "text-emerald-400" : "text-red-400"}`}>{roiPercent}%</span>
+              </p>
             </div>
-            <div className="ml-auto text-right">
-              <p className="text-xs text-white/60">Generated</p>
-              <p className="text-sm text-white font-mono">{currentDate}</p>
+
+            {/* Stats Grid */}
+            <div className="grid grid-cols-3 gap-3 mb-6">
+              <ExportStatBox label="Current Funded" value={formatLargeCurrency(currentFundedAmount)} color="hsl(241, 100%, 50%)" />
+              <ExportStatBox label="Total Payouts" value={formatLargeCurrency(totalPayouts)} color="hsl(142, 76%, 36%)" />
+              <ExportStatBox label="Challenge Spend" value={formatLargeCurrency(totalChallengeSpend)} color="hsl(0, 84%, 60%)" />
             </div>
-          </div>
 
-          {/* Export Stats Grid */}
-          <div className="grid grid-cols-2 gap-4 mb-6">
-            <ExportStatBox 
-              label="Current Funded" 
-              value={formatLargeCurrency(currentFundedAmount)} 
-              color="hsl(241, 100%, 40%)"
-            />
-            <ExportStatBox 
-              label="Total Payouts" 
-              value={formatLargeCurrency(totalPayouts)} 
-              color="hsl(142, 76%, 36%)"
-            />
-            <ExportStatBox 
-              label="Challenge Spend" 
-              value={formatLargeCurrency(totalChallengeSpend)} 
-              color="hsl(0, 84%, 60%)"
-            />
-            <ExportStatBox 
-              label="Current PnL" 
-              value={formatLargeCurrency(currentPnL)} 
-              color={currentPnL >= 0 ? "hsl(142, 76%, 36%)" : "hsl(0, 84%, 60%)"}
-            />
-          </div>
+            {/* Metrics Row */}
+            <div className="grid grid-cols-6 gap-2 mb-6">
+              <ExportMetric label="Evaluations" value={totalEvaluations} />
+              <ExportMetric label="Active" value={activeEvaluations} />
+              <ExportMetric label="Funded" value={activeFundedAccs} />
+              <ExportMetric label="Failed" value={failedChallenges} />
+              <ExportMetric label="Payouts" value={totalPayoutCount} />
+              <ExportMetric label="Pass Rate" value={`${completeChallengePassRate}%`} />
+            </div>
 
-          {/* Export Metrics Row */}
-          <div className="grid grid-cols-5 gap-3 mb-6 text-center">
-            <ExportMetric label="Evaluations" value={totalEvaluations} />
-            <ExportMetric label="Active Evals" value={activeEvaluations} />
-            <ExportMetric label="Funded Accs" value={activeFundedAccs} />
-            <ExportMetric label="Failed" value={failedChallenges} />
-            <ExportMetric label="Payouts" value={totalPayoutCount} />
-          </div>
-
-          {/* Export Footer */}
-          <div className="flex items-center justify-between pt-4 border-t border-white/10">
-            <p className="text-xs text-white/40">truenorthtradr.com</p>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-xs text-white/60">Live Stats</span>
+            {/* Export Footer */}
+            <div className="flex items-center justify-between pt-5 border-t border-white/10">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="text-[10px] text-white/50 uppercase tracking-wider">Live Data</span>
+              </div>
+              <p className="text-xs text-white/30 font-mono">truenorthtradr.com/detailed-stats</p>
             </div>
           </div>
         </div>
