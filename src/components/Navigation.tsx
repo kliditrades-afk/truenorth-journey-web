@@ -234,7 +234,7 @@ const ResourcesMegaMenu = ({
                   >
                     <div className="relative h-28 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5">
                       <img 
-                        src="/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" 
+                        src="/lovable-uploads/trading-pit-logo.jpeg" 
                         alt="The Trading Pit"
                         className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
                       />
