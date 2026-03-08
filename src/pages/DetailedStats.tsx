@@ -583,7 +583,7 @@ export default function DetailedStats() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Detailed Trading Statistics & Funded Account Payouts | truenorthtradr" />
         <meta name="twitter:description" content="Real-time trading statistics dashboard showing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms." />
-        <meta name="twitter:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
+        <meta name="twitter:image" content="https://truenorthtradr.com/og-detailed-stats.png" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
