@@ -286,20 +286,27 @@ const PropExperience = () => {
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div className="flex flex-row">
-                    {/* Rating Panel - slides in from left */}
+                    {/* Rating Panel - slides in from left (GPU-accelerated) */}
                     <div
                       style={{
-                        width: expandedReviewId === review.id ? '' : '0px',
-                        opacity: expandedReviewId === review.id ? 1 : 0,
-                        transition: 'width 300ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease-out',
-                        willChange: 'width, opacity',
+                        width: expandedReviewId === review.id ? undefined : '0px',
+                        overflow: 'hidden',
+                        transition: 'width 0s linear ' + (expandedReviewId === review.id ? '0s' : '300ms'),
                       }}
-                      className={`flex-shrink-0 overflow-hidden ${
+                      className={`flex-shrink-0 ${
                         expandedReviewId === review.id
                           ? 'w-[180px] sm:w-[260px]'
                           : ''
                       }`}
                     >
+                      <div
+                        style={{
+                          transform: expandedReviewId === review.id ? 'translateX(0)' : 'translateX(-100%)',
+                          opacity: expandedReviewId === review.id ? 1 : 0,
+                          transition: 'transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease-out',
+                          willChange: 'transform, opacity',
+                        }}
+                      >
                       <div className="w-[180px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-2 sm:space-y-3 h-full">
                         {/* Overall Rating */}
                         <div className="text-center p-2 sm:p-3 bg-muted/50 rounded-md metallic-surface">
