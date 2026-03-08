@@ -13,6 +13,7 @@ import {
   systemMechanicalAnalysis
 } from "@/data/statistics";
 
+
 export const DetailedStatistics = () => {
 
   return (

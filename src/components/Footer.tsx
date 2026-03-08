@@ -192,7 +192,7 @@ export const Footer = () => {
         <img 
           src={tntLogo} 
           alt="truenorthtradr logo" 
-          className="w-72 lg:w-[28rem] h-auto opacity-90 drop-shadow-[0_0_30px_rgba(0,0,255,0.4)]"
+          className="w-72 lg:w-[28rem] h-auto opacity-90 drop-shadow-[0_0_30px_hsl(241_100%_50%/0.4)]"
         />
       </div>
     </footer>
