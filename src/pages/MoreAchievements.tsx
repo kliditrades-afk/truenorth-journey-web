@@ -185,6 +185,13 @@ export default function MoreAchievements() {
         <meta property="og:description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms." />
         <meta property="og:url" content="https://truenorthtradr.com/more-achievements" />
         <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Funded Account Milestones & Trading Achievements | truenorthtradr" />
+        <meta name="twitter:description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms." />
+        <meta name="twitter:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

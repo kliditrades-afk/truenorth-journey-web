@@ -62,6 +62,13 @@ const Discounts = () => {
         <meta property="og:description" content="Save on prop firm challenges with verified, exclusive discount codes from trusted partners." />
         <meta property="og:url" content="https://truenorthtradr.com/discounts" />
         <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Exclusive Prop Firm Discount Codes | truenorthtradr" />
+        <meta name="twitter:description" content="Save on prop firm challenges with verified, exclusive discount codes from trusted partners." />
+        <meta name="twitter:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

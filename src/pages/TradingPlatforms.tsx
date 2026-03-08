@@ -47,6 +47,13 @@ const TradingPlatforms = () => {
         <meta property="og:description" content="Compare MetaTrader 5, cTrader, and TradeLocker for prop firm trading." />
         <meta property="og:url" content="https://truenorthtradr.com/trading-platforms" />
         <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Best Trading Platforms for Prop Firm Traders | truenorthtradr" />
+        <meta name="twitter:description" content="Compare MetaTrader 5, cTrader, and TradeLocker for prop firm trading." />
+        <meta name="twitter:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

@@ -165,6 +165,13 @@ const PropExperience = () => {
         <meta property="og:description" content="Unbiased prop firm reviews based on personal trading experience. Compare spreads, execution, payouts, and support." />
         <meta property="og:url" content="https://truenorthtradr.com/prop-experience" />
         <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Honest Prop Firm Reviews & Ratings | truenorthtradr" />
+        <meta name="twitter:description" content="Unbiased prop firm reviews based on personal trading experience. Compare spreads, execution, payouts, and support." />
+        <meta name="twitter:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
