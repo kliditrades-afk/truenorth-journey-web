@@ -1,0 +1,1 @@
+ALTER TABLE prop_reviews ALTER COLUMN payout_processing_days TYPE numeric;
