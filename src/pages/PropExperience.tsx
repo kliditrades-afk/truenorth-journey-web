@@ -330,6 +330,17 @@ const PropExperience = () => {
                             Trade with {review.prop_firm_name}
                           </Button>
                         )}
+
+                        {/* Hide Rating Button */}
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[9px] sm:text-xs h-7"
+                          onClick={() => setExpandedReviewId(null)}
+                        >
+                          <Gauge className="mr-1 h-2.5 w-2.5 metallic-icon" />
+                          Hide Rating
+                        </Button>
                       </div>
                     </div>
 
