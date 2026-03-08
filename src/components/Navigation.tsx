@@ -181,18 +181,18 @@ const MegaMenu = ({
                       ) : (
                         <Link 
                           to={featuredContent.href}
-                          className="group block rounded-lg overflow-hidden border border-border/40 hover:border-primary/40 transition-all duration-300"
+                          className="group block rounded-lg overflow-hidden metallic-surface border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
                         >
-                          <div className="relative h-[70px] overflow-hidden bg-muted/30">
+                          <div className="relative h-[70px] overflow-hidden bg-muted/20">
                             <img 
                               src={featuredContent.image} 
                               alt={featuredContent.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
-                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide text-primary">{featuredContent.badge}</span>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide metallic-accent">{featuredContent.badge}</span>
                           </div>
-                          <div className="p-2 bg-muted/20">
+                          <div className="p-2 bg-muted/10">
                             <h4 className="font-semibold text-[11px] text-foreground group-hover:text-primary transition-colors">{featuredContent.title}</h4>
                             <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-2">{featuredContent.description}</p>
                           </div>
