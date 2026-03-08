@@ -494,14 +494,6 @@ const PropExperience = () => {
                     </CardContent>
                       </div>
                     </div>
-                      size="sm"
-                      className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
-                      onClick={() => setSelectedReview(review)}
-                    >
-                      <Gauge className="w-4 h-4 mr-2 metallic-icon" />
-                      View Detailed Rating
-                    </Button>
-                  </CardContent>
                 </Card>
               );
             })}
