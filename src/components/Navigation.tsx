@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3, Zap } from "lucide-react";
+import { Menu, X, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3, Zap, Compass } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 interface DropdownItem {
   name: string;
@@ -54,54 +56,129 @@ const NavDropdown = ({
       onMouseLeave={handleMouseLeave}
     >
       <button
-        className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+        className={`relative flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
           hasActiveItem 
-            ? 'text-primary bg-primary/10' 
-            : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+            ? 'text-primary' 
+            : 'text-muted-foreground hover:text-foreground'
         }`}
       >
-        {label}
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        {hasActiveItem && (
+          <motion.div
+            layoutId="nav-pill"
+            className="absolute inset-0 bg-primary/10 rounded-full"
+            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+          />
+        )}
+        <span className="relative z-10 flex items-center gap-1.5">
+          {hasActiveItem && (
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+          )}
+          {label}
+          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        </span>
       </button>
 
       {/* Dropdown Panel */}
-      <div 
-        className={`absolute top-full left-0 pt-2 z-50 transition-all duration-200 ${
-          isOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
-        }`}
-      >
-        <div className="bg-popover border border-border rounded-xl shadow-lg p-2 min-w-[200px]">
-          {items.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.href);
-            const isExternal = item.href.includes('#');
-            
-            const className = `flex items-center gap-3 px-3 py-2.5 rounded-lg w-full text-left transition-colors ${
-              active 
-                ? 'bg-primary/10 text-primary' 
-                : 'text-foreground hover:bg-muted/80'
-            }`;
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
+            className="absolute top-full left-0 pt-3 z-50"
+          >
+            <div className="bg-popover/95 backdrop-blur-xl border border-border/60 rounded-2xl shadow-floating overflow-hidden min-w-[260px]">
+              {/* Dropdown header */}
+              <div className="px-4 py-3 border-b border-border/40 bg-gradient-to-r from-primary/5 to-transparent">
+                <span className="text-xs font-semibold uppercase tracking-wider text-primary/80">{label}</span>
+              </div>
+              
+              <div className="p-2">
+                {items.map((item, index) => {
+                  const Icon = item.icon;
+                  const active = isActive(item.href);
+                  const isExternal = item.href.includes('#');
+                  
+                  const className = `group flex items-start gap-3 px-3 py-3 rounded-xl w-full text-left transition-all duration-200 border-l-2 ${
+                    active 
+                      ? 'bg-primary/10 text-primary border-primary' 
+                      : 'text-foreground hover:bg-muted/60 border-transparent hover:border-primary/50'
+                  }`;
 
-            const content = (
-              <>
-                <Icon className="w-4 h-4 flex-shrink-0" />
-                <span className="text-sm font-medium">{item.name}</span>
-              </>
-            );
+                  const content = (
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="flex items-start gap-3 w-full"
+                    >
+                      <div className={`p-2 rounded-lg transition-colors ${active ? 'bg-primary/20' : 'bg-muted group-hover:bg-primary/10'}`}>
+                        <Icon className="w-4 h-4 flex-shrink-0" />
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="text-sm font-semibold">{item.name}</span>
+                        {item.description && (
+                          <span className="text-xs text-muted-foreground mt-0.5">{item.description}</span>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
 
-            return isExternal ? (
-              <a key={item.name} href={item.href} className={className}>
-                {content}
-              </a>
-            ) : (
-              <Link key={item.name} to={item.href} className={className}>
-                {content}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
+                  return isExternal ? (
+                    <a key={item.name} href={item.href} className={className}>
+                      {content}
+                    </a>
+                  ) : (
+                    <Link key={item.name} to={item.href} className={className}>
+                      {content}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
+  );
+};
+
+// Desktop nav link with animated indicator
+const NavLink = ({ 
+  href, 
+  children, 
+  isActive, 
+  isExternal = false 
+}: { 
+  href: string; 
+  children: React.ReactNode; 
+  isActive: boolean;
+  isExternal?: boolean;
+}) => {
+  const className = `relative flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+    isActive 
+      ? 'text-primary' 
+      : 'text-muted-foreground hover:text-foreground hover:bg-muted/30'
+  }`;
+
+  const content = (
+    <>
+      {isActive && (
+        <motion.div
+          layoutId="nav-pill"
+          className="absolute inset-0 bg-primary/10 rounded-full"
+          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+        />
+      )}
+      <span className="relative z-10">{children}</span>
+    </>
+  );
+
+  return isExternal ? (
+    <a href={href} className={className}>{content}</a>
+  ) : (
+    <Link to={href} className={className}>{content}</Link>
   );
 };
 
@@ -119,74 +196,51 @@ export const Navigation = () => {
     {
       label: "Trading",
       items: [
-        { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp },
-        { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3 },
-        { name: "Platforms", href: "/trading-platforms", icon: LineChart },
+        { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp, description: "Track trading metrics" },
+        { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3, description: "In-depth analytics" },
+        { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
       ]
     },
     {
       label: "Prop Firms",
       items: [
-        { name: "Experience", href: "/prop-experience", icon: Building2 },
-        { name: "Bad Rules", href: "/bad-prop-rules", icon: AlertTriangle },
-        { name: "Achievements", href: "/#achievements", icon: Award },
+        { name: "Experience", href: "/prop-experience", icon: Building2, description: "Firm reviews & insights" },
+        { name: "Bad Rules", href: "/bad-prop-rules", icon: AlertTriangle, description: "Rules to avoid" },
+        { name: "Achievements", href: "/#achievements", icon: Award, description: "Milestones & payouts" },
       ]
     },
     {
       label: "Resources",
       items: [
-        { name: "Discounts", href: "/discounts", icon: Tag },
-        { name: "Skills", href: "/#skills", icon: Target },
+        { name: "Discounts", href: "/discounts", icon: Tag, description: "Exclusive promo codes" },
+        { name: "Skills", href: "/#skills", icon: Target, description: "Trading skillset" },
       ]
     }
   ];
 
-  const singleItems = [
-    { name: "Home", href: "/", icon: Home },
-    { name: "About", href: "/#about", icon: User },
-    { name: "Contact", href: "/#contact", icon: Mail },
-  ];
-
-  // Mobile menu items - flatten all for mobile
-  const allMobileItems = [
-    { name: "Home", href: "/", icon: Home },
-    { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp },
-    { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3 },
-    { name: "Achievements", href: "/#achievements", icon: Award },
-    { name: "Platforms", href: "/trading-platforms", icon: LineChart },
-    { name: "Prop Experience", href: "/prop-experience", icon: Building2 },
-    { name: "Bad Prop Rules", href: "/bad-prop-rules", icon: AlertTriangle },
-    { name: "Discounts", href: "/discounts", icon: Tag },
-    { name: "Skills", href: "/#skills", icon: Target },
-    { name: "About", href: "/#about", icon: User },
-    { name: "Contact", href: "/#contact", icon: Mail },
-  ];
-
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-morphism border-b border-primary/10 shadow-glow">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-morphism nav-glow-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center group">
-            <span className="text-xl lg:text-2xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD]">
+        <div className="flex items-center justify-between h-[68px]">
+          {/* Logo with shimmer effect */}
+          <Link to="/" className="flex items-center gap-2 group">
+            <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/60 shadow-glow overflow-hidden">
+              <Compass className="w-4 h-4 text-primary-foreground" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+            </div>
+            <span className="text-xl lg:text-2xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD] relative overflow-hidden">
               truenorthtradr
+              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
             </span>
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {/* Home link */}
-            <Link
-              to="/"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isActive('/') 
-                  ? 'text-primary bg-primary/10' 
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-              }`}
-            >
+            <NavLink href="/" isActive={isActive('/')}>
               <Home className="w-4 h-4" />
               Home
-            </Link>
+            </NavLink>
 
             {/* Dropdowns */}
             {navGroups.map((group) => (
@@ -199,33 +253,25 @@ export const Navigation = () => {
             ))}
 
             {/* About & Contact */}
-            <a
-              href="/#about"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isActive('/#about') 
-                  ? 'text-primary bg-primary/10' 
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-              }`}
-            >
+            <NavLink href="/#about" isActive={isActive('/#about')} isExternal>
               About
-            </a>
-            <a
-              href="/#contact"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                isActive('/#contact') 
-                  ? 'text-primary bg-primary/10' 
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-              }`}
-            >
+            </NavLink>
+            <NavLink href="/#contact" isActive={isActive('/#contact')} isExternal>
               Contact
-            </a>
+            </NavLink>
 
-            <div className="ml-2 pl-2 border-l border-border flex items-center gap-2">
+            <div className="ml-3 pl-3 border-l border-border/50 flex items-center gap-3">
               <ThemeToggle />
               <Link to="/detailed-stats">
-                <Button size="sm" className="bg-primary hover:bg-primary/85 text-primary-foreground font-bold px-4 py-2 rounded-lg text-sm">
-                  <BarChart3 className="w-4 h-4 mr-1.5" />
-                  View My Stats
+                <Button 
+                  size="sm" 
+                  className="relative bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-primary-foreground font-bold px-5 py-2.5 rounded-full text-sm shadow-glow hover:shadow-intense transition-all duration-300 btn-glow group overflow-hidden"
+                >
+                  <span className="relative z-10 flex items-center gap-2">
+                    <BarChart3 className="w-4 h-4" />
+                    View My Stats
+                  </span>
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
                 </Button>
               </Link>
             </div>
@@ -236,7 +282,7 @@ export const Navigation = () => {
             {/* TNT ASSIST — mobile nav trigger */}
             <button
               onClick={() => window.dispatchEvent(new Event('tnt-assist-open'))}
-              className="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-primary/25 bg-primary/5 hover:bg-primary/10 transition-all duration-300 group"
+              className="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-primary/25 bg-primary/5 hover:bg-primary/10 transition-all duration-300 group"
               aria-label="Open TNT Assist"
             >
               <div className="relative">
@@ -252,62 +298,144 @@ export const Navigation = () => {
             </button>
 
             <ThemeToggle />
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 hover:bg-primary/10"
-            >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </Button>
+            
+            {/* Sheet-based mobile menu */}
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="p-2 hover:bg-primary/10 rounded-full"
+                >
+                  <Menu className="w-5 h-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[85vw] max-w-sm p-0 bg-background/95 backdrop-blur-xl">
+                <SheetHeader className="p-6 pb-4 border-b border-border/50 bg-gradient-to-r from-primary/5 to-transparent">
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/60">
+                      <Compass className="w-4 h-4 text-primary-foreground" />
+                    </div>
+                    <SheetTitle className="text-xl font-black bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD]">
+                      truenorthtradr
+                    </SheetTitle>
+                  </div>
+                </SheetHeader>
+                
+                <div className="py-4 overflow-y-auto max-h-[calc(100vh-120px)]">
+                  {/* Home */}
+                  <div className="px-4 mb-2">
+                    <Link 
+                      to="/" 
+                      onClick={() => setIsMenuOpen(false)}
+                      className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
+                        isActive('/') ? 'bg-primary/10 text-primary' : 'hover:bg-muted/60'
+                      }`}
+                    >
+                      <Home className="w-5 h-5" />
+                      <span className="font-semibold">Home</span>
+                    </Link>
+                  </div>
+
+                  {/* Grouped sections */}
+                  {navGroups.map((group) => (
+                    <div key={group.label} className="px-4 py-3">
+                      <div className="px-4 pb-2">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          {group.label}
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        {group.items.map((item) => {
+                          const Icon = item.icon;
+                          const active = isActive(item.href);
+                          const isExternal = item.href.includes('#');
+                          
+                          const className = `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
+                            active ? 'bg-primary/10 text-primary' : 'hover:bg-muted/60'
+                          }`;
+
+                          const content = (
+                            <>
+                              <Icon className="w-5 h-5" />
+                              <div className="flex flex-col">
+                                <span className="font-semibold">{item.name}</span>
+                                {item.description && (
+                                  <span className="text-xs text-muted-foreground">{item.description}</span>
+                                )}
+                              </div>
+                            </>
+                          );
+
+                          return isExternal ? (
+                            <a 
+                              key={item.name} 
+                              href={item.href} 
+                              className={className}
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              {content}
+                            </a>
+                          ) : (
+                            <Link 
+                              key={item.name} 
+                              to={item.href} 
+                              className={className}
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              {content}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* About & Contact */}
+                  <div className="px-4 py-3 border-t border-border/30">
+                    <div className="px-4 pb-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        Info
+                      </span>
+                    </div>
+                    <div className="space-y-1">
+                      <a 
+                        href="/#about" 
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
+                          isActive('/#about') ? 'bg-primary/10 text-primary' : 'hover:bg-muted/60'
+                        }`}
+                      >
+                        <User className="w-5 h-5" />
+                        <span className="font-semibold">About</span>
+                      </a>
+                      <a 
+                        href="/#contact" 
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
+                          isActive('/#contact') ? 'bg-primary/10 text-primary' : 'hover:bg-muted/60'
+                        }`}
+                      >
+                        <Mail className="w-5 h-5" />
+                        <span className="font-semibold">Contact</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* CTA */}
+                  <div className="px-6 pt-4">
+                    <Link to="/detailed-stats" onClick={() => setIsMenuOpen(false)}>
+                      <Button className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-primary-foreground font-bold py-3 rounded-xl shadow-glow">
+                        <BarChart3 className="w-4 h-4 mr-2" />
+                        View My Stats
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-
-        {/* Mobile Menu - No animations for speed */}
-        {isMenuOpen && (
-          <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur-sm">
-            <div className="py-3 max-h-[70vh] overflow-y-auto">
-              {allMobileItems.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href);
-                const isExternal = item.href.includes('#');
-                
-                const className = `flex items-center gap-3 px-4 py-3 ${
-                  active 
-                    ? 'bg-primary/10 text-primary' 
-                    : 'text-foreground'
-                }`;
-
-                const content = (
-                  <>
-                    <Icon className="w-5 h-5" />
-                    <span className="font-medium">{item.name}</span>
-                  </>
-                );
-
-                return isExternal ? (
-                  <a 
-                    key={item.name} 
-                    href={item.href} 
-                    className={className}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <Link 
-                    key={item.name} 
-                    to={item.href} 
-                    className={className}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {content}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
     </nav>
   );
