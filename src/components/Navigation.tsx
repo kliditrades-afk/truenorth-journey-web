@@ -181,7 +181,7 @@ const MegaMenu = ({
                       ) : (
                         <Link 
                           to={featuredContent.href}
-                          className="group block rounded-lg overflow-hidden metallic-surface border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
+                          className="group block rounded-lg overflow-hidden border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
                         >
                           <div className="relative h-[70px] overflow-hidden bg-muted/20">
                             <img 
