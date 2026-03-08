@@ -308,14 +308,9 @@ export const Navigation = () => {
               </SheetTrigger>
               <SheetContent side="right" className="w-[85vw] max-w-sm p-0 bg-background/95 backdrop-blur-xl">
                 <SheetHeader className="p-6 pb-4 border-b border-border/50 bg-gradient-to-r from-primary/5 to-transparent">
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/60">
-                      <Compass className="w-4 h-4 text-primary-foreground" />
-                    </div>
-                    <SheetTitle className="text-xl font-black bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD]">
-                      truenorthtradr
-                    </SheetTitle>
-                  </div>
+                  <SheetTitle className="text-xl font-black bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD]">
+                    truenorthtradr
+                  </SheetTitle>
                 </SheetHeader>
                 
                 <div className="py-4 overflow-y-auto max-h-[calc(100vh-120px)]">
