@@ -160,7 +160,7 @@ export const Footer = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-cyan-400 transition-colors"
+                className="text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-[#0400CD] transition-colors"
                 aria-label={social.label}
               >
                 <social.icon className="w-4 h-4" />
