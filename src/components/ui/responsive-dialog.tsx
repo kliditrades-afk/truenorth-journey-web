@@ -7,13 +7,6 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-} from "@/components/ui/sheet";
 
 interface ResponsiveDialogProps {
   open: boolean;
@@ -25,19 +18,15 @@ interface ResponsiveDialogProps {
 export function ResponsiveDialog({ open, onOpenChange, children, className }: ResponsiveDialogProps) {
   const isMobile = useIsMobile();
 
-  if (isMobile) {
-    return (
-      <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="left" className={`w-[90vw] max-w-md overflow-y-auto ${className || ""}`}>
-          {children}
-        </SheetContent>
-      </Sheet>
-    );
-  }
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={className}>
+      <DialogContent
+        className={`${
+          isMobile
+            ? "!top-4 !left-4 !right-auto !bottom-auto !translate-x-0 !translate-y-0 w-[90vw] max-w-md max-h-[85vh] overflow-y-auto"
+            : ""
+        } ${className || ""}`}
+      >
         {children}
       </DialogContent>
     </Dialog>
@@ -58,19 +47,17 @@ export function ResponsiveDialogWithTrigger({ open, onOpenChange, trigger, child
   return (
     <>
       <div onClick={() => onOpenChange(true)}>{trigger}</div>
-      {isMobile ? (
-        <Sheet open={open} onOpenChange={onOpenChange}>
-          <SheetContent side="left" className={`w-[90vw] max-w-md overflow-y-auto ${className || ""}`}>
-            {children}
-          </SheetContent>
-        </Sheet>
-      ) : (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-          <DialogContent className={className}>
-            {children}
-          </DialogContent>
-        </Dialog>
-      )}
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent
+          className={`${
+            isMobile
+              ? "!top-4 !left-4 !right-auto !bottom-auto !translate-x-0 !translate-y-0 w-[90vw] max-w-md max-h-[85vh] overflow-y-auto"
+              : ""
+          } ${className || ""}`}
+        >
+          {children}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
@@ -78,4 +65,5 @@ export function ResponsiveDialogWithTrigger({ open, onOpenChange, trigger, child
 // Re-export header components that work in both contexts
 export { DialogHeader as ResponsiveDialogHeader } from "@/components/ui/dialog";
 export { DialogTitle as ResponsiveDialogTitle } from "@/components/ui/dialog";
+export { DialogDescription as ResponsiveDialogDescription } from "@/components/ui/dialog";
 export { DialogDescription as ResponsiveDialogDescription } from "@/components/ui/dialog";
