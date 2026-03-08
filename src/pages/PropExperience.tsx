@@ -346,18 +346,154 @@ const PropExperience = () => {
                       </div>
                     )}
 
+                    <div className="flex flex-row gap-0">
+                      {/* Rating Panel - slides in from left */}
+                      <div
+                        className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                          expandedReviewId === review.id
+                            ? 'w-[200px] sm:w-[260px] opacity-100'
+                            : 'w-0 opacity-0'
+                        }`}
+                      >
+                        <div className="w-[200px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-2 sm:space-y-3">
+                          {/* Overall Rating */}
+                          <div className="text-center p-2 sm:p-3 bg-muted/50 rounded-md metallic-surface">
+                            <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5">Overall Rating</p>
+                            <p className="text-lg sm:text-2xl font-bold metallic-accent">
+                              {(review.overall_rating || review.rank).toFixed(1)}
+                              <span className="text-xs sm:text-sm text-muted-foreground">/5.0</span>
+                            </p>
+                            <div className="flex justify-center gap-0.5 mt-1">
+                              {[1, 2, 3, 4, 5].map((dot) => (
+                                <div
+                                  key={dot}
+                                  className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${
+                                    dot <= Math.round(review.overall_rating || review.rank)
+                                      ? "bg-primary"
+                                      : "bg-secondary"
+                                  }`}
+                                />
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Detailed Ratings */}
+                          <div className="space-y-1.5 sm:space-y-2">
+                            {review.spreads_rating && renderRatingBar(review.spreads_rating, "Spreads", <Gauge className="w-2.5 h-2.5 metallic-icon" />)}
+                            {review.execution_speed_rating && renderRatingBar(review.execution_speed_rating, "Execution", <Zap className="w-2.5 h-2.5 metallic-icon" />)}
+                            {review.slippage_rating && renderRatingBar(review.slippage_rating, "Slippage", <HeartPulse className="w-2.5 h-2.5 metallic-icon" />)}
+                            {review.customer_support_rating && renderRatingBar(review.customer_support_rating, "Support", <ShieldCheck className="w-2.5 h-2.5 metallic-icon" />)}
+                            {review.payout_speed_rating && renderRatingBar(review.payout_speed_rating, "Payout", <Clock className="w-2.5 h-2.5 metallic-icon" />)}
+                            {review.rules_rating && renderRatingBar(review.rules_rating, "Rules", <ScrollText className="w-2.5 h-2.5 metallic-icon" />)}
+                          </div>
+
+                          {/* CTA */}
+                          {review.affiliate_link && (
+                            <Button
+                              className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[9px] sm:text-xs h-7"
+                              size="sm"
+                              onClick={() => window.open(review.affiliate_link, '_blank')}
+                            >
+                              <ExternalLink className="mr-1 h-2.5 w-2.5 metallic-icon" />
+                              Trade with {review.prop_firm_name}
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Review Content */}
+                      <div className="flex-1 min-w-0">
+                    <CardContent className="p-4 sm:p-6 md:p-8">
+                    {/* Header */}
+                    <div className="flex items-start gap-3 sm:gap-4 mb-4 sm:mb-6">
+                      {/* Logo */}
+                      {review.logo_url ? (
+                        <img 
+                          src={review.logo_url} 
+                          alt={`${review.prop_firm_name} logo`}
+                          className="w-14 h-14 sm:w-20 sm:h-20 object-contain rounded-lg flex-shrink-0 bg-background p-1.5 sm:p-2"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <div className="w-14 h-14 sm:w-20 sm:h-20 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <span className="text-2xl sm:text-3xl font-bold text-primary">
+                            {review.prop_firm_name.charAt(0)}
+                          </span>
+                        </div>
+                      )}
+                      
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground mb-2 sm:mb-3">
+                          {review.prop_firm_name}
+                        </h3>
+                        <div className="flex items-center gap-2 sm:gap-3 flex-wrap mb-1.5 sm:mb-2">
+                          <div className="flex gap-0.5 sm:gap-1">
+                            {[1, 2, 3, 4, 5].map((dot) => (
+                              <div
+                                key={dot}
+                                className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all ${
+                                  dot <= roundedRating
+                                    ? "bg-primary scale-110"
+                                    : "bg-secondary"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                          <Badge 
+                            variant="secondary" 
+                            className={`font-semibold text-[10px] sm:text-xs ${getRankColor(effectiveRating)}`}
+                          >
+                            {effectiveRating.toFixed(1)}/5 - {getRankLabel(effectiveRating)}
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          {formatDate(review.created_at)}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Timing Info */}
+                    {(review.payout_processing_days || review.account_allocation_hours) && (
+                      <div className="flex gap-3 sm:gap-4 mb-3 sm:mb-4 text-xs sm:text-sm flex-wrap">
+                        {review.payout_processing_days && (
+                          <div className="flex items-center gap-1 text-muted-foreground">
+                            <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 metallic-icon" />
+                            <span>Payout: {review.payout_processing_days} days</span>
+                          </div>
+                        )}
+                        {review.account_allocation_hours && (
+                          <div className="flex items-center gap-1 text-muted-foreground">
+                            <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 metallic-icon" />
+                            <span>Allocation: {review.account_allocation_hours} hours</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* Review Content */}
-                    <div className="relative p-5 bg-muted/30 rounded-lg border border-border/50 mb-4">
-                      <div className="absolute top-3 left-3 text-4xl text-primary/20 leading-none">"</div>
-                      <p className="text-foreground/90 leading-relaxed italic pl-6">
+                    <div className="relative p-3 sm:p-5 bg-muted/30 rounded-lg border border-border/50 mb-3 sm:mb-4">
+                      <div className="absolute top-2 sm:top-3 left-2 sm:left-3 text-3xl sm:text-4xl text-primary/20 leading-none">"</div>
+                      <p className="text-foreground/90 leading-relaxed italic pl-5 sm:pl-6 text-sm sm:text-base">
                         {review.review}
                       </p>
-                      <div className="absolute bottom-3 right-3 text-4xl text-primary/20 leading-none">"</div>
+                      <div className="absolute bottom-2 sm:bottom-3 right-2 sm:right-3 text-3xl sm:text-4xl text-primary/20 leading-none">"</div>
                     </div>
 
                     {/* Action Button */}
                     <Button
                       variant="outline"
+                      size="sm"
+                      className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
+                      onClick={() => setExpandedReviewId(expandedReviewId === review.id ? null : review.id)}
+                    >
+                      <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
+                      {expandedReviewId === review.id ? 'Hide Rating' : 'View Detailed Rating'}
+                    </Button>
+                    </CardContent>
+                      </div>
+                    </div>
                       size="sm"
                       className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
                       onClick={() => setSelectedReview(review)}
