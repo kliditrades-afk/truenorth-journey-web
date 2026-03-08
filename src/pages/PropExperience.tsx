@@ -79,12 +79,12 @@ const PropExperience = () => {
   const renderRatingBar = (rating: number, label: string, icon: React.ReactNode) => {
     const percentage = (rating / 5) * 100;
     return (
-      <div className="space-y-2">
-        <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground flex items-center gap-2">{icon}{label}</span>
+      <div className="space-y-1 sm:space-y-2">
+        <div className="flex justify-between text-[11px] sm:text-sm">
+          <span className="text-muted-foreground flex items-center gap-1 sm:gap-2">{icon}{label}</span>
           <span className="font-medium metallic-accent">{rating.toFixed(1)}/5</span>
         </div>
-        <div className="h-2 bg-secondary rounded-full overflow-hidden">
+        <div className="h-1.5 sm:h-2 bg-secondary rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-300"
             style={{ width: `${percentage}%` }}
