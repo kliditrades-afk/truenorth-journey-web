@@ -289,7 +289,7 @@ export const Navigation = () => {
       items: [
         { name: "Experience", href: "/prop-experience", icon: Building2, description: "Reviews & insights" },
         { name: "Bad Rules", href: "/bad-prop-rules", icon: AlertTriangle, description: "Rules to avoid" },
-        { name: "Achievements", href: "/#achievements", icon: Award, description: "Milestones" },
+        { name: "Achievements", href: "/more-achievements", icon: Award, description: "Milestones" },
       ],
       featuredContent: {
         title: "Brutally Honest",
