@@ -5,8 +5,8 @@ import { Search, Bot, ShieldCheck, Brain, BadgeDollarSign, Clock, Landmark } fro
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { SectionSeparator } from "@/components/SectionSeparator";
+import { SectionSkeleton, BannerSkeleton, ButtonsSkeleton, ContactSkeleton } from "@/components/PageSkeleton";
 
 // Lazy load heavy components for better performance
 const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
