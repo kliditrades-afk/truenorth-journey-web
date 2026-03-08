@@ -307,7 +307,7 @@ const Index = () => {
           </div>
         </section>
         <SectionSeparator />
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading contact..." />}>
+        <Suspense fallback={<ContactSkeleton />}>
           <Contact />
         </Suspense>
       </main>
