@@ -152,15 +152,15 @@ const Index = () => {
       <main>
         <Hero />
         <SectionSeparator />
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading banner..." />}>
+        <Suspense fallback={<BannerSkeleton />}>
           <PartnerBanner />
         </Suspense>
         <SectionSeparator />
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading statistics..." />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <DetailedStatistics />
         </Suspense>
         <SectionSeparator />
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading buttons..." />}>
+        <Suspense fallback={<ButtonsSkeleton />}>
           <div className="container mx-auto px-4 sm:px-6 mb-8">
             <div className="flex flex-col sm:flex-row justify-center sm:justify-between items-stretch sm:items-center gap-3">
               <PropFameButton />
@@ -168,19 +168,19 @@ const Index = () => {
             </div>
           </div>
         </Suspense>
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading achievements..." />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <Achievements />
         </Suspense>
         <SectionSeparator />
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading skills..." />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <Skills />
         </Suspense>
         <SectionSeparator />
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading discounts..." />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <DiscountsSection />
         </Suspense>
         <SectionSeparator />
-        <Suspense fallback={<LoadingSpinner variant="default" text="Loading about..." />}>
+        <Suspense fallback={<SectionSkeleton />}>
           <About />
         </Suspense>
         <SectionSeparator />
