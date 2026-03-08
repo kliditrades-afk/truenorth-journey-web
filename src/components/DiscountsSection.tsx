@@ -57,7 +57,7 @@ export const DiscountsSection = () => {
         <div className="text-center mb-10">
           <Badge variant="secondary" className="mb-4">
             <Sparkles className="w-4 h-4 mr-2 metallic-icon" />
-            Exclusive Prop Firm Discount Codes
+            Save on Your Next Challenge
           </Badge>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
             Exclusive Prop Firm <span className="metallic-accent">Discount Codes</span>

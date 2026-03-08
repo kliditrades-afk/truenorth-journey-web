@@ -13,6 +13,7 @@ import {
   systemMechanicalAnalysis
 } from "@/data/statistics";
 
+
 export const DetailedStatistics = () => {
 
   return (
@@ -213,13 +214,16 @@ export const DetailedStatistics = () => {
 
               <Card className="metallic-surface bg-gradient-card shadow-card overflow-hidden">
                 <CardHeader>
-                  <CardTitle>System Mechanics Metrics</CardTitle>
+                  <CardTitle className="flex items-center gap-2">
+                    <ShieldHalf className="w-5 h-5 metallic-icon" />
+                    Psychology Resilience Overview
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {profitabilityStats.map((stat, index) => (
+                  {psychologyMetrics.map((metric, index) => (
                     <div key={index} className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
-                      <span className="text-muted-foreground">{stat.label}</span>
-                      <span className="font-semibold text-foreground text-sm">{stat.value}</span>
+                      <span className="text-muted-foreground">{metric.label}</span>
+                      <span className="font-semibold text-foreground text-sm">{metric.value}</span>
                     </div>
                   ))}
                 </CardContent>
