@@ -370,13 +370,13 @@ export const ChatWidget = () => {
           // Mobile: full width, positioned below nav
           "top-16 left-1/2 -translate-x-1/2 w-[calc(100vw-16px)] max-h-[calc(100vh-5rem)]",
           // Desktop: centered on screen
-          "md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[520px] md:max-h-[640px]",
-          "lg:w-[560px] lg:max-h-[680px]"
+          "md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[680px] md:max-h-[640px]",
+          "lg:w-[760px] lg:max-h-[680px]"
         )}>
           {/* Glass morphism container */}
           <div className={cn(
             "relative overflow-hidden rounded-2xl",
-            "bg-background/95 backdrop-blur-xl",
+            "bg-background/60 backdrop-blur-2xl backdrop-saturate-150",
             "border border-border/40",
             "shadow-[0_20px_60px_rgba(0,0,0,0.15),0_8px_24px_rgba(0,0,0,0.08)]",
             "dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),0_8px_24px_rgba(0,0,0,0.2)]",
