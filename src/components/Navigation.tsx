@@ -366,7 +366,10 @@ export const Navigation = () => {
                     <BarChart3 className="w-4 h-4" />
                     View My Stats
                   </span>
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
+                  {/* Metallic shimmer animation - continuous subtle effect */}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 animate-[shimmer_3s_ease-in-out_infinite]" />
+                  {/* Additional hover shimmer */}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
                 </Button>
               </Link>
             </div>

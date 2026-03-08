@@ -998,6 +998,12 @@ All colors MUST be HSL.
   50% { background-position: 100% 50%; }
 }
 
+@keyframes shimmer {
+  0% { transform: translateX(-200%) skewX(-12deg); }
+  50% { transform: translateX(200%) skewX(-12deg); }
+  50.01%, 100% { transform: translateX(-200%) skewX(-12deg); }
+}
+
 .metallic-icon {
   background: linear-gradient(
     160deg,
