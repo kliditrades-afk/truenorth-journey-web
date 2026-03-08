@@ -140,7 +140,7 @@ const MegaMenu = ({
             transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
             className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50"
           >
-            <div className={`metallic-surface bg-popover/90 backdrop-blur-xl border border-border/30 rounded-xl shadow-elegant overflow-hidden ${featuredContent ? 'w-[380px]' : 'w-[320px]'}`}>
+            <div className={`bg-popover/90 backdrop-blur-xl border border-border/30 rounded-xl shadow-elegant ${featuredContent ? 'w-[380px]' : 'w-[320px]'}`}>
               {/* Header */}
               <div className="px-4 py-2 border-b border-border/20 bg-gradient-to-r from-muted/50 to-transparent">
                 <span className="text-[10px] font-semibold uppercase tracking-wider metallic-accent">{label}</span>
