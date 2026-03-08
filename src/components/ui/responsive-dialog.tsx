@@ -18,7 +18,7 @@ export function ResponsiveDialog({ open, onOpenChange, children, className }: Re
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={`max-w-[85vw] sm:max-w-md left-4 top-4 translate-x-0 translate-y-0 md:left-[50%] md:top-[50%] md:translate-x-[-50%] md:translate-y-[-50%] max-h-[85vh] overflow-y-auto ${className || ""}`}
+        className={`w-[92vw] sm:w-[85vw] md:w-full max-h-[80vh] sm:max-h-[90vh] overflow-y-auto p-3 sm:p-6 ${className || ""}`}
       >
         {children}
       </DialogContent>
@@ -40,7 +40,7 @@ export function ResponsiveDialogWithTrigger({ open, onOpenChange, trigger, child
       <div onClick={() => onOpenChange(true)}>{trigger}</div>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent
-          className={`max-w-[85vw] sm:max-w-md left-4 top-4 translate-x-0 translate-y-0 md:left-[50%] md:top-[50%] md:translate-x-[-50%] md:translate-y-[-50%] max-h-[85vh] overflow-y-auto ${className || ""}`}
+          className={`w-[92vw] sm:w-[85vw] md:w-full max-h-[80vh] sm:max-h-[90vh] overflow-y-auto p-3 sm:p-6 ${className || ""}`}
         >
           {children}
         </DialogContent>

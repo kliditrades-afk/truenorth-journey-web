@@ -333,18 +333,18 @@ export const Achievements = () => {
       <ResponsiveDialog 
         open={!!viewingCertificate} 
         onOpenChange={() => setViewingCertificate(null)} 
-        className="max-w-5xl max-h-[95vh] p-4 overflow-auto"
+        className="sm:max-w-2xl md:max-w-4xl"
       >
         <DialogHeader>
-          <DialogTitle>{viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}</DialogTitle>
-          <DialogDescription>Certificate Image</DialogDescription>
+          <DialogTitle className="text-sm sm:text-base">{viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}</DialogTitle>
+          <DialogDescription className="text-xs sm:text-sm">Certificate Image</DialogDescription>
         </DialogHeader>
         {viewingCertificate && (
-          <div className="flex items-center justify-center p-4">
+          <div className="flex items-center justify-center p-1 sm:p-4">
             <img 
               src={getCertificateImageUrl(viewingCertificate)}
               alt={viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}
-              className="w-full h-auto object-contain rounded-lg"
+              className="w-full h-auto max-h-[55vh] sm:max-h-[70vh] object-contain rounded-lg"
               loading="lazy"
             />
           </div>
