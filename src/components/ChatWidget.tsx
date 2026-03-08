@@ -97,7 +97,7 @@ export const ChatWidget = () => {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
@@ -332,23 +332,25 @@ export const ChatWidget = () => {
       {isOpen && (
         <div className={cn(
           "fixed z-[9999] transition-all duration-500 ease-out",
-          // Mobile: top section, below nav header
-          "top-20 left-1/2 -translate-x-1/2 w-[calc(100vw-24px)] max-h-[calc(100vh-6rem)]",
+          // Mobile: full width, positioned below nav
+          "top-16 left-1/2 -translate-x-1/2 w-[calc(100vw-16px)] max-h-[calc(100vh-5rem)]",
           // Tablet
-          "md:w-[90vw] md:max-w-4xl",
+          "md:top-auto md:bottom-6 md:right-6 md:left-auto md:translate-x-0 md:w-[480px] md:max-h-[600px]",
           // Desktop
-          "lg:max-w-5xl"
+          "lg:w-[520px] lg:max-h-[650px] lg:bottom-8 lg:right-8"
         )}>
           {/* Glass morphism container */}
           <div className={cn(
             "relative overflow-hidden rounded-2xl",
-            "glass-morphism-strong",
-            "border border-primary/20",
-            "shadow-[0_20px_60px_rgba(4,0,205,0.3),0_8px_24px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.1)]"
+            "bg-background/95 backdrop-blur-xl",
+            "border border-border/40",
+            "shadow-[0_20px_60px_rgba(0,0,0,0.15),0_8px_24px_rgba(0,0,0,0.08)]",
+            "dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),0_8px_24px_rgba(0,0,0,0.2)]",
+            "flex flex-col max-h-[inherit]"
           )}>
             {/* Animated border glow */}
-            <div className="absolute inset-0 rounded-2xl opacity-50 pointer-events-none">
-              <div className="absolute inset-[-1px] rounded-2xl bg-gradient-to-r from-transparent via-primary/40 to-transparent animate-shimmer" />
+            <div className="absolute inset-0 rounded-2xl opacity-30 pointer-events-none">
+              <div className="absolute inset-[-1px] rounded-2xl bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
             </div>
             
             {/* Header Bar */}
@@ -404,7 +406,7 @@ export const ChatWidget = () => {
                   size="icon"
                   onClick={() => {
                     setIsOpen(false);
-                    setIsExpanded(false);
+                    setIsExpanded(true);
                   }}
                   className={cn(
                     "hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors",
@@ -418,15 +420,15 @@ export const ChatWidget = () => {
 
             {/* Expanded Messages Area */}
             <div className={cn(
-              "overflow-hidden transition-all duration-500 ease-out",
+              "overflow-hidden transition-all duration-500 ease-out flex-1",
               isExpanded 
-                ? isMobile ? "max-h-[50vh]" : "max-h-[400px]"
+                ? isMobile ? "max-h-[calc(100vh-14rem)]" : "max-h-[480px]"
                 : "max-h-0"
             )}>
               <ScrollArea 
                 className={cn(
-                  "bg-gradient-to-b from-transparent to-muted/10",
-                  isMobile ? "h-[50vh] p-3" : "h-[400px] p-4"
+                  "bg-gradient-to-b from-transparent to-muted/5",
+                  isMobile ? "h-[calc(100vh-14rem)] p-3" : "h-[480px] p-4"
                 )} 
                 ref={scrollRef}
               >
@@ -517,9 +519,9 @@ export const ChatWidget = () => {
 
             {/* Input Bar */}
             <div className={cn(
-              "flex items-center gap-2 border-t border-border/30",
-              "bg-gradient-to-r from-muted/30 via-transparent to-muted/30",
-              isMobile ? "p-3" : "p-3.5"
+              "flex items-center gap-2.5 border-t border-border/30",
+              "bg-muted/20",
+              isMobile ? "p-2.5" : "p-3.5"
             )}>
               <div className="flex-1 relative">
                 <Input
@@ -527,14 +529,14 @@ export const ChatWidget = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder="Ask Johnny anything about this site..."
+                  placeholder={isMobile ? "Ask Johnny..." : "Ask Johnny anything about this site..."}
                   disabled={isLoading}
                   className={cn(
-                    "w-full border-0 bg-background/50 backdrop-blur-sm",
-                    "focus:ring-1 focus:ring-primary/50 focus-visible:ring-primary/50",
-                    "placeholder:text-muted-foreground/60",
+                    "w-full border border-border/40 bg-background/80",
+                    "focus:ring-2 focus:ring-primary/30 focus-visible:ring-primary/30 focus:border-primary/40",
+                    "placeholder:text-muted-foreground/50",
                     "rounded-xl transition-all",
-                    isMobile ? "text-sm h-10 pr-10" : "text-sm h-11 pr-12"
+                    isMobile ? "text-sm h-10 pr-11" : "text-sm h-11 pr-12"
                   )}
                 />
                 <Button
@@ -542,17 +544,17 @@ export const ChatWidget = () => {
                   disabled={!input.trim() || isLoading}
                   size="icon"
                   className={cn(
-                    "absolute right-1 top-1/2 -translate-y-1/2",
-                    "bg-gradient-to-br from-primary to-primary/80",
-                    "hover:from-primary/90 hover:to-primary/70",
-                    "shadow-md hover:shadow-lg transition-all duration-200",
-                    isMobile ? "h-8 w-8" : "h-9 w-9"
+                    "absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg",
+                    "bg-primary hover:bg-primary/90",
+                    "shadow-sm hover:shadow-md transition-all duration-200",
+                    "disabled:opacity-30",
+                    isMobile ? "h-7 w-7" : "h-8 w-8"
                   )}
                 >
                   {isLoading ? (
-                    <Loader2 className={cn("animate-spin", isMobile ? "h-4 w-4" : "h-5 w-5")} />
+                    <Loader2 className={cn("animate-spin", isMobile ? "h-3.5 w-3.5" : "h-4 w-4")} />
                   ) : (
-                    <Send className={isMobile ? "h-4 w-4" : "h-5 w-5"} />
+                    <Send className={isMobile ? "h-3.5 w-3.5" : "h-4 w-4"} />
                   )}
                 </Button>
               </div>
