@@ -420,15 +420,15 @@ export const ChatWidget = () => {
 
             {/* Expanded Messages Area */}
             <div className={cn(
-              "overflow-hidden transition-all duration-500 ease-out",
+              "overflow-hidden transition-all duration-500 ease-out flex-1",
               isExpanded 
-                ? isMobile ? "max-h-[50vh]" : "max-h-[400px]"
+                ? isMobile ? "max-h-[calc(100vh-14rem)]" : "max-h-[480px]"
                 : "max-h-0"
             )}>
               <ScrollArea 
                 className={cn(
-                  "bg-gradient-to-b from-transparent to-muted/10",
-                  isMobile ? "h-[50vh] p-3" : "h-[400px] p-4"
+                  "bg-gradient-to-b from-transparent to-muted/5",
+                  isMobile ? "h-[calc(100vh-14rem)] p-3" : "h-[480px] p-4"
                 )} 
                 ref={scrollRef}
               >
