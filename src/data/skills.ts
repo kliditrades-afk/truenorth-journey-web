@@ -30,5 +30,5 @@ export const tradingTools = [
   { name: "FXSSI", icon: Sigma, description: "Contrarian trading software", link: "https://fxssi.com/tools/current-ratio", logo: "/lovable-uploads/ae2c4075-b6bd-4af4-96a4-db1f08aea63d.png" },
   { name: "Forex Factory", icon: Hexagon, description: "Market data & analytics", link: "https://forexfactory.com", logo: "/lovable-uploads/2c8466ac-f2e8-4989-97ce-f2426a70b18b.png" },
   { name: "Trading Journal", icon: Scale, description: "What can be measured can be improved", link: "https://tradeworkstation.com", logo: "/lovable-uploads/trdwork.jpeg" },
-  { name: "Backtesting", icon: ScanEye, description: "Testing, edge finding and collecting data", link: "https://www.traderscasa.com/?via=truenorthtradr", logo: "/lovable-uploads/57ea3ef2-6aa2-4427-81a7-53127b67da78.png" }
+  { name: "Backtesting", icon: ScanEye, description: "Testing, edge finding and collecting data", link: "https://userepla.com", logo: "/lovable-uploads/repla.jpeg" }
 ];
