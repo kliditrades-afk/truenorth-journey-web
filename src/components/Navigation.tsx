@@ -140,7 +140,7 @@ const MegaMenu = ({
             transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
             className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50"
           >
-            <div className={`metallic-surface bg-popover/90 backdrop-blur-xl border border-border/30 rounded-xl shadow-elegant overflow-hidden ${featuredContent ? 'w-[380px]' : 'w-[320px]'}`}>
+            <div className={`bg-popover/90 backdrop-blur-xl border border-border/30 rounded-xl shadow-elegant ${featuredContent ? 'w-[380px]' : 'w-[320px]'}`}>
               {/* Header */}
               <div className="px-4 py-2 border-b border-border/20 bg-gradient-to-r from-muted/50 to-transparent">
                 <span className="text-[10px] font-semibold uppercase tracking-wider metallic-accent">{label}</span>
@@ -162,7 +162,7 @@ const MegaMenu = ({
                           href={featuredContent.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group block rounded-lg overflow-hidden metallic-surface border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
+                          className="group block rounded-lg overflow-hidden border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
                         >
                           <div className="relative h-[70px] overflow-hidden bg-muted/20">
                             <img 
@@ -181,7 +181,7 @@ const MegaMenu = ({
                       ) : (
                         <Link 
                           to={featuredContent.href}
-                          className="group block rounded-lg overflow-hidden metallic-surface border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
+                          className="group block rounded-lg overflow-hidden border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
                         >
                           <div className="relative h-[70px] overflow-hidden bg-muted/20">
                             <img 
@@ -317,7 +317,7 @@ export const Navigation = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 metallic-surface glass-morphism nav-glow-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-morphism nav-glow-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[68px]">
           {/* Logo with metallic shimmer effect */}
