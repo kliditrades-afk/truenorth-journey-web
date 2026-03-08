@@ -168,7 +168,7 @@ export const Footer = () => {
             ))}
             <button
               onClick={scrollToTop}
-              className="ml-4 p-2 border border-border hover:border-primary/50 dark:border-gray-700 dark:hover:border-cyan-500/50 rounded-lg text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-cyan-400 transition-all"
+              className="ml-4 p-2 border border-border hover:border-primary/50 dark:border-gray-700 dark:hover:border-[#0400CD]/50 rounded-lg text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-[#0400CD] transition-all"
               aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4" />
