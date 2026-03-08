@@ -661,7 +661,7 @@ export default function DetailedStats() {
                     <span className="hidden sm:inline">Share</span>
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-[85vw] sm:max-w-md">
+                <DialogContent className="w-[90vw] sm:max-w-md">
                   <DialogHeader>
                     <DialogTitle className="text-lg">Share Your Stats</DialogTitle>
                   </DialogHeader>
