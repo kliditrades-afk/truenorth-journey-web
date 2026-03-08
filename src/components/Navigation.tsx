@@ -16,16 +16,27 @@ interface DropdownItem {
 interface NavGroup {
   label: string;
   items: DropdownItem[];
+  featuredContent?: {
+    title: string;
+    description: string;
+    href: string;
+    image: string;
+    badge: string;
+    external?: boolean;
+  };
 }
 
-const NavDropdown = ({ 
+// Unified Mega Menu Component
+const MegaMenu = ({ 
   label, 
   items, 
-  isActive 
+  isActive,
+  featuredContent
 }: { 
-  label: string; 
+  label: string;
   items: DropdownItem[]; 
   isActive: (href: string) => boolean;
+  featuredContent?: NavGroup['featuredContent'];
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -47,6 +58,47 @@ const NavDropdown = ({
   }, []);
 
   const hasActiveItem = items.some(item => isActive(item.href));
+
+  const renderItem = (item: DropdownItem, index: number) => {
+    const Icon = item.icon;
+    const active = isActive(item.href);
+    const isExternal = item.href.includes('#');
+    
+    const className = `group flex items-center gap-3 px-3 py-2.5 rounded-lg w-full text-left transition-all duration-200 ${
+      active 
+        ? 'bg-primary/10 text-primary' 
+        : 'text-foreground hover:bg-muted/50'
+    }`;
+
+    const content = (
+      <motion.div
+        initial={{ opacity: 0, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.03 + index * 0.02 }}
+        className="flex items-center gap-3 w-full"
+      >
+        <div className={`p-1.5 rounded-md transition-colors ${active ? 'bg-primary/20' : 'bg-muted/60 group-hover:bg-primary/10'}`}>
+          <Icon className="w-4 h-4 flex-shrink-0" />
+        </div>
+        <div className="flex flex-col min-w-0">
+          <span className="text-sm font-medium">{item.name}</span>
+          {item.description && (
+            <span className="text-[11px] text-muted-foreground">{item.description}</span>
+          )}
+        </div>
+      </motion.div>
+    );
+
+    return isExternal ? (
+      <a key={item.name} href={item.href} className={className}>
+        {content}
+      </a>
+    ) : (
+      <Link key={item.name} to={item.href} className={className}>
+        {content}
+      </Link>
+    );
+  };
 
   return (
     <div 
@@ -78,221 +130,87 @@ const NavDropdown = ({
         </span>
       </button>
 
-      {/* Dropdown Panel */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-            className="absolute top-full left-0 pt-3 z-50"
-          >
-            <div className="bg-popover/95 backdrop-blur-xl border border-border/60 rounded-2xl shadow-floating overflow-hidden min-w-[260px]">
-              {/* Dropdown header */}
-              <div className="px-4 py-3 border-b border-border/40 bg-gradient-to-r from-primary/5 to-transparent">
-                <span className="text-xs font-semibold uppercase tracking-wider text-primary/80">{label}</span>
-              </div>
-              
-              <div className="p-2">
-                {items.map((item, index) => {
-                  const Icon = item.icon;
-                  const active = isActive(item.href);
-                  const isExternal = item.href.includes('#');
-                  
-                  const className = `group flex items-start gap-3 px-3 py-3 rounded-xl w-full text-left transition-all duration-200 border-l-2 ${
-                    active 
-                      ? 'bg-primary/10 text-primary border-primary' 
-                      : 'text-foreground hover:bg-muted/60 border-transparent hover:border-primary/50'
-                  }`;
-
-                  const content = (
-                    <motion.div
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      className="flex items-start gap-3 w-full"
-                    >
-                      <div className={`p-2 rounded-lg transition-colors ${active ? 'bg-primary/20' : 'bg-muted group-hover:bg-primary/10'}`}>
-                        <Icon className="w-4 h-4 flex-shrink-0" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-sm font-semibold">{item.name}</span>
-                        {item.description && (
-                          <span className="text-xs text-muted-foreground mt-0.5">{item.description}</span>
-                        )}
-                      </div>
-                    </motion.div>
-                  );
-
-                  return isExternal ? (
-                    <a key={item.name} href={item.href} className={className}>
-                      {content}
-                    </a>
-                  ) : (
-                    <Link key={item.name} to={item.href} className={className}>
-                      {content}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
-// Resources Mega Menu Component
-const ResourcesMegaMenu = ({ 
-  items, 
-  isActive 
-}: { 
-  items: DropdownItem[]; 
-  isActive: (href: string) => boolean;
-}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const timeoutRef = useRef<NodeJS.Timeout>();
-
-  const handleMouseEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setIsOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setIsOpen(false), 150);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
-  const hasActiveItem = items.some(item => isActive(item.href));
-
-  return (
-    <div 
-      ref={dropdownRef}
-      className="relative"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      <button
-        className={`relative flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-          hasActiveItem 
-            ? 'text-primary' 
-            : 'text-muted-foreground hover:text-foreground'
-        }`}
-      >
-        {hasActiveItem && (
-          <motion.div
-            layoutId="nav-pill"
-            className="absolute inset-0 bg-primary/10 rounded-full"
-            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-          />
-        )}
-        <span className="relative z-10 flex items-center gap-1.5">
-          {hasActiveItem && (
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-          )}
-          Resources
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-        </span>
-      </button>
-
       {/* Mega Menu Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-            className="absolute top-full right-0 pt-3 z-50"
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
+            className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50"
           >
-            <div className="bg-popover/95 backdrop-blur-xl border border-border/60 rounded-2xl shadow-floating overflow-hidden w-[480px]">
+            <div className={`bg-popover/95 backdrop-blur-xl border border-border/40 rounded-xl shadow-lg overflow-hidden ${featuredContent ? 'w-[380px]' : 'w-[320px]'}`}>
               {/* Header */}
-              <div className="px-5 py-3 border-b border-border/40 bg-gradient-to-r from-primary/5 to-transparent">
-                <span className="text-xs font-semibold uppercase tracking-wider text-primary/80">Resources</span>
+              <div className="px-4 py-2 border-b border-border/30 bg-gradient-to-r from-primary/5 to-transparent">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/60">{label}</span>
               </div>
               
-              <div className="p-4 flex gap-4">
-                {/* Featured Card - Left Column */}
-                <motion.div
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 }}
-                >
-                  <a 
-                    href="https://tradingpit.com/?ref=truenorthtradr"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block w-[200px] rounded-xl overflow-hidden border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:shadow-glow"
-                  >
-                    <div className="relative h-28 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5">
-                      <img 
-                        src="/lovable-uploads/trading-pit-logo.jpeg" 
-                        alt="The Trading Pit"
-                        className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
-                      <div className="absolute bottom-2 left-3 right-3">
-                        <span className="text-xs font-bold uppercase tracking-wide text-primary">Featured Partner</span>
-                      </div>
+              <div className="p-2.5">
+                {featuredContent ? (
+                  // Layout with featured card
+                  <div className="flex gap-3">
+                    {/* Featured Card */}
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.03 }}
+                      className="w-[130px] flex-shrink-0"
+                    >
+                      {featuredContent.external ? (
+                        <a 
+                          href={featuredContent.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block rounded-lg overflow-hidden border border-border/40 hover:border-primary/40 transition-all duration-300"
+                        >
+                          <div className="relative h-[70px] overflow-hidden bg-muted/30">
+                            <img 
+                              src={featuredContent.image} 
+                              alt={featuredContent.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
+                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide text-primary">{featuredContent.badge}</span>
+                          </div>
+                          <div className="p-2 bg-muted/20">
+                            <h4 className="font-semibold text-[11px] text-foreground group-hover:text-primary transition-colors">{featuredContent.title}</h4>
+                            <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-2">{featuredContent.description}</p>
+                          </div>
+                        </a>
+                      ) : (
+                        <Link 
+                          to={featuredContent.href}
+                          className="group block rounded-lg overflow-hidden border border-border/40 hover:border-primary/40 transition-all duration-300"
+                        >
+                          <div className="relative h-[70px] overflow-hidden bg-muted/30">
+                            <img 
+                              src={featuredContent.image} 
+                              alt={featuredContent.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
+                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide text-primary">{featuredContent.badge}</span>
+                          </div>
+                          <div className="p-2 bg-muted/20">
+                            <h4 className="font-semibold text-[11px] text-foreground group-hover:text-primary transition-colors">{featuredContent.title}</h4>
+                            <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-2">{featuredContent.description}</p>
+                          </div>
+                        </Link>
+                      )}
+                    </motion.div>
+
+                    {/* Items List */}
+                    <div className="flex-1 flex flex-col gap-0.5">
+                      {items.map((item, index) => renderItem(item, index))}
                     </div>
-                    <div className="p-3 bg-muted/30">
-                      <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">The Trading Pit</h4>
-                      <p className="text-xs text-muted-foreground mt-1">Save up to 20% with my code</p>
-                    </div>
-                  </a>
-                </motion.div>
-
-                {/* Quick Links - Right Column */}
-                <div className="flex-1 flex flex-col gap-2">
-                  {items.map((item, index) => {
-                    const Icon = item.icon;
-                    const active = isActive(item.href);
-                    const isExternal = item.href.includes('#');
-                    
-                    const className = `group flex items-start gap-3 px-3 py-3 rounded-xl w-full text-left transition-all duration-200 border-l-2 ${
-                      active 
-                        ? 'bg-primary/10 text-primary border-primary' 
-                        : 'text-foreground hover:bg-muted/60 border-transparent hover:border-primary/50'
-                    }`;
-
-                    const content = (
-                      <motion.div
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.1 + index * 0.05 }}
-                        className="flex items-start gap-3 w-full"
-                      >
-                        <div className={`p-2.5 rounded-lg transition-colors ${active ? 'bg-primary/20' : 'bg-muted group-hover:bg-primary/10'}`}>
-                          <Icon className="w-5 h-5 flex-shrink-0" />
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-semibold">{item.name}</span>
-                          {item.description && (
-                            <span className="text-xs text-muted-foreground mt-0.5">{item.description}</span>
-                          )}
-                        </div>
-                      </motion.div>
-                    );
-
-                    return isExternal ? (
-                      <a key={item.name} href={item.href} className={className}>
-                        {content}
-                      </a>
-                    ) : (
-                      <Link key={item.name} to={item.href} className={className}>
-                        {content}
-                      </Link>
-                    );
-                  })}
-                </div>
+                  </div>
+                ) : (
+                  // Two-column grid layout
+                  <div className="grid grid-cols-2 gap-0.5">
+                    {items.map((item, index) => renderItem(item, index))}
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>
@@ -354,25 +272,47 @@ export const Navigation = () => {
     {
       label: "Trading",
       items: [
-        { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp, description: "Track trading metrics" },
+        { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp, description: "Track metrics" },
         { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3, description: "In-depth analytics" },
         { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
-      ]
+      ],
+      featuredContent: {
+        title: "View My Stats",
+        description: "Full trading performance breakdown",
+        href: "/detailed-stats",
+        image: "/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png",
+        badge: "Analytics"
+      }
     },
     {
       label: "Prop Firms",
       items: [
-        { name: "Experience", href: "/prop-experience", icon: Building2, description: "Firm reviews & insights" },
+        { name: "Experience", href: "/prop-experience", icon: Building2, description: "Reviews & insights" },
         { name: "Bad Rules", href: "/bad-prop-rules", icon: AlertTriangle, description: "Rules to avoid" },
-        { name: "Achievements", href: "/#achievements", icon: Award, description: "Milestones & payouts" },
-      ]
+        { name: "Achievements", href: "/#achievements", icon: Award, description: "Milestones" },
+      ],
+      featuredContent: {
+        title: "Prop Experience",
+        description: "My journey with prop firms",
+        href: "/prop-experience",
+        image: "/lovable-uploads/8c63881d-f93d-4880-8c83-ba00c5382b3e.png",
+        badge: "Featured"
+      }
     },
     {
       label: "Resources",
       items: [
-        { name: "Discounts", href: "/discounts", icon: Tag, description: "Exclusive promo codes" },
+        { name: "Discounts", href: "/discounts", icon: Tag, description: "Promo codes" },
         { name: "Skills", href: "/#skills", icon: Target, description: "Trading skillset" },
-      ]
+      ],
+      featuredContent: {
+        title: "The Trading Pit",
+        description: "Save up to 20% with my code",
+        href: "https://tradingpit.com/?ref=truenorthtradr",
+        image: "/lovable-uploads/trading-pit-logo.jpeg",
+        badge: "Partner",
+        external: true
+      }
     }
   ];
 
@@ -396,22 +336,15 @@ export const Navigation = () => {
               Home
             </NavLink>
 
-            {/* Dropdowns */}
+            {/* Mega Menu Dropdowns */}
             {navGroups.map((group) => (
-              group.label === "Resources" ? (
-                <ResourcesMegaMenu 
-                  key={group.label} 
-                  items={group.items} 
-                  isActive={isActive}
-                />
-              ) : (
-                <NavDropdown 
-                  key={group.label} 
-                  label={group.label} 
-                  items={group.items} 
-                  isActive={isActive}
-                />
-              )
+              <MegaMenu 
+                key={group.label} 
+                label={group.label} 
+                items={group.items} 
+                isActive={isActive}
+                featuredContent={group.featuredContent}
+              />
             ))}
 
             {/* About & Contact */}
