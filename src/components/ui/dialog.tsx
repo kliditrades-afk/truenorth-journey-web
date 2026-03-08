@@ -39,10 +39,12 @@ const DialogContent = React.forwardRef<
         inset: 0,
         zIndex: 100,
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'center',
         pointerEvents: 'none',
         padding: '1rem',
+        paddingTop: '5rem',
+        overflowY: 'auto',
       }}
     >
       <DialogPrimitive.Content
