@@ -332,12 +332,12 @@ export const ChatWidget = () => {
       {isOpen && (
         <div className={cn(
           "fixed z-[9999] transition-all duration-500 ease-out",
-          // Mobile: top section, below nav header
-          "top-20 left-1/2 -translate-x-1/2 w-[calc(100vw-24px)] max-h-[calc(100vh-6rem)]",
+          // Mobile: full width, positioned below nav
+          "top-16 left-1/2 -translate-x-1/2 w-[calc(100vw-16px)] max-h-[calc(100vh-5rem)]",
           // Tablet
-          "md:w-[90vw] md:max-w-4xl",
+          "md:top-auto md:bottom-6 md:right-6 md:left-auto md:translate-x-0 md:w-[480px] md:max-h-[600px]",
           // Desktop
-          "lg:max-w-5xl"
+          "lg:w-[520px] lg:max-h-[650px] lg:bottom-8 lg:right-8"
         )}>
           {/* Glass morphism container */}
           <div className={cn(
