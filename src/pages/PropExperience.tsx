@@ -291,7 +291,7 @@ const PropExperience = () => {
                       style={{
                         width: expandedReviewId === review.id ? '' : '0px',
                         opacity: expandedReviewId === review.id ? 1 : 0,
-                        transition: 'width 250ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 200ms ease',
+                        transition: 'width 300ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease-out',
                         willChange: 'width, opacity',
                       }}
                       className={`flex-shrink-0 overflow-hidden ${
