@@ -1,37 +1,19 @@
-## Plan: Inline Slide Panel for Mobile (Matching Desktop Approach)
 
-Replace the dialog/popup approach on mobile with an inline expandable panel that slides out from the left of each review card -- the same pattern approved for desktop.
+## Fix: Share Popup Too Large on Mobile
 
-### Approach
+The share dialog on the Detailed Stats page currently appears oversized on mobile because the base dialog takes up 92% of the viewport width and the content inside (QR code, buttons, padding) isn't scaled down enough for small screens.
 
-`**src/pages/PropExperience.tsx**`:
+### Changes
 
-1. **Remove `ResponsiveDialog**` and all dialog-related imports/state (`selectedReview`, `ResponsiveDialog`, `DialogHeader`, etc.)
-2. **Add `expandedReviewId` state** (`string | null`) to track which review's rating panel is open.
-3. **Restructure each review card** into a flex row:
-  - Left side: the detailed rating panel (slides in with CSS transition)
-  - Right side: the existing review card content
-  - When collapsed: panel has `w-0 overflow-hidden opacity-0`
-  - When expanded:  on mobile the entire card layout stacks horozontally with the rating panel appearing left of the review content as a collapsible section
-4. **Mobile-specific layout** (since side-by-side won't fit on small screens):
-  - The rating panel renders **below the review content** inside the same card
-  - Uses `max-h-0 overflow-hidden` → `max-h-[500px]` transition for smooth expand/collapse
-  - Full width of the card, compact spacing (reuse existing small sizing classes)
-5. **Toggle button** text changes between "View Detailed Rating" and "Hide Rating"
-  &nbsp;
+**1. Reduce share dialog width on mobile (`src/pages/DetailedStats.tsx`)**
+- Change the DialogContent class from `sm:max-w-md` to `max-w-[85vw] sm:max-w-md` so it caps at 85% viewport width on mobile instead of inheriting the base 92vw.
+- Shrink the QR code on mobile: reduce the `size` prop to `120` and update classes to `w-[100px] h-[100px] sm:w-[180px] sm:h-[180px]`.
+- Reduce QR container padding on mobile from `p-3` to `p-2 sm:p-4`.
+- Tighten vertical spacing: change outer `space-y-4` to `space-y-3 sm:space-y-6` and `py-2` to `py-1 sm:py-4`.
 
-### Structure
+**2. Refine base dialog for smaller mobile footprint (`src/components/ui/dialog.tsx`)**
+- Adjust the mobile width from `w-[92vw]` to `w-[90vw]` for slightly more breathing room on edges.
+- Keep all other responsive breakpoints and centering logic intact.
 
-```text
-
-
-Mobile (side-by-side):
-┌──────────────┬───────────────────┐
-│ Rating Panel │  Review Card      │
-│ (slides in)  │  (existing)       │
-└──────────────┴───────────────────┘
-```
-
-### Files Changed
-
-- `**src/pages/PropExperience.tsx**` -- Replace dialog with inline expandable panel per review card
+### Result
+The share popup will appear compact and centered on mobile screens, with a smaller QR code and tighter spacing, while remaining unchanged on tablet and desktop.
