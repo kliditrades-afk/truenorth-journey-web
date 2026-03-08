@@ -610,7 +610,7 @@ export default function DetailedStats() {
       </Helmet>
     <div className="min-h-screen bg-background relative overflow-hidden grid-bg-subtle">
       {/* Background glow effects */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         <div 
           className="absolute -top-1/2 -left-1/2 w-full h-full rounded-full blur-3xl animate-pulse-subtle"
           style={{ background: "hsl(241 100% 40% / 0.05)" }}
