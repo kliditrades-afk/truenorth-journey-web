@@ -226,26 +226,28 @@ const ResourcesMegaMenu = ({
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 }}
                 >
-                  <Link 
-                    to="/discounts"
+                  <a 
+                    href="https://tradingpit.com/?ref=truenorthtradr"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group block w-[200px] rounded-xl overflow-hidden border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:shadow-glow"
                   >
                     <div className="relative h-28 overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5">
                       <img 
-                        src="/lovable-uploads/f0a40337-12db-4dd6-ae47-d0c52d1bc84e.png" 
-                        alt="Discounts preview"
-                        className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                        src="/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" 
+                        alt="The Trading Pit"
+                        className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
                       <div className="absolute bottom-2 left-3 right-3">
-                        <span className="text-xs font-bold uppercase tracking-wide text-primary">Featured</span>
+                        <span className="text-xs font-bold uppercase tracking-wide text-primary">Featured Partner</span>
                       </div>
                     </div>
                     <div className="p-3 bg-muted/30">
-                      <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">Exclusive Discounts</h4>
-                      <p className="text-xs text-muted-foreground mt-1">Save up to 50% on top prop firms</p>
+                      <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">The Trading Pit</h4>
+                      <p className="text-xs text-muted-foreground mt-1">Save up to 20% with my code</p>
                     </div>
-                  </Link>
+                  </a>
                 </motion.div>
 
                 {/* Quick Links - Right Column */}
