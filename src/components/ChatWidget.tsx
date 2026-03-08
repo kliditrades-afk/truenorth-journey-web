@@ -383,9 +383,9 @@ export const ChatWidget = () => {
             "flex flex-col max-h-[inherit]",
             "animate-scale-in"
           )}>
-            {/* Animated border glow */}
-            <div className="absolute inset-0 rounded-2xl opacity-30 pointer-events-none">
-              <div className="absolute inset-[-1px] rounded-2xl bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+            {/* Animated border shimmer */}
+            <div className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden">
+              <div className="absolute inset-[-1px] rounded-2xl bg-gradient-to-r from-transparent via-primary/30 to-transparent animate-shimmer" />
             </div>
             
             {/* Header Bar */}
