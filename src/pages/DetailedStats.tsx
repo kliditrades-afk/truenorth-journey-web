@@ -1199,10 +1199,10 @@ export default function DetailedStats() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="h-72">
+                <div className="h-80">
                   {scatterData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
-                      <ScatterChart>
+                      <ScatterChart margin={{ top: 10, right: 10, bottom: 25, left: 10 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                         <XAxis 
                           dataKey="time" 
