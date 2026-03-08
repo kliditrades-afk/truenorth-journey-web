@@ -92,7 +92,7 @@ export const Footer = () => {
                   transform: `translate(-50%, -100%) rotate(${currentTime.getSeconds() * 6}deg)` 
                 }}
               />
-              <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary dark:bg-cyan-400 rounded-full -translate-x-1/2 -translate-y-1/2" />
+              <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary dark:bg-[#0400CD] rounded-full -translate-x-1/2 -translate-y-1/2" />
             </div>
             
             <p className="text-foreground dark:text-white font-mono text-lg">{formatTime(currentTime)}</p>
