@@ -1,19 +1,21 @@
 
-## Fix: Share Popup Too Large on Mobile
 
-The share dialog on the Detailed Stats page currently appears oversized on mobile because the base dialog takes up 92% of the viewport width and the content inside (QR code, buttons, padding) isn't scaled down enough for small screens.
+## Change `payout_processing_hours` to support decimal values
 
-### Changes
+The `certificates` table has `payout_processing_hours` defined as `integer`, which only allows whole numbers. To support values like `0.25` (15 minutes), we need to change the column type to `numeric`.
 
-**1. Reduce share dialog width on mobile (`src/pages/DetailedStats.tsx`)**
-- Change the DialogContent class from `sm:max-w-md` to `max-w-[85vw] sm:max-w-md` so it caps at 85% viewport width on mobile instead of inheriting the base 92vw.
-- Shrink the QR code on mobile: reduce the `size` prop to `120` and update classes to `w-[100px] h-[100px] sm:w-[180px] sm:h-[180px]`.
-- Reduce QR container padding on mobile from `p-3` to `p-2 sm:p-4`.
-- Tighten vertical spacing: change outer `space-y-4` to `space-y-3 sm:space-y-6` and `py-2` to `py-1 sm:py-4`.
+### What will change
 
-**2. Refine base dialog for smaller mobile footprint (`src/components/ui/dialog.tsx`)**
-- Adjust the mobile width from `w-[92vw]` to `w-[90vw]` for slightly more breathing room on edges.
-- Keep all other responsive breakpoints and centering logic intact.
+1. **Database migration**: Alter `certificates.payout_processing_hours` from `integer` to `numeric` — this is a non-destructive change; existing whole-number values will be preserved automatically.
 
-### Result
-The share popup will appear compact and centered on mobile screens, with a smaller QR code and tighter spacing, while remaining unchanged on tablet and desktop.
+2. **No code changes needed**: The Supabase client and existing queries will work with `numeric` the same way they work with `integer`. The TypeScript types will auto-update after the migration.
+
+### Migration SQL
+
+```sql
+ALTER TABLE certificates
+ALTER COLUMN payout_processing_hours TYPE numeric;
+```
+
+Single migration, no data loss, no downtime.
+
