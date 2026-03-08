@@ -1,5 +1,4 @@
 import * as React from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Dialog,
   DialogContent,
@@ -16,16 +15,10 @@ interface ResponsiveDialogProps {
 }
 
 export function ResponsiveDialog({ open, onOpenChange, children, className }: ResponsiveDialogProps) {
-  const isMobile = useIsMobile();
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={`${
-          isMobile
-            ? "!top-4 !left-4 !right-auto !bottom-auto !translate-x-0 !translate-y-0 w-[90vw] max-w-md max-h-[85vh] overflow-y-auto"
-            : ""
-        } ${className || ""}`}
+        className={`max-w-[85vw] sm:max-w-md left-4 top-4 translate-x-0 translate-y-0 md:left-[50%] md:top-[50%] md:translate-x-[-50%] md:translate-y-[-50%] max-h-[85vh] overflow-y-auto ${className || ""}`}
       >
         {children}
       </DialogContent>
@@ -42,18 +35,12 @@ interface ResponsiveDialogTriggerProps {
 }
 
 export function ResponsiveDialogWithTrigger({ open, onOpenChange, trigger, children, className }: ResponsiveDialogTriggerProps) {
-  const isMobile = useIsMobile();
-
   return (
     <>
       <div onClick={() => onOpenChange(true)}>{trigger}</div>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent
-          className={`${
-            isMobile
-              ? "!top-4 !left-4 !right-auto !bottom-auto !translate-x-0 !translate-y-0 w-[90vw] max-w-md max-h-[85vh] overflow-y-auto"
-              : ""
-          } ${className || ""}`}
+          className={`max-w-[85vw] sm:max-w-md left-4 top-4 translate-x-0 translate-y-0 md:left-[50%] md:top-[50%] md:translate-x-[-50%] md:translate-y-[-50%] max-h-[85vh] overflow-y-auto ${className || ""}`}
         >
           {children}
         </DialogContent>
