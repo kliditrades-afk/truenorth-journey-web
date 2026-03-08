@@ -277,10 +277,6 @@ const PropExperience = () => {
                   className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)} overflow-hidden`}
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  key={review.id} 
-                  className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)}`}
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
                   <CardContent className="p-6 sm:p-8">
                     {/* Header */}
                     <div className="flex items-start gap-4 mb-6">
