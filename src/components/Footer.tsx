@@ -51,15 +51,15 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-background dark:bg-[#0a0a0f] border-t border-primary/20 dark:border-cyan-500/20 overflow-hidden">
+    <footer className="relative bg-background dark:bg-[#0a0a0f] border-t border-primary/20 dark:border-[#0400CD]/20 overflow-hidden">
       {/* Background gradient effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 dark:from-cyan-500/5 via-transparent to-accent/5 dark:to-blue-500/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 dark:from-[#0400CD]/5 via-transparent to-accent/5 dark:to-[#0400CD]/5 pointer-events-none" />
       
       <div className="container mx-auto px-6 py-16 relative pr-40 lg:pr-80">
         {/* Top Section - Tagline */}
         <div className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground dark:text-white tracking-tight">
-            FROM <span className="text-primary dark:text-cyan-400">PROP TO PROFIT</span>
+            FROM <span className="text-primary dark:text-[#0400CD]">PROP TO PROFIT</span>
           </h2>
         </div>
 
@@ -71,11 +71,11 @@ export const Footer = () => {
             <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">YOUR TIMEZONE</p>
             
             <div className="relative w-20 h-20 mb-4">
-              <div className="absolute inset-0 border-2 border-primary/30 dark:border-cyan-500/30 rounded-full" />
-              <div className="absolute inset-2 border border-primary/20 dark:border-cyan-500/20 rounded-full" />
+              <div className="absolute inset-0 border-2 border-primary/30 dark:border-[#0400CD]/30 rounded-full" />
+              <div className="absolute inset-2 border border-primary/20 dark:border-[#0400CD]/20 rounded-full" />
               {/* Clock hands */}
               <div 
-                className="absolute top-1/2 left-1/2 w-0.5 h-5 bg-primary dark:bg-cyan-400 origin-bottom rounded-full"
+                className="absolute top-1/2 left-1/2 w-0.5 h-5 bg-primary dark:bg-[#0400CD] origin-bottom rounded-full"
                 style={{ 
                   transform: `translate(-50%, -100%) rotate(${(currentTime.getHours() % 12) * 30 + currentTime.getMinutes() * 0.5}deg)` 
                 }}
@@ -92,7 +92,7 @@ export const Footer = () => {
                   transform: `translate(-50%, -100%) rotate(${currentTime.getSeconds() * 6}deg)` 
                 }}
               />
-              <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary dark:bg-cyan-400 rounded-full -translate-x-1/2 -translate-y-1/2" />
+              <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary dark:bg-[#0400CD] rounded-full -translate-x-1/2 -translate-y-1/2" />
             </div>
             
             <p className="text-foreground dark:text-white font-mono text-lg">{formatTime(currentTime)}</p>
@@ -105,9 +105,9 @@ export const Footer = () => {
           <div>
             <p className="text-xs text-muted-foreground/60 dark:text-gray-500 uppercase tracking-widest mb-2">MARKET SESSION</p>
             <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">ACTIVE</p>
-            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-cyan-500 to-transparent mb-4 max-w-[200px]" />
+            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-[#0400CD] to-transparent mb-4 max-w-[200px]" />
             
-            <p className="text-primary dark:text-cyan-400 font-mono text-sm mb-1">
+            <p className="text-primary dark:text-[#0400CD] font-mono text-sm mb-1">
               {(() => {
                 const hour = currentTime.getUTCHours();
                 if (hour >= 0 && hour < 8) return "ASIAN SESSION";
@@ -125,9 +125,9 @@ export const Footer = () => {
           <div>
             <p className="text-xs text-muted-foreground/60 dark:text-gray-500 uppercase tracking-widest mb-2">TRADING FOCUS</p>
             <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">PHILOSOPHY</p>
-            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-cyan-500 to-transparent mb-4 max-w-[200px]" />
+            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-[#0400CD] to-transparent mb-4 max-w-[200px]" />
             
-            <p className="text-primary dark:text-cyan-400 font-mono text-sm mb-1">TRADE YOUR EDGE</p>
+            <p className="text-primary dark:text-[#0400CD] font-mono text-sm mb-1">TRADE YOUR EDGE</p>
             <p className="text-muted-foreground/60 dark:text-gray-500 font-mono text-xs">CONSISTENCY OVER PERFECTION</p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export const Footer = () => {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-xs text-muted-foreground hover:text-primary dark:text-gray-400 dark:hover:text-cyan-400 transition-colors tracking-widest"
+                className="text-xs text-muted-foreground hover:text-primary dark:text-gray-400 dark:hover:text-[#0400CD] transition-colors tracking-widest"
               >
                 {link.label}
               </a>
@@ -160,7 +160,7 @@ export const Footer = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-cyan-400 transition-colors"
+                className="text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-[#0400CD] transition-colors"
                 aria-label={social.label}
               >
                 <social.icon className="w-4 h-4" />
@@ -168,7 +168,7 @@ export const Footer = () => {
             ))}
             <button
               onClick={scrollToTop}
-              className="ml-4 p-2 border border-border hover:border-primary/50 dark:border-gray-700 dark:hover:border-cyan-500/50 rounded-lg text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-cyan-400 transition-all"
+              className="ml-4 p-2 border border-border hover:border-primary/50 dark:border-gray-700 dark:hover:border-[#0400CD]/50 rounded-lg text-muted-foreground/60 hover:text-primary dark:text-gray-500 dark:hover:text-[#0400CD] transition-all"
               aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4" />
