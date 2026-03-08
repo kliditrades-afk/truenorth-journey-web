@@ -168,7 +168,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center group">
-            <span className="text-xl lg:text-2xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent">
+            <span className="text-xl lg:text-2xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD]">
               truenorthtradr
             </span>
           </Link>
