@@ -342,9 +342,11 @@ export const ChatWidget = () => {
           {/* Glass morphism container */}
           <div className={cn(
             "relative overflow-hidden rounded-2xl",
-            "glass-morphism-strong",
-            "border border-primary/20",
-            "shadow-[0_20px_60px_rgba(4,0,205,0.3),0_8px_24px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.1)]"
+            "bg-background/95 backdrop-blur-xl",
+            "border border-border/40",
+            "shadow-[0_20px_60px_rgba(0,0,0,0.15),0_8px_24px_rgba(0,0,0,0.08)]",
+            "dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),0_8px_24px_rgba(0,0,0,0.2)]",
+            "flex flex-col max-h-[inherit]"
           )}>
             {/* Animated border glow */}
             <div className="absolute inset-0 rounded-2xl opacity-50 pointer-events-none">
