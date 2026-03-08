@@ -514,7 +514,19 @@ export const Navigation = () => {
                     <div className="space-y-1">
                       <a 
                         href="/#about" 
-                        onClick={() => setIsMenuOpen(false)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setIsMenuOpen(false);
+                          const basePath = '/';
+                          if (location.pathname === basePath) {
+                            setTimeout(() => {
+                              const el = document.getElementById('about');
+                              if (el) el.scrollIntoView({ behavior: 'smooth' });
+                            }, 350);
+                          } else {
+                            window.location.href = '/#about';
+                          }
+                        }}
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                           isActive('/#about') ? 'bg-primary/10 text-primary' : 'hover:bg-muted/60'
                         }`}
@@ -524,7 +536,19 @@ export const Navigation = () => {
                       </a>
                       <a 
                         href="/#contact" 
-                        onClick={() => setIsMenuOpen(false)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setIsMenuOpen(false);
+                          const basePath = '/';
+                          if (location.pathname === basePath) {
+                            setTimeout(() => {
+                              const el = document.getElementById('contact');
+                              if (el) el.scrollIntoView({ behavior: 'smooth' });
+                            }, 350);
+                          } else {
+                            window.location.href = '/#contact';
+                          }
+                        }}
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                           isActive('/#contact') ? 'bg-primary/10 text-primary' : 'hover:bg-muted/60'
                         }`}
