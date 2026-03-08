@@ -442,11 +442,31 @@ export const Navigation = () => {
                         {group.items.map((item) => {
                           const Icon = item.icon;
                           const active = isActive(item.href);
-                          const isExternal = item.href.includes('#');
+                          const isHashLink = item.href.includes('#');
                           
                           const className = `flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                             active ? 'bg-primary/10 text-primary' : 'hover:bg-muted/60'
                           }`;
+
+                          const handleHashClick = (e: React.MouseEvent) => {
+                            e.preventDefault();
+                            setIsMenuOpen(false);
+                            const hash = item.href.split('#')[1];
+                            const basePath = item.href.split('#')[0] || '/';
+                            
+                            // If we're already on the right page, scroll after sheet closes
+                            if (location.pathname === basePath || (basePath === '/' && location.pathname === '/')) {
+                              setTimeout(() => {
+                                const el = document.getElementById(hash);
+                                if (el) {
+                                  el.scrollIntoView({ behavior: 'smooth' });
+                                }
+                              }, 350);
+                            } else {
+                              // Navigate to page then scroll
+                              window.location.href = item.href;
+                            }
+                          };
 
                           const content = (
                             <>
@@ -460,12 +480,12 @@ export const Navigation = () => {
                             </>
                           );
 
-                          return isExternal ? (
+                          return isHashLink ? (
                             <a 
                               key={item.name} 
                               href={item.href} 
                               className={className}
-                              onClick={() => setIsMenuOpen(false)}
+                              onClick={handleHashClick}
                             >
                               {content}
                             </a>
