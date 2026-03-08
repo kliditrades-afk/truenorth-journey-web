@@ -59,7 +59,7 @@ export const Footer = () => {
         {/* Top Section - Tagline */}
         <div className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground dark:text-white tracking-tight">
-            FROM <span className="text-primary dark:text-cyan-400">PROP TO PROFIT</span>
+            FROM <span className="text-primary dark:text-[#0400CD]">PROP TO PROFIT</span>
           </h2>
         </div>
 
