@@ -179,7 +179,7 @@ export const Footer = () => {
         {/* Copyright & Disclaimer */}
         <div className="text-center mt-8 space-y-2">
           <p className="text-xs text-muted-foreground/40 dark:text-gray-600">
-            Copyright © 2025 truenorthtradr. The performance museum.
+            Copyright © 2025–2026 truenorthtradr. The performance museum.
           </p>
           <p className="text-xs text-muted-foreground/30 dark:text-gray-700 max-w-2xl mx-auto leading-relaxed">
             truenorthtradr is a personal achievement portfolio. It is not a proprietary trading firm, brokerage, or financial service provider. We are not affiliated with truenorthtrader.com.
