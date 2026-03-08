@@ -287,7 +287,6 @@ const PropExperience = () => {
                           : 'w-0 opacity-0'
                       }`}
                     >
-                    >
                       <div className="w-[180px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-2 sm:space-y-3 h-full">
                         {/* Overall Rating */}
                         <div className="text-center p-2 sm:p-3 bg-muted/50 rounded-md metallic-surface">
