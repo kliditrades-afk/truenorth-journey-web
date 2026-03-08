@@ -145,7 +145,7 @@ export const Footer = () => {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-xs text-muted-foreground hover:text-primary dark:text-gray-400 dark:hover:text-cyan-400 transition-colors tracking-widest"
+                className="text-xs text-muted-foreground hover:text-primary dark:text-gray-400 dark:hover:text-[#0400CD] transition-colors tracking-widest"
               >
                 {link.label}
               </a>
