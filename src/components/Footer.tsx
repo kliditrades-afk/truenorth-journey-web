@@ -71,8 +71,8 @@ export const Footer = () => {
             <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">YOUR TIMEZONE</p>
             
             <div className="relative w-20 h-20 mb-4">
-              <div className="absolute inset-0 border-2 border-primary/30 dark:border-cyan-500/30 rounded-full" />
-              <div className="absolute inset-2 border border-primary/20 dark:border-cyan-500/20 rounded-full" />
+              <div className="absolute inset-0 border-2 border-primary/30 dark:border-[#0400CD]/30 rounded-full" />
+              <div className="absolute inset-2 border border-primary/20 dark:border-[#0400CD]/20 rounded-full" />
               {/* Clock hands */}
               <div 
                 className="absolute top-1/2 left-1/2 w-0.5 h-5 bg-primary dark:bg-cyan-400 origin-bottom rounded-full"
