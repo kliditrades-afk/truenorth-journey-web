@@ -67,7 +67,7 @@ const MegaMenu = ({
     const className = `group flex items-center gap-3 px-3 py-2.5 rounded-lg w-full text-left transition-all duration-200 ${
       active 
         ? 'bg-primary/10 text-primary' 
-        : 'text-foreground hover:bg-muted/50'
+        : 'text-foreground hover:bg-muted/40'
     }`;
 
     const content = (
@@ -77,8 +77,8 @@ const MegaMenu = ({
         transition={{ delay: 0.03 + index * 0.02 }}
         className="flex items-center gap-3 w-full"
       >
-        <div className={`p-1.5 rounded-md transition-colors ${active ? 'bg-primary/20' : 'bg-muted/60 group-hover:bg-primary/10'}`}>
-          <Icon className="w-4 h-4 flex-shrink-0" />
+        <div className={`p-1.5 rounded-md transition-colors metallic-surface ${active ? 'bg-primary/20' : 'bg-muted/40 group-hover:bg-primary/10'}`}>
+          <Icon className={`w-4 h-4 flex-shrink-0 ${active ? '' : 'metallic-icon'}`} />
         </div>
         <div className="flex flex-col min-w-0">
           <span className="text-sm font-medium">{item.name}</span>
