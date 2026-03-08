@@ -1428,7 +1428,7 @@ function ExportMetric({
   value 
 }: { 
   label: string; 
-  value: number 
+  value: number | string 
 }) {
   return (
     <div>
