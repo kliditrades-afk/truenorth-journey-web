@@ -125,7 +125,7 @@ export const Footer = () => {
           <div>
             <p className="text-xs text-muted-foreground/60 dark:text-gray-500 uppercase tracking-widest mb-2">TRADING FOCUS</p>
             <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">PHILOSOPHY</p>
-            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-cyan-500 to-transparent mb-4 max-w-[200px]" />
+            <div className="h-0.5 bg-gradient-to-r from-primary dark:from-[#0400CD] to-transparent mb-4 max-w-[200px]" />
             
             <p className="text-primary dark:text-cyan-400 font-mono text-sm mb-1">TRADE YOUR EDGE</p>
             <p className="text-muted-foreground/60 dark:text-gray-500 font-mono text-xs">CONSISTENCY OVER PERFECTION</p>
