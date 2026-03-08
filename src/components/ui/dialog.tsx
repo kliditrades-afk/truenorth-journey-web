@@ -32,12 +32,12 @@ const DialogContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPortal>
-    <DialogOverlay className="flex items-center justify-center" />
+    <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
       style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
       className={cn(
-        "z-[100] grid w-[90vw] sm:w-[85vw] md:w-full max-w-lg max-h-[85vh] sm:max-h-[90vh] gap-3 sm:gap-4 border bg-background p-3 sm:p-6 shadow-lg rounded-lg overflow-y-auto data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+        "z-[100] grid w-[90vw] sm:w-[85vw] md:w-full max-w-lg max-h-[85vh] sm:max-h-[90vh] gap-3 sm:gap-4 border bg-background p-3 sm:p-6 shadow-lg rounded-lg overflow-y-auto",
         className
       )}
       {...props}
