@@ -63,7 +63,5 @@ export function ResponsiveDialogWithTrigger({ open, onOpenChange, trigger, child
 }
 
 // Re-export header components that work in both contexts
-export { DialogHeader as ResponsiveDialogHeader } from "@/components/ui/dialog";
-export { DialogTitle as ResponsiveDialogTitle } from "@/components/ui/dialog";
-export { DialogDescription as ResponsiveDialogDescription } from "@/components/ui/dialog";
+export { DialogHeader as ResponsiveDialogHeader, DialogTitle as ResponsiveDialogTitle, DialogDescription as ResponsiveDialogDescription } from "@/components/ui/dialog";
 export { DialogDescription as ResponsiveDialogDescription } from "@/components/ui/dialog";
