@@ -406,7 +406,7 @@ export const ChatWidget = () => {
                   size="icon"
                   onClick={() => {
                     setIsOpen(false);
-                    setIsExpanded(false);
+                    setIsExpanded(true);
                   }}
                   className={cn(
                     "hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors",
