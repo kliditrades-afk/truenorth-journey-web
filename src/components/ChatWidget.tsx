@@ -380,7 +380,8 @@ export const ChatWidget = () => {
             "border border-border/40",
             "shadow-[0_20px_60px_rgba(0,0,0,0.15),0_8px_24px_rgba(0,0,0,0.08)]",
             "dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),0_8px_24px_rgba(0,0,0,0.2)]",
-            "flex flex-col max-h-[inherit]"
+            "flex flex-col max-h-[inherit]",
+            "animate-scale-in"
           )}>
             {/* Animated border glow */}
             <div className="absolute inset-0 rounded-2xl opacity-30 pointer-events-none">
