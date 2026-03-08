@@ -42,7 +42,7 @@ const PropExperience = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterRating, setFilterRating] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
-  const [selectedReview, setSelectedReview] = useState<PropReview | null>(null);
+  const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchReviews = async () => {
