@@ -317,14 +317,14 @@ export const Navigation = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-morphism nav-glow-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 metallic-surface glass-morphism nav-glow-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[68px]">
-          {/* Logo with shimmer effect */}
+          {/* Logo with metallic shimmer effect */}
           <Link to="/" className="flex items-center group">
-            <span className="text-xl lg:text-2xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD] relative overflow-hidden">
+            <span className="text-xl lg:text-2xl font-black tracking-tight metallic-accent relative overflow-hidden">
               truenorthtradr
-              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
             </span>
           </Link>
 
