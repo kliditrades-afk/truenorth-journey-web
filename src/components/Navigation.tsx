@@ -292,11 +292,11 @@ export const Navigation = () => {
         { name: "Achievements", href: "/#achievements", icon: Award, description: "Milestones" },
       ],
       featuredContent: {
-        title: "Prop Experience",
-        description: "My journey with prop firms",
+        title: "Brutally Honest",
+        description: "My real prop firm experiences",
         href: "/prop-experience",
-        image: "/lovable-uploads/8c63881d-f93d-4880-8c83-ba00c5382b3e.png",
-        badge: "Featured"
+        image: "/lovable-uploads/prop-firms-featured.jpeg",
+        badge: "Reviews"
       }
     },
     {
