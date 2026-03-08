@@ -17,9 +17,7 @@ interface ResponsiveDialogProps {
 export function ResponsiveDialog({ open, onOpenChange, children, className }: ResponsiveDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className={`w-[92vw] sm:w-[85vw] md:w-full max-h-[80vh] sm:max-h-[90vh] overflow-y-auto p-3 sm:p-6 ${className || ""}`}
-      >
+      <DialogContent className={className}>
         {children}
       </DialogContent>
     </Dialog>
@@ -39,9 +37,7 @@ export function ResponsiveDialogWithTrigger({ open, onOpenChange, trigger, child
     <>
       <div onClick={() => onOpenChange(true)}>{trigger}</div>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent
-          className={`w-[92vw] sm:w-[85vw] md:w-full max-h-[80vh] sm:max-h-[90vh] overflow-y-auto p-3 sm:p-6 ${className || ""}`}
-        >
+        <DialogContent className={className}>
           {children}
         </DialogContent>
       </Dialog>
