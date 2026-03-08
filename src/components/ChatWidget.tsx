@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { X, Send, Loader2, ThumbsUp, ThumbsDown, Zap, ChevronUp, ChevronDown } from "lucide-react";
+import { X, Send, Loader2, ThumbsUp, ThumbsDown, Zap, ChevronUp, ChevronDown, Home, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 interface Message {
   role: "user" | "assistant";
@@ -16,34 +16,64 @@ interface Message {
   rated?: number;
 }
 
+const QUICK_QUESTIONS = [
+  "Who is Robert?",
+  "Best prop firms?",
+  "Trading stats overview",
+  "Discount codes",
+  "Platform reviews",
+];
+
+const ROUTE_BREADCRUMBS: Record<string, { label: string; path: string }[]> = {
+  "/": [{ label: "Home", path: "/" }],
+  "/detailed-stats": [
+    { label: "Home", path: "/" },
+    { label: "Detailed Stats", path: "/detailed-stats" },
+  ],
+  "/prop-experience": [
+    { label: "Home", path: "/" },
+    { label: "Prop Experience", path: "/prop-experience" },
+  ],
+  "/more-achievements": [
+    { label: "Home", path: "/" },
+    { label: "Achievements", path: "/more-achievements" },
+  ],
+  "/discounts": [
+    { label: "Home", path: "/" },
+    { label: "Discounts", path: "/discounts" },
+  ],
+  "/bad-prop-rules": [
+    { label: "Home", path: "/" },
+    { label: "Bad Prop Rules", path: "/bad-prop-rules" },
+  ],
+  "/trading-platforms": [
+    { label: "Home", path: "/" },
+    { label: "Trading Platforms", path: "/trading-platforms" },
+  ],
+};
+
 // Parse markdown bold and links into React elements
 const parseMessageContent = (content: string, navigate: (path: string) => void) => {
   const elements: React.ReactNode[] = [];
   let lastIndex = 0;
   
-  // Combined regex for bold (**text**) and links ([text](url))
   const combinedRegex = /(\*\*([^*]+)\*\*)|(\[([^\]]+)\]\(([^)]+)\))/g;
   let match;
   
   while ((match = combinedRegex.exec(content)) !== null) {
-    // Add text before match
     if (match.index > lastIndex) {
       elements.push(content.slice(lastIndex, match.index));
     }
     
     if (match[1]) {
-      // Bold text match
       elements.push(
         <strong key={match.index} className="font-semibold text-foreground">
           {match[2]}
         </strong>
       );
     } else if (match[3]) {
-      // Link match
       const linkText = match[4];
       const linkUrl = match[5];
-      
-      // Check if internal link
       const isInternal = linkUrl.startsWith('/') || linkUrl.startsWith('#');
       
       if (isInternal) {
@@ -52,7 +82,6 @@ const parseMessageContent = (content: string, navigate: (path: string) => void) 
             key={match.index}
             onClick={() => {
               if (linkUrl.startsWith('/#')) {
-                // Hash link on home page
                 navigate('/');
                 setTimeout(() => {
                   const element = document.querySelector(linkUrl.replace('/', ''));
@@ -85,7 +114,6 @@ const parseMessageContent = (content: string, navigate: (path: string) => void) 
     lastIndex = match.index + match[0].length;
   }
   
-  // Add remaining text
   if (lastIndex < content.length) {
     elements.push(content.slice(lastIndex));
   }
@@ -96,6 +124,7 @@ const parseMessageContent = (content: string, navigate: (path: string) => void) 
 export const ChatWidget = () => {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(true);
   const [messages, setMessages] = useState<Message[]>([
@@ -112,7 +141,8 @@ export const ChatWidget = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
-  // Listen for external open trigger (from Navigation on mobile)
+  const breadcrumbs = ROUTE_BREADCRUMBS[location.pathname] || [{ label: "Home", path: "/" }];
+
   useEffect(() => {
     const handler = () => setIsOpen(true);
     window.addEventListener('tnt-assist-open', handler);
@@ -246,6 +276,11 @@ export const ChatWidget = () => {
     streamChat(input);
   };
 
+  const handleQuickQuestion = (question: string) => {
+    if (isLoading) return;
+    streamChat(question);
+  };
+
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -273,6 +308,9 @@ export const ChatWidget = () => {
     }
   };
 
+  // Only show quick questions when there's just the initial greeting
+  const showQuickQuestions = messages.length === 1 && messages[0].role === "assistant";
+
   return (
     <>
       {/* TNT ASSIST Floating Button — hidden on mobile (moved to nav header) */}
@@ -280,11 +318,8 @@ export const ChatWidget = () => {
         <div
           className={cn(
             "fixed z-[9999]",
-            // Hidden on mobile — button is in the nav header instead
             "hidden md:block",
-            // Tablet: right-6, bottom-8, scale 1
-            "md:right-6 md:bottom-8 md:scale-100",
-            // Desktop: right-10, bottom-10
+            "md:right-6 md:bottom-8",
             "lg:right-10 lg:bottom-10",
             "origin-bottom-right"
           )}
@@ -301,7 +336,8 @@ export const ChatWidget = () => {
             "transition-all duration-500 ease-out",
             "hover:scale-105",
             "overflow-hidden",
-            "px-5 py-3.5"
+            "px-5 py-3.5",
+            "animate-pulse"
           )}
           aria-label="Open TNT Assist chat"
         >
@@ -328,16 +364,15 @@ export const ChatWidget = () => {
         </div>
       )}
 
-      {/* Horizontal Chat Bar */}
+      {/* Chat Panel */}
       {isOpen && (
         <div className={cn(
           "fixed z-[9999] transition-all duration-500 ease-out",
           // Mobile: full width, positioned below nav
           "top-16 left-1/2 -translate-x-1/2 w-[calc(100vw-16px)] max-h-[calc(100vh-5rem)]",
-          // Tablet
-          "md:top-auto md:bottom-6 md:right-6 md:left-auto md:translate-x-0 md:w-[480px] md:max-h-[600px]",
-          // Desktop
-          "lg:w-[520px] lg:max-h-[650px] lg:bottom-8 lg:right-8"
+          // Desktop: centered on screen
+          "md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[520px] md:max-h-[640px]",
+          "lg:w-[560px] lg:max-h-[680px]"
         )}>
           {/* Glass morphism container */}
           <div className={cn(
@@ -360,7 +395,6 @@ export const ChatWidget = () => {
               isMobile ? "px-3 py-2" : "px-4 py-2.5"
             )}>
               <div className="flex items-center gap-3">
-                {/* Logo/Icon */}
                 <div className={cn(
                   "relative flex items-center justify-center rounded-lg",
                   "bg-gradient-to-br from-primary/20 to-primary/5",
@@ -383,7 +417,6 @@ export const ChatWidget = () => {
               </div>
               
               <div className="flex items-center gap-1.5">
-                {/* Expand/Collapse button */}
                 <Button
                   variant="ghost"
                   size="icon"
@@ -400,7 +433,6 @@ export const ChatWidget = () => {
                   )}
                 </Button>
                 
-                {/* Close button */}
                 <Button
                   variant="ghost"
                   size="icon"
@@ -418,17 +450,51 @@ export const ChatWidget = () => {
               </div>
             </div>
 
+            {/* Breadcrumbs */}
+            <div className={cn(
+              "flex items-center gap-1 border-b border-border/30 bg-muted/30",
+              isMobile ? "px-3 py-1.5" : "px-4 py-2"
+            )}>
+              {breadcrumbs.map((crumb, index) => (
+                <div key={crumb.path} className="flex items-center gap-1">
+                  {index > 0 && (
+                    <ChevronRight className="h-3 w-3 text-muted-foreground/50" />
+                  )}
+                  {index === 0 ? (
+                    <button
+                      onClick={() => navigate(crumb.path)}
+                      className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      <Home className="h-3 w-3" />
+                      <span className="sr-only md:not-sr-only">{crumb.label}</span>
+                    </button>
+                  ) : index === breadcrumbs.length - 1 ? (
+                    <span className="text-xs font-medium text-foreground/80">
+                      {crumb.label}
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => navigate(crumb.path)}
+                      className="text-xs text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {crumb.label}
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+
             {/* Expanded Messages Area */}
             <div className={cn(
               "overflow-hidden transition-all duration-500 ease-out flex-1",
               isExpanded 
-                ? isMobile ? "max-h-[calc(100vh-14rem)]" : "max-h-[480px]"
+                ? isMobile ? "max-h-[calc(100vh-18rem)]" : "max-h-[420px]"
                 : "max-h-0"
             )}>
               <ScrollArea 
                 className={cn(
                   "bg-gradient-to-b from-transparent to-muted/5",
-                  isMobile ? "h-[calc(100vh-14rem)] p-3" : "h-[480px] p-4"
+                  isMobile ? "h-[calc(100vh-18rem)] p-3" : "h-[420px] p-4"
                 )} 
                 ref={scrollRef}
               >
@@ -497,6 +563,29 @@ export const ChatWidget = () => {
                       </div>
                     </div>
                   ))}
+
+                  {/* Quick Questions */}
+                  {showQuickQuestions && (
+                    <div className="flex flex-wrap gap-2 pt-2 animate-fade-in">
+                      {QUICK_QUESTIONS.map((question) => (
+                        <button
+                          key={question}
+                          onClick={() => handleQuickQuestion(question)}
+                          disabled={isLoading}
+                          className={cn(
+                            "text-xs px-3 py-1.5 rounded-full",
+                            "border border-primary/30 bg-primary/5",
+                            "text-primary hover:bg-primary/10 hover:border-primary/50",
+                            "transition-all duration-200",
+                            "disabled:opacity-50 disabled:cursor-not-allowed"
+                          )}
+                        >
+                          {question}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
                   {isLoading && (
                     <div className="flex justify-start animate-fade-in">
                       <div className="flex items-center gap-2">
