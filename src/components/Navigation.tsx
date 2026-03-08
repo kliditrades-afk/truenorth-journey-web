@@ -67,7 +67,7 @@ const MegaMenu = ({
     const className = `group flex items-center gap-3 px-3 py-2.5 rounded-lg w-full text-left transition-all duration-200 ${
       active 
         ? 'bg-primary/10 text-primary' 
-        : 'text-foreground hover:bg-muted/50'
+        : 'text-foreground hover:bg-muted/40'
     }`;
 
     const content = (
@@ -77,8 +77,8 @@ const MegaMenu = ({
         transition={{ delay: 0.03 + index * 0.02 }}
         className="flex items-center gap-3 w-full"
       >
-        <div className={`p-1.5 rounded-md transition-colors ${active ? 'bg-primary/20' : 'bg-muted/60 group-hover:bg-primary/10'}`}>
-          <Icon className="w-4 h-4 flex-shrink-0" />
+        <div className={`p-1.5 rounded-md transition-colors metallic-surface ${active ? 'bg-primary/20' : 'bg-muted/40 group-hover:bg-primary/10'}`}>
+          <Icon className={`w-4 h-4 flex-shrink-0 ${active ? '' : 'metallic-icon'}`} />
         </div>
         <div className="flex flex-col min-w-0">
           <span className="text-sm font-medium">{item.name}</span>
@@ -140,10 +140,10 @@ const MegaMenu = ({
             transition={{ duration: 0.18, ease: [0.4, 0, 0.2, 1] }}
             className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50"
           >
-            <div className={`bg-popover/95 backdrop-blur-xl border border-border/40 rounded-xl shadow-lg overflow-hidden ${featuredContent ? 'w-[380px]' : 'w-[320px]'}`}>
+            <div className={`metallic-surface bg-popover/90 backdrop-blur-xl border border-border/30 rounded-xl shadow-elegant overflow-hidden ${featuredContent ? 'w-[380px]' : 'w-[320px]'}`}>
               {/* Header */}
-              <div className="px-4 py-2 border-b border-border/30 bg-gradient-to-r from-primary/5 to-transparent">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/60">{label}</span>
+              <div className="px-4 py-2 border-b border-border/20 bg-gradient-to-r from-muted/50 to-transparent">
+                <span className="text-[10px] font-semibold uppercase tracking-wider metallic-accent">{label}</span>
               </div>
               
               <div className="p-2.5">
@@ -162,18 +162,18 @@ const MegaMenu = ({
                           href={featuredContent.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group block rounded-lg overflow-hidden border border-border/40 hover:border-primary/40 transition-all duration-300"
+                          className="group block rounded-lg overflow-hidden metallic-surface border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
                         >
-                          <div className="relative h-[70px] overflow-hidden bg-muted/30">
+                          <div className="relative h-[70px] overflow-hidden bg-muted/20">
                             <img 
                               src={featuredContent.image} 
                               alt={featuredContent.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
-                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide text-primary">{featuredContent.badge}</span>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide metallic-accent">{featuredContent.badge}</span>
                           </div>
-                          <div className="p-2 bg-muted/20">
+                          <div className="p-2 bg-muted/10">
                             <h4 className="font-semibold text-[11px] text-foreground group-hover:text-primary transition-colors">{featuredContent.title}</h4>
                             <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-2">{featuredContent.description}</p>
                           </div>
@@ -181,18 +181,18 @@ const MegaMenu = ({
                       ) : (
                         <Link 
                           to={featuredContent.href}
-                          className="group block rounded-lg overflow-hidden border border-border/40 hover:border-primary/40 transition-all duration-300"
+                          className="group block rounded-lg overflow-hidden metallic-surface border border-border/30 hover:border-primary/30 transition-all duration-300 hover:shadow-glow"
                         >
-                          <div className="relative h-[70px] overflow-hidden bg-muted/30">
+                          <div className="relative h-[70px] overflow-hidden bg-muted/20">
                             <img 
                               src={featuredContent.image} 
                               alt={featuredContent.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
-                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide text-primary">{featuredContent.badge}</span>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+                            <span className="absolute bottom-1 left-1.5 text-[9px] font-bold uppercase tracking-wide metallic-accent">{featuredContent.badge}</span>
                           </div>
-                          <div className="p-2 bg-muted/20">
+                          <div className="p-2 bg-muted/10">
                             <h4 className="font-semibold text-[11px] text-foreground group-hover:text-primary transition-colors">{featuredContent.title}</h4>
                             <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-2">{featuredContent.description}</p>
                           </div>
@@ -317,14 +317,14 @@ export const Navigation = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-morphism nav-glow-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 metallic-surface glass-morphism nav-glow-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[68px]">
-          {/* Logo with shimmer effect */}
+          {/* Logo with metallic shimmer effect */}
           <Link to="/" className="flex items-center group">
-            <span className="text-xl lg:text-2xl font-black tracking-tight bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD] relative overflow-hidden">
+            <span className="text-xl lg:text-2xl font-black tracking-tight metallic-accent relative overflow-hidden">
               truenorthtradr
-              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
             </span>
           </Link>
 
