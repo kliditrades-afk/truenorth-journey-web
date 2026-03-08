@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,15 +9,17 @@ import { ThemeProvider } from "./components/ThemeProvider";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { BackToTop } from "./components/BackToTop";
 import { PageTransition } from "./components/PageTransition";
+import { LoadingSpinner } from "./components/LoadingSpinner";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import MoreAchievements from "./pages/MoreAchievements";
-import TradingPlatforms from "./pages/TradingPlatforms";
-import Discounts from "./pages/Discounts";
-import PropExperience from "./pages/PropExperience";
-import BadPropRules from "./pages/BadPropRules";
-import DetailedStats from "./pages/DetailedStats";
 import { ChatWidget } from "./components/ChatWidget";
+
+const MoreAchievements = lazy(() => import("./pages/MoreAchievements"));
+const TradingPlatforms = lazy(() => import("./pages/TradingPlatforms"));
+const Discounts = lazy(() => import("./pages/Discounts"));
+const PropExperience = lazy(() => import("./pages/PropExperience"));
+const BadPropRules = lazy(() => import("./pages/BadPropRules"));
+const DetailedStats = lazy(() => import("./pages/DetailedStats"));
 
 const queryClient = new QueryClient();
 
