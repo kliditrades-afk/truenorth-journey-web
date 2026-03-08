@@ -107,7 +107,7 @@ export const Footer = () => {
             <p className="text-xs text-muted-foreground/40 dark:text-gray-600 mb-4">ACTIVE</p>
             <div className="h-0.5 bg-gradient-to-r from-primary dark:from-[#0400CD] to-transparent mb-4 max-w-[200px]" />
             
-            <p className="text-primary dark:text-cyan-400 font-mono text-sm mb-1">
+            <p className="text-primary dark:text-[#0400CD] font-mono text-sm mb-1">
               {(() => {
                 const hour = currentTime.getUTCHours();
                 if (hour >= 0 && hour < 8) return "ASIAN SESSION";
