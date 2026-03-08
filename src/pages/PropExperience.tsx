@@ -362,6 +362,7 @@ const PropExperience = () => {
                           Hide Rating
                         </Button>
                       </div>
+                      </div>
                     </div>
 
                     {/* Review Content */}
