@@ -291,7 +291,7 @@ const PropExperience = () => {
                       style={{
                         width: expandedReviewId === review.id ? '' : '0px',
                         opacity: expandedReviewId === review.id ? 1 : 0,
-                        transition: 'width 500ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 400ms ease',
+                        transition: 'width 250ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 200ms ease',
                         willChange: 'width, opacity',
                       }}
                       className={`flex-shrink-0 overflow-hidden ${
@@ -447,7 +447,7 @@ const PropExperience = () => {
                               setTimeout(() => {
                                 const el = document.getElementById(`review-card-${review.id}`);
                                 el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                              }, 550);
+                              }, 300);
                             }}
                           >
                             <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
