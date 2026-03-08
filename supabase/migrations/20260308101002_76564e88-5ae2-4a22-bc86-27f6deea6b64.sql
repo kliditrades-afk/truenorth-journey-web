@@ -1,0 +1,1 @@
+ALTER TABLE certificates ALTER COLUMN payout_processing_hours TYPE numeric;
