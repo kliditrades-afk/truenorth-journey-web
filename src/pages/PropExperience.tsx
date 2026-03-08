@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -273,6 +273,7 @@ const PropExperience = () => {
               
               return (
                 <Card 
+                  id={`review-card-${review.id}`}
                   key={review.id} 
                   className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)} overflow-hidden`}
                   style={{ animationDelay: `${index * 100}ms` }}
@@ -280,7 +281,7 @@ const PropExperience = () => {
                   <div className="flex flex-row">
                     {/* Rating Panel - slides in from left */}
                     <div
-                      className={`transition-all duration-500 ease-in-out overflow-hidden flex-shrink-0 ${
+                      className={`flex-shrink-0 overflow-hidden transition-[width,opacity] duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                         expandedReviewId === review.id
                           ? 'w-[180px] sm:w-[260px] opacity-100'
                           : 'w-0 opacity-0'
@@ -416,7 +417,16 @@ const PropExperience = () => {
                           variant="outline"
                           size="sm"
                           className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
-                          onClick={() => setExpandedReviewId(expandedReviewId === review.id ? null : review.id)}
+                          onClick={() => {
+                            const isExpanding = expandedReviewId !== review.id;
+                            setExpandedReviewId(isExpanding ? review.id : null);
+                            if (isExpanding) {
+                              setTimeout(() => {
+                                const el = document.getElementById(`review-card-${review.id}`);
+                                el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                              }, 550);
+                            }
+                          }}
                         >
                           <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
                           {expandedReviewId === review.id ? 'Hide Rating' : 'View Detailed Rating'}
