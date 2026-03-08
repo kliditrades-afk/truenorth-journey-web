@@ -53,7 +53,7 @@ export const Footer = () => {
   return (
     <footer className="relative bg-background dark:bg-[#0a0a0f] border-t border-primary/20 dark:border-[#0400CD]/20 overflow-hidden">
       {/* Background gradient effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 dark:from-cyan-500/5 via-transparent to-accent/5 dark:to-blue-500/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 dark:from-[#0400CD]/5 via-transparent to-accent/5 dark:to-[#0400CD]/5 pointer-events-none" />
       
       <div className="container mx-auto px-6 py-16 relative pr-40 lg:pr-80">
         {/* Top Section - Tagline */}
