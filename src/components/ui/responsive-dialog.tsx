@@ -12,12 +12,13 @@ interface ResponsiveDialogProps {
   onOpenChange: (open: boolean) => void;
   children: React.ReactNode;
   className?: string;
+  wrapperClassName?: string;
 }
 
-export function ResponsiveDialog({ open, onOpenChange, children, className }: ResponsiveDialogProps) {
+export function ResponsiveDialog({ open, onOpenChange, children, className, wrapperClassName }: ResponsiveDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={className}>
+      <DialogContent className={className} wrapperClassName={wrapperClassName}>
         {children}
       </DialogContent>
     </Dialog>

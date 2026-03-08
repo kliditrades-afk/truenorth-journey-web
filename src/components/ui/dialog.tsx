@@ -29,12 +29,12 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { wrapperClassName?: string }
+>(({ className, children, wrapperClassName, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center pointer-events-none p-4 pt-12 sm:pt-20 overflow-y-auto"
+      className={wrapperClassName || "fixed inset-0 z-[100] flex items-start justify-center pointer-events-none p-4 pt-12 sm:pt-20 overflow-y-auto"}
     >
       <DialogPrimitive.Content
         ref={ref}

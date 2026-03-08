@@ -532,7 +532,8 @@ export default function MoreAchievements() {
       <ResponsiveDialog 
         open={!!viewingCertificate} 
         onOpenChange={() => setViewingCertificate(null)} 
-        className="w-[92vw] max-w-[92vw] sm:max-w-2xl md:max-w-4xl max-h-[70vh] sm:max-h-[85vh] p-2 sm:p-6"
+        className="w-[92vw] max-w-[92vw] sm:max-w-2xl md:max-w-4xl max-h-[85vh] p-2 sm:p-6"
+        wrapperClassName="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none p-4 overflow-y-auto"
       >
         <DialogHeader>
           <DialogTitle className="text-sm sm:text-base">{viewingCertificate ? getCertificateTitle(viewingCertificate.file_name, viewingCertificate.certificate_type) : ''}</DialogTitle>
