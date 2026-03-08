@@ -27,17 +27,19 @@ const AnimatedRoutes = () => {
   const location = useLocation();
   return (
     <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<PageTransition><Index /></PageTransition>} />
-        <Route path="/more-achievements" element={<PageTransition><MoreAchievements /></PageTransition>} />
-        <Route path="/trading-platforms" element={<PageTransition><TradingPlatforms /></PageTransition>} />
-        <Route path="/discounts" element={<PageTransition><Discounts /></PageTransition>} />
-        <Route path="/prop-experience" element={<PageTransition><PropExperience /></PageTransition>} />
-        <Route path="/bad-prop-rules" element={<PageTransition><BadPropRules /></PageTransition>} />
-        <Route path="/detailed-stats" element={<PageTransition><DetailedStats /></PageTransition>} />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
-      </Routes>
+      <Suspense fallback={<LoadingSpinner size="lg" text="Loading page..." className="min-h-screen" />}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<PageTransition><Index /></PageTransition>} />
+          <Route path="/more-achievements" element={<PageTransition><MoreAchievements /></PageTransition>} />
+          <Route path="/trading-platforms" element={<PageTransition><TradingPlatforms /></PageTransition>} />
+          <Route path="/discounts" element={<PageTransition><Discounts /></PageTransition>} />
+          <Route path="/prop-experience" element={<PageTransition><PropExperience /></PageTransition>} />
+          <Route path="/bad-prop-rules" element={<PageTransition><BadPropRules /></PageTransition>} />
+          <Route path="/detailed-stats" element={<PageTransition><DetailedStats /></PageTransition>} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
+        </Routes>
+      </Suspense>
     </AnimatePresence>
   );
 };
