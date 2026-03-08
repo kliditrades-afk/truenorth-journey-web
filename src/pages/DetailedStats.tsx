@@ -1323,11 +1323,12 @@ export default function DetailedStats() {
             </div>
 
             {/* Metrics Row */}
-            <div className="grid grid-cols-6 gap-2 mb-6">
+            <div className="grid grid-cols-7 gap-2 mb-6">
               <ExportMetric label="Evaluations" value={totalEvaluations} />
               <ExportMetric label="Active" value={activeEvaluations} />
               <ExportMetric label="Funded" value={activeFundedAccs} />
               <ExportMetric label="Failed" value={failedChallenges} />
+              <ExportMetric label="Under Process" value={underProcessCount} />
               <ExportMetric label="Payouts" value={totalPayoutCount} />
               <ExportMetric label="Pass Rate" value={`${completeChallengePassRate}%`} />
             </div>
