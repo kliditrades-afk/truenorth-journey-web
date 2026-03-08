@@ -79,12 +79,12 @@ const PropExperience = () => {
   const renderRatingBar = (rating: number, label: string, icon: React.ReactNode) => {
     const percentage = (rating / 5) * 100;
     return (
-      <div className="space-y-2">
-        <div className="flex justify-between text-sm">
-          <span className="text-muted-foreground flex items-center gap-2">{icon}{label}</span>
+      <div className="space-y-1 sm:space-y-2">
+        <div className="flex justify-between text-[11px] sm:text-sm">
+          <span className="text-muted-foreground flex items-center gap-1 sm:gap-2">{icon}{label}</span>
           <span className="font-medium metallic-accent">{rating.toFixed(1)}/5</span>
         </div>
-        <div className="h-2 bg-secondary rounded-full overflow-hidden">
+        <div className="h-1.5 sm:h-2 bg-secondary rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-300"
             style={{ width: `${percentage}%` }}
@@ -413,37 +413,37 @@ const PropExperience = () => {
       </main>
 
       {/* Detailed Rating Dialog/Sheet */}
-      <ResponsiveDialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)} className="sm:max-w-xl md:max-w-2xl metallic-surface">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 sm:gap-3">
+      <ResponsiveDialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)} className="max-w-[88vw] sm:max-w-xl md:max-w-2xl metallic-surface p-2.5 sm:p-6">
+        <DialogHeader className="space-y-0.5 sm:space-y-1.5">
+          <DialogTitle className="flex items-center gap-2">
             {selectedReview?.logo_url && (
               <img 
                 src={selectedReview.logo_url} 
                 alt={`${selectedReview.prop_firm_name} logo`}
-                className="w-8 h-8 sm:w-12 sm:h-12 object-contain rounded bg-background p-1"
+                className="w-7 h-7 sm:w-12 sm:h-12 object-contain rounded bg-background p-0.5 sm:p-1"
               />
             )}
-            <span className="metallic-accent text-sm sm:text-base">{selectedReview?.prop_firm_name}</span>
+            <span className="metallic-accent text-xs sm:text-base">{selectedReview?.prop_firm_name}</span>
           </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm">
-            Detailed performance ratings across key trading metrics
+          <DialogDescription className="text-[10px] sm:text-sm">
+            Detailed ratings across key trading metrics
           </DialogDescription>
         </DialogHeader>
 
         {selectedReview && (
-          <div className="space-y-3 sm:space-y-6 py-2 sm:py-4">
+          <div className="space-y-2 sm:space-y-6 py-1 sm:py-4">
             {/* Overall Rating */}
-            <div className="text-center p-3 sm:p-6 bg-muted/50 rounded-lg metallic-surface">
-              <p className="text-xs sm:text-sm text-muted-foreground mb-1 sm:mb-2">Overall Rating</p>
-              <p className="text-2xl sm:text-4xl font-bold metallic-accent">
+            <div className="text-center p-2 sm:p-6 bg-muted/50 rounded-md sm:rounded-lg metallic-surface">
+              <p className="text-[10px] sm:text-sm text-muted-foreground mb-0.5 sm:mb-2">Overall Rating</p>
+              <p className="text-xl sm:text-4xl font-bold metallic-accent">
                 {(selectedReview.overall_rating || selectedReview.rank).toFixed(1)}
-                <span className="text-base sm:text-xl text-muted-foreground">/5.0</span>
+                <span className="text-sm sm:text-xl text-muted-foreground">/5.0</span>
               </p>
-              <div className="flex justify-center gap-1 mt-2 sm:mt-3">
+              <div className="flex justify-center gap-1 mt-1 sm:mt-3">
                 {[1, 2, 3, 4, 5].map((dot) => (
                   <div
                     key={dot}
-                    className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${
+                    className={`w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full ${
                       dot <= Math.round(selectedReview.overall_rating || selectedReview.rank)
                         ? "bg-primary"
                         : "bg-secondary"
@@ -454,23 +454,23 @@ const PropExperience = () => {
             </div>
 
             {/* Detailed Ratings */}
-            <div className="space-y-2 sm:space-y-4">
-              {selectedReview.spreads_rating && renderRatingBar(selectedReview.spreads_rating, "Spreads", <Gauge className="w-3 h-3 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
-              {selectedReview.execution_speed_rating && renderRatingBar(selectedReview.execution_speed_rating, "Execution Speed", <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
-              {selectedReview.slippage_rating && renderRatingBar(selectedReview.slippage_rating, "Slippage", <HeartPulse className="w-3 h-3 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
-              {selectedReview.customer_support_rating && renderRatingBar(selectedReview.customer_support_rating, "Customer Support", <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
-              {selectedReview.payout_speed_rating && renderRatingBar(selectedReview.payout_speed_rating, "Payout Speed", <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
-              {selectedReview.rules_rating && renderRatingBar(selectedReview.rules_rating, "Rules & Policies", <ScrollText className="w-3 h-3 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
+            <div className="space-y-1.5 sm:space-y-4">
+              {selectedReview.spreads_rating && renderRatingBar(selectedReview.spreads_rating, "Spreads", <Gauge className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
+              {selectedReview.execution_speed_rating && renderRatingBar(selectedReview.execution_speed_rating, "Execution", <Zap className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
+              {selectedReview.slippage_rating && renderRatingBar(selectedReview.slippage_rating, "Slippage", <HeartPulse className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
+              {selectedReview.customer_support_rating && renderRatingBar(selectedReview.customer_support_rating, "Support", <ShieldCheck className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
+              {selectedReview.payout_speed_rating && renderRatingBar(selectedReview.payout_speed_rating, "Payout", <Clock className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
+              {selectedReview.rules_rating && renderRatingBar(selectedReview.rules_rating, "Rules", <ScrollText className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 metallic-icon" />)}
             </div>
 
             {/* CTA Button */}
             {selectedReview.affiliate_link && (
               <Button
-                className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
+                className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[10px] sm:text-sm h-7 sm:h-9"
                 size="sm"
                 onClick={() => window.open(selectedReview.affiliate_link, '_blank')}
               >
-                <ExternalLink className="mr-2 h-3 w-3 sm:h-4 sm:w-4 metallic-icon" />
+                <ExternalLink className="mr-1.5 h-2.5 w-2.5 sm:h-4 sm:w-4 metallic-icon" />
                 Trade with {selectedReview.prop_firm_name}
               </Button>
             )}
