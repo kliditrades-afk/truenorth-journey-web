@@ -273,6 +273,7 @@ const PropExperience = () => {
               
               return (
                 <Card 
+                  id={`review-card-${review.id}`}
                   key={review.id} 
                   className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)} overflow-hidden`}
                   style={{ animationDelay: `${index * 100}ms` }}
