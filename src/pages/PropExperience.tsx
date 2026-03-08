@@ -281,10 +281,16 @@ const PropExperience = () => {
                   <div className="flex flex-row">
                     {/* Rating Panel - slides in from left */}
                     <div
-                      className={`flex-shrink-0 overflow-hidden transition-[width,opacity] duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+                      style={{
+                        width: expandedReviewId === review.id ? '' : '0px',
+                        opacity: expandedReviewId === review.id ? 1 : 0,
+                        transition: 'width 500ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 400ms ease',
+                        willChange: 'width, opacity',
+                      }}
+                      className={`flex-shrink-0 overflow-hidden ${
                         expandedReviewId === review.id
-                          ? 'w-[180px] sm:w-[260px] opacity-100'
-                          : 'w-0 opacity-0'
+                          ? 'w-[180px] sm:w-[260px]'
+                          : ''
                       }`}
                     >
                       <div className="w-[180px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-2 sm:space-y-3 h-full">
