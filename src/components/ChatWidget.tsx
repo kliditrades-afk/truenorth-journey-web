@@ -336,8 +336,7 @@ export const ChatWidget = () => {
             "transition-all duration-500 ease-out",
             "hover:scale-105",
             "overflow-hidden",
-            "px-5 py-3.5",
-            "animate-pulse"
+            "px-5 py-3.5"
           )}
           aria-label="Open TNT Assist chat"
         >
