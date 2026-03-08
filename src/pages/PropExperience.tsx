@@ -413,7 +413,7 @@ const PropExperience = () => {
       </main>
 
       {/* Detailed Rating Dialog/Sheet */}
-      <ResponsiveDialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)} className="sm:max-w-xl md:max-w-2xl !fixed p-2.5 sm:p-6">
+      <ResponsiveDialog open={!!selectedReview} onOpenChange={() => setSelectedReview(null)} className="sm:max-w-xl md:max-w-2xl p-2.5 sm:p-6">
         <DialogHeader className="space-y-0.5 sm:space-y-1.5">
           <DialogTitle className="flex items-center gap-2">
             {selectedReview?.logo_url && (
