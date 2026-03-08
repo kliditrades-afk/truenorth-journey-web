@@ -54,7 +54,9 @@ const App = () => (
           <ScrollToTop />
           <AnimatedRoutes />
           <BackToTop />
-          <ChatWidget />
+          <Suspense fallback={null}>
+            <ChatWidget />
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
