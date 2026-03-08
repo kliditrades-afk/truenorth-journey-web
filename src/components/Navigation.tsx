@@ -408,7 +408,7 @@ export const Navigation = () => {
                   <Menu className="w-5 h-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[85vw] max-w-sm p-0 bg-background/95 backdrop-blur-xl">
+              <SheetContent side="right" className="w-[85vw] max-w-sm p-0 bg-background shadow-lg">
                 <SheetHeader className="p-6 pb-4 border-b border-border/50 bg-gradient-to-r from-primary/5 to-transparent">
                   <SheetTitle className="text-xl font-black bg-gradient-primary bg-clip-text text-transparent dark:bg-none dark:text-[#0400CD]">
                     truenorthtradr
