@@ -9,8 +9,7 @@
   [build.processing.html]
     pretty_urls = true
 
-[[plugins]]
-  package = "@netlify/plugin-prerender"
+# Prerendering is handled by the Netlify Prerender Extension (enabled in dashboard)
 
 # Redirect rules (mirrors _redirects but in TOML format for completeness)
 [[redirects]]
