@@ -396,12 +396,20 @@ export const Navigation = () => {
 
             {/* Dropdowns */}
             {navGroups.map((group) => (
-              <NavDropdown 
-                key={group.label} 
-                label={group.label} 
-                items={group.items} 
-                isActive={isActive}
-              />
+              group.label === "Resources" ? (
+                <ResourcesMegaMenu 
+                  key={group.label} 
+                  items={group.items} 
+                  isActive={isActive}
+                />
+              ) : (
+                <NavDropdown 
+                  key={group.label} 
+                  label={group.label} 
+                  items={group.items} 
+                  isActive={isActive}
+                />
+              )
             ))}
 
             {/* About & Contact */}
