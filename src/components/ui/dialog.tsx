@@ -34,18 +34,7 @@ const DialogContent = React.forwardRef<
   <DialogPortal>
     <DialogOverlay />
     <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 100,
-        display: 'flex',
-        alignItems: 'flex-start',
-        justifyContent: 'center',
-        pointerEvents: 'none',
-        padding: '1rem',
-        paddingTop: '5rem',
-        overflowY: 'auto',
-      }}
+      className="fixed inset-0 z-[100] flex items-center sm:items-start justify-center pointer-events-none p-4 sm:pt-20 overflow-y-auto"
     >
       <DialogPrimitive.Content
         ref={ref}
