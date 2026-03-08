@@ -330,6 +330,17 @@ const PropExperience = () => {
                             Trade with {review.prop_firm_name}
                           </Button>
                         )}
+
+                        {/* Hide Rating Button */}
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[9px] sm:text-xs h-7"
+                          onClick={() => setExpandedReviewId(null)}
+                        >
+                          <Gauge className="mr-1 h-2.5 w-2.5 metallic-icon" />
+                          Hide Rating
+                        </Button>
                       </div>
                     </div>
 
@@ -412,25 +423,24 @@ const PropExperience = () => {
                           <div className="absolute bottom-2 sm:bottom-3 right-2 sm:right-3 text-3xl sm:text-4xl text-primary/20 leading-none">"</div>
                         </div>
 
-                        {/* Action Button */}
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
-                          onClick={() => {
-                            const isExpanding = expandedReviewId !== review.id;
-                            setExpandedReviewId(isExpanding ? review.id : null);
-                            if (isExpanding) {
+                        {/* Action Button - only show when panel is collapsed */}
+                        {expandedReviewId !== review.id && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
+                            onClick={() => {
+                              setExpandedReviewId(review.id);
                               setTimeout(() => {
                                 const el = document.getElementById(`review-card-${review.id}`);
                                 el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                               }, 550);
-                            }
-                          }}
-                        >
-                          <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
-                          {expandedReviewId === review.id ? 'Hide Rating' : 'View Detailed Rating'}
-                        </Button>
+                            }}
+                          >
+                            <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
+                            View Detailed Rating
+                          </Button>
+                        )}
                       </CardContent>
                     </div>
                   </div>
