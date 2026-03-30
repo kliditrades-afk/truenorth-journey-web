@@ -1,4 +1,4 @@
-truenorthtradr
+*truenorthtradr*
 truenorthtradr is a high-performance personal portfolio and resource hub dedicated to the proprietary trading industry. It serves as a transparent ledger of funded achievements, unbiased prop firm evaluations, and real-time trading statistics.
 View Live Site
 ## Core Features
