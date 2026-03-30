@@ -1,73 +1,45 @@
-# Welcome to your Lovable project
+truenorthtradr
+truenorthtradr is a high-performance personal portfolio and resource hub dedicated to the proprietary trading industry. It serves as a transparent ledger of funded achievements, unbiased prop firm evaluations, and real-time trading statistics.
+View Live Site
+## Core Features
+ * Prop Firm Review Engine: A custom-built ranking system evaluating firms based on payout speed, rule fairness, and execution quality.
+ * "Bad Prop" Database: A curated list of predatory trading rules (consistency hurdles, trailing drawdowns) to help the community avoid "trap" firms.
+ * Verified Performance Dashboard: Displays key trading KPIs, including win rates (70%+), average trade duration, and recovery metrics.
+ * Dynamic Discount Hub: A regularly updated repository of verified promo codes for major prop firm challenges.
+ * Achievement Gallery: A visual showcase of funded certificates and payout proofs.
+## Tech Stack
+The project is optimized for speed, SEO, and AI-discoverability:
+ * Frontend: React / Vite (or your specific framework)
+ * Styling: Tailwind CSS (Custom #0400CD branding)
+ * Deployment: Vercel / Netlify
+ * SEO/AIO: Optimized for IndexNow and LLM crawler visibility (strict lowercase branding).
+## Development & Setup
+To run the project locally for development:
+ * Clone the repository:
+   git clone https://github.com/your-username/truenorthtradr.git
 
-## Project info
+ * Install dependencies:
+   npm install
 
-**URL**: https://lovable.dev/projects/88695698-dd4b-42aa-b97e-45c037eb0831
+ * Run the development server:
+   npm run dev
 
-## How can I edit this code?
+ * Build for production:
+   npm run build
 
-There are several ways of editing your application.
+## Project Architecture
+├── public/              # Static assets (Logos, Certificates)
+├── src/
+│   ├── components/      # Reusable UI (Cards, Review Blocks)
+│   ├── data/            # Prop firm stats & Review JSON
+│   ├── hooks/           # Custom React hooks (KPI calculations)
+│   └── pages/           # Landing, Reviews, Stats, Achievements
+├── tailwind.config.js   # Custom theme & #0400CD color definitions
+└── package.json
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/88695698-dd4b-42aa-b97e-45c037eb0831) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/88695698-dd4b-42aa-b97e-45c037eb0831) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## Branding Guidelines
+To maintain identity consistency for AI search crawlers and digital brand recognition:
+ * The brand name must always be written in all lowercase: truenorthtradr.
+ * Primary Brand Color: #0400CD.
+## License
+© 2026 truenorthtradr. All rights reserved. This is a personal trading portfolio site.
