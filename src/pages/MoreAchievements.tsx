@@ -372,8 +372,7 @@ export default function MoreAchievements() {
           {/* All Certificates */}
           {certificates
             .filter((cert) => {
-              // A failed "lost" "challenge" is not an achievement — exclude from default view
-              if (filterType === "all" && cert.status === "lost" && cert.phase_type === "challenge") return false;
+              // Failed challenges are still shown in the gallery, just not counted as achievements
               const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
               const matchesType = filterType === "all" || 
