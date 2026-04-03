@@ -64,6 +64,7 @@ interface Certificate {
   payout_processing_hours: number | null;
   status: 'active' | 'lost' | 'withdrawn' | 'under_process';
   description: string | null;
+  phase_type: 'challenge' | 'funded';
 }
 
 interface TransactionRow {
@@ -184,11 +185,11 @@ export default function DetailedStats() {
   ).length;
 
   const failedChallenges = certificates.filter(
-    (c) => c.status === "lost"
+    (c) => c.status === "lost" && c.phase_type === "challenge"
   ).length;
 
   const failedFundedAccs = certificates.filter(
-    (c) => c.status === "lost" && c.certificate_type === "funding"
+    (c) => c.status === "lost" && c.phase_type === "funded"
   ).length;
 
   const totalPayoutCount = certificates.filter(

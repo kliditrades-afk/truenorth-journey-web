@@ -58,6 +58,7 @@ export type Database = {
           is_system_upload: boolean | null
           payout_amount: number | null
           payout_processing_hours: number | null
+          phase_type: Database["public"]["Enums"]["phase_type"]
           status: string
           uploaded_at: string
           user_id: string
@@ -75,6 +76,7 @@ export type Database = {
           is_system_upload?: boolean | null
           payout_amount?: number | null
           payout_processing_hours?: number | null
+          phase_type?: Database["public"]["Enums"]["phase_type"]
           status?: string
           uploaded_at?: string
           user_id: string
@@ -92,6 +94,7 @@ export type Database = {
           is_system_upload?: boolean | null
           payout_amount?: number | null
           payout_processing_hours?: number | null
+          phase_type?: Database["public"]["Enums"]["phase_type"]
           status?: string
           uploaded_at?: string
           user_id?: string
@@ -413,7 +416,7 @@ export type Database = {
       get_system_user_id: { Args: never; Returns: string }
     }
     Enums: {
-      [_ in never]: never
+      phase_type: "challenge" | "funded"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -540,6 +543,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      phase_type: ["challenge", "funded"],
+    },
   },
 } as const

@@ -24,6 +24,7 @@ interface Certificate {
   payout_amount: number | null;
   challenge_account_spend: number | null;
   status: 'active' | 'lost' | 'withdrawn' | 'under_process';
+  phase_type: 'challenge' | 'funded';
 }
 
 export default function MoreAchievements() {
@@ -61,8 +62,9 @@ export default function MoreAchievements() {
         return cert.status === 'active' ? sum + (cert.capital_allocation || 0) : sum;
       }, 0);
       
+      // Lost Capital only aggregates 'funded' phase entries (excludes challenge failures)
       const lost = allCertificates.reduce((sum, cert) => {
-        return cert.status === 'lost' ? sum + (cert.capital_allocation || 0) : sum;
+        return (cert.status === 'lost' && cert.phase_type === 'funded') ? sum + (cert.capital_allocation || 0) : sum;
       }, 0);
       
       const payouts = allCertificates.reduce((sum, cert) => sum + (cert.payout_amount || 0), 0);
@@ -353,7 +355,8 @@ export default function MoreAchievements() {
               <option value="all">All Types</option>
               <option value="funding">Funding</option>
               <option value="payout">Payouts</option>
-              <option value="lost">Lost Allocation</option>
+              <option value="lost_funded">Failed Funded</option>
+              <option value="lost_challenge">Failed Challenges</option>
               <option value="under_process">Under Process</option>
             </select>
             <select
@@ -369,10 +372,13 @@ export default function MoreAchievements() {
           {/* All Certificates */}
           {certificates
             .filter((cert) => {
+              // A failed "lost" "challenge" is not an achievement — exclude from default view
+              if (filterType === "all" && cert.status === "lost" && cert.phase_type === "challenge") return false;
               const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
               const matchesType = filterType === "all" || 
-                                  (filterType === "lost" ? cert.status === "lost" : 
+                                  (filterType === "lost_funded" ? (cert.status === "lost" && cert.phase_type === "funded") :
+                                   filterType === "lost_challenge" ? (cert.status === "lost" && cert.phase_type === "challenge") :
                                    filterType === "under_process" ? cert.status === "under_process" :
                                    cert.certificate_type.toLowerCase() === filterType.toLowerCase());
               return matchesSearch && matchesType;
@@ -398,10 +404,13 @@ export default function MoreAchievements() {
             <div className="grid gap-6">
               {certificates
                 .filter((cert) => {
+                  // A failed "lost" "challenge" is not an achievement — exclude from default view
+                  if (filterType === "all" && cert.status === "lost" && cert.phase_type === "challenge") return false;
                   const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                       (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
                   const matchesType = filterType === "all" || 
-                                      (filterType === "lost" ? cert.status === "lost" : 
+                                      (filterType === "lost_funded" ? (cert.status === "lost" && cert.phase_type === "funded") :
+                                       filterType === "lost_challenge" ? (cert.status === "lost" && cert.phase_type === "challenge") :
                                        filterType === "under_process" ? cert.status === "under_process" :
                                        cert.certificate_type.toLowerCase() === filterType.toLowerCase());
                   return matchesSearch && matchesType;
