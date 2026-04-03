@@ -95,7 +95,7 @@ export const DiscountsSection = () => {
           ) : (
             <Carousel
               opts={{ align: "start", loop: true }}
-              plugins={[Autoplay({ delay: 3000, stopOnInteraction: true })]}
+              plugins={[Autoplay({ delay: 3000, stopOnInteraction: true }) as any]}
               className="w-full"
             >
               <CarouselContent className="-ml-4">
