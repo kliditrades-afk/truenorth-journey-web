@@ -24,6 +24,7 @@ interface Certificate {
   payout_amount: number | null;
   challenge_account_spend: number | null;
   status: 'active' | 'lost' | 'withdrawn' | 'under_process';
+  phase_type: 'challenge' | 'funded';
 }
 
 export default function MoreAchievements() {
