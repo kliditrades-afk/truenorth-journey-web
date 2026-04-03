@@ -355,7 +355,8 @@ export default function MoreAchievements() {
               <option value="all">All Types</option>
               <option value="funding">Funding</option>
               <option value="payout">Payouts</option>
-              <option value="lost">Lost Allocation</option>
+              <option value="lost_funded">Failed Funded</option>
+              <option value="lost_challenge">Failed Challenges</option>
               <option value="under_process">Under Process</option>
             </select>
             <select
