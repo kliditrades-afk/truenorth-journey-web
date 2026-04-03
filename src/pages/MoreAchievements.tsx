@@ -372,10 +372,13 @@ export default function MoreAchievements() {
           {/* All Certificates */}
           {certificates
             .filter((cert) => {
+              // A failed "lost" "challenge" is not an achievement — exclude from default view
+              if (filterType === "all" && cert.status === "lost" && cert.phase_type === "challenge") return false;
               const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
               const matchesType = filterType === "all" || 
-                                  (filterType === "lost" ? cert.status === "lost" : 
+                                  (filterType === "lost_funded" ? (cert.status === "lost" && cert.phase_type === "funded") :
+                                   filterType === "lost_challenge" ? (cert.status === "lost" && cert.phase_type === "challenge") :
                                    filterType === "under_process" ? cert.status === "under_process" :
                                    cert.certificate_type.toLowerCase() === filterType.toLowerCase());
               return matchesSearch && matchesType;
