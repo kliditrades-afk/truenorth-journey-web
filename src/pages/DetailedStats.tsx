@@ -185,11 +185,11 @@ export default function DetailedStats() {
   ).length;
 
   const failedChallenges = certificates.filter(
-    (c) => c.status === "lost"
+    (c) => c.status === "lost" && c.phase_type === "challenge"
   ).length;
 
   const failedFundedAccs = certificates.filter(
-    (c) => c.status === "lost" && c.certificate_type === "funding"
+    (c) => c.status === "lost" && c.phase_type === "funded"
   ).length;
 
   const totalPayoutCount = certificates.filter(

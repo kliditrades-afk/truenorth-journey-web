@@ -274,7 +274,7 @@ export const Navigation = () => {
       items: [
         { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp, description: "Track metrics" },
         { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3, description: "In-depth analytics" },
-        { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
+        { name: "Skills", href: "/#skills", icon: Target, description: "Trading skillset" },
       ],
       featuredContent: {
         title: "View My Stats",
@@ -303,7 +303,7 @@ export const Navigation = () => {
       label: "Resources",
       items: [
         { name: "Discounts", href: "/discounts", icon: Tag, description: "Promo codes" },
-        { name: "Skills", href: "/#skills", icon: Target, description: "Trading skillset" },
+        { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
       ],
       featuredContent: {
         title: "The Trading Pit",
