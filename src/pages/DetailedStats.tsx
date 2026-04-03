@@ -64,6 +64,7 @@ interface Certificate {
   payout_processing_hours: number | null;
   status: 'active' | 'lost' | 'withdrawn' | 'under_process';
   description: string | null;
+  phase_type: 'challenge' | 'funded';
 }
 
 interface TransactionRow {
