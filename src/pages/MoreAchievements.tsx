@@ -260,7 +260,7 @@ export default function MoreAchievements() {
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
                   <Award className="w-5 h-5 metallic-icon" />
                 </div>
-                <div className="text-xl font-bold text-foreground mb-1">{certificates.filter(c => c.status !== 'under_process').length}</div>
+                <div className="text-xl font-bold text-foreground mb-1">{certificates.filter(c => c.status !== 'under_process' && !(c.status === 'lost' && c.phase_type === 'challenge')).length}</div>
                 <div className="text-xs text-muted-foreground">Achievements</div>
               </CardContent>
             </Card>
