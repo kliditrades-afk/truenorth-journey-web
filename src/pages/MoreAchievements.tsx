@@ -62,8 +62,9 @@ export default function MoreAchievements() {
         return cert.status === 'active' ? sum + (cert.capital_allocation || 0) : sum;
       }, 0);
       
+      // Lost Capital only aggregates 'funded' phase entries (excludes challenge failures)
       const lost = allCertificates.reduce((sum, cert) => {
-        return cert.status === 'lost' ? sum + (cert.capital_allocation || 0) : sum;
+        return (cert.status === 'lost' && cert.phase_type === 'funded') ? sum + (cert.capital_allocation || 0) : sum;
       }, 0);
       
       const payouts = allCertificates.reduce((sum, cert) => sum + (cert.payout_amount || 0), 0);
