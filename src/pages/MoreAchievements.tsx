@@ -403,8 +403,6 @@ export default function MoreAchievements() {
             <div className="grid gap-6">
               {certificates
                 .filter((cert) => {
-                  // A failed "lost" "challenge" is not an achievement — exclude from default view
-                  if (filterType === "all" && cert.status === "lost" && cert.phase_type === "challenge") return false;
                   const matchesSearch = cert.file_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                       (cert.description?.toLowerCase().includes(searchQuery.toLowerCase()) || false);
                   const matchesType = filterType === "all" || 
