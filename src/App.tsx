@@ -20,6 +20,7 @@ const Discounts = lazy(() => import("./pages/Discounts"));
 const PropExperience = lazy(() => import("./pages/PropExperience"));
 const BadPropRules = lazy(() => import("./pages/BadPropRules"));
 const DetailedStats = lazy(() => import("./pages/DetailedStats"));
+const PropReviewDetail = lazy(() => import("./pages/PropReviewDetail"));
 const ChatWidget = lazy(() => import("./components/ChatWidget").then(m => ({ default: m.ChatWidget })));
 
 const queryClient = new QueryClient();
