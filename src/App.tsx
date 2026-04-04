@@ -36,6 +36,7 @@ const AnimatedRoutes = () => {
           <Route path="/trading-platforms" element={<PageTransition><TradingPlatforms /></PageTransition>} />
           <Route path="/discounts" element={<PageTransition><Discounts /></PageTransition>} />
           <Route path="/prop-experience" element={<PageTransition><PropExperience /></PageTransition>} />
+          <Route path="/prop-experience/:slug" element={<PageTransition><PropReviewDetail /></PageTransition>} />
           <Route path="/bad-prop-rules" element={<PageTransition><BadPropRules /></PageTransition>} />
           <Route path="/detailed-stats" element={<PageTransition><DetailedStats /></PageTransition>} />
           <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
