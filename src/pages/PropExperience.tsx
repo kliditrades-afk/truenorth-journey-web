@@ -4,8 +4,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Search, SlidersHorizontal, Clock, ExternalLink, Radar, ShieldCheck, Gauge, Zap, HeartPulse, ScrollText } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowLeft, Search, SlidersHorizontal, Clock, ExternalLink, Radar, ShieldCheck, Gauge, Zap, HeartPulse, ScrollText, Share2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Select,
@@ -35,6 +35,9 @@ interface PropReview {
   account_allocation_hours?: number;
   affiliate_link?: string;
 }
+
+const slugify = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const PropExperience = () => {
   const [reviews, setReviews] = useState<PropReview[]>([]);
@@ -444,24 +447,40 @@ const PropExperience = () => {
                           <div className="absolute bottom-2 sm:bottom-3 right-2 sm:right-3 text-3xl sm:text-4xl text-primary/20 leading-none">"</div>
                         </div>
 
-                        {/* Action Button - only show when panel is collapsed */}
-                        {expandedReviewId !== review.id && (
+                        {/* Action Buttons */}
+                        <div className="flex gap-2">
+                          {expandedReviewId !== review.id && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="flex-1 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
+                              onClick={() => {
+                                setExpandedReviewId(review.id);
+                                setTimeout(() => {
+                                  const el = document.getElementById(`review-card-${review.id}`);
+                                  el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                                }, 300);
+                              }}
+                            >
+                              <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
+                              View Detailed Rating
+                            </Button>
+                          )}
                           <Button
                             variant="outline"
                             size="sm"
-                            className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
+                            className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
                             onClick={() => {
-                              setExpandedReviewId(review.id);
-                              setTimeout(() => {
-                                const el = document.getElementById(`review-card-${review.id}`);
-                                el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                              }, 300);
+                              const reviewSlug = slugify(review.prop_firm_name);
+                              const shareUrl = `https://truenorthtradr.com/prop-experience/${reviewSlug}`;
+                              const text = `${review.prop_firm_name} Review — ${effectiveRating.toFixed(1)}/5 (${getRankLabel(effectiveRating)})\n\nCheck out my honest prop firm review 👇`;
+                              window.open(`https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`, "_blank", "noopener,noreferrer");
                             }}
                           >
-                            <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
-                            View Detailed Rating
+                            <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
+                            Share
                           </Button>
-                        )}
+                        </div>
                       </CardContent>
                     </div>
                   </div>

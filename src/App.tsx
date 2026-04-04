@@ -20,6 +20,7 @@ const Discounts = lazy(() => import("./pages/Discounts"));
 const PropExperience = lazy(() => import("./pages/PropExperience"));
 const BadPropRules = lazy(() => import("./pages/BadPropRules"));
 const DetailedStats = lazy(() => import("./pages/DetailedStats"));
+const PropReviewDetail = lazy(() => import("./pages/PropReviewDetail"));
 const ChatWidget = lazy(() => import("./components/ChatWidget").then(m => ({ default: m.ChatWidget })));
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const AnimatedRoutes = () => {
           <Route path="/trading-platforms" element={<PageTransition><TradingPlatforms /></PageTransition>} />
           <Route path="/discounts" element={<PageTransition><Discounts /></PageTransition>} />
           <Route path="/prop-experience" element={<PageTransition><PropExperience /></PageTransition>} />
+          <Route path="/prop-experience/:slug" element={<PageTransition><PropReviewDetail /></PageTransition>} />
           <Route path="/bad-prop-rules" element={<PageTransition><BadPropRules /></PageTransition>} />
           <Route path="/detailed-stats" element={<PageTransition><DetailedStats /></PageTransition>} />
           <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
