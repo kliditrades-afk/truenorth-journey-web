@@ -36,6 +36,9 @@ interface PropReview {
   affiliate_link?: string;
 }
 
+const slugify = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 const PropExperience = () => {
   const [reviews, setReviews] = useState<PropReview[]>([]);
   const [loading, setLoading] = useState(true);
