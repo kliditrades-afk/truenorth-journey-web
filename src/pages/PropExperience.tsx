@@ -1,11 +1,11 @@
-import { useEffect, useState, useMemo, useRef, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Search, SlidersHorizontal, Clock, ExternalLink, Radar, ShieldCheck, Gauge, Zap, HeartPulse, ScrollText, Share2 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Search, SlidersHorizontal, Clock, ExternalLink, Radar, ShieldCheck, Gauge, Zap, HeartPulse, ScrollText, Share2, Copy, Check } from "lucide-react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Select,
@@ -38,6 +38,30 @@ interface PropReview {
 
 const slugify = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+const CopyLinkButton = ({ url }: { url: string }) => {
+  const [copied, setCopied] = useState(false);
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
+      onClick={() => {
+        navigator.clipboard.writeText(url).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        });
+      }}
+    >
+      {copied ? (
+        <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 text-success" />
+      ) : (
+        <Copy className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
+      )}
+      {copied ? "Copied!" : "Copy Link"}
+    </Button>
+  );
+};
 
 const PropExperience = () => {
   const [reviews, setReviews] = useState<PropReview[]>([]);
@@ -480,46 +504,9 @@ const PropExperience = () => {
                             <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
                             X
                           </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="metallic-surface border-[#5865F2]/30 hover:border-[#5865F2]/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
-                            onClick={() => {
-                              const reviewSlug = slugify(review.prop_firm_name);
-                              const shareUrl = `https://truenorthtradr.com/prop-experience/${reviewSlug}`;
-                              const ratingText = `${effectiveRating.toFixed(1)}/5 (${getRankLabel(effectiveRating)})`;
-                              const body = JSON.stringify({
-                                content: `**${review.prop_firm_name}** — ${ratingText}\n${review.review.substring(0, 200)}${review.review.length > 200 ? '...' : ''}\n\n🔗 ${shareUrl}`,
-                              });
-                              fetch(`https://onfotpisnbedjftazrmi.supabase.co/functions/v1/discord-notify`, {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
-                                  direct_message: true,
-                                  content: `**${review.prop_firm_name}** — ${ratingText}\n${review.review.substring(0, 200)}${review.review.length > 200 ? '...' : ''}\n\n🔗 ${shareUrl}`,
-                                  embed: {
-                                    title: `${review.prop_firm_name} Review`,
-                                    description: review.review.substring(0, 300),
-                                    color: effectiveRating >= 4 ? 0x22c55e : effectiveRating >= 3 ? 0xf59e0b : 0xef4444,
-                                    fields: [
-                                      { name: "Rating", value: ratingText, inline: true },
-                                      ...(review.payout_processing_days ? [{ name: "Payout", value: `${review.payout_processing_days} days`, inline: true }] : []),
-                                    ],
-                                    url: shareUrl,
-                                    thumbnail: review.logo_url ? { url: review.logo_url } : undefined,
-                                    footer: { text: "truenorthtradr • Prop Experience" },
-                                  },
-                                }),
-                              }).then(() => {
-                                // Could add a toast here
-                              }).catch(console.error);
-                            }}
-                          >
-                            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2" viewBox="0 0 24 24" fill="currentColor">
-                              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
-                            </svg>
-                            Discord
-                          </Button>
+                          <CopyLinkButton
+                            url={`https://truenorthtradr.com/prop-experience/${slugify(review.prop_firm_name)}`}
+                          />
                         </div>
                       </CardContent>
                     </div>
