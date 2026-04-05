@@ -9,6 +9,7 @@ interface CertificatePayload {
   id: string;
   certificate_type: string;
   file_name: string;
+  file_path: string;
   status: string;
   phase_type: string;
   capital_allocation: number | null;
@@ -16,6 +17,7 @@ interface CertificatePayload {
   challenge_account_spend: number | null;
   description: string | null;
   uploaded_at: string;
+  image_url: string | null;
 }
 
 function formatCurrency(amount: number): string {
@@ -64,18 +66,25 @@ function buildDiscordMessage(cert: CertificatePayload) {
     fields.push({ name: "Challenge Spend", value: formatCurrency(cert.challenge_account_spend), inline: true });
   }
 
-  // Simple text for achievements
+  // Build image URL from file_path if no image_url
+  const imageUrl = cert.image_url || 
+    (cert.file_path ? `https://onfotpisnbedjftazrmi.supabase.co/storage/v1/object/public/certificates/${cert.file_path}` : null);
+
+  const statusBar = cert.status === "active" ? "🟢🟢🟢🟢🟢" : cert.status === "lost" ? "🔴🔴🔴🔴🔴" : cert.status === "under_process" ? "🟡🟡🟡🟡🟡" : "⚪⚪⚪⚪⚪";
+
   return {
-    content: `${emoji} **New ${typeLabel} Certificate** — ${cleanName}`,
+    content: `@everyone\n\n🏆 **Prop Challenge Update** — ${cleanName}\n${statusBar}`,
     embeds: [
       {
-        title: cleanName,
-        description: cert.description || `A new ${typeLabel.toLowerCase()} certificate has been added.`,
-        color: cert.status === "active" ? 0x22c55e : cert.status === "lost" ? 0xef4444 : cert.status === "under_process" ? 0xf59e0b : 0x6b7280,
+        title: `🏆 ${cleanName}`,
+        description: `${cert.description || `A new ${typeLabel.toLowerCase()} certificate has been logged.`}\n\n━━━━━━━━━━━━━━━━━━━━`,
+        color: cert.status === "active" ? 0x22c55e : cert.status === "lost" ? 0xef4444 : cert.status === "under_process" ? 0xf59e0b : 0x3b82f6,
         fields,
-        footer: { text: "truenorthtradr • Achievement Tracker" },
+        ...(imageUrl ? { image: { url: imageUrl } } : {}),
+        footer: { text: "truenorthtradr • Prop Challenge Tracker", icon_url: "https://truenorthtradr.com/favicon.ico" },
         timestamp: cert.uploaded_at,
         url: "https://truenorthtradr.com/more-achievements",
+        thumbnail: { url: "https://truenorthtradr.com/favicon.ico" },
       },
     ],
   };
