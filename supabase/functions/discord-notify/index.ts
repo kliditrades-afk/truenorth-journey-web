@@ -93,10 +93,19 @@ Deno.serve(async (req) => {
 
     const payload = await req.json();
 
-    // Support both direct calls and database webhook triggers
-    const cert: CertificatePayload = payload.record || payload;
+    let discordBody: Record<string, unknown>;
 
-    const discordBody = buildDiscordMessage(cert);
+    if (payload.direct_message) {
+      // Direct share from review card — pre-formatted message
+      discordBody = {
+        content: payload.content,
+        embeds: payload.embed ? [payload.embed] : undefined,
+      };
+    } else {
+      // Certificate insert trigger
+      const cert: CertificatePayload = payload.record || payload;
+      discordBody = buildDiscordMessage(cert);
+    }
 
     const discordRes = await fetch(DISCORD_WEBHOOK_URL, {
       method: "POST",
