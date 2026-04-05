@@ -9,6 +9,7 @@ interface CertificatePayload {
   id: string;
   certificate_type: string;
   file_name: string;
+  file_path: string;
   status: string;
   phase_type: string;
   capital_allocation: number | null;
@@ -16,6 +17,7 @@ interface CertificatePayload {
   challenge_account_spend: number | null;
   description: string | null;
   uploaded_at: string;
+  image_url: string | null;
 }
 
 function formatCurrency(amount: number): string {
