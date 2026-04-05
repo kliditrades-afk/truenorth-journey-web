@@ -1,0 +1,126 @@
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+const DISCORD_WEBHOOK_URL = Deno.env.get("DISCORD_WEBHOOK_URL");
+
+interface CertificatePayload {
+  id: string;
+  certificate_type: string;
+  file_name: string;
+  status: string;
+  phase_type: string;
+  capital_allocation: number | null;
+  payout_amount: number | null;
+  challenge_account_spend: number | null;
+  description: string | null;
+  uploaded_at: string;
+}
+
+function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+function getStatusEmoji(status: string): string {
+  switch (status) {
+    case "active": return "✅";
+    case "lost": return "❌";
+    case "withdrawn": return "🔄";
+    case "under_process": return "⏳";
+    default: return "📄";
+  }
+}
+
+function buildDiscordMessage(cert: CertificatePayload) {
+  const emoji = getStatusEmoji(cert.status);
+  const phaseLabel = cert.phase_type === "challenge" ? "Challenge" : "Funded";
+  const typeLabel = cert.certificate_type.charAt(0).toUpperCase() + cert.certificate_type.slice(1);
+  const statusLabel = cert.status === "under_process" ? "Under Process" : cert.status.charAt(0).toUpperCase() + cert.status.slice(1);
+
+  const cleanName = cert.file_name
+    .replace(/\.[^/.]+$/, "")
+    .replace(/[-_]/g, " ")
+    .replace(/\b\w/g, (l: string) => l.toUpperCase());
+
+  const fields: Array<{ name: string; value: string; inline: boolean }> = [
+    { name: "Type", value: typeLabel, inline: true },
+    { name: "Phase", value: phaseLabel, inline: true },
+    { name: "Status", value: `${emoji} ${statusLabel}`, inline: true },
+  ];
+
+  if (cert.capital_allocation) {
+    fields.push({ name: "Capital", value: formatCurrency(cert.capital_allocation), inline: true });
+  }
+  if (cert.payout_amount) {
+    fields.push({ name: "Payout", value: formatCurrency(cert.payout_amount), inline: true });
+  }
+  if (cert.challenge_account_spend) {
+    fields.push({ name: "Challenge Spend", value: formatCurrency(cert.challenge_account_spend), inline: true });
+  }
+
+  // Simple text for achievements
+  return {
+    content: `${emoji} **New ${typeLabel} Certificate** — ${cleanName}`,
+    embeds: [
+      {
+        title: cleanName,
+        description: cert.description || `A new ${typeLabel.toLowerCase()} certificate has been added.`,
+        color: cert.status === "active" ? 0x22c55e : cert.status === "lost" ? 0xef4444 : cert.status === "under_process" ? 0xf59e0b : 0x6b7280,
+        fields,
+        footer: { text: "truenorthtradr • Achievement Tracker" },
+        timestamp: cert.uploaded_at,
+        url: "https://truenorthtradr.com/more-achievements",
+      },
+    ],
+  };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  try {
+    if (!DISCORD_WEBHOOK_URL) {
+      throw new Error("DISCORD_WEBHOOK_URL is not configured");
+    }
+
+    const payload = await req.json();
+
+    // Support both direct calls and database webhook triggers
+    const cert: CertificatePayload = payload.record || payload;
+
+    const discordBody = buildDiscordMessage(cert);
+
+    const discordRes = await fetch(DISCORD_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(discordBody),
+    });
+
+    if (!discordRes.ok) {
+      const errText = await discordRes.text();
+      console.error("Discord API error:", errText);
+      return new Response(JSON.stringify({ error: "Discord API error", details: errText }), {
+        status: 502,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(JSON.stringify({ success: true }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (error) {
+    console.error("Error:", error.message);
+    return new Response(JSON.stringify({ error: error.message }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+});
