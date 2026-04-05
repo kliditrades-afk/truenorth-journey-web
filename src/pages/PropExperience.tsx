@@ -63,6 +63,7 @@ const CopyLinkButton = ({ url }: { url: string }) => {
   );
 };
 
+const PropExperience = () => {
   const [reviews, setReviews] = useState<PropReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
