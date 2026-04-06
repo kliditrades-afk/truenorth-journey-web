@@ -144,7 +144,7 @@ export const Hero = () => {
                   onClick={() => window.location.href = '/detailed-stats'}
                 >
                   <ChartSpline className="w-6 h-6 mr-2" />
-                  <span>View My Trading Stats</span>
+                  <span>View My Prop Firm Stats</span>
                   <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
                 <Button
