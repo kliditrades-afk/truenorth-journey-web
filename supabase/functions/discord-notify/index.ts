@@ -4,6 +4,7 @@ const corsHeaders = {
 };
 
 const DISCORD_WEBHOOK_URL = Deno.env.get("DISCORD_WEBHOOK_URL");
+const DISCORD_DISCOUNTS_WEBHOOK_URL = Deno.env.get("DISCORD_DISCOUNTS_WEBHOOK_URL");
 
 interface CertificatePayload {
   id: string;
@@ -18,6 +19,15 @@ interface CertificatePayload {
   description: string | null;
   uploaded_at: string;
   image_url: string | null;
+}
+
+interface DiscountPayload {
+  id: string;
+  partner_name: string;
+  logo_url: string | null;
+  affiliate_link: string;
+  promo_code: string;
+  created_at: string;
 }
 
 function formatCurrency(amount: number): string {
@@ -66,7 +76,6 @@ function buildDiscordMessage(cert: CertificatePayload) {
     fields.push({ name: "Challenge Spend", value: formatCurrency(cert.challenge_account_spend), inline: true });
   }
 
-  // Build image URL from file_path if no image_url
   const imageUrl = cert.image_url || 
     (cert.file_path ? `https://onfotpisnbedjftazrmi.supabase.co/storage/v1/object/public/certificates/${cert.file_path}` : null);
 
@@ -90,33 +99,66 @@ function buildDiscordMessage(cert: CertificatePayload) {
   };
 }
 
+function buildDiscountMessage(discount: DiscountPayload) {
+  return {
+    content: `@everyone\n\n🎁 **New Exclusive Discount Available!**\n💰💰💰💰💰`,
+    embeds: [
+      {
+        title: `🎁 ${discount.partner_name} — Exclusive Deal`,
+        description: `A new discount has just been added! Use the promo code below to save.\n\n━━━━━━━━━━━━━━━━━━━━`,
+        color: 0x8b5cf6,
+        fields: [
+          { name: "🏷️ Promo Code", value: `\`${discount.promo_code}\``, inline: true },
+          { name: "🔗 Link", value: `[Claim Discount](${discount.affiliate_link})`, inline: true },
+        ],
+        ...(discount.logo_url ? { thumbnail: { url: discount.logo_url } } : {}),
+        footer: { text: "truenorthtradr • Exclusive Partner Discounts", icon_url: "https://truenorthtradr.com/favicon.ico" },
+        timestamp: discount.created_at,
+        url: "https://truenorthtradr.com/discounts",
+      },
+    ],
+  };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
 
   try {
-    if (!DISCORD_WEBHOOK_URL) {
-      throw new Error("DISCORD_WEBHOOK_URL is not configured");
-    }
-
     const payload = await req.json();
 
     let discordBody: Record<string, unknown>;
+    let webhookUrl: string;
 
-    if (payload.direct_message) {
-      // Direct share from review card — pre-formatted message
+    if (payload.discount_record) {
+      // Discount insert trigger
+      if (!DISCORD_DISCOUNTS_WEBHOOK_URL) {
+        throw new Error("DISCORD_DISCOUNTS_WEBHOOK_URL is not configured");
+      }
+      webhookUrl = DISCORD_DISCOUNTS_WEBHOOK_URL;
+      discordBody = buildDiscountMessage(payload.discount_record);
+    } else if (payload.direct_message) {
+      // Direct share from review card
+      if (!DISCORD_WEBHOOK_URL) {
+        throw new Error("DISCORD_WEBHOOK_URL is not configured");
+      }
+      webhookUrl = DISCORD_WEBHOOK_URL;
       discordBody = {
         content: payload.content,
         embeds: payload.embed ? [payload.embed] : undefined,
       };
     } else {
       // Certificate insert trigger
+      if (!DISCORD_WEBHOOK_URL) {
+        throw new Error("DISCORD_WEBHOOK_URL is not configured");
+      }
+      webhookUrl = DISCORD_WEBHOOK_URL;
       const cert: CertificatePayload = payload.record || payload;
       discordBody = buildDiscordMessage(cert);
     }
 
-    const discordRes = await fetch(DISCORD_WEBHOOK_URL, {
+    const discordRes = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(discordBody),
