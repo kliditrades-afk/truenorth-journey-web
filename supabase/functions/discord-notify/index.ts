@@ -101,20 +101,21 @@ function buildDiscordMessage(cert: CertificatePayload) {
 
 function buildDiscountMessage(discount: DiscountPayload) {
   return {
-    content: `@everyone\n\n🎁 **New Exclusive Discount Available!**\n💰💰💰💰💰`,
+    content: `@everyone\n\n🎁 **New Exclusive Partner Deal Just Dropped!** 🎁\n💰💰💰💰💰`,
     embeds: [
       {
         title: `🎁 ${discount.partner_name} — Exclusive Deal`,
-        description: `A new discount has just been added! Use the promo code below to save.\n\n━━━━━━━━━━━━━━━━━━━━`,
+        description: `We've partnered with **${discount.partner_name}** to bring you an exclusive discount!\n\nUse the code below and start saving today.\n\n━━━━━━━━━━━━━━━━━━━━`,
         color: 0x8b5cf6,
         fields: [
-          { name: "🏷️ Promo Code", value: `\`${discount.promo_code}\``, inline: true },
-          { name: "🔗 Link", value: `[Claim Discount](${discount.affiliate_link})`, inline: true },
+          { name: "🏷️ Promo Code", value: `**\`${discount.promo_code}\`**`, inline: true },
+          { name: "💸 Discount", value: "Exclusive Partner Rate", inline: true },
+          { name: "🔗 Claim Now", value: `**[👉 Click Here to Claim](${discount.affiliate_link})**`, inline: false },
         ],
-        ...(discount.logo_url ? { thumbnail: { url: discount.logo_url } } : {}),
+        ...(discount.logo_url ? { thumbnail: { url: discount.logo_url }, image: { url: discount.logo_url } } : {}),
         footer: { text: "truenorthtradr • Exclusive Partner Discounts", icon_url: "https://truenorthtradr.com/favicon.ico" },
         timestamp: discount.created_at,
-        url: "https://truenorthtradr.com/discounts",
+        url: discount.affiliate_link,
       },
     ],
   };
