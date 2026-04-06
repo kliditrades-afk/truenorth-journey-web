@@ -144,7 +144,7 @@ export const Hero = () => {
                   onClick={() => window.location.href = '/detailed-stats'}
                 >
                   <ChartSpline className="w-6 h-6 mr-2" />
-                  <span>View My Trading Stats</span>
+                  <span>View My Prop Firm Stats</span>
                   <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
                 <Button
@@ -277,7 +277,7 @@ export const Hero = () => {
                   className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-5 text-lg font-bold group shadow-md hover:shadow-lg transition-all duration-300 w-full sm:w-auto rounded-xl"
                   onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
                 >
-                  <span>My Verified Trading Performance</span>
+                  <span>My System Performance</span>
                   <ChartSpline className="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" />
                 </Button>
                 <Button 
