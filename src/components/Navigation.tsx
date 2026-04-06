@@ -308,7 +308,7 @@ export const Navigation = () => {
       featuredContent: {
         title: "The Trading Pit",
         description: "Save up to 20% with my code",
-        href: "https://tradingpit.com/?ref=truenorthtradr",
+        href: "https://www.thetradingpit.com/?cxd=35884_391935&bta=35884&nci=5659",
         image: "/lovable-uploads/trading-pit-logo.jpeg",
         badge: "Partner",
         external: true
