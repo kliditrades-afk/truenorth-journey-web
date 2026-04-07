@@ -62,128 +62,97 @@ const useTypingEffect = (phrases: string[], typingSpeed = 55, deletingSpeed = 25
 };
 
 export const Hero = () => {
-  const statsAnimation = useScrollAnimation({ threshold: 0.2, delay: 200 });
-  const ctaAnimation = useScrollAnimation({ threshold: 0.2, delay: 400 });
+  const statsAnimation = useScrollAnimation({ threshold: 0.2, delay: 0 });
+  const ctaAnimation = useScrollAnimation({ threshold: 0.2, delay: 0 });
   const typedText = useTypingEffect(ROTATING_PHRASES);
 
   return (
     <section className="min-h-screen relative overflow-hidden bg-background w-full">
-      {/* Geometric Pattern Background */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage: 'var(--pattern-grid)',
-            backgroundSize: '60px 60px',
-          }}
-        />
-        <div 
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: 'var(--pattern-dots)',
-            backgroundSize: '30px 30px',
-          }}
-        />
-      </div>
+      <div className="relative z-10 min-h-screen flex flex-col pt-20 md:pt-24">
+        {/* Asymmetric Hero Brand */}
+        <div className="flex-1 flex items-start px-4 sm:px-6 lg:px-8 pt-8 md:pt-16">
+          <div className="max-w-7xl mx-auto w-full">
+            {/* Asymmetric layout — brand anchored left */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 mb-16">
+              {/* Left: Massive brand statement */}
+              <div className="lg:col-span-8 lg:border-r lg:border-dashed lg:border-[var(--blueprint-line)] lg:pr-12">
+                <div className="mb-6">
+                  <span className="font-mono text-xs tracking-[0.3em] uppercase text-muted-foreground">
+                    est. dec 27, 2022
+                  </span>
+                </div>
+                
+                <h1 className="font-display font-black lowercase tracking-tighter text-foreground mb-8" style={{ fontSize: 'clamp(3rem, 10vw, 7rem)', lineHeight: '0.9' }}>
+                  truenorthtradr
+                </h1>
 
-      {/* Light gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-accent/[0.02]"></div>
+                <div className="min-h-[2.5rem] flex items-center mb-6">
+                  <p className="font-mono text-sm md:text-base">
+                    <span className="text-primary font-bold">{typedText}</span>
+                    <span className="inline-block w-[2px] h-[1em] bg-primary align-middle ml-0.5" />
+                    <span className="text-muted-foreground ml-2">from a Funded Trader</span>
+                  </p>
+                </div>
 
-      <div className="relative z-10 min-h-screen flex flex-col pt-20 md:pt-20">
-        {/* Top Section - Brand */}
-        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-6xl mx-auto w-full">
-            <div className="mb-12 md:mb-16 space-y-8 md:space-y-10">
-              <div className="inline-flex items-center gap-4 mb-6 animate-fade-in">
-                <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
-                <Badge variant="secondary" className="metallic-surface text-sm md:text-base px-8 py-4 font-bold border-2 border-[hsl(220_15%_70%/0.5)] dark:border-[hsl(220_15%_60%/0.4)] text-foreground shadow-[0_0_20px_hsl(220_15%_70%/0.15)] bg-gradient-to-br from-[hsl(220_10%_92%)] via-[hsl(220_8%_88%)] to-[hsl(220_10%_82%)] dark:from-[hsl(220_10%_25%)] dark:via-[hsl(220_8%_20%)] dark:to-[hsl(220_10%_15%)]">
-                  <span className="metallic-accent font-black tracking-wider">EST. DEC 27, 2022</span>
-                </Badge>
-                <div className="h-px bg-gradient-primary flex-1 max-w-20"></div>
-              </div>
-              
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-black mb-6 animate-fade-in leading-[0.95] tracking-tight break-words" style={{ animationDelay: '0.2s' }}>
-                <span className="metallic-accent relative block" style={{ WebkitTextFillColor: 'transparent' }}>
-                  TRUENORTHTRADR
-                </span>
-              </h1>
-              
-              <div className="min-h-[3.5rem] md:min-h-[2.5rem] flex items-center justify-center animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                <p className="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed">
-                  <span className="text-foreground font-semibold">{typedText}</span>
-                  <span className="inline-block w-[2px] h-[1.1em] bg-primary align-middle ml-0.5 animate-pulse" />
-                  <span className="text-muted-foreground mx-2">from a Funded Trader</span>
+                <p className="text-sm md:text-base max-w-2xl text-muted-foreground leading-relaxed mb-8 font-body">
+                  Searching for the right prop firm? I've been navigating the prop firm space since 2022 and now, I'm testing the top players, so you don't have to. Get unbiased reviews based on my personal trading journey, exclusive discount codes, and real insights to help you avoid costly mistakes and find the firm that actually pays.
                 </p>
+
+                {/* CTA Buttons */}
+                <div className="flex flex-col sm:flex-row gap-3 mb-8">
+                  <Button
+                    size="lg"
+                    className="bg-primary text-primary-foreground font-mono font-bold text-sm px-8 py-6 static-glow w-full sm:w-auto"
+                    onClick={() => window.location.href = '/detailed-stats'}
+                  >
+                    <ChartSpline className="w-4 h-4 mr-2" />
+                    View My Prop Firm Stats
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="font-mono font-bold text-sm px-8 py-6 border border-border w-full sm:w-auto"
+                    onClick={() => document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' })}
+                  >
+                    <Crown className="w-4 h-4 mr-2" />
+                    See My Funded Accounts
+                  </Button>
+                </div>
+
+                {/* Quick Links */}
+                <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                  <span className="text-muted-foreground uppercase tracking-wider">Explore:</span>
+                  <Link to="/prop-experience" className="text-primary font-bold underline underline-offset-4">Reviews</Link>
+                  <span className="text-muted-foreground/30">│</span>
+                  <Link to="/discounts" className="text-primary font-bold underline underline-offset-4">Discounts</Link>
+                  <span className="text-muted-foreground/30">│</span>
+                  <Link to="/bad-prop-rules" className="text-primary font-bold underline underline-offset-4">Bad Rules</Link>
+                </div>
               </div>
 
-              <p className="text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-                Searching for the right prop firm? I've been navigating the prop firm space since 2022 and now, I'm testing the top players, so you don't have to. Get unbiased reviews based on my personal trading journey, exclusive discount codes, and real insights to help you avoid costly mistakes and find the firm that actually pays.
-              </p>
-
-              {/* Quick Navigation Links */}
-              <div className="flex flex-wrap items-center justify-center gap-3 animate-fade-in-up" style={{ animationDelay: '0.55s' }}>
-                <span className="text-sm text-muted-foreground">Explore:</span>
-                <Link to="/prop-experience" className="text-sm font-semibold text-primary hover:text-primary/80 underline underline-offset-4 transition-colors">
-                  Prop Firm Reviews
-                </Link>
-                <span className="text-muted-foreground/40">|</span>
-                <Link to="/discounts" className="text-sm font-semibold text-primary hover:text-primary/80 underline underline-offset-4 transition-colors">
-                  Discount Codes
-                </Link>
-                <span className="text-muted-foreground/40">|</span>
-                <Link to="/bad-prop-rules" className="text-sm font-semibold text-primary hover:text-primary/80 underline underline-offset-4 transition-colors">
-                  Bad Prop Rules to Avoid
-                </Link>
-              </div>
-
-              {/* Hero CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-                <Button
-                  size="lg"
-                  className="bg-primary hover:bg-primary/85 text-primary-foreground px-10 sm:px-14 py-7 sm:py-8 text-lg sm:text-2xl font-black group shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto rounded-xl"
-                  onClick={() => window.location.href = '/detailed-stats'}
-                >
-                  <ChartSpline className="w-6 h-6 mr-2" />
-                  <span>View My Prop Firm Stats</span>
-                  <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="px-10 sm:px-14 py-7 sm:py-8 text-lg sm:text-2xl font-bold border-2 border-primary/40 hover:border-primary/70 hover:bg-primary/5 transition-all duration-300 w-full sm:w-auto rounded-xl"
-                  onClick={() => document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  <Crown className="w-6 h-6 mr-2" />
-                  <span>See My Funded Accounts</span>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Why Trust Section */}
-        <div className="px-4 sm:px-6 lg:px-8 pb-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="metallic-surface bg-card/60 border border-primary/20 rounded-2xl p-6 md:p-8 animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
-              <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6 text-center">
-                Why Trust My Prop Firm <span className="metallic-accent">Reviews?</span>
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-start gap-3">
-                  <Fingerprint className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-muted-foreground">Funded trader with 3+ years experience</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Gem className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-muted-foreground">Tested 10+ prop firms personally</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <ShieldAlert className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-muted-foreground">No BS. I call out bad rules and scams</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Ticket className="w-5 h-5 metallic-icon mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-muted-foreground">Updated discount codes that actually work</span>
+              {/* Right: Trust signals */}
+              <div className="lg:col-span-4 lg:pl-12 flex flex-col justify-center">
+                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-6">
+                  Why Trust My Reviews?
+                </h2>
+                <div className="space-y-4 border-l border-dashed border-[var(--blueprint-line)] pl-6">
+                  <div className="flex items-start gap-3">
+                    <Fingerprint className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-foreground">Funded trader with 3+ years experience</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Gem className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-foreground">Tested 10+ prop firms personally</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <ShieldAlert className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-foreground">No BS. I call out bad rules and scams</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Ticket className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-foreground">Updated discount codes that actually work</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -191,23 +160,32 @@ export const Hero = () => {
         </div>
 
         {/* Top-Rated Quick Links */}
-        <div className="px-4 sm:px-6 lg:px-8 pb-10">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-              <Link to="/prop-experience" className="group metallic-surface bg-card/60 border border-success/20 hover:border-success/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
-                <Crown className="w-8 h-8 metallic-icon mx-auto mb-2" />
-                <h3 className="font-bold text-foreground mb-1">Top-Rated Prop Firms for 2026</h3>
-                <p className="text-xs text-muted-foreground">See my honest rankings</p>
+        <div className="px-4 sm:px-6 lg:px-8 pb-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 border border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
+              <Link to="/prop-experience" className="group p-6 bg-card">
+                <div className="flex items-center gap-3 mb-2">
+                  <Crown className="w-5 h-5 text-primary" />
+                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Rankings</span>
+                </div>
+                <h3 className="font-bold text-foreground text-sm mb-1">Top-Rated Prop Firms for 2026</h3>
+                <p className="text-xs text-muted-foreground">See my honest rankings →</p>
               </Link>
-              <Link to="/bad-prop-rules" className="group metallic-surface bg-card/60 border border-destructive/20 hover:border-destructive/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
-                <ShieldAlert className="w-8 h-8 metallic-icon mx-auto mb-2" />
-                <h3 className="font-bold text-foreground mb-1">Prop Firms to Avoid</h3>
-                <p className="text-xs text-muted-foreground">Bad rules that hurt traders</p>
+              <Link to="/bad-prop-rules" className="group p-6 bg-card">
+                <div className="flex items-center gap-3 mb-2">
+                  <ShieldAlert className="w-5 h-5 text-destructive" />
+                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Warnings</span>
+                </div>
+                <h3 className="font-bold text-foreground text-sm mb-1">Prop Firms to Avoid</h3>
+                <p className="text-xs text-muted-foreground">Bad rules that hurt traders →</p>
               </Link>
-              <Link to="/discounts" className="group metallic-surface bg-card/60 border border-primary/20 hover:border-primary/40 rounded-xl p-5 text-center transition-all duration-300 hover:-translate-y-1">
-                <Ticket className="w-8 h-8 metallic-icon mx-auto mb-2" />
-                <h3 className="font-bold text-foreground mb-1">Exclusive Discount Codes</h3>
-                <p className="text-xs text-muted-foreground">Save on your next challenge</p>
+              <Link to="/discounts" className="group p-6 bg-card">
+                <div className="flex items-center gap-3 mb-2">
+                  <Ticket className="w-5 h-5 text-primary" />
+                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Savings</span>
+                </div>
+                <h3 className="font-bold text-foreground text-sm mb-1">Exclusive Discount Codes</h3>
+                <p className="text-xs text-muted-foreground">Save on your next challenge →</p>
               </Link>
             </div>
           </div>
@@ -216,80 +194,64 @@ export const Hero = () => {
         {/* Bento Grid Stats */}
         <div className="px-4 sm:px-6 lg:px-8 pb-16 md:pb-20">
           <div className="max-w-7xl mx-auto">
-            <div 
-              ref={statsAnimation.elementRef}
-              className={`grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 mb-12 scroll-fade-up ${statsAnimation.isVisible ? 'visible' : ''}`}
-              style={{ animationDelay: '0.6s' }}
-            >
-              {/* Large stat card - Win Rate */}
-              <div className="md:col-span-7 group relative metallic-surface bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-primary/20 overflow-hidden">
-                <div className="relative z-10">
-                  <Crosshair className="w-14 h-14 metallic-icon mb-6" />
-                  <div className="text-6xl lg:text-7xl font-black text-foreground mb-4 md:group-hover:text-primary transition-colors">
-                    <AnimatedCounter value="70%" />
-                  </div>
-                  <div className="text-lg text-muted-foreground font-semibold mb-2">Win Rate</div>
-                  <div className="text-sm text-muted-foreground/70">Consistent performance across all trading sessions</div>
+            <div ref={statsAnimation.elementRef} className="grid grid-cols-1 md:grid-cols-12 gap-0 border border-border mb-12">
+              {/* Large stat - Win Rate */}
+              <div className="md:col-span-7 p-8 lg:p-10 bg-card border-b md:border-b-0 md:border-r border-border">
+                <Crosshair className="w-10 h-10 text-primary mb-4" />
+                <div className="font-mono text-5xl lg:text-6xl font-black text-foreground mb-2">
+                  <AnimatedCounter value="70%" />
                 </div>
+                <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">Win Rate</div>
+                <div className="text-xs text-muted-foreground/70">Consistent performance across all trading sessions</div>
               </div>
 
-              {/* Medium stat card - Experience */}
-              <div className="md:col-span-5 group relative metallic-surface bg-card/80 rounded-3xl p-8 lg:p-10 md:interactive-card border border-accent/20 overflow-hidden">
-                <div className="relative z-10">
-                  <Gauge className="w-12 h-12 metallic-icon mb-6" />
-                  <div className="text-5xl lg:text-6xl font-black text-foreground mb-4 md:group-hover:text-accent transition-colors">
-                    <AnimatedCounter value="3+" />
-                  </div>
-                  <div className="text-base text-muted-foreground font-semibold mb-2">Years Experience</div>
-                  <div className="text-sm text-muted-foreground/70">Continuous growth</div>
+              {/* Experience */}
+              <div className="md:col-span-5 p-8 lg:p-10 bg-card">
+                <Gauge className="w-8 h-8 text-primary mb-4" />
+                <div className="font-mono text-4xl lg:text-5xl font-black text-foreground mb-2">
+                  <AnimatedCounter value="3+" />
                 </div>
+                <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-1">Years Experience</div>
+                <div className="text-xs text-muted-foreground/70">Continuous growth</div>
               </div>
 
-              {/* Small accent cards */}
-              <div className="md:col-span-4 group relative metallic-surface bg-card/80 rounded-3xl p-6 md:interactive-card border border-success/20">
-                <Crown className="w-10 h-10 metallic-icon mb-3" />
-                <div className="text-2xl font-bold text-foreground mb-1">Funded Trader</div>
-                <div className="text-sm text-muted-foreground">Prop Firm Trader</div>
+              {/* Small stat cards */}
+              <div className="md:col-span-4 p-6 bg-card border-t border-border md:border-r">
+                <Crown className="w-6 h-6 text-primary mb-2" />
+                <div className="font-mono text-lg font-bold text-foreground">Funded Trader</div>
+                <div className="text-xs text-muted-foreground">Prop Firm Trader</div>
               </div>
-
-              <div className="md:col-span-4 group relative metallic-surface bg-card/80 rounded-3xl p-6 md:interactive-card border border-warning/20">
-                <Flame className="w-10 h-10 metallic-icon mb-3" />
-                <div className="text-2xl font-bold text-foreground mb-1">Active</div>
-                <div className="text-sm text-muted-foreground">Daily Personal Analysis</div>
+              <div className="md:col-span-4 p-6 bg-card border-t border-border md:border-r">
+                <Flame className="w-6 h-6 text-primary mb-2" />
+                <div className="font-mono text-lg font-bold text-foreground">Active</div>
+                <div className="text-xs text-muted-foreground">Daily Personal Analysis</div>
               </div>
-
-              <div className="md:col-span-4 group relative metallic-surface bg-card/80 rounded-3xl p-6 md:interactive-card border border-primary/20">
-                <ChartSpline className="w-10 h-10 metallic-icon mb-3" />
-                <div className="text-2xl font-bold text-foreground mb-1">Building a Verified</div>
-                <div className="text-sm text-muted-foreground">Track Record</div>
+              <div className="md:col-span-4 p-6 bg-card border-t border-border">
+                <ChartSpline className="w-6 h-6 text-primary mb-2" />
+                <div className="font-mono text-lg font-bold text-foreground">Building a Verified</div>
+                <div className="text-xs text-muted-foreground">Track Record</div>
               </div>
             </div>
 
             {/* Secondary CTA */}
-            <div 
-              ref={ctaAnimation.elementRef}
-              className={`text-center scroll-scale-in ${ctaAnimation.isVisible ? 'visible' : ''}`}
-              style={{ animationDelay: '1s' }}
-            >
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button 
-                  size="lg" 
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-5 text-lg font-bold group shadow-md hover:shadow-lg transition-all duration-300 w-full sm:w-auto rounded-xl"
-                  onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  <span>My System Performance</span>
-                  <ChartSpline className="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" />
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="lg" 
-                  className="px-10 py-5 text-lg font-bold border-2 border-primary/30 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 w-full sm:w-auto rounded-xl"
-                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  <span>About Me</span>
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </div>
+            <div ref={ctaAnimation.elementRef} className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Button 
+                size="lg" 
+                className="bg-primary text-primary-foreground font-mono font-bold text-sm px-8 py-5 w-full sm:w-auto"
+                onClick={() => document.getElementById('detailed-statistics')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                My System Performance
+                <ChartSpline className="w-4 h-4 ml-2" />
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="font-mono font-bold text-sm px-8 py-5 border border-border w-full sm:w-auto"
+                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                About Me
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
             </div>
           </div>
         </div>
