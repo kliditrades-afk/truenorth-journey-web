@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 interface SectionHeaderProps {
@@ -13,19 +12,15 @@ export const SectionHeader = ({ badge, title, highlight, description, className 
   const animation = useScrollAnimation({ delay: 0 });
 
   return (
-    <div
-      ref={animation.elementRef}
-      className={`text-center mb-12 sm:mb-16 scroll-fade-up ${animation.isVisible ? "visible" : ""} ${className}`}
-    >
-      <Badge variant="secondary" className="mb-4 text-sm sm:text-base bg-primary/10 border border-primary/20">
-        {badge}
-      </Badge>
-      <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+    <div ref={animation.elementRef} className={`mb-12 sm:mb-16 ${className}`}>
+      <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{badge}</span>
+      <h2 className="text-foreground mt-2 mb-4">
         {title}{" "}
         {highlight && <span className="metallic-accent">{highlight}</span>}
       </h2>
+      <div className="w-16 h-[0.5px] bg-primary mb-4" />
       {description && (
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">{description}</p>
+        <p className="text-sm text-muted-foreground max-w-2xl">{description}</p>
       )}
     </div>
   );

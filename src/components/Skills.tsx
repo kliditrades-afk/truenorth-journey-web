@@ -1,5 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { skillCategories, tradingTools } from "@/data/skills";
 import { useNavigate } from "react-router-dom";
 import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
@@ -7,59 +5,44 @@ import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-an
 export const Skills = () => {
   const navigate = useNavigate();
   const headerAnimation = useScrollAnimation({ delay: 0 });
-  const { elementRef: skillsRef, visibleItems: visibleSkills } = useStaggeredAnimation(skillCategories.length, 100);
-  const platformsAnimation = useScrollAnimation({ delay: 100 });
-  const { elementRef: toolsRef, visibleItems: visibleTools } = useStaggeredAnimation(tradingTools.length, 80);
+  const { elementRef: skillsRef, visibleItems: visibleSkills } = useStaggeredAnimation(skillCategories.length, 0);
+  const platformsAnimation = useScrollAnimation({ delay: 0 });
+  const { elementRef: toolsRef, visibleItems: visibleTools } = useStaggeredAnimation(tradingTools.length, 0);
 
   return (
-    <section id="skills" className="py-20 bg-background relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute inset-0" style={{ backgroundImage: 'var(--pattern-grid)', backgroundSize: '40px 40px' }} />
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div 
-          ref={headerAnimation.elementRef}
-          className={`text-center mb-16 scroll-fade-up ${headerAnimation.isVisible ? 'visible' : ''}`}
-        >
-          <Badge variant="secondary" className="mb-4 bg-primary/10 border border-primary/20">Expertise & Skills</Badge>
-          <h2 className="text-4xl font-bold text-foreground mb-4">
+    <section id="skills" className="py-20 bg-background relative">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div ref={headerAnimation.elementRef} className="mb-16">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Expertise & Skills</span>
+          <h2 className="text-foreground mt-2 mb-4">
             Trading <span className="metallic-accent">Expertise</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive skill set built through years of market experience
-          </p>
+          <div className="w-16 h-[0.5px] bg-primary" />
         </div>
 
-        {/* Skills Bento Grid */}
-        <div ref={skillsRef} className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+        {/* Skills Grid */}
+        <div ref={skillsRef} className="grid grid-cols-1 lg:grid-cols-3 gap-0 border border-border mb-16">
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
             return (
               <div 
                 key={index} 
-                className={`group relative metallic-surface bg-card/80 rounded-2xl p-8 md:interactive-card border border-primary/10 overflow-hidden scroll-scale-in ${visibleSkills.has(index) ? 'visible' : ''}`}
+                className={`p-8 bg-card ${index < skillCategories.length - 1 ? 'border-b lg:border-b-0 lg:border-r border-border' : ''}`}
               >
-                <div className="relative z-10">
-                  <Icon className="w-12 h-12 metallic-icon mb-4" />
-                  <h3 className="text-xl font-bold text-foreground md:group-hover:text-primary transition-colors">{category.title}</h3>
-                </div>
+                <Icon className="w-8 h-8 text-primary mb-4" />
+                <h3 className="font-mono text-sm font-bold text-foreground">{category.title}</h3>
               </div>
             );
           })}
         </div>
 
-        {/* Trading Tools Bento Grid */}
+        {/* Trading Tools */}
         <div className="mb-16">
-          <h3 
-            ref={platformsAnimation.elementRef}
-            className={`text-3xl font-bold text-foreground mb-8 text-center scroll-fade-up ${platformsAnimation.isVisible ? 'visible' : ''}`}
-          >
+          <h3 ref={platformsAnimation.elementRef} className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8">
             Trading <span className="metallic-accent">Platforms</span>
           </h3>
           
-          <div ref={toolsRef} className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4">
+          <div ref={toolsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border border-border">
             {tradingTools.map((tool, index) => {
               const Icon = tool.icon;
               const isInternalLink = tool.link?.startsWith('/');
@@ -74,48 +57,21 @@ export const Skills = () => {
                 }
               };
 
-              const getGridClasses = () => {
-                if (index === 0) return "md:col-span-6 lg:col-span-7";
-                if (index === 1) return "md:col-span-6 lg:col-span-5";
-                if (index === 2) return "md:col-span-3 lg:col-span-4";
-                return "md:col-span-3 lg:col-span-4";
-              };
-
               return (
                 <div 
                   key={index}
-                  className={`${getGridClasses()} group relative metallic-surface bg-card/80 rounded-2xl p-6 md:interactive-card cursor-pointer border border-primary/10 overflow-hidden scroll-fade-in ${visibleTools.has(index) ? 'visible' : ''}`}
+                  className={`p-6 bg-card cursor-pointer border-b lg:border-b-0 ${index < tradingTools.length - 1 ? 'lg:border-r' : ''} border-border`}
                   onClick={handleClick}
                 >
-                  <div className="relative z-10">
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="w-16 h-16 bg-muted/50 rounded-xl flex items-center justify-center md:group-hover:bg-primary/10 transition-colors border border-primary/10">
-                        {tool.logo ? (
-                          <img 
-                            src={tool.logo} 
-                            alt={`${tool.name} logo`} 
-                            className="w-12 h-12 object-contain"
-                          />
-                        ) : (
-                          <Icon className="w-10 h-10 metallic-icon" />
-                        )}
-                      </div>
-                      
-                      {index === 0 && (
-                        <div className="flex-1">
-                          <h4 className="text-2xl font-bold text-foreground md:group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
-                          <p className="text-muted-foreground">{tool.description}</p>
-                        </div>
-                      )}
-                    </div>
-                    
-                    {index !== 0 && (
-                      <>
-                        <h4 className="text-lg font-bold text-foreground md:group-hover:text-primary transition-colors mb-2">{tool.name}</h4>
-                        <p className="text-sm text-muted-foreground">{tool.description}</p>
-                      </>
+                  <div className="flex items-center gap-3 mb-3">
+                    {tool.logo ? (
+                      <img src={tool.logo} alt={`${tool.name} logo`} className="w-10 h-10 object-contain" />
+                    ) : (
+                      <Icon className="w-8 h-8 text-primary" />
                     )}
                   </div>
+                  <h4 className="font-mono text-sm font-bold text-foreground mb-1">{tool.name}</h4>
+                  <p className="text-xs text-muted-foreground">{tool.description}</p>
                 </div>
               );
             })}
