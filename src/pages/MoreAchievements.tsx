@@ -550,6 +550,7 @@ export default function MoreAchievements() {
       </ResponsiveDialog>
 
       <Footer />
+      <MobileCommandDock />
     </div>
     </>
   );
