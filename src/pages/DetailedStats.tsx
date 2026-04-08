@@ -480,8 +480,9 @@ export default function DetailedStats() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
+        <SystemStatusBar />
         <Navigation />
-        <main className="pt-20">
+        <main className="pt-[78px]">
           <div className="container mx-auto px-4 py-12">
             <div className="space-y-8">
               {/* Header skeleton */}
@@ -611,7 +612,7 @@ export default function DetailedStats() {
           })}
         </script>
       </Helmet>
-    <div className="min-h-screen bg-background relative overflow-hidden grid-bg-subtle">
+    <div className="min-h-screen bg-background relative overflow-hidden grid-bg-subtle pb-16 lg:pb-0">
       {/* Background glow effects */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         <div 
