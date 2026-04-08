@@ -226,28 +226,29 @@ const PropExperience = () => {
           })}
         </script>
       </Helmet>
-    <div className="min-h-screen bg-background page-transition grid-bg-subtle">
+    <div className="min-h-screen bg-background grid-bg-subtle pb-16 lg:pb-0">
+      <SystemStatusBar />
       <Navigation />
       
-      {/* Spacer for fixed navigation */}
-      <div className="h-20"></div>
+      {/* Spacer */}
+      <div className="h-[78px]"></div>
 
       {/* Content */}
       <main className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="text-center mb-8 sm:mb-12 animate-fade-in">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <Radar className="w-6 h-6 metallic-icon" />
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
+        {/* Header — Blueprint Terminal */}
+        <header className="mb-8 sm:mb-12">
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">// PROP FIRM INTEL</span>
+          <div className="flex items-center gap-3 mt-2 mb-4">
+            <Radar className="w-6 h-6 text-primary flex-shrink-0" />
+            <h1 style={{ fontSize: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
               Prop <span className="metallic-accent">Experience</span>
             </h1>
           </div>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-4">
-            Best, Good, Bad, and Worst Experiences
+          <div className="w-16 h-[0.5px] bg-primary mb-4" />
+          <p className="text-sm text-muted-foreground max-w-2xl font-body">
+            Honest reviews of proprietary trading firms based on personal experience.
           </p>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Honest reviews of proprietary trading firms based on personal experience
-          </p>
-        </div>
+        </header>
 
         {/* Filters and Search */}
         <div className="max-w-6xl mx-auto mb-8 space-y-4">
@@ -549,6 +550,7 @@ const PropExperience = () => {
       </main>
 
       <Footer />
+      <MobileCommandDock />
     </div>
     </>
   );
