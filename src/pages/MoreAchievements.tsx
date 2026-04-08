@@ -9,6 +9,8 @@ import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
+import { SystemStatusBar } from "@/components/SystemStatusBar";
+import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Footer } from "@/components/Footer";
 
 
@@ -161,14 +163,13 @@ export default function MoreAchievements() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
+        <SystemStatusBar />
         <Navigation />
-        <main className="pt-20">
+        <main className="pt-[78px]">
           <div className="container mx-auto px-6 py-20">
             <div className="text-center">
-              <div className="animate-pulse">
-                <div className="h-8 bg-muted rounded w-64 mx-auto mb-4"></div>
-                <div className="h-4 bg-muted rounded w-96 mx-auto"></div>
-              </div>
+              <div className="h-8 bg-muted w-64 mx-auto mb-4" />
+              <div className="h-4 bg-muted w-96 mx-auto" />
             </div>
           </div>
         </main>
@@ -218,40 +219,32 @@ export default function MoreAchievements() {
           })}
         </script>
       </Helmet>
-    <div className="min-h-screen bg-background grid-bg-subtle">
+    <div className="min-h-screen bg-background grid-bg-subtle pb-16 lg:pb-0">
+      <SystemStatusBar />
       <Navigation />
       
-      <main className="pt-20">
+      <main className="pt-[78px]">
         <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20">
-          {/* Header */}
-          <div className="text-center mb-12 sm:mb-16 animate-fade-in">
-            <div className="flex flex-col items-center gap-4 mb-6">
-              <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-all duration-200 hover:gap-3 group">
-                <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                <span className="hidden sm:block">Back to Home</span>
-                <span className="sm:hidden">Back</span>
-              </Link>
-              <Badge variant="secondary" className="text-sm px-4 py-2 metallic-surface">
-                <Trophy className="w-4 h-4 mr-1.5 metallic-icon" />
-                Complete Achievement Gallery
-              </Badge>
-            </div>
-            <div className="inline-flex items-center gap-3 mb-4">
-              <Gem className="w-7 h-7 metallic-icon" />
-              <h1 className="text-3xl sm:text-4xl font-bold text-foreground">
+          {/* Header — Blueprint Terminal */}
+          <header className="mb-12 sm:mb-16">
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">// ACHIEVEMENT GALLERY</span>
+            <div className="flex items-center gap-3 mt-2 mb-4">
+              <Gem className="w-6 h-6 text-primary flex-shrink-0" />
+              <h1 style={{ fontSize: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
                 All Trading <span className="metallic-accent">Achievements</span>
               </h1>
             </div>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-6">
-              Complete collection of verified trading achievements and performance metrics
+            <div className="w-16 h-[0.5px] bg-primary mb-4" />
+            <p className="text-sm text-muted-foreground max-w-2xl mb-6 font-body">
+              Complete collection of verified trading achievements and performance metrics.
             </p>
             <Link to="/detailed-stats">
-              <Button className="metallic-surface border border-primary/30 hover:border-primary/60 bg-primary hover:bg-primary/90 text-primary-foreground hover:shadow-glow transition-all duration-300">
-                <BarChart3 className="w-4 h-4 mr-2 metallic-icon" />
+              <Button className="bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider px-6 py-2.5">
+                <BarChart3 className="w-3.5 h-3.5 mr-2" />
                 View Detailed Statistics
               </Button>
             </Link>
-          </div>
+          </header>
 
           {/* Financial Overview */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4 mb-12">
