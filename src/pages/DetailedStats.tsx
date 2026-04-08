@@ -613,49 +613,39 @@ export default function DetailedStats() {
         </script>
       </Helmet>
     <div className="min-h-screen bg-background relative overflow-hidden grid-bg-subtle pb-16 lg:pb-0">
-      {/* Background glow effects */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div 
-          className="absolute -top-1/2 -left-1/2 w-full h-full rounded-full blur-3xl animate-pulse-subtle"
-          style={{ background: "hsl(241 100% 40% / 0.05)" }}
-        />
-        <div 
-          className="absolute -bottom-1/2 -right-1/2 w-full h-full rounded-full blur-3xl animate-pulse-subtle"
-          style={{ background: "hsl(241 100% 40% / 0.05)", animationDelay: "1.5s" }}
-        />
-      </div>
+      <SystemStatusBar />
 
       <Navigation />
       
-      <main className="pt-20 relative z-10">
+      <main className="pt-[78px] relative z-10">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
           
           {/* SEO Intro Paragraph */}
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-4xl mb-10">
-            This page documents my trading journey, showcasing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms. Follow my real-time performance, capital allocation, and verified payout results to see what consistent, transparent trading looks like in practice.
+          <p className="text-sm text-muted-foreground leading-relaxed max-w-4xl mb-10 font-body">
+            This page documents my trading journey, showcasing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms.
           </p>
           
           {/* Header */}
           <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-border/50">
             <div className="flex items-center gap-4">
-              <Link to="/more-achievements" className="text-muted-foreground hover:text-foreground transition-colors">
+              <Link to="/more-achievements" className="text-muted-foreground">
                 <ArrowLeft className="w-5 h-5" />
               </Link>
-              <div className="w-9 h-9 rounded-lg overflow-hidden">
+              <div className="w-9 h-9 overflow-hidden">
                 <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
               </div>
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-foreground font-mono"><span className="metallic-accent">truenorthtradr</span></h1>
-                <p className="text-sm text-muted-foreground">Updated {currentDate}</p>
+                <h1 className="font-mono text-lg sm:text-xl font-bold text-foreground"><span className="metallic-accent">truenorthtradr</span></h1>
+                <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">Updated {currentDate}</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <Button 
                 variant="secondary" 
                 onClick={handleDownloadCard}
-                className="gap-2 metallic-surface border border-border/50 hover:border-primary/40 hover:shadow-glow transition-all duration-300"
+                className="gap-2 border border-border/50 font-mono text-xs uppercase tracking-wider"
               >
-                <Download className="w-4 h-4 metallic-icon" />
+                <Download className="w-4 h-4" />
                 <span className="hidden sm:inline">Download</span>
               </Button>
               <Dialog open={shareDialogOpen} onOpenChange={setShareDialogOpen}>
