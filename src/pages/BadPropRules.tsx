@@ -1,6 +1,13 @@
 import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
+import { AlertTriangle, Search, TrendingDown, ShieldAlert, Skull, Ban } from "lucide-react";
+import { Navigation } from "@/components/Navigation";
+import { SystemStatusBar } from "@/components/SystemStatusBar";
+import { MobileCommandDock } from "@/components/MobileCommandDock";
+import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
