@@ -15,6 +15,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Navigation } from "@/components/Navigation";
+import { SystemStatusBar } from "@/components/SystemStatusBar";
+import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Footer } from "@/components/Footer";
 
 interface PropReview {
@@ -173,10 +175,11 @@ const PropExperience = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center page-transition">
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <SystemStatusBar />
         <div className="text-center">
-          <div className="w-12 h-12 rounded-full border-2 border-primary/20 border-t-primary mx-auto mb-4 animate-spin"></div>
-          <p className="text-muted-foreground animate-fade-in">Loading prop firm experiences...</p>
+          <div className="w-12 h-12 border-2 border-primary/20 border-t-primary mx-auto mb-4" />
+          <p className="text-muted-foreground font-mono text-sm">Loading prop firm experiences...</p>
         </div>
       </div>
     );
