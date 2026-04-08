@@ -1269,9 +1269,8 @@ export default function DetailedStats() {
 
         </div>
       </main>
-
       <Footer />
-
+      <MobileCommandDock />
       {/* Hidden Export Card */}
       <div className="fixed -left-[9999px] top-0">
         <div 
