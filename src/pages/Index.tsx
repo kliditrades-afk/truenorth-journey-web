@@ -1,5 +1,4 @@
 import { lazy, Suspense } from "react";
-import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
 import { Navigation } from "@/components/Navigation";
@@ -9,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { SectionSeparator } from "@/components/SectionSeparator";
 import { SectionSkeleton, BannerSkeleton, ButtonsSkeleton, ContactSkeleton } from "@/components/PageSkeleton";
+import { FaqDualSection } from "@/components/FaqDualSection";
 
 const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
 const Skills = lazy(() => import("@/components/Skills").then(module => ({ default: module.Skills })));
