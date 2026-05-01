@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { X, Send, Loader2, ThumbsUp, ThumbsDown, Zap, ChevronUp, ChevronDown, Home, ChevronRight } from "lucide-react";
+import { X, Send, Loader2, ThumbsUp, ThumbsDown, ChevronUp, ChevronDown, Home, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useNavigate, useLocation } from "react-router-dom";
+import tntAssistIcon from "@/assets/tnt-assist-icon.jpeg";
 
 interface Message {
   role: "user" | "assistant";
