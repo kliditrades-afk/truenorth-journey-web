@@ -186,38 +186,7 @@ const Index = () => {
           <About />
         </Suspense>
         <SectionSeparator />
-        <section id="faq" className="py-20 bg-background relative overflow-hidden">
-          <div className="container mx-auto px-4 sm:px-6 relative z-10">
-            <div className="mb-10">
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">// FAQ</span>
-              <h2 className="text-foreground mt-2 mb-3">
-                Frequently Asked <span className="metallic-accent">Questions</span>
-              </h2>
-              <div className="w-16 h-[0.5px] bg-primary mb-4" />
-              <p className="text-sm text-muted-foreground max-w-xl">Common questions about prop trading, answered honestly.</p>
-            </div>
-            
-            <div className="max-w-4xl space-y-0 border-l border-dashed border-[var(--blueprint-line)]">
-              {[
-                { q: "What should I look for in a prop firm?", a: <>Look for transparent rules, reasonable drawdown limits, no hidden fees, and verified payout history. Check my <Link to="/prop-experience" className="text-[#0400cd] dark:text-[#4d6fff] underline underline-offset-2">Prop Firm Reviews</Link> for detailed breakdowns.</> },
-                { q: "What is TNT ASSIST?", a: <>TNT ASSIST is our built-in AI assistant powered by <strong className="text-foreground">Johnny Storm</strong>. Click the floating button in the bottom-right corner to ask about trading stats, reviews, discount codes, and more.</> },
-                { q: "How do I choose a trading strategy?", a: "Match your strategy to your psychology and schedule. This is only but a block that makes up an edge." },
-                { q: "Is this truenorthtrader?", a: <>No. This is <strong className="text-foreground">truenorthtradr</strong> (without the 'e'). A private portfolio for documenting trading achievements — not affiliated with any commercial "trader" domains.</> },
-                { q: "Are prop firm challenges worth it?", a: <>Yes, if you pick firms with fair rules. Avoid firms with <Link to="/bad-prop-rules" className="text-[#0400cd] dark:text-[#4d6fff] underline underline-offset-2">Bad Prop Rules</Link> that set you up to fail. Use my discount codes to reduce challenge costs.</> },
-                { q: "How long to get funded?", a: "Depends on your skill and the firm. With a solid strategy and risk management, most traders pass in 2-8 weeks." },
-                { q: "Do prop firms actually pay out?", a: "Reputable ones do. truenorthtradr only recommends firms that have been personally tested or have verified payout proof. See the Top-Rated Prop Firms for 2026." },
-              ].map((item, i) => (
-                <details key={i} className="group pl-6 border-b border-[var(--blueprint-hairline)]">
-                  <summary className="cursor-pointer list-none py-4 flex items-center justify-between font-mono text-sm text-foreground">
-                    <span>{item.q}</span>
-                    <svg className="w-4 h-4 shrink-0 ml-4 text-muted-foreground group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                  </summary>
-                  <div className="pb-4 text-sm text-muted-foreground leading-relaxed font-body">{item.a}</div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqDualSection />
         <SectionSeparator />
         <Suspense fallback={<ContactSkeleton />}>
           <Contact />
