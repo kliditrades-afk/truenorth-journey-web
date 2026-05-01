@@ -569,7 +569,6 @@ export const ChatWidget = () => {
                         <span className="text-[10px] uppercase tracking-wider mr-2">processing...</span>
                         <span className="inline-block w-2 h-3 bg-[#0400cd] dark:bg-[#4d6fff] align-middle" />
                       </div>
-                      </div>
                     </div>
                   )}
                 </div>
