@@ -490,26 +490,21 @@ export const ChatWidget = () => {
                         "flex flex-col gap-1.5",
                         "max-w-[85%]"
                       )}>
-                        {message.role === "assistant" && (
-                          <div className="flex items-center gap-2">
-                            <div className="h-5 w-5 rounded-md bg-primary/10 flex items-center justify-center">
-                              <Zap className="h-3 w-3 text-primary" />
-                            </div>
-                            <span className="text-xs font-medium text-muted-foreground">Johnny Storm</span>
-                          </div>
-                        )}
                         <div
                           className={cn(
-                            "rounded-xl px-3.5 py-2.5 text-sm leading-relaxed",
+                            "px-3 py-2 text-xs leading-relaxed border",
                             message.role === "user"
-                              ? "bg-gradient-to-br from-primary to-primary/90 text-primary-foreground rounded-tr-sm shadow-md"
-                              : "bg-card/80 backdrop-blur-sm border border-border/50 rounded-tl-sm"
+                              ? "bg-[#0400cd]/5 border-[#0400cd]/40 text-foreground"
+                              : "bg-card border-border/60 text-foreground"
                           )}
+                          style={{ borderRadius: 0, fontFamily: "'JetBrains Mono', 'Roboto Mono', monospace" }}
                         >
-                          {message.role === "assistant" 
+                          <span className="text-[10px] uppercase tracking-wider text-[#0400cd] dark:text-[#4d6fff] mr-2">
+                            {message.role === "user" ? "user_cmd:" : "tnt_system:"}
+                          </span>
+                          {message.role === "assistant"
                             ? parseMessageContent(message.content, navigate)
-                            : message.content
-                          }
+                            : message.content}
                         </div>
                         {message.role === "assistant" && message.id && (
                           <div className="flex gap-1 pl-1">
@@ -566,18 +561,14 @@ export const ChatWidget = () => {
                   )}
 
                   {isLoading && (
-                    <div className="flex justify-start animate-fade-in">
-                      <div className="flex items-center gap-2">
-                        <div className="h-5 w-5 rounded-md bg-primary/10 flex items-center justify-center">
-                          <Zap className="h-3 w-3 text-primary" />
-                        </div>
-                        <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl rounded-tl-sm px-3.5 py-2.5">
-                          <div className="flex gap-1">
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
-                          </div>
-                        </div>
+                    <div className="flex justify-start">
+                      <div
+                        className="px-3 py-2 text-xs border border-[#0400cd]/40 bg-card text-[#0400cd] dark:text-[#4d6fff]"
+                        style={{ borderRadius: 0, fontFamily: "'JetBrains Mono', monospace" }}
+                      >
+                        <span className="text-[10px] uppercase tracking-wider mr-2">processing...</span>
+                        <span className="inline-block w-2 h-3 bg-[#0400cd] dark:bg-[#4d6fff] align-middle" />
+                      </div>
                       </div>
                     </div>
                   )}
