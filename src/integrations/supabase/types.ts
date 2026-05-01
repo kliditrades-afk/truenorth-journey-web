@@ -348,6 +348,51 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_banners: {
+        Row: {
+          badge_label: string | null
+          created_at: string
+          display_order: number
+          headline: string | null
+          html_link: string | null
+          id: string
+          image_square_url: string | null
+          image_wide_url: string | null
+          is_active: boolean
+          name: string
+          subheading: string | null
+          updated_at: string
+        }
+        Insert: {
+          badge_label?: string | null
+          created_at?: string
+          display_order?: number
+          headline?: string | null
+          html_link?: string | null
+          id?: string
+          image_square_url?: string | null
+          image_wide_url?: string | null
+          is_active?: boolean
+          name: string
+          subheading?: string | null
+          updated_at?: string
+        }
+        Update: {
+          badge_label?: string | null
+          created_at?: string
+          display_order?: number
+          headline?: string | null
+          html_link?: string | null
+          id?: string
+          image_square_url?: string | null
+          image_wide_url?: string | null
+          is_active?: boolean
+          name?: string
+          subheading?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       prop_reviews: {
         Row: {
           account_allocation_hours: number | null
