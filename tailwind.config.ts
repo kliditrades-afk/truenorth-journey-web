@@ -22,7 +22,9 @@ export default {
 				display: ['Space Grotesk', 'system-ui', 'sans-serif'],
 				body: ['DM Sans', 'system-ui', 'sans-serif'],
 				sans: ['DM Sans', 'system-ui', 'sans-serif'],
-				mono: ['JetBrains Mono', 'SF Mono', 'Fira Code', 'monospace'],
+				mono: ['JetBrains Mono', 'Roboto Mono', 'SF Mono', 'monospace'],
+				'mono-alt': ['Roboto Mono', 'JetBrains Mono', 'SF Mono', 'monospace'],
+				terminal: ['JetBrains Mono', 'Roboto Mono', 'monospace'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
