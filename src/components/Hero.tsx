@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { ArrowRight, Crosshair, Gauge, ChartSpline, Crown, Flame, Fingerprint, Gem, ShieldAlert, Ticket } from "lucide-react";
+import { ArrowRight, Crosshair, Gauge, ChartSpline, Crown, Flame, ShieldAlert, Ticket } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Link } from "react-router-dom";
 
