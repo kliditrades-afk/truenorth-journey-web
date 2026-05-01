@@ -7,64 +7,79 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Link } from "react-router-dom";
 
 const ROTATING_PHRASES = [
-  "Honest Prop Firm Reviews",
-  "Transparent Performance Stats",
-  "Real Trading Statistics",
+  "real trading statistics",
+  "transparent performance stats",
+  "honest prop firm reviews",
 ];
 
-const useTypingEffect = (phrases: string[], typingSpeed = 55, deletingSpeed = 25, pauseDuration = 2500) => {
-  const [displayText, setDisplayText] = useState("");
-  const phraseIndexRef = useRef(0);
-  const charIndexRef = useRef(0);
-  const isDeletingRef = useRef(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+const SCRAMBLE_CHARS = "!<>-_\\/[]{}—=+*^?#________";
 
-  const tick = useCallback(() => {
-    const currentPhrase = phrases[phraseIndexRef.current];
-
-    if (!isDeletingRef.current) {
-      charIndexRef.current++;
-      setDisplayText(currentPhrase.slice(0, charIndexRef.current));
-
-      if (charIndexRef.current === currentPhrase.length) {
-        timerRef.current = setTimeout(() => {
-          isDeletingRef.current = true;
-          tick();
-        }, pauseDuration);
-        return;
-      }
-
-      const jitter = Math.random() * 40;
-      timerRef.current = setTimeout(tick, typingSpeed + jitter);
-    } else {
-      charIndexRef.current--;
-      setDisplayText(currentPhrase.slice(0, charIndexRef.current));
-
-      if (charIndexRef.current === 0) {
-        isDeletingRef.current = false;
-        phraseIndexRef.current = (phraseIndexRef.current + 1) % phrases.length;
-        timerRef.current = setTimeout(tick, 300);
-        return;
-      }
-
-      timerRef.current = setTimeout(tick, deletingSpeed);
-    }
-  }, [phrases, typingSpeed, deletingSpeed, pauseDuration]);
+/**
+ * High-performance "decrypt" scramble effect.
+ * - Each phrase locks in over ~700ms then holds for 3s.
+ * - Pure setTimeout/requestAnimationFrame, no DOM thrash.
+ */
+const useScrambleEffect = (phrases: string[], holdMs = 3000, scrambleMs = 700) => {
+  const [output, setOutput] = useState(phrases[0]);
+  const indexRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    timerRef.current = setTimeout(tick, typingSpeed);
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, [tick, typingSpeed]);
+    let cancelled = false;
 
-  return displayText;
+    const scrambleTo = (target: string) => {
+      const start = performance.now();
+      const fromLen = output.length;
+      const maxLen = Math.max(fromLen, target.length);
+
+      const frame = (now: number) => {
+        if (cancelled) return;
+        const progress = Math.min(1, (now - start) / scrambleMs);
+        let next = "";
+        for (let i = 0; i < maxLen; i++) {
+          const lockThreshold = (i / maxLen) * 0.85;
+          if (progress >= lockThreshold + 0.1) {
+            next += target[i] ?? "";
+          } else if (i < target.length) {
+            next += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          }
+        }
+        setOutput(next);
+
+        if (progress < 1) {
+          rafRef.current = requestAnimationFrame(frame);
+        } else {
+          setOutput(target);
+          timeoutRef.current = setTimeout(() => {
+            indexRef.current = (indexRef.current + 1) % phrases.length;
+            scrambleTo(phrases[indexRef.current]);
+          }, holdMs);
+        }
+      };
+      rafRef.current = requestAnimationFrame(frame);
+    };
+
+    timeoutRef.current = setTimeout(() => {
+      indexRef.current = (indexRef.current + 1) % phrases.length;
+      scrambleTo(phrases[indexRef.current]);
+    }, holdMs);
+
+    return () => {
+      cancelled = true;
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return output;
 };
 
 export const Hero = () => {
   const statsAnimation = useScrollAnimation({ threshold: 0.2, delay: 0 });
   const ctaAnimation = useScrollAnimation({ threshold: 0.2, delay: 0 });
-  const typedText = useTypingEffect(ROTATING_PHRASES);
+  const scrambledText = useScrambleEffect(ROTATING_PHRASES);
 
   return (
     <section className="min-h-screen relative overflow-hidden bg-background w-full">
@@ -86,16 +101,32 @@ export const Hero = () => {
                   truenorthtradr
                 </h1>
 
-                <div className="min-h-[2.5rem] flex items-center mb-6">
-                  <p className="font-mono text-sm md:text-base">
-                    <span className="text-primary font-bold">{typedText}</span>
-                    <span className="inline-block w-[2px] h-[1em] bg-primary align-middle ml-0.5" />
-                    <span className="text-muted-foreground ml-2">from a Funded Trader</span>
-                  </p>
+                <div
+                  className="flex flex-wrap items-baseline gap-x-2 mb-6 font-mono text-sm md:text-base"
+                  style={{ minHeight: "2.5rem" }}
+                >
+                  <span
+                    aria-live="polite"
+                    className="text-primary font-bold tracking-tight tabular-nums lowercase"
+                    style={{
+                      fontFamily: "'JetBrains Mono', 'Roboto Mono', monospace",
+                      minWidth: "10ch",
+                      display: "inline-block",
+                    }}
+                  >
+                    {scrambledText}
+                  </span>
+                  <span className="inline-block w-[2px] h-[1em] bg-primary align-middle" />
+                  <span
+                    className="text-muted-foreground lowercase"
+                    style={{ fontFamily: "'Roboto Mono', 'JetBrains Mono', monospace" }}
+                  >
+                    from a funded trader
+                  </span>
                 </div>
 
                 <p className="text-sm md:text-base max-w-2xl text-muted-foreground leading-relaxed mb-8 font-body">
-                  Searching for the right prop firm? I've been navigating the prop firm space since 2022 and now, I'm testing the top players, so you don't have to. Get unbiased reviews based on my personal trading journey, exclusive discount codes, and real insights to help you avoid costly mistakes and find the firm that actually pays.
+                  Get unbiased reviews based on my personal trading experience, exclusive discount codes, and real insights to help you avoid costly mistakes and find the firm that fits you and actually pays.
                 </p>
 
                 {/* CTA Buttons */}
@@ -131,30 +162,46 @@ export const Hero = () => {
                 </div>
               </div>
 
-              {/* Right: Trust signals */}
-              <div className="lg:col-span-4 lg:pl-12 flex flex-col justify-center">
-                <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-6">
-                  Why Trust My Reviews?
+              {/* Right: Transparency Manifesto */}
+              <aside
+                className="lg:col-span-4 lg:pl-12 flex flex-col justify-center"
+                aria-labelledby="why-trust-heading"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2">
+                  // transparency_manifesto
+                </span>
+                <h2
+                  id="why-trust-heading"
+                  className="font-mono text-base md:text-lg font-bold uppercase tracking-wider text-foreground mb-6"
+                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                >
+                  why trust my reviews?
                 </h2>
-                <div className="space-y-4 border-l border-dashed border-[var(--blueprint-line)] pl-6">
-                  <div className="flex items-start gap-3">
-                    <Fingerprint className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-foreground">Funded trader with 3+ years experience</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Gem className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-foreground">Tested 10+ prop firms personally</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <ShieldAlert className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-foreground">No BS. I call out bad rules and scams</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Ticket className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-foreground">Updated discount codes that actually work</span>
-                  </div>
-                </div>
-              </div>
+                <ul
+                  className="border-l-2 border-primary pl-5 space-y-3 bg-card/40 py-4"
+                  style={{ fontFamily: "'Roboto Mono', monospace" }}
+                >
+                  <li className="flex items-start gap-2 text-sm text-foreground">
+                    <span className="text-primary font-bold">▸</span>
+                    <span>I don't take payments to clean prop firm names.</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-sm text-foreground">
+                    <span className="text-primary font-bold">▸</span>
+                    <span>I hold firms I promote accountable. Always.</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-sm text-foreground">
+                    <span className="text-primary font-bold">▸</span>
+                    <span>Personal Accountability.</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-sm text-foreground">
+                    <span className="text-primary font-bold">▸</span>
+                    <span>I speak my mind. I pride myself in my authenticity.</span>
+                  </li>
+                </ul>
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.25em] text-primary">
+                  values &gt; monetary gain
+                </p>
+              </aside>
             </div>
           </div>
         </div>
