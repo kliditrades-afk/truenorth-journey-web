@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3, Zap } from "lucide-react";
+import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import tntAssistIcon from "@/assets/tnt-assist-icon.jpeg";
 
 interface DropdownItem {
   name: string;
@@ -208,17 +209,21 @@ export const Navigation = () => {
           </div>
 
           {/* Mobile */}
-          <div className="lg:hidden flex items-center gap-1.5">
+          <div className="lg:hidden flex items-center justify-between gap-1.5">
             <button
               onClick={() => window.dispatchEvent(new Event('tnt-assist-open'))}
-              className="flex items-center gap-1 px-2 py-1.5 border border-primary/20 bg-primary/5"
-              aria-label="Open TNT Assist"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 border border-[#0400cd] bg-background static-glow"
+              aria-label="Open TNT Assist terminal"
+              style={{ borderRadius: 0 }}
             >
-              <Zap className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs font-mono font-bold text-primary">AI</span>
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-green-500" />
+              <img src={tntAssistIcon} alt="" className="h-5 w-5 object-cover" />
+              <span
+                className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#0400cd] dark:text-[#4d6fff] leading-none"
+                style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              >
+                [ tnt_assist ]
               </span>
+              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
             </button>
 
             <ThemeToggle />

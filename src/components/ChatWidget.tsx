@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { X, Send, Loader2, ThumbsUp, ThumbsDown, Zap, ChevronUp, ChevronDown, Home, ChevronRight } from "lucide-react";
+import { X, Send, Loader2, ThumbsUp, ThumbsDown, ChevronUp, ChevronDown, Home, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useNavigate, useLocation } from "react-router-dom";
+import tntAssistIcon from "@/assets/tnt-assist-icon.jpeg";
 
 interface Message {
   role: "user" | "assistant";
@@ -130,7 +131,7 @@ export const ChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hey! I'm **Johnny Storm**, your guide to truenorthtradr. I know everything about this website, from Robert's trading stats to prop firm reviews. What can I help you with?"
+      content: "system_ready > **Johnny Storm** online. Ask me anything about Robert's trading stats, prop firm reviews, discount codes, or platforms."
     }
   ]);
   const [input, setInput] = useState("");
@@ -313,53 +314,37 @@ export const ChatWidget = () => {
 
   return (
     <>
-      {/* TNT ASSIST Floating Button — hidden on mobile (moved to nav header) */}
+      {/* TNT_ASSIST Trigger — sharp-edged terminal window. Hidden on mobile (lives in nav header). */}
       {!isOpen && (
-        <div
-          className={cn(
-            "fixed z-[9999]",
-            "hidden md:block",
-            "md:right-6 md:bottom-8",
-            "lg:right-10 lg:bottom-10",
-            "origin-bottom-right"
-          )}
-        >
-        <button
-          onClick={() => setIsOpen(true)}
-          className={cn(
-            "group cursor-pointer",
-            "flex items-center gap-2",
-            "glass-morphism-strong rounded-full",
-            "border border-primary/30 hover:border-primary/60",
-            "shadow-[0_8px_32px_rgba(4,0,205,0.25),inset_0_1px_0_rgba(255,255,255,0.1)]",
-            "hover:shadow-[0_12px_40px_rgba(4,0,205,0.35),inset_0_1px_0_rgba(255,255,255,0.2)]",
-            "transition-all duration-500 ease-out",
-            "hover:scale-105",
-            "overflow-hidden",
-            "px-5 py-3.5"
-          )}
-          aria-label="Open TNT Assist chat"
-        >
-          {/* Animated gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 animate-shimmer opacity-50" />
-          
-          {/* Lightning icon with glow */}
-          <div className="relative">
-            <div className="absolute inset-0 bg-primary/40 blur-md rounded-full" />
-            <Zap className="relative text-primary fill-primary/20 transition-transform duration-300 group-hover:scale-110 h-6 w-6" />
-          </div>
-          
-          {/* TNT ASSIST text */}
-          <span className="relative font-bold tracking-wide text-foreground bg-gradient-to-r from-primary via-primary to-primary/70 bg-clip-text text-base">
-            TNT ASSIST
+        <div className="fixed z-[9999] hidden md:flex items-center gap-2 md:right-6 md:bottom-8 lg:right-10 lg:bottom-10">
+          <button
+            onClick={() => setIsOpen(true)}
+            aria-label="Open TNT Assist terminal"
+            className="group flex items-center gap-2.5 px-4 py-2.5 bg-background border border-[#0400cd] static-glow"
+            style={{ borderRadius: 0 }}
+          >
+            <img
+              src={tntAssistIcon}
+              alt=""
+              className="h-6 w-6 object-cover"
+              style={{ background: "transparent", mixBlendMode: "multiply" }}
+            />
+            <span
+              className="font-bold uppercase tracking-[0.15em] text-[#0400cd] dark:text-[#4d6fff] text-xs"
+              style={{ fontFamily: "'JetBrains Mono', 'Roboto Mono', monospace" }}
+            >
+              [ tnt_assist ]
+            </span>
+            <span className="flex items-center gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
+            </span>
+          </button>
+          <span
+            className="text-[8px] tracking-wider text-muted-foreground/60 hidden lg:inline"
+            style={{ fontFamily: "'JetBrains Mono', monospace" }}
+          >
+            uptime: 99.9% // secure_link: established
           </span>
-          
-          {/* Pulse indicator */}
-          <div className="relative flex items-center justify-center">
-            <span className="absolute h-2 w-2 rounded-full bg-green-400 animate-ping opacity-75" />
-            <span className="h-2 w-2 rounded-full bg-green-500" />
-          </div>
-        </button>
         </div>
       )}
 
@@ -373,20 +358,16 @@ export const ChatWidget = () => {
           "md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[680px] md:max-h-[640px]",
           "lg:w-[760px] lg:max-h-[680px]"
         )}>
-          {/* Glass morphism container */}
-          <div className={cn(
-            "relative overflow-hidden rounded-2xl",
-            "bg-background/60 backdrop-blur-2xl backdrop-saturate-150",
-            "border border-border/40",
-            "shadow-[0_20px_60px_rgba(0,0,0,0.15),0_8px_24px_rgba(0,0,0,0.08)]",
-            "dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),0_8px_24px_rgba(0,0,0,0.2)]",
-            "flex flex-col max-h-[inherit]",
-            "animate-scale-in"
-          )}>
-            {/* Animated border shimmer */}
-            <div className="absolute inset-0 rounded-2xl pointer-events-none overflow-hidden">
-              <div className="absolute inset-[-1px] rounded-2xl bg-gradient-to-r from-transparent via-primary/30 to-transparent animate-shimmer" />
-            </div>
+          {/* Sharp-edged terminal window */}
+          <div
+            className={cn(
+              "relative overflow-hidden",
+              "bg-background",
+              "border border-[#0400cd] static-glow",
+              "flex flex-col max-h-[inherit]"
+            )}
+            style={{ borderRadius: 0 }}
+          >
             
             {/* Header Bar */}
             <div className={cn(
@@ -395,24 +376,22 @@ export const ChatWidget = () => {
               isMobile ? "px-3 py-2" : "px-4 py-2.5"
             )}>
               <div className="flex items-center gap-3">
-                <div className={cn(
-                  "relative flex items-center justify-center rounded-lg",
-                  "bg-gradient-to-br from-primary/20 to-primary/5",
-                  "border border-primary/20",
-                  isMobile ? "h-8 w-8" : "h-9 w-9"
-                )}>
-                  <Zap className={cn("text-primary", isMobile ? "h-4 w-4" : "h-5 w-5")} />
-                  <div className="absolute inset-0 bg-primary/20 blur-lg rounded-lg opacity-50" />
+                <div
+                  className={cn(
+                    "relative flex items-center justify-center border border-[#0400cd]/40",
+                    isMobile ? "h-8 w-8" : "h-9 w-9"
+                  )}
+                  style={{ borderRadius: 0 }}
+                >
+                  <img src={tntAssistIcon} alt="" className="h-full w-full object-cover" />
                 </div>
-                
-                <div className="flex flex-col">
-                  <span className={cn(
-                    "font-bold tracking-wide bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text",
-                    isMobile ? "text-sm" : "text-base"
-                  )}>
-                    Johnny Storm
+                <div className="flex flex-col" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                  <span className={cn("font-bold tracking-wide text-foreground", isMobile ? "text-sm" : "text-base")}>
+                    johnny_storm
                   </span>
-                  <span className="text-xs text-muted-foreground">TNT ASSIST</span>
+                  <span className="text-[10px] uppercase tracking-[0.15em] text-[#0400cd] dark:text-[#4d6fff]">
+                    tnt_system &gt; ready
+                  </span>
                 </div>
               </div>
               
@@ -511,26 +490,21 @@ export const ChatWidget = () => {
                         "flex flex-col gap-1.5",
                         "max-w-[85%]"
                       )}>
-                        {message.role === "assistant" && (
-                          <div className="flex items-center gap-2">
-                            <div className="h-5 w-5 rounded-md bg-primary/10 flex items-center justify-center">
-                              <Zap className="h-3 w-3 text-primary" />
-                            </div>
-                            <span className="text-xs font-medium text-muted-foreground">Johnny Storm</span>
-                          </div>
-                        )}
                         <div
                           className={cn(
-                            "rounded-xl px-3.5 py-2.5 text-sm leading-relaxed",
+                            "px-3 py-2 text-xs leading-relaxed border",
                             message.role === "user"
-                              ? "bg-gradient-to-br from-primary to-primary/90 text-primary-foreground rounded-tr-sm shadow-md"
-                              : "bg-card/80 backdrop-blur-sm border border-border/50 rounded-tl-sm"
+                              ? "bg-[#0400cd]/5 border-[#0400cd]/40 text-foreground"
+                              : "bg-card border-border/60 text-foreground"
                           )}
+                          style={{ borderRadius: 0, fontFamily: "'JetBrains Mono', 'Roboto Mono', monospace" }}
                         >
-                          {message.role === "assistant" 
+                          <span className="text-[10px] uppercase tracking-wider text-[#0400cd] dark:text-[#4d6fff] mr-2">
+                            {message.role === "user" ? "user_cmd:" : "tnt_system:"}
+                          </span>
+                          {message.role === "assistant"
                             ? parseMessageContent(message.content, navigate)
-                            : message.content
-                          }
+                            : message.content}
                         </div>
                         {message.role === "assistant" && message.id && (
                           <div className="flex gap-1 pl-1">
@@ -587,18 +561,13 @@ export const ChatWidget = () => {
                   )}
 
                   {isLoading && (
-                    <div className="flex justify-start animate-fade-in">
-                      <div className="flex items-center gap-2">
-                        <div className="h-5 w-5 rounded-md bg-primary/10 flex items-center justify-center">
-                          <Zap className="h-3 w-3 text-primary" />
-                        </div>
-                        <div className="bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl rounded-tl-sm px-3.5 py-2.5">
-                          <div className="flex gap-1">
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
-                          </div>
-                        </div>
+                    <div className="flex justify-start">
+                      <div
+                        className="px-3 py-2 text-xs border border-[#0400cd]/40 bg-card text-[#0400cd] dark:text-[#4d6fff]"
+                        style={{ borderRadius: 0, fontFamily: "'JetBrains Mono', monospace" }}
+                      >
+                        <span className="text-[10px] uppercase tracking-wider mr-2">processing...</span>
+                        <span className="inline-block w-2 h-3 bg-[#0400cd] dark:bg-[#4d6fff] align-middle" />
                       </div>
                     </div>
                   )}
@@ -606,39 +575,44 @@ export const ChatWidget = () => {
               </ScrollArea>
             </div>
 
-            {/* Input Bar */}
+            {/* Input Bar — terminal prompt */}
             <div className={cn(
-              "flex items-center gap-2.5 border-t border-border/30",
-              "bg-muted/20",
-              isMobile ? "p-2.5" : "p-3.5"
+              "flex items-center gap-2 border-t border-[#0400cd]/30 bg-card",
+              isMobile ? "p-2" : "p-2.5"
             )}>
+              <span
+                className="text-[#0400cd] dark:text-[#4d6fff] font-bold text-xs"
+                style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              >
+                &gt;
+              </span>
               <div className="flex-1 relative">
                 <Input
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder={isMobile ? "Ask Johnny..." : "Ask Johnny anything about this site..."}
+                  placeholder={isMobile ? "query_received:" : "query_received: ask the system..."}
                   disabled={isLoading}
                   className={cn(
-                    "w-full border border-border/40 bg-background/80",
-                    "focus:ring-2 focus:ring-primary/30 focus-visible:ring-primary/30 focus:border-primary/40",
-                    "placeholder:text-muted-foreground/50",
-                    "rounded-xl transition-all",
-                    isMobile ? "text-sm h-10 pr-11" : "text-sm h-11 pr-12"
+                    "w-full border border-border bg-background",
+                    "focus:ring-1 focus:ring-[#0400cd]/40 focus-visible:ring-[#0400cd]/40 focus:border-[#0400cd]/60",
+                    "placeholder:text-muted-foreground/60 font-mono",
+                    isMobile ? "text-xs h-9 pr-10" : "text-sm h-10 pr-11"
                   )}
+                  style={{ borderRadius: 0 }}
                 />
                 <Button
                   onClick={handleSend}
                   disabled={!input.trim() || isLoading}
                   size="icon"
                   className={cn(
-                    "absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg",
-                    "bg-primary hover:bg-primary/90",
-                    "shadow-sm hover:shadow-md transition-all duration-200",
+                    "absolute right-1 top-1/2 -translate-y-1/2",
+                    "bg-[#0400cd] hover:bg-[#0400cd]/90 text-white",
                     "disabled:opacity-30",
                     isMobile ? "h-7 w-7" : "h-8 w-8"
                   )}
+                  style={{ borderRadius: 0 }}
                 >
                   {isLoading ? (
                     <Loader2 className={cn("animate-spin", isMobile ? "h-3.5 w-3.5" : "h-4 w-4")} />

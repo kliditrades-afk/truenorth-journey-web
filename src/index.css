@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Pair JetBrains Mono with Roboto Mono for a hardware-terminal feel */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;900&family=DM+Sans:wght@400;500;700&display=swap');
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -166,22 +169,9 @@
   border-bottom: 0.5px solid var(--blueprint-hairline);
 }
 
-/* Blueprint grid background */
+/* Blueprint grid background — disabled per master blueprint (clean workspace) */
 .grid-bg-subtle {
   position: relative;
-}
-
-.grid-bg-subtle::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--blueprint-hairline) 0.5px, transparent 0.5px),
-    linear-gradient(90deg, var(--blueprint-hairline) 0.5px, transparent 0.5px);
-  background-size: 60px 60px;
-  opacity: 0.6;
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* === STATIC GLOW === */
