@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { ArrowRight, Crosshair, Gauge, ChartSpline, Crown, Flame, ShieldAlert, Ticket } from "lucide-react";
