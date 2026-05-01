@@ -131,7 +131,7 @@ export const ChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hey! I'm **Johnny Storm**, your guide to truenorthtradr. I know everything about this website, from Robert's trading stats to prop firm reviews. What can I help you with?"
+      content: "system_ready > **Johnny Storm** online. Ask me anything about Robert's trading stats, prop firm reviews, discount codes, or platforms."
     }
   ]);
   const [input, setInput] = useState("");
@@ -575,39 +575,44 @@ export const ChatWidget = () => {
               </ScrollArea>
             </div>
 
-            {/* Input Bar */}
+            {/* Input Bar — terminal prompt */}
             <div className={cn(
-              "flex items-center gap-2.5 border-t border-border/30",
-              "bg-muted/20",
-              isMobile ? "p-2.5" : "p-3.5"
+              "flex items-center gap-2 border-t border-[#0400cd]/30 bg-card",
+              isMobile ? "p-2" : "p-2.5"
             )}>
+              <span
+                className="text-[#0400cd] dark:text-[#4d6fff] font-bold text-xs"
+                style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              >
+                &gt;
+              </span>
               <div className="flex-1 relative">
                 <Input
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder={isMobile ? "Ask Johnny..." : "Ask Johnny anything about this site..."}
+                  placeholder={isMobile ? "query_received:" : "query_received: ask the system..."}
                   disabled={isLoading}
                   className={cn(
-                    "w-full border border-border/40 bg-background/80",
-                    "focus:ring-2 focus:ring-primary/30 focus-visible:ring-primary/30 focus:border-primary/40",
-                    "placeholder:text-muted-foreground/50",
-                    "rounded-xl transition-all",
-                    isMobile ? "text-sm h-10 pr-11" : "text-sm h-11 pr-12"
+                    "w-full border border-border bg-background",
+                    "focus:ring-1 focus:ring-[#0400cd]/40 focus-visible:ring-[#0400cd]/40 focus:border-[#0400cd]/60",
+                    "placeholder:text-muted-foreground/60 font-mono",
+                    isMobile ? "text-xs h-9 pr-10" : "text-sm h-10 pr-11"
                   )}
+                  style={{ borderRadius: 0 }}
                 />
                 <Button
                   onClick={handleSend}
                   disabled={!input.trim() || isLoading}
                   size="icon"
                   className={cn(
-                    "absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg",
-                    "bg-primary hover:bg-primary/90",
-                    "shadow-sm hover:shadow-md transition-all duration-200",
+                    "absolute right-1 top-1/2 -translate-y-1/2",
+                    "bg-[#0400cd] hover:bg-[#0400cd]/90 text-white",
                     "disabled:opacity-30",
                     isMobile ? "h-7 w-7" : "h-8 w-8"
                   )}
+                  style={{ borderRadius: 0 }}
                 >
                   {isLoading ? (
                     <Loader2 className={cn("animate-spin", isMobile ? "h-3.5 w-3.5" : "h-4 w-4")} />
