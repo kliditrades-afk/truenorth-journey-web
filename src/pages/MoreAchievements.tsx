@@ -43,10 +43,35 @@ export default function MoreAchievements() {
   const [sortBy, setSortBy] = useState<string>("date-desc");
   const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [sharedId, setSharedId] = useState<string | null>(null);
+  const [activeHashId, setActiveHashId] = useState<string | null>(null);
   const { toast } = useToast();
   useEffect(() => {
     fetchCertificates();
   }, []);
+
+  // Smooth-scroll to a certificate when arriving via #cert-{id}
+  useEffect(() => {
+    if (loading || certificates.length === 0) return;
+    const applyHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#cert-")) return;
+      const id = hash.replace("#cert-", "");
+      const exists = certificates.some((c) => c.id === id);
+      if (!exists) return;
+      setActiveHashId(id);
+      // Defer to next frame so the card is mounted
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`cert-${id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, [loading, certificates]);
 
   const fetchCertificates = async () => {
     try {
