@@ -332,8 +332,7 @@ export const ChatWidget = () => {
             <img
               src={tntAssistIcon}
               alt=""
-              className="h-6 w-6 object-cover dark:mix-blend-normal"
-              style={{ mixBlendMode: "multiply" }}
+              className="h-6 w-6 object-cover [mix-blend-mode:multiply] dark:[mix-blend-mode:normal]"
             />
             <span
               className="font-bold uppercase tracking-[0.15em] text-[#0400cd] dark:text-[#4d6fff] text-xs"
