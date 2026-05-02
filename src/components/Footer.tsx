@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Twitter, Instagram, Youtube, ArrowUp } from "lucide-react";
+import { Twitter, Instagram, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 import tntLogo from "@/assets/tnt-logo-blue.png";
 
@@ -10,10 +10,6 @@ export const Footer = () => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   const formatTime = (date: Date) => {
     return date.toLocaleTimeString("en-US", {
@@ -37,7 +33,7 @@ export const Footer = () => {
 
   return (
     <footer className="relative bg-background border-t border-border overflow-hidden">
-      <div className="container mx-auto px-6 py-16 relative pr-40 lg:pr-80">
+      <div className="container mx-auto px-6 py-16 relative">
         {/* Tagline */}
         <div className="mb-16">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground tracking-tight">
@@ -91,9 +87,6 @@ export const Footer = () => {
                 <social.icon className="w-4 h-4" />
               </a>
             ))}
-            <button onClick={scrollToTop} className="ml-4 p-2 border border-border text-muted-foreground" aria-label="Back to top">
-              <ArrowUp className="w-4 h-4" />
-            </button>
           </div>
         </div>
 
@@ -108,9 +101,9 @@ export const Footer = () => {
         </div>
       </div>
 
-      {/* Floating Logo */}
-      <div className="absolute right-0 lg:right-4 top-1/4 -translate-y-1/2 flex items-center justify-center opacity-60">
-        <img src={tntLogo} alt="truenorthtradr logo" className="w-72 lg:w-[28rem] h-auto" />
+      {/* Centered Logo */}
+      <div className="w-full flex items-center justify-center pb-12 opacity-60">
+        <img src={tntLogo} alt="truenorthtradr logo" className="w-48 sm:w-64 lg:w-80 h-auto mx-auto" />
       </div>
     </footer>
   );
