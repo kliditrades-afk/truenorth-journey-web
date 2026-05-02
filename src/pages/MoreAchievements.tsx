@@ -547,15 +547,19 @@ export default function MoreAchievements() {
                               )}
                             </div>
                             
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              <Button variant="outline" size="sm" className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300" onClick={() => setViewingCertificate(certificate)}>
-                                <ExternalLink className="w-4 h-4 mr-2 metallic-icon" />
-                                View Certificate
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+                              <button
+                                type="button"
+                                onClick={() => setViewingCertificate(certificate)}
+                                className="inline-flex items-center justify-center gap-2 h-9 px-3 border border-primary/40 bg-background hover:bg-primary/5 hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] rounded-none metallic-surface w-full"
+                                aria-label="View certificate"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5 metallic-icon" />
+                                <span className="truncate">View</span>
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Share certificate"
                                 onClick={async () => {
                                   const shareUrl = `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
                                   const title = getCertificateTitle(certificate.file_name, certificate.certificate_type);
@@ -563,9 +567,34 @@ export default function MoreAchievements() {
                                   if (navigator.share) {
                                     try {
                                       await navigator.share({ title, text: shareText, url: shareUrl });
+                                      setSharedId(certificate.id);
+                                      setTimeout(() => setSharedId(null), 2000);
                                       return;
-                                    } catch (e) { /* user cancelled, fall through to copy */ }
+                                    } catch (e) { /* user cancelled */ return; }
                                   }
+                                  try {
+                                    await navigator.clipboard.writeText(shareUrl);
+                                    setSharedId(certificate.id);
+                                    toast({ title: "Link shared", description: "Certificate link copied to clipboard." });
+                                    setTimeout(() => setSharedId(null), 2000);
+                                  } catch {
+                                    toast({ title: "Share failed", description: "Unable to share link.", variant: "destructive" });
+                                  }
+                                }}
+                                className="inline-flex items-center justify-center gap-2 h-9 px-3 border border-primary/40 bg-background hover:bg-primary/5 hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] rounded-none metallic-surface w-full"
+                              >
+                                {sharedId === certificate.id ? (
+                                  <Check className="w-3.5 h-3.5 text-success" />
+                                ) : (
+                                  <Share2 className="w-3.5 h-3.5 metallic-icon" />
+                                )}
+                                <span className="truncate">{sharedId === certificate.id ? "Shared" : "Share"}</span>
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Copy certificate link"
+                                onClick={async () => {
+                                  const shareUrl = `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
                                   try {
                                     await navigator.clipboard.writeText(shareUrl);
                                     setCopiedId(certificate.id);
@@ -575,14 +604,15 @@ export default function MoreAchievements() {
                                     toast({ title: "Copy failed", description: "Unable to copy link.", variant: "destructive" });
                                   }
                                 }}
+                                className="inline-flex items-center justify-center gap-2 h-9 px-3 border border-primary/40 bg-background hover:bg-primary/5 hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] rounded-none metallic-surface w-full"
                               >
                                 {copiedId === certificate.id ? (
-                                  <Check className="w-4 h-4 mr-2 text-success" />
+                                  <Check className="w-3.5 h-3.5 text-success" />
                                 ) : (
-                                  <Share2 className="w-4 h-4 mr-2 metallic-icon" />
+                                  <Copy className="w-3.5 h-3.5 metallic-icon" />
                                 )}
-                                {copiedId === certificate.id ? "Copied!" : "Share"}
-                              </Button>
+                                <span className="truncate">{copiedId === certificate.id ? "Copied" : "Copy Link"}</span>
+                              </button>
                             </div>
                             
                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
