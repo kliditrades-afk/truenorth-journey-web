@@ -209,20 +209,40 @@ export default function MoreAchievements() {
   return (
     <>
       <Helmet>
-        <title>Funded Account Milestones & Trading Achievements | truenorthtradr</title>
-        <meta name="description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms. Browse all certificates with proof." />
-        <link rel="canonical" href="https://truenorthtradr.com/more-achievements" />
-        <meta property="og:title" content="Funded Account Milestones & Trading Achievements | truenorthtradr" />
-        <meta property="og:description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms." />
-        <meta property="og:url" content="https://truenorthtradr.com/more-achievements" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Funded Account Milestones & Trading Achievements | truenorthtradr" />
-        <meta name="twitter:description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms." />
-        <meta name="twitter:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
+        {(() => {
+          const focused = activeHashId ? certificates.find(c => c.id === activeHashId) : null;
+          const baseTitle = "Funded Account Milestones & Trading Achievements | truenorthtradr";
+          const baseDesc = "Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms. Browse all certificates with proof.";
+          const baseUrl = "https://truenorthtradr.com/more-achievements";
+          const baseImg = "https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png";
+
+          const title = focused
+            ? `${getCertificateTitle(focused.file_name, focused.certificate_type)} — Verified ${focused.certificate_type === 'payout' ? 'Payout' : 'Trading'} Certificate | truenorthtradr`
+            : baseTitle;
+          const desc = focused
+            ? `${getCertificateTitle(focused.file_name, focused.certificate_type)} — ${focused.description || 'Verified prop firm trading certificate.'}${focused.payout_amount ? ` Payout: ${formatCurrency(focused.payout_amount)}.` : ''}${focused.capital_allocation ? ` Capital: ${formatCurrency(focused.capital_allocation)}.` : ''}`.slice(0, 300)
+            : baseDesc;
+          const url = focused ? `${baseUrl}#cert-${focused.id}` : baseUrl;
+          const img = focused ? getCertificateImageUrl(focused) : baseImg;
+          return (
+            <>
+              <title>{title}</title>
+              <meta name="description" content={desc} />
+              <link rel="canonical" href={url} />
+              <meta property="og:title" content={title} />
+              <meta property="og:description" content={desc} />
+              <meta property="og:url" content={url} />
+              <meta property="og:type" content="article" />
+              <meta property="og:image" content={img} />
+              <meta property="og:image:width" content="1200" />
+              <meta property="og:image:height" content="630" />
+              <meta name="twitter:card" content="summary_large_image" />
+              <meta name="twitter:title" content={title} />
+              <meta name="twitter:description" content={desc} />
+              <meta name="twitter:image" content={img} />
+            </>
+          );
+        })()}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
