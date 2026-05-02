@@ -316,7 +316,13 @@ export const ChatWidget = () => {
     <>
       {/* TNT_ASSIST Trigger — sharp-edged terminal window. Hidden on mobile (lives in nav header). */}
       {!isOpen && (
-        <div className="fixed z-[9999] hidden md:flex items-center gap-2 md:right-6 md:bottom-8 lg:right-10 lg:bottom-10">
+        <div className="fixed z-[9999] hidden md:flex flex-col items-end gap-1.5 md:right-6 md:bottom-8 lg:right-10 lg:bottom-10">
+          <span
+            className="text-[8px] tracking-wider text-muted-foreground/60 hidden lg:inline"
+            style={{ fontFamily: "'JetBrains Mono', monospace" }}
+          >
+            uptime: 99.9% // secure_link: established
+          </span>
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open TNT Assist terminal"
@@ -326,8 +332,8 @@ export const ChatWidget = () => {
             <img
               src={tntAssistIcon}
               alt=""
-              className="h-6 w-6 object-cover"
-              style={{ background: "transparent", mixBlendMode: "multiply" }}
+              className="h-6 w-6 object-cover dark:mix-blend-normal"
+              style={{ mixBlendMode: "multiply" }}
             />
             <span
               className="font-bold uppercase tracking-[0.15em] text-[#0400cd] dark:text-[#4d6fff] text-xs"
@@ -339,12 +345,6 @@ export const ChatWidget = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
             </span>
           </button>
-          <span
-            className="text-[8px] tracking-wider text-muted-foreground/60 hidden lg:inline"
-            style={{ fontFamily: "'JetBrains Mono', monospace" }}
-          >
-            uptime: 99.9% // secure_link: established
-          </span>
         </div>
       )}
 
