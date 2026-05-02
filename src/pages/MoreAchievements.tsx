@@ -4,7 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock, BarChart3, Trophy, Gem, Flame, Banknote, Wallet } from "lucide-react";
+import { Award, TrendingUp, DollarSign, Calendar, FileText, Target, ExternalLink, ArrowLeft, Clock, BarChart3, Trophy, Gem, Flame, Banknote, Wallet, Share2, Copy, Check } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Link } from "react-router-dom";
@@ -41,6 +42,8 @@ export default function MoreAchievements() {
   const [filterType, setFilterType] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
   const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const { toast } = useToast();
   useEffect(() => {
     fetchCertificates();
   }, []);
@@ -415,7 +418,7 @@ export default function MoreAchievements() {
                 .map((certificate) => {
                   const isUnderProcess = certificate.status === 'under_process';
                   return (
-                <Card key={certificate.id} className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 group ${isUnderProcess ? 'border-amber-500/30' : ''}`}>
+                <Card id={`cert-${certificate.id}`} key={certificate.id} className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 group ${isUnderProcess ? 'border-amber-500/30' : ''} scroll-mt-24`}>
                   <CardContent className="p-6">
                     <div className="flex flex-col lg:flex-row gap-6">
                       {/* Certificate Image/Preview */}
@@ -499,10 +502,43 @@ export default function MoreAchievements() {
                               )}
                             </div>
                             
-                            <Button variant="outline" size="sm" className="mb-4 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300" onClick={() => setViewingCertificate(certificate)}>
-                                  <ExternalLink className="w-4 h-4 mr-2 metallic-icon" />
-                                  View Certificate
-                                </Button>
+                            <div className="flex flex-wrap gap-2 mb-4">
+                              <Button variant="outline" size="sm" className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300" onClick={() => setViewingCertificate(certificate)}>
+                                <ExternalLink className="w-4 h-4 mr-2 metallic-icon" />
+                                View Certificate
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
+                                onClick={async () => {
+                                  const shareUrl = `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
+                                  const title = getCertificateTitle(certificate.file_name, certificate.certificate_type);
+                                  const shareText = `${title} — verified trading achievement on truenorthtradr`;
+                                  if (navigator.share) {
+                                    try {
+                                      await navigator.share({ title, text: shareText, url: shareUrl });
+                                      return;
+                                    } catch (e) { /* user cancelled, fall through to copy */ }
+                                  }
+                                  try {
+                                    await navigator.clipboard.writeText(shareUrl);
+                                    setCopiedId(certificate.id);
+                                    toast({ title: "Link copied", description: "Certificate link copied to clipboard." });
+                                    setTimeout(() => setCopiedId(null), 2000);
+                                  } catch {
+                                    toast({ title: "Copy failed", description: "Unable to copy link.", variant: "destructive" });
+                                  }
+                                }}
+                              >
+                                {copiedId === certificate.id ? (
+                                  <Check className="w-4 h-4 mr-2 text-success" />
+                                ) : (
+                                  <Share2 className="w-4 h-4 mr-2 metallic-icon" />
+                                )}
+                                {copiedId === certificate.id ? "Copied!" : "Share"}
+                              </Button>
+                            </div>
                             
                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                               <div className="flex items-center space-x-1">

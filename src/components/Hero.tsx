@@ -274,7 +274,7 @@ export const Hero = () => {
               </div>
               <div className="md:col-span-4 p-6 bg-card border-t border-border">
                 <ChartSpline className="w-6 h-6 text-primary mb-2" />
-                <div className="font-mono text-lg font-bold text-foreground">Building a Verified</div>
+                <div className="font-mono text-lg font-bold text-foreground">Building a Verifiable</div>
                 <div className="text-xs text-muted-foreground">Track Record</div>
               </div>
             </div>

@@ -481,7 +481,7 @@ const PropExperience = () => {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="flex-1 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-xs sm:text-sm"
+                              className="flex-1 min-w-0 px-2 sm:px-4 metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[10px] sm:text-sm whitespace-normal sm:whitespace-nowrap leading-tight text-center"
                               onClick={() => {
                                 setExpandedReviewId(review.id);
                                 setTimeout(() => {
@@ -490,8 +490,8 @@ const PropExperience = () => {
                                 }, 300);
                               }}
                             >
-                              <Gauge className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5 sm:mr-2 metallic-icon" />
-                              View Detailed Rating
+                              <Gauge className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 metallic-icon flex-shrink-0" />
+                              <span className="truncate sm:whitespace-nowrap"><span className="sm:hidden">Details</span><span className="hidden sm:inline">View Detailed Rating</span></span>
                             </Button>
                           )}
                           <Button
