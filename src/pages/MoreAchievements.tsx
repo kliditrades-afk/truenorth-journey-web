@@ -43,10 +43,35 @@ export default function MoreAchievements() {
   const [sortBy, setSortBy] = useState<string>("date-desc");
   const [viewingCertificate, setViewingCertificate] = useState<Certificate | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [sharedId, setSharedId] = useState<string | null>(null);
+  const [activeHashId, setActiveHashId] = useState<string | null>(null);
   const { toast } = useToast();
   useEffect(() => {
     fetchCertificates();
   }, []);
+
+  // Smooth-scroll to a certificate when arriving via #cert-{id}
+  useEffect(() => {
+    if (loading || certificates.length === 0) return;
+    const applyHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#cert-")) return;
+      const id = hash.replace("#cert-", "");
+      const exists = certificates.some((c) => c.id === id);
+      if (!exists) return;
+      setActiveHashId(id);
+      // Defer to next frame so the card is mounted
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`cert-${id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, [loading, certificates]);
 
   const fetchCertificates = async () => {
     try {
@@ -184,20 +209,40 @@ export default function MoreAchievements() {
   return (
     <>
       <Helmet>
-        <title>Funded Account Milestones & Trading Achievements | truenorthtradr</title>
-        <meta name="description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms. Browse all certificates with proof." />
-        <link rel="canonical" href="https://truenorthtradr.com/more-achievements" />
-        <meta property="og:title" content="Funded Account Milestones & Trading Achievements | truenorthtradr" />
-        <meta property="og:description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms." />
-        <meta property="og:url" content="https://truenorthtradr.com/more-achievements" />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Funded Account Milestones & Trading Achievements | truenorthtradr" />
-        <meta name="twitter:description" content="Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms." />
-        <meta name="twitter:image" content="https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png" />
+        {(() => {
+          const focused = activeHashId ? certificates.find(c => c.id === activeHashId) : null;
+          const baseTitle = "Funded Account Milestones & Trading Achievements | truenorthtradr";
+          const baseDesc = "Complete collection of verified funded account milestones, payouts, and trading achievements across multiple prop firms. Browse all certificates with proof.";
+          const baseUrl = "https://truenorthtradr.com/more-achievements";
+          const baseImg = "https://truenorthtradr.com/lovable-uploads/55340d36-9a01-4cb4-9437-53dc7ba7e363.png";
+
+          const title = focused
+            ? `${getCertificateTitle(focused.file_name, focused.certificate_type)} — Verified ${focused.certificate_type === 'payout' ? 'Payout' : 'Trading'} Certificate | truenorthtradr`
+            : baseTitle;
+          const desc = focused
+            ? `${getCertificateTitle(focused.file_name, focused.certificate_type)} — ${focused.description || 'Verified prop firm trading certificate.'}${focused.payout_amount ? ` Payout: ${formatCurrency(focused.payout_amount)}.` : ''}${focused.capital_allocation ? ` Capital: ${formatCurrency(focused.capital_allocation)}.` : ''}`.slice(0, 300)
+            : baseDesc;
+          const url = focused ? `${baseUrl}#cert-${focused.id}` : baseUrl;
+          const img = focused ? getCertificateImageUrl(focused) : baseImg;
+          return (
+            <>
+              <title>{title}</title>
+              <meta name="description" content={desc} />
+              <link rel="canonical" href={url} />
+              <meta property="og:title" content={title} />
+              <meta property="og:description" content={desc} />
+              <meta property="og:url" content={url} />
+              <meta property="og:type" content="article" />
+              <meta property="og:image" content={img} />
+              <meta property="og:image:width" content="1200" />
+              <meta property="og:image:height" content="630" />
+              <meta name="twitter:card" content="summary_large_image" />
+              <meta name="twitter:title" content={title} />
+              <meta name="twitter:description" content={desc} />
+              <meta name="twitter:image" content={img} />
+            </>
+          );
+        })()}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -502,15 +547,19 @@ export default function MoreAchievements() {
                               )}
                             </div>
                             
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              <Button variant="outline" size="sm" className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300" onClick={() => setViewingCertificate(certificate)}>
-                                <ExternalLink className="w-4 h-4 mr-2 metallic-icon" />
-                                View Certificate
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                className="metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300"
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+                              <button
+                                type="button"
+                                onClick={() => setViewingCertificate(certificate)}
+                                className="inline-flex items-center justify-center gap-2 h-9 px-3 border border-primary/40 bg-background hover:bg-primary/5 hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] rounded-none metallic-surface w-full"
+                                aria-label="View certificate"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5 metallic-icon" />
+                                <span className="truncate">View</span>
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Share certificate"
                                 onClick={async () => {
                                   const shareUrl = `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
                                   const title = getCertificateTitle(certificate.file_name, certificate.certificate_type);
@@ -518,9 +567,34 @@ export default function MoreAchievements() {
                                   if (navigator.share) {
                                     try {
                                       await navigator.share({ title, text: shareText, url: shareUrl });
+                                      setSharedId(certificate.id);
+                                      setTimeout(() => setSharedId(null), 2000);
                                       return;
-                                    } catch (e) { /* user cancelled, fall through to copy */ }
+                                    } catch (e) { /* user cancelled */ return; }
                                   }
+                                  try {
+                                    await navigator.clipboard.writeText(shareUrl);
+                                    setSharedId(certificate.id);
+                                    toast({ title: "Link shared", description: "Certificate link copied to clipboard." });
+                                    setTimeout(() => setSharedId(null), 2000);
+                                  } catch {
+                                    toast({ title: "Share failed", description: "Unable to share link.", variant: "destructive" });
+                                  }
+                                }}
+                                className="inline-flex items-center justify-center gap-2 h-9 px-3 border border-primary/40 bg-background hover:bg-primary/5 hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] rounded-none metallic-surface w-full"
+                              >
+                                {sharedId === certificate.id ? (
+                                  <Check className="w-3.5 h-3.5 text-success" />
+                                ) : (
+                                  <Share2 className="w-3.5 h-3.5 metallic-icon" />
+                                )}
+                                <span className="truncate">{sharedId === certificate.id ? "Shared" : "Share"}</span>
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Copy certificate link"
+                                onClick={async () => {
+                                  const shareUrl = `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
                                   try {
                                     await navigator.clipboard.writeText(shareUrl);
                                     setCopiedId(certificate.id);
@@ -530,14 +604,15 @@ export default function MoreAchievements() {
                                     toast({ title: "Copy failed", description: "Unable to copy link.", variant: "destructive" });
                                   }
                                 }}
+                                className="inline-flex items-center justify-center gap-2 h-9 px-3 border border-primary/40 bg-background hover:bg-primary/5 hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] rounded-none metallic-surface w-full"
                               >
                                 {copiedId === certificate.id ? (
-                                  <Check className="w-4 h-4 mr-2 text-success" />
+                                  <Check className="w-3.5 h-3.5 text-success" />
                                 ) : (
-                                  <Share2 className="w-4 h-4 mr-2 metallic-icon" />
+                                  <Copy className="w-3.5 h-3.5 metallic-icon" />
                                 )}
-                                {copiedId === certificate.id ? "Copied!" : "Share"}
-                              </Button>
+                                <span className="truncate">{copiedId === certificate.id ? "Copied" : "Copy Link"}</span>
+                              </button>
                             </div>
                             
                             <div className="flex items-center space-x-4 text-sm text-muted-foreground">
