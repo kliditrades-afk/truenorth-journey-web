@@ -418,7 +418,7 @@ export default function MoreAchievements() {
                 .map((certificate) => {
                   const isUnderProcess = certificate.status === 'under_process';
                   return (
-                <Card key={certificate.id} className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 group ${isUnderProcess ? 'border-amber-500/30' : ''}`}>
+                <Card id={`cert-${certificate.id}`} key={certificate.id} className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 group ${isUnderProcess ? 'border-amber-500/30' : ''} scroll-mt-24`}>
                   <CardContent className="p-6">
                     <div className="flex flex-col lg:flex-row gap-6">
                       {/* Certificate Image/Preview */}
