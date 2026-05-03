@@ -2,8 +2,9 @@ import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Gift, Ticket, Sparkles } from "lucide-react";
+import { ExternalLink, Gift, Ticket, Sparkles, Info } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { SystemStatusBar } from "@/components/SystemStatusBar";
 import { MobileCommandDock } from "@/components/MobileCommandDock";
@@ -11,6 +12,7 @@ import { Footer } from "@/components/Footer";
 
 interface Discount {
   id: string;
+  slug?: string | null;
   partner_name: string;
   logo_url?: string;
   affiliate_link: string;
@@ -140,7 +142,11 @@ const Discounts = () => {
                   
                   {/* Partner Name */}
                   <h3 className="font-mono text-lg font-bold text-foreground uppercase tracking-wider mb-5">
-                    {discount.partner_name}
+                    {discount.slug ? (
+                      <Link to={`/discounts/${discount.slug}`} className="hover:text-primary">
+                        {discount.partner_name}
+                      </Link>
+                    ) : discount.partner_name}
                   </h3>
 
                   {/* Promo Code Display */}
@@ -160,6 +166,14 @@ const Discounts = () => {
                     <span>Use Code {discount.promo_code}</span>
                     <ExternalLink className="w-3.5 h-3.5 ml-2" />
                   </Button>
+                  {discount.slug && (
+                    <Link
+                      to={`/discounts/${discount.slug}`}
+                      className="mt-2 inline-flex items-center justify-center gap-2 w-full h-9 px-3 border border-primary/40 bg-background hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] metallic-surface"
+                    >
+                      <Info className="w-3.5 h-3.5" /> View Firm Dossier
+                    </Link>
+                  )}
                 </article>
               ))}
             </div>
