@@ -470,7 +470,7 @@ export default function MoreAchievements() {
                       {/* Certificate Image/Preview */}
                       <div className="lg:w-1/3">
                         <div className="relative">
-                          <div className="cursor-pointer group" onClick={() => setViewingCertificate(certificate)}>
+                          <Link to={certificate.slug ? `/cert/${certificate.slug}` : "#"} className="cursor-pointer group block" onClick={(e) => { if (!certificate.slug) { e.preventDefault(); setViewingCertificate(certificate); } }}>
                                 <img 
                                   src={getCertificateImageUrl(certificate)}
                                   alt={`${getCertificateTitle(certificate.file_name, certificate.certificate_type)} certificate`}
@@ -493,7 +493,7 @@ export default function MoreAchievements() {
                                     </Badge>
                                   </div>
                                 )}
-                              </div>
+                              </Link>
                         </div>
                       </div>
 
@@ -506,7 +506,13 @@ export default function MoreAchievements() {
                           <div className="flex-1">
                             <div className="flex items-center space-x-3 mb-2 flex-wrap">
                               <h3 className="text-lg font-semibold text-foreground">
-                                {getCertificateTitle(certificate.file_name, certificate.certificate_type)}
+                                {certificate.slug ? (
+                                  <Link to={`/cert/${certificate.slug}`} className="hover:text-primary">
+                                    {getCertificateTitle(certificate.file_name, certificate.certificate_type)}
+                                  </Link>
+                                ) : (
+                                  getCertificateTitle(certificate.file_name, certificate.certificate_type)
+                                )}
                               </h3>
                               <Badge className={getTypeColor(certificate.certificate_type)}>
                                 {certificate.certificate_type.charAt(0).toUpperCase() + certificate.certificate_type.slice(1)}
@@ -549,20 +555,22 @@ export default function MoreAchievements() {
                             </div>
                             
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
-                              <button
-                                type="button"
-                                onClick={() => setViewingCertificate(certificate)}
+                              <Link
+                                to={certificate.slug ? `/cert/${certificate.slug}` : "#"}
+                                onClick={(e) => { if (!certificate.slug) { e.preventDefault(); setViewingCertificate(certificate); } }}
                                 className="inline-flex items-center justify-center gap-2 h-9 px-3 border border-primary/40 bg-background hover:bg-primary/5 hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] rounded-none metallic-surface w-full"
                                 aria-label="View certificate"
                               >
                                 <ExternalLink className="w-3.5 h-3.5 metallic-icon" />
                                 <span className="truncate">View</span>
-                              </button>
+                              </Link>
                               <button
                                 type="button"
                                 aria-label="Share certificate"
                                 onClick={async () => {
-                                  const shareUrl = `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
+                                  const shareUrl = certificate.slug
+                                    ? `https://truenorthtradr.com/cert/${certificate.slug}`
+                                    : `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
                                   const title = getCertificateTitle(certificate.file_name, certificate.certificate_type);
                                   const shareText = `${title} — verified trading achievement on truenorthtradr`;
                                   if (navigator.share) {
@@ -595,7 +603,9 @@ export default function MoreAchievements() {
                                 type="button"
                                 aria-label="Copy certificate link"
                                 onClick={async () => {
-                                  const shareUrl = `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
+                                  const shareUrl = certificate.slug
+                                    ? `https://truenorthtradr.com/cert/${certificate.slug}`
+                                    : `https://truenorthtradr.com/more-achievements#cert-${certificate.id}`;
                                   try {
                                     await navigator.clipboard.writeText(shareUrl);
                                     setCopiedId(certificate.id);
