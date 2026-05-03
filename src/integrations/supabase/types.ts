@@ -59,6 +59,7 @@ export type Database = {
           payout_amount: number | null
           payout_processing_hours: number | null
           phase_type: Database["public"]["Enums"]["phase_type"]
+          slug: string | null
           status: string
           uploaded_at: string
           user_id: string
@@ -77,6 +78,7 @@ export type Database = {
           payout_amount?: number | null
           payout_processing_hours?: number | null
           phase_type?: Database["public"]["Enums"]["phase_type"]
+          slug?: string | null
           status?: string
           uploaded_at?: string
           user_id: string
@@ -95,6 +97,7 @@ export type Database = {
           payout_amount?: number | null
           payout_processing_hours?: number | null
           phase_type?: Database["public"]["Enums"]["phase_type"]
+          slug?: string | null
           status?: string
           uploaded_at?: string
           user_id?: string
@@ -321,29 +324,71 @@ export type Database = {
       discounts: {
         Row: {
           affiliate_link: string
+          avg_payout_wait: string | null
+          ceo: string | null
           created_at: string
+          critical_rules: string[] | null
+          description: string | null
+          founded_date: string | null
           id: string
           logo_url: string | null
           partner_name: string
           promo_code: string
+          propfirmmatch_rating: number | null
+          propfirmmatch_status: string | null
+          propfirmmatch_url: string | null
+          slug: string | null
+          team: string | null
+          tech_stack: string | null
+          trustpilot_rating: number | null
+          trustpilot_status: string | null
+          trustpilot_url: string | null
           updated_at: string
         }
         Insert: {
           affiliate_link: string
+          avg_payout_wait?: string | null
+          ceo?: string | null
           created_at?: string
+          critical_rules?: string[] | null
+          description?: string | null
+          founded_date?: string | null
           id?: string
           logo_url?: string | null
           partner_name: string
           promo_code: string
+          propfirmmatch_rating?: number | null
+          propfirmmatch_status?: string | null
+          propfirmmatch_url?: string | null
+          slug?: string | null
+          team?: string | null
+          tech_stack?: string | null
+          trustpilot_rating?: number | null
+          trustpilot_status?: string | null
+          trustpilot_url?: string | null
           updated_at?: string
         }
         Update: {
           affiliate_link?: string
+          avg_payout_wait?: string | null
+          ceo?: string | null
           created_at?: string
+          critical_rules?: string[] | null
+          description?: string | null
+          founded_date?: string | null
           id?: string
           logo_url?: string | null
           partner_name?: string
           promo_code?: string
+          propfirmmatch_rating?: number | null
+          propfirmmatch_status?: string | null
+          propfirmmatch_url?: string | null
+          slug?: string | null
+          team?: string | null
+          tech_stack?: string | null
+          trustpilot_rating?: number | null
+          trustpilot_status?: string | null
+          trustpilot_url?: string | null
           updated_at?: string
         }
         Relationships: []
