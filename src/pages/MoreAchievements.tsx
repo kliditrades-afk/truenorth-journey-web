@@ -17,6 +17,7 @@ import { Footer } from "@/components/Footer";
 
 interface Certificate {
   id: string;
+  slug: string | null;
   certificate_type: string;
   file_name: string;
   file_path: string;
