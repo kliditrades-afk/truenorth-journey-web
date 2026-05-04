@@ -8,7 +8,8 @@ import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Calendar, FileText, Share2, Copy, Check, ExternalLink, Award, DollarSign, TrendingUp, Clock } from "lucide-react";
+import { ArrowLeft, Calendar, FileText, Share2, Copy, Check, Maximize2, X, Award, DollarSign, TrendingUp, Clock } from "lucide-react";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 interface Certificate {
   id: string;
@@ -56,6 +57,7 @@ export default function CertificateDetail() {
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
@@ -217,15 +219,32 @@ export default function CertificateDetail() {
                     <span>{copied ? "Copied" : "Copy Link"}</span>
                   </button>
                 </div>
-                <a href={img} target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 h-10 px-3 border border-primary/40 bg-background hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] metallic-surface">
-                  <ExternalLink className="w-3.5 h-3.5" /> Open Full Image
-                </a>
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(true)}
+                  className="inline-flex w-full items-center justify-center gap-2 h-10 px-3 border border-primary/40 bg-background hover:border-primary text-foreground font-mono text-[10px] uppercase tracking-[0.18em] metallic-surface"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" /> Expand Certificate
+                </button>
               </div>
             </div>
           </div>
         </main>
         <Footer />
         <MobileCommandDock />
+        <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
+          <DialogContent className="max-w-[96vw] sm:max-w-5xl p-0 bg-background border border-primary/40">
+            <div className="flex items-center justify-between border-b border-border px-4 py-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate">{title}</span>
+              <button onClick={() => setZoomOpen(false)} className="p-1 text-muted-foreground hover:text-foreground" aria-label="Close">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="max-h-[85vh] overflow-auto bg-card p-2">
+              <img src={img} alt={`${title} certificate full view`} className="w-full h-auto object-contain" />
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </>
   );

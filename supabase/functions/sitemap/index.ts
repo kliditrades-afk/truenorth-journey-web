@@ -92,6 +92,42 @@ Deno.serve(async (req) => {
       xml += `  </url>\n`;
     }
 
+    // Dynamic certificate pages: /cert/{slug}
+    const { data: certs } = await supabase
+      .from("certificates")
+      .select("slug, uploaded_at")
+      .not("slug", "is", null);
+    if (certs) {
+      for (const c of certs as Array<{ slug: string; uploaded_at: string }>) {
+        if (!c.slug) continue;
+        const lm = (c.uploaded_at || new Date().toISOString()).split("T")[0];
+        xml += `  <url>\n`;
+        xml += `    <loc>${SITE_URL}/cert/${c.slug}</loc>\n`;
+        xml += `    <lastmod>${lm}</lastmod>\n`;
+        xml += `    <changefreq>monthly</changefreq>\n`;
+        xml += `    <priority>0.6</priority>\n`;
+        xml += `  </url>\n`;
+      }
+    }
+
+    // Dynamic discount pages: /discounts/{slug}
+    const { data: dsc } = await supabase
+      .from("discounts")
+      .select("slug, updated_at")
+      .not("slug", "is", null);
+    if (dsc) {
+      for (const d of dsc as Array<{ slug: string; updated_at: string }>) {
+        if (!d.slug) continue;
+        const lm = (d.updated_at || new Date().toISOString()).split("T")[0];
+        xml += `  <url>\n`;
+        xml += `    <loc>${SITE_URL}/discounts/${d.slug}</loc>\n`;
+        xml += `    <lastmod>${lm}</lastmod>\n`;
+        xml += `    <changefreq>weekly</changefreq>\n`;
+        xml += `    <priority>0.7</priority>\n`;
+        xml += `  </url>\n`;
+      }
+    }
+
     xml += `</urlset>`;
 
     return new Response(xml, {

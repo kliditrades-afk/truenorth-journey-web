@@ -54,6 +54,7 @@ import {
 } from "recharts";
 
 import tntLogo from "@/assets/tnt-logo.png";
+import { BlueprintCalendar } from "@/components/BlueprintCalendar";
 
 interface Certificate {
   id: string;
@@ -775,6 +776,9 @@ export default function DetailedStats() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Blueprint Monthly Calendar */}
+          <BlueprintCalendar certificates={certificates as any} />
 
           {/* Charts Row 1 */}
           <div className="grid lg:grid-cols-12 gap-6 mb-8">
