@@ -122,7 +122,7 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
   return (
     <section
       className="my-10 border border-[#0400CD] bg-black text-white"
-      style={{ fontFamily: "'Roboto Mono', monospace", borderRadius: 0, colorScheme: "dark" }}
+      style={{ fontFamily: "'Roboto Mono', monospace", borderRadius: 0, colorScheme: "dark", backgroundColor: "#000", color: "#fff" }}
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#0400CD] px-3 sm:px-4 py-2">
         <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#7c8cff] truncate">
