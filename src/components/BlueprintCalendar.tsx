@@ -92,7 +92,14 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
     events.forEach((arr, key) => {
       if (!key.startsWith(monthKeyPrefix)) return;
       arr.forEach((e) => {
-        if (e.type === "PURCHASE_DATE") sum += e.cert.capital_allocation || 0;
+        // Only ACTIVE funded accounts count toward monthly funding allocation
+        if (
+          e.type === "PURCHASE_DATE" &&
+          e.cert.status === "active" &&
+          e.cert.phase_type === "funded"
+        ) {
+          sum += e.cert.capital_allocation || 0;
+        }
       });
     });
     return sum;
@@ -115,26 +122,26 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
   return (
     <section
       className="my-10 border border-[#0400CD] bg-black text-white"
-      style={{ fontFamily: "'Roboto Mono', monospace", borderRadius: 0 }}
+      style={{ fontFamily: "'Roboto Mono', monospace", borderRadius: 0, colorScheme: "dark" }}
     >
-      <div className="flex items-center justify-between border-b border-[#0400CD] px-4 py-2">
-        <span className="text-[10px] uppercase tracking-[0.3em] text-[#7c8cff]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#0400CD] px-3 sm:px-4 py-2">
+        <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#7c8cff] truncate">
           // ACCOUNT_LIFECYCLE_CALENDAR
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto min-w-0">
           <button
             onClick={goPrev}
-            className="border border-[#0400CD] px-2 py-1 text-[10px] uppercase tracking-[0.2em] hover:bg-[#0400CD]/20"
+            className="shrink-0 border border-[#0400CD] px-2 py-1 text-[10px] uppercase tracking-[0.2em] hover:bg-[#0400CD]/20 text-white"
             aria-label="Previous month"
           >
             <ChevronLeft className="w-3 h-3" />
           </button>
-          <span className="text-xs uppercase tracking-[0.25em] text-white">
+          <span className="flex-1 sm:flex-none text-center text-[11px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.25em] text-white truncate">
             {monthLabel(cursor)}
           </span>
           <button
             onClick={goNext}
-            className="border border-[#0400CD] px-2 py-1 text-[10px] uppercase tracking-[0.2em] hover:bg-[#0400CD]/20"
+            className="shrink-0 border border-[#0400CD] px-2 py-1 text-[10px] uppercase tracking-[0.2em] hover:bg-[#0400CD]/20 text-white"
             aria-label="Next month"
           >
             <ChevronRight className="w-3 h-3" />
