@@ -777,9 +777,6 @@ export default function DetailedStats() {
             </CardContent>
           </Card>
 
-          {/* Blueprint Monthly Calendar */}
-          <BlueprintCalendar certificates={certificates as any} />
-
           {/* Charts Row 1 */}
           <div className="grid lg:grid-cols-12 gap-6 mb-8">
             {/* Transaction Table */}
@@ -1270,6 +1267,9 @@ export default function DetailedStats() {
               </CardContent>
             </Card>
           </div>
+
+          {/* Blueprint Monthly Calendar — placed at the bottom, above the footer */}
+          <BlueprintCalendar certificates={certificates as any} />
 
         </div>
       </main>
