@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { toPng } from "html-to-image";
+import { toast } from "sonner";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 
 interface Cert {
   id: string;
@@ -58,7 +67,10 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
   });
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [focusedDay, setFocusedDay] = useState<number>(1);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
+  const captureRef = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
 
   const events = useMemo(() => {
     const map = new Map<string, Array<{ type: EventType; cert: Cert }>>();
@@ -160,64 +172,69 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
   useEffect(() => {
     if (!gridRef.current) return;
     const btn = gridRef.current.querySelector<HTMLButtonElement>(`[data-day="${focusedDay}"]`);
-    btn?.focus();
+    // preventScroll avoids auto-anchoring the page to the calendar on mount/nav
+    btn?.focus({ preventScroll: true });
   }, [focusedDay]);
 
-  const exportCsv = () => {
-    const rows: string[] = [
-      "date_utc,event_type,phase,status,capital_allocation_usd,payout_amount_usd,file_name,slug",
-    ];
-    let monthFundingSum = 0;
-    let monthPayoutSum = 0;
-    for (let d = 1; d <= daysInMonth; d++) {
-      const key = `${monthKeyPrefix}-${String(d).padStart(2, "0")}`;
-      const evs = events.get(key);
-      if (!evs) continue;
-      evs.forEach(({ type, cert }) => {
-        const cap = cert.capital_allocation || 0;
-        const pay = cert.payout_amount || 0;
-        if (type === "PURCHASE_DATE" && cert.status === "active" && cert.phase_type === "funded") {
-          monthFundingSum += cap;
-        }
-        if (type === "PAYOUT_DATE") monthPayoutSum += pay;
-        rows.push([
-          key,
-          type,
-          cert.phase_type,
-          cert.status,
-          cap,
-          pay,
-          `"${(cert.file_name || "").replace(/"/g, '""')}"`,
-          cert.slug || "",
-        ].join(","));
+  const exportPng = async () => {
+    if (!captureRef.current || exporting) return;
+    setExporting(true);
+    const monthName = cursor.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    try {
+      const dataUrl = await toPng(captureRef.current, {
+        pixelRatio: 3,
+        cacheBust: true,
+        backgroundColor: getComputedStyle(document.documentElement)
+          .getPropertyValue("--background")
+          ? `hsl(${getComputedStyle(document.documentElement).getPropertyValue("--background")})`
+          : "#000000",
       });
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `truenorthtradr_${monthKeyPrefix}_calendar.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      toast.success(`Success! ${monthName} report has been exported as a PNG.`, { duration: 4000 });
+    } catch (err) {
+      console.error("PNG export failed", err);
+      toast.error("Export failed. Please try again.");
+    } finally {
+      setExporting(false);
     }
-    rows.push("");
-    rows.push(`SUMMARY,${monthKeyPrefix},MONTHLY_FUNDING_ALLOCATION_TOTAL,,${monthFundingSum},,,`);
-    rows.push(`SUMMARY,${monthKeyPrefix},MONTHLY_PAYOUT_TOTAL,,,${monthPayoutSum},,`);
-
-    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `truenorthtradr_${monthKeyPrefix}_funding_log.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
   };
+
+  // Verification: first & last raw UTC event timestamps for the active month
+  const monthEventTimestamps = useMemo(() => {
+    const stamps: string[] = [];
+    events.forEach((arr, key) => {
+      if (!key.startsWith(monthKeyPrefix)) return;
+      arr.forEach((e) => stamps.push(e.cert.uploaded_at));
+    });
+    stamps.sort();
+    return { first: stamps[0] || null, last: stamps[stamps.length - 1] || null, count: stamps.length };
+  }, [events, monthKeyPrefix]);
 
   return (
     <section
+      ref={captureRef}
       className="my-10 border border-foreground/30 bg-background text-foreground"
       style={{ fontFamily: "'JetBrains Mono','Roboto Mono',monospace", borderRadius: 0 }}
       aria-label="Account lifecycle calendar"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-foreground/30 px-3 sm:px-4 py-2">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground truncate">
-          // ACCOUNT_LIFECYCLE_CALENDAR &middot; UTC
-        </span>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground truncate">
+            // ACCOUNT_LIFECYCLE_CALENDAR
+          </span>
+          <span
+            className="shrink-0 border border-foreground/40 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.2em] text-foreground/80"
+            title="All dates rendered in Coordinated Universal Time"
+          >
+            Timezone: UTC
+          </span>
+        </div>
         <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto min-w-0">
           <button
             onClick={goPrev}
@@ -240,12 +257,13 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
             <ChevronRight className="w-3 h-3" />
           </button>
           <button
-            onClick={exportCsv}
-            className="shrink-0 inline-flex items-center gap-1 border border-foreground/40 px-2 py-1 text-[10px] uppercase tracking-[0.2em] hover:bg-foreground/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label="Export current month as CSV"
-            title="Export CSV"
+            onClick={exportPng}
+            disabled={exporting}
+            className="shrink-0 inline-flex items-center gap-1 border border-foreground/40 px-2 py-1 text-[10px] uppercase tracking-[0.2em] hover:bg-foreground/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50"
+            aria-label="Export current month as PNG image"
+            title="Export PNG"
           >
-            <Download className="w-3 h-3" /> CSV
+            <Download className="w-3 h-3" /> {exporting ? "…" : "PNG"}
           </button>
         </div>
       </div>
@@ -263,6 +281,19 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
             MONTHLY_FUNDING_ALLOCATION_TOTAL
           </div>
           <div className="text-lg sm:text-xl mt-1">{fmtUSD(monthlyFundingTotal)}</div>
+        </div>
+      </div>
+
+      {/* Verification strip — raw UTC timestamps for first/last event of the month */}
+      <div className="border-b border-foreground/30 px-3 sm:px-4 py-2 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-3 text-[9px] uppercase tracking-[0.25em] text-muted-foreground">
+        <div className="truncate">
+          // VERIFY · MONTH: <span className="text-foreground">{monthKeyPrefix}</span>
+        </div>
+        <div className="truncate">
+          FIRST_EVT_UTC: <span className="text-foreground">{monthEventTimestamps.first ?? "—"}</span>
+        </div>
+        <div className="truncate">
+          LAST_EVT_UTC: <span className="text-foreground">{monthEventTimestamps.last ?? "—"}</span>
         </div>
       </div>
 
@@ -315,7 +346,11 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
                   aria-selected={isSelected}
                   aria-label={`${key} UTC${evs ? `, ${evs.length} event${evs.length > 1 ? "s" : ""}` : ", no events"}`}
                   tabIndex={focusedDay === c.day ? 0 : -1}
-                  onClick={() => { setSelectedDay(c.day!); setFocusedDay(c.day!); }}
+                  onClick={() => {
+                    setSelectedDay(c.day!);
+                    setFocusedDay(c.day!);
+                    if (evs && evs.length > 0) setDrawerOpen(true);
+                  }}
                   className={`text-left ${rightEdge ? "" : "border-r"} border-b border-foreground/20 min-h-[64px] sm:min-h-[80px] p-1.5 sm:p-2 hover:bg-foreground/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground ${
                     isSelected ? "bg-foreground/10 ring-1 ring-inset ring-foreground" : "bg-background"
                   }`}
@@ -326,17 +361,29 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
                   </div>
                   <div className="mt-1 flex flex-wrap gap-1">
                     {hasPurchase && (
-                      <span className="text-[8px] px-1 border border-foreground/50 uppercase tracking-wider">
+                      <span
+                        className="text-[8px] px-1 border uppercase tracking-wider"
+                        style={{ color: "#ef4444", borderColor: "#ef4444" }}
+                        title="Buy / expense"
+                      >
                         BUY
                       </span>
                     )}
                     {hasTarget && (
-                      <span className="text-[8px] px-1 border border-foreground uppercase tracking-wider">
+                      <span
+                        className="text-[8px] px-1 border uppercase tracking-wider"
+                        style={{ color: "#10b981", borderColor: "#10b981" }}
+                        title="Target met / pass"
+                      >
                         PASS
                       </span>
                     )}
                     {hasPayout && (
-                      <span className="text-[8px] px-1 bg-foreground text-background uppercase tracking-wider">
+                      <span
+                        className="text-[8px] px-1 uppercase tracking-wider"
+                        style={{ backgroundColor: "#10b981", color: "#000" }}
+                        title="Payout received"
+                      >
                         +{fmtUSD(payoutSum)}
                       </span>
                     )}
@@ -417,6 +464,98 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
           })}
         </aside>
       </div>
+
+      {/* Side drawer — opens on event click, shows certificate image + metadata */}
+      <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+        <SheetContent
+          side="right"
+          className="w-full sm:max-w-md overflow-y-auto bg-background text-foreground border-l border-foreground/30"
+          style={{ fontFamily: "'JetBrains Mono','Roboto Mono',monospace", borderRadius: 0 }}
+        >
+          <SheetHeader>
+            <SheetTitle className="text-xs uppercase tracking-[0.25em]">
+              {selectedKey ? `// ${selectedKey} UTC` : "// LOG"}
+            </SheetTitle>
+            <SheetDescription className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              {selectedEvents.length} event{selectedEvents.length === 1 ? "" : "s"} on this date
+            </SheetDescription>
+          </SheetHeader>
+          <div className="mt-4 space-y-4">
+            {selectedEvents.length === 0 && (
+              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                NO_LOG_DATA
+              </div>
+            )}
+            {selectedEvents.map(({ type, cert }, i) => {
+              const img = certImage(cert);
+              const accent =
+                type === "PURCHASE_DATE" ? "#ef4444" : "#10b981";
+              return (
+                <div key={cert.id + "-drawer-" + i} className="border border-foreground/30 p-3 space-y-2">
+                  <div
+                    className="text-[9px] uppercase tracking-[0.25em]"
+                    style={{ color: accent }}
+                  >
+                    {type === "TARGET_MET"
+                      ? "// TARGET_MET → CERTIFICATE"
+                      : type === "PAYOUT_DATE"
+                      ? "// PAYOUT_RECEIPT"
+                      : "// PURCHASE_LOG (EXPENSE)"}
+                  </div>
+                  {img && (
+                    <div className="border border-foreground/30 p-1 bg-background">
+                      <img
+                        src={img}
+                        alt={cert.file_name}
+                        className="w-full h-auto object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                  <dl className="text-[10px] space-y-1">
+                    <div className="flex justify-between gap-2 border-b border-foreground/20 pb-1">
+                      <dt className="text-muted-foreground uppercase">FILE</dt>
+                      <dd className="truncate text-right">{cert.file_name}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2 border-b border-foreground/20 pb-1">
+                      <dt className="text-muted-foreground uppercase">PHASE</dt>
+                      <dd className="uppercase">{cert.phase_type}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2 border-b border-foreground/20 pb-1">
+                      <dt className="text-muted-foreground uppercase">STATUS</dt>
+                      <dd className="uppercase">{cert.status.replace("_", " ")}</dd>
+                    </div>
+                    <div className="flex justify-between gap-2 border-b border-foreground/20 pb-1">
+                      <dt className="text-muted-foreground uppercase">UTC_TS</dt>
+                      <dd className="truncate text-right">{cert.uploaded_at}</dd>
+                    </div>
+                    {cert.capital_allocation ? (
+                      <div className="flex justify-between gap-2 border-b border-foreground/20 pb-1">
+                        <dt className="text-muted-foreground uppercase">CAPITAL</dt>
+                        <dd>{fmtUSD(cert.capital_allocation)}</dd>
+                      </div>
+                    ) : null}
+                    {cert.payout_amount ? (
+                      <div className="flex justify-between gap-2">
+                        <dt className="text-muted-foreground uppercase">PAYOUT</dt>
+                        <dd>{fmtUSD(cert.payout_amount)}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                  {cert.slug && (
+                    <a
+                      href={`/cert/${cert.slug}`}
+                      className="inline-block w-full text-center border border-foreground/40 px-2 py-1 text-[9px] uppercase tracking-[0.25em] hover:bg-foreground/10"
+                    >
+                      OPEN_DOSSIER
+                    </a>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </SheetContent>
+      </Sheet>
     </section>
   );
 };

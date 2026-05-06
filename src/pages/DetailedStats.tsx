@@ -127,6 +127,11 @@ export default function DetailedStats() {
     fetchCertificates();
   }, []);
 
+  // Always reset to top on mount — prevents anchoring to calendar/mid-page
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, []);
+
   const fetchCertificates = async () => {
     try {
       const { data, error } = await supabase
