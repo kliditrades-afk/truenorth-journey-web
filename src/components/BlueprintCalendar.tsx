@@ -10,6 +10,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet";
+import tntLogo from "@/assets/tnt-logo.png";
 
 interface Cert {
   id: string;
@@ -70,6 +71,7 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
   const captureRef = useRef<HTMLDivElement>(null);
+  const exportRef = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
 
   const events = useMemo(() => {
@@ -127,6 +129,75 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
     return sum;
   }, [events, monthKeyPrefix]);
 
+  // Monthly events list + PnL/ROI for the export image
+  const monthEventList = useMemo(() => {
+    const rows: Array<{
+      day: string;
+      type: EventType;
+      label: string;
+      file: string;
+      phase: string;
+      status: string;
+      amount: number;
+      sign: 1 | -1;
+    }> = [];
+    events.forEach((arr, key) => {
+      if (!key.startsWith(monthKeyPrefix)) return;
+      const day = key.slice(-2);
+      arr.forEach(({ type, cert }) => {
+        if (type === "PURCHASE_DATE") {
+          rows.push({
+            day,
+            type,
+            label: "BUY",
+            file: cert.file_name,
+            phase: cert.phase_type,
+            status: cert.status,
+            amount: cert.challenge_account_spend || 0,
+            sign: -1,
+          });
+        } else if (type === "TARGET_MET") {
+          rows.push({
+            day,
+            type,
+            label: "PASS",
+            file: cert.file_name,
+            phase: cert.phase_type,
+            status: cert.status,
+            amount: 0,
+            sign: 1,
+          });
+        } else if (type === "PAYOUT_DATE") {
+          rows.push({
+            day,
+            type,
+            label: "PAYOUT",
+            file: cert.file_name,
+            phase: cert.phase_type,
+            status: cert.status,
+            amount: cert.payout_amount || 0,
+            sign: 1,
+          });
+        }
+      });
+    });
+    rows.sort((a, b) => a.day.localeCompare(b.day));
+    return rows;
+  }, [events, monthKeyPrefix]);
+
+  const monthlySpendTotal = useMemo(
+    () =>
+      monthEventList
+        .filter((r) => r.type === "PURCHASE_DATE")
+        .reduce((s, r) => s + r.amount, 0),
+    [monthEventList]
+  );
+  const monthlyPnL = monthlyPayoutTotal - monthlySpendTotal;
+  const monthlyROI =
+    monthlySpendTotal > 0
+      ? Math.round(((monthlyPayoutTotal - monthlySpendTotal) / monthlySpendTotal) * 100)
+      : 0;
+
   const goPrev = useCallback(() => {
     setCursor(new Date(Date.UTC(year, month - 1, 1)));
     setSelectedDay(null);
@@ -177,21 +248,18 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
   }, [focusedDay]);
 
   const exportPng = async () => {
-    if (!captureRef.current || exporting) return;
+    if (!exportRef.current || exporting) return;
     setExporting(true);
     const monthName = cursor.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
     try {
-      const dataUrl = await toPng(captureRef.current, {
+      const dataUrl = await toPng(exportRef.current, {
         pixelRatio: 3,
         cacheBust: true,
-        backgroundColor: getComputedStyle(document.documentElement)
-          .getPropertyValue("--background")
-          ? `hsl(${getComputedStyle(document.documentElement).getPropertyValue("--background")})`
-          : "#000000",
+        backgroundColor: "hsl(222, 47%, 6%)",
       });
       const a = document.createElement("a");
       a.href = dataUrl;
-      a.download = `truenorthtradr_${monthKeyPrefix}_calendar.png`;
+      a.download = `truenorthtradr_${monthKeyPrefix}_monthly_report.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
