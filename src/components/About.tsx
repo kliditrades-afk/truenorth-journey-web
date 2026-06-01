@@ -2,15 +2,111 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Compass, Lightbulb, ShieldHalf } from "lucide-react";
 import { timeline } from "@/data/timeline";
 import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
+import { useState } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export const About = () => {
   const headerAnimation = useScrollAnimation({ delay: 0 });
   const storyAnimation = useScrollAnimation({ delay: 0 });
   const timelineAnimation = useScrollAnimation({ delay: 0 });
   const { elementRef: philosophyRef, visibleItems: visiblePhilosophy } = useStaggeredAnimation(3, 0);
+  const isMobile = useIsMobile();
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <section id="about" className="py-12 sm:py-20 bg-background relative">
+    <section id="about" className="py-12 sm:py-20 bg-background relative overflow-hidden">
+      {/* Desktop-only founder drawer */}
+      {!isMobile && (
+        <>
+          {/* Hover trigger zone on left edge */}
+          <div
+            aria-hidden="true"
+            onMouseEnter={() => setDrawerOpen(true)}
+            className="hidden md:block absolute left-0 top-0 h-full w-4 z-30"
+          />
+          {/* Drawer panel */}
+          <aside
+            onMouseEnter={() => setDrawerOpen(true)}
+            onMouseLeave={() => setDrawerOpen(false)}
+            aria-label="Founder profile"
+            className="hidden md:flex absolute left-0 top-0 h-full w-[320px] z-40 flex-col border-r border-border bg-background/40 backdrop-blur-2xl will-change-transform"
+            style={{
+              transform: drawerOpen ? "translateX(0)" : "translateX(-100%)",
+              transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+              borderLeft: "1px solid #0400CD",
+            }}
+          >
+            {/* Header bar */}
+            <div className="flex items-center justify-between px-5 py-3 border-b border-border">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                ./founder.profile
+              </span>
+              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#0400CD" }} />
+            </div>
+
+            {/* Profile image container */}
+            <div className="px-5 pt-6">
+              <div
+                className="aspect-square w-full border border-border bg-muted/30 flex items-center justify-center relative overflow-hidden"
+                style={{ outline: "1px solid rgba(4, 0, 205, 0.15)", outlineOffset: "-4px" }}
+              >
+                <span className="font-mono text-6xl font-bold text-foreground/80">R</span>
+                <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+                  IMG_001
+                </span>
+              </div>
+            </div>
+
+            {/* Typography hierarchy */}
+            <div className="px-5 py-6 space-y-4 flex-1">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground block mb-1">
+                  Name
+                </span>
+                <h3 className="font-mono text-2xl font-bold text-foreground tracking-tight">
+                  Robert
+                </h3>
+              </div>
+
+              <div className="h-px w-full bg-border" />
+
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground block mb-1">
+                  Title
+                </span>
+                <p className="font-mono text-sm text-foreground leading-snug">
+                  Founder &amp; CEO
+                </p>
+                <p className="font-mono text-sm leading-snug" style={{ color: "#0400CD" }}>
+                  truenorthtradr
+                </p>
+              </div>
+
+              <div className="h-px w-full bg-border" />
+
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground block mb-1">
+                  Milestone
+                </span>
+                <p className="font-mono text-xs text-foreground tracking-[0.15em]">
+                  EST. DEC 27<sup>TH</sup> 2022
+                </p>
+              </div>
+            </div>
+
+            {/* Footer bar */}
+            <div className="px-5 py-3 border-t border-border flex items-center justify-between">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+                STATUS: ACTIVE
+              </span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em]" style={{ color: "#0400CD" }}>
+                v1.0
+              </span>
+            </div>
+          </aside>
+        </>
+      )}
+
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div ref={headerAnimation.elementRef} className="mb-12 sm:mb-16">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">About Me</span>
