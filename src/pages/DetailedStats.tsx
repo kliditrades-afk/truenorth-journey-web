@@ -587,13 +587,13 @@ export default function DetailedStats() {
         <meta property="og:description" content="Real-time trading statistics dashboard showing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms." />
         <meta property="og:url" content="https://truenorthtradr.com/detailed-stats" />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://truenorthtradr.com/og-detailed-stats.png" />
+        <meta property="og:image" content="https://truenorthtradr.com/og-detailed-stats.webp" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Detailed Trading Statistics & Funded Account Payouts | truenorthtradr" />
         <meta name="twitter:description" content="Real-time trading statistics dashboard showing funded accounts, challenge pass rates, payouts, and ROI across multiple prop firms." />
-        <meta name="twitter:image" content="https://truenorthtradr.com/og-detailed-stats.png" />
+        <meta name="twitter:image" content="https://truenorthtradr.com/og-detailed-stats.webp" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

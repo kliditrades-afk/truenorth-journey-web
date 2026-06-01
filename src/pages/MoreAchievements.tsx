@@ -176,7 +176,7 @@ export default function MoreAchievements() {
   const getCertificateImageUrl = (certificate: Certificate): string => {
     if (certificate.image_url) return certificate.image_url;
     if (certificate.file_path.includes("FOR TRADERS P1") || certificate.file_name.includes("FOR TRADERS P1")) {
-      return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png";
+      return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.webp";
     }
     if (certificate.certificate_type === 'funding') {
       const { data } = supabase.storage.from("funding-certificates").getPublicUrl(certificate.file_path);
@@ -477,7 +477,7 @@ export default function MoreAchievements() {
                                   className={`w-full h-48 lg:h-64 object-cover rounded-lg border ${isUnderProcess ? 'border-amber-500/30 opacity-80' : 'border-border'} group-hover:opacity-90 transition-opacity`}
                                   onError={(e) => {
                                     console.log('Image failed to load:', getCertificateImageUrl(certificate));
-                                    e.currentTarget.src = '/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png';
+                                    e.currentTarget.src = '/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.webp';
                                   }}
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">

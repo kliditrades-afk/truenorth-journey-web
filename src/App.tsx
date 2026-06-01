@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -27,8 +27,25 @@ const ChatWidget = lazy(() => import("./components/ChatWidget").then(m => ({ def
 
 const queryClient = new QueryClient();
 
+// Prefetch likely-next route chunks during idle time for faster nav.
+const prefetchRoutes = () => {
+  const idle = (cb: () => void) =>
+    "requestIdleCallback" in window
+      ? (window as any).requestIdleCallback(cb, { timeout: 2500 })
+      : setTimeout(cb, 1500);
+  idle(() => {
+    import("./pages/PropExperience");
+    import("./pages/Discounts");
+    import("./pages/DetailedStats");
+    import("./pages/BadPropRules");
+    import("./pages/MoreAchievements");
+    import("./pages/TradingPlatforms");
+  });
+};
+
 const AnimatedRoutes = () => {
   const location = useLocation();
+  useEffect(() => { prefetchRoutes(); }, []);
   return (
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-background"><LoadingSpinner /></div>}>
       <AnimatePresence mode="wait">
