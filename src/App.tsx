@@ -80,6 +80,30 @@ const AnimatedRoutes = () => {
   );
 };
 
+const DeferredChatWidget = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const mount = () => {
+      const idle = (cb: () => void) =>
+        "requestIdleCallback" in window
+          ? (window as any).requestIdleCallback(cb, { timeout: 4000 })
+          : setTimeout(cb, 2000);
+      idle(() => setReady(true));
+    };
+    if (document.readyState === "complete") mount();
+    else {
+      window.addEventListener("load", mount, { once: true });
+      return () => window.removeEventListener("load", mount);
+    }
+  }, []);
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <ChatWidget />
+    </Suspense>
+  );
+};
+
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
     <QueryClientProvider client={queryClient}>
