@@ -29,6 +29,12 @@ const queryClient = new QueryClient();
 
 // Prefetch likely-next route chunks during idle time for faster nav.
 const prefetchRoutes = () => {
+  // Skip prefetch on slow networks or data-saver mode.
+  const conn = (navigator as any).connection;
+  if (conn) {
+    if (conn.saveData) return;
+    if (conn.effectiveType && /^(slow-2g|2g|3g)$/.test(conn.effectiveType)) return;
+  }
   const idle = (cb: () => void) =>
     "requestIdleCallback" in window
       ? (window as any).requestIdleCallback(cb, { timeout: 2500 })
@@ -45,7 +51,14 @@ const prefetchRoutes = () => {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
-  useEffect(() => { prefetchRoutes(); }, []);
+  useEffect(() => {
+    if (document.readyState === "complete") {
+      prefetchRoutes();
+    } else {
+      window.addEventListener("load", prefetchRoutes, { once: true });
+      return () => window.removeEventListener("load", prefetchRoutes);
+    }
+  }, []);
   return (
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-background"><LoadingSpinner /></div>}>
       <AnimatePresence mode="wait">
