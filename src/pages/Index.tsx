@@ -7,18 +7,18 @@ import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { SectionSeparator } from "@/components/SectionSeparator";
-import { SectionSkeleton, BannerSkeleton, ButtonsSkeleton, ContactSkeleton } from "@/components/PageSkeleton";
+import { SectionSkeleton, ContactSkeleton } from "@/components/PageSkeleton";
 import { FaqDualSection } from "@/components/FaqDualSection";
+import PartnerBanner from "@/components/PartnerBanner";
+import { DetailedStatistics } from "@/components/DetailedStatistics";
+import { Achievements } from "@/components/Achievements";
+import { PropFameButton } from "@/components/PropFameButton";
+import { BadPropRulesButton } from "@/components/BadPropRulesButton";
 
-const DetailedStatistics = lazy(() => import("@/components/DetailedStatistics").then(module => ({ default: module.DetailedStatistics })));
 const Skills = lazy(() => import("@/components/Skills").then(module => ({ default: module.Skills })));
 const About = lazy(() => import("@/components/About").then(module => ({ default: module.About })));
 const Contact = lazy(() => import("@/components/Contact").then(module => ({ default: module.Contact })));
-const Achievements = lazy(() => import("@/components/Achievements").then(module => ({ default: module.Achievements })));
 const DiscountsSection = lazy(() => import("@/components/DiscountsSection").then(module => ({ default: module.DiscountsSection })));
-const PropFameButton = lazy(() => import("@/components/PropFameButton").then(module => ({ default: module.PropFameButton })));
-const BadPropRulesButton = lazy(() => import("@/components/BadPropRulesButton").then(module => ({ default: module.BadPropRulesButton })));
-const PartnerBanner = lazy(() => import("@/components/PartnerBanner"));
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -154,25 +154,17 @@ const Index = () => {
       <main>
         <Hero />
         <SectionSeparator />
-        <Suspense fallback={<BannerSkeleton />}>
-          <PartnerBanner />
-        </Suspense>
+        <PartnerBanner />
         <SectionSeparator />
-        <Suspense fallback={<SectionSkeleton />}>
-          <DetailedStatistics />
-        </Suspense>
+        <DetailedStatistics />
         <SectionSeparator />
-        <Suspense fallback={<ButtonsSkeleton />}>
-          <div className="container mx-auto px-4 sm:px-6 mb-8">
-            <div className="flex flex-col sm:flex-row justify-center sm:justify-between items-stretch sm:items-center gap-3">
-              <PropFameButton />
-              <BadPropRulesButton />
-            </div>
+        <div className="container mx-auto px-4 sm:px-6 mb-8">
+          <div className="flex flex-col sm:flex-row justify-center sm:justify-between items-stretch sm:items-center gap-3">
+            <PropFameButton />
+            <BadPropRulesButton />
           </div>
-        </Suspense>
-        <Suspense fallback={<SectionSkeleton />}>
-          <Achievements />
-        </Suspense>
+        </div>
+        <Achievements />
         <SectionSeparator />
         <Suspense fallback={<SectionSkeleton />}>
           <Skills />

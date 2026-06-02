@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -29,6 +29,12 @@ const queryClient = new QueryClient();
 
 // Prefetch likely-next route chunks during idle time for faster nav.
 const prefetchRoutes = () => {
+  // Skip prefetch on slow networks or data-saver mode.
+  const conn = (navigator as any).connection;
+  if (conn) {
+    if (conn.saveData) return;
+    if (conn.effectiveType && /^(slow-2g|2g|3g)$/.test(conn.effectiveType)) return;
+  }
   const idle = (cb: () => void) =>
     "requestIdleCallback" in window
       ? (window as any).requestIdleCallback(cb, { timeout: 2500 })
@@ -45,7 +51,14 @@ const prefetchRoutes = () => {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
-  useEffect(() => { prefetchRoutes(); }, []);
+  useEffect(() => {
+    if (document.readyState === "complete") {
+      prefetchRoutes();
+    } else {
+      window.addEventListener("load", prefetchRoutes, { once: true });
+      return () => window.removeEventListener("load", prefetchRoutes);
+    }
+  }, []);
   return (
     <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-background"><LoadingSpinner /></div>}>
       <AnimatePresence mode="wait">
@@ -67,6 +80,30 @@ const AnimatedRoutes = () => {
   );
 };
 
+const DeferredChatWidget = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const mount = () => {
+      const idle = (cb: () => void) =>
+        "requestIdleCallback" in window
+          ? (window as any).requestIdleCallback(cb, { timeout: 4000 })
+          : setTimeout(cb, 2000);
+      idle(() => setReady(true));
+    };
+    if (document.readyState === "complete") mount();
+    else {
+      window.addEventListener("load", mount, { once: true });
+      return () => window.removeEventListener("load", mount);
+    }
+  }, []);
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <ChatWidget />
+    </Suspense>
+  );
+};
+
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
     <QueryClientProvider client={queryClient}>
@@ -77,9 +114,7 @@ const App = () => (
           <ScrollToTop />
           <AnimatedRoutes />
           <BackToTop />
-          <Suspense fallback={null}>
-            <ChatWidget />
-          </Suspense>
+          <DeferredChatWidget />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
