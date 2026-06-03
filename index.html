@@ -3,22 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Critical inline styles: paint theme + hide SEO prerender before React hydrates -->
+    <!-- Minimal fallback paint: never hide prerendered content before React mounts -->
     <style>
       html,body{margin:0;font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;background:#fff;color:#0a0a0a;}
-      html.dark,html.dark body{background:#000;color:#fafafa;}
-      html.js-ready #seo-prerender{display:none!important;}
-      #seo-prerender{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden;}
+      #root{min-height:100vh;}
     </style>
-    <script>
-      (function(){
-        try{
-          var t=localStorage.getItem('vite-ui-theme')||localStorage.getItem('theme');
-          document.documentElement.classList.add(t==='dark'?'dark':'light');
-        }catch(e){}
-        document.documentElement.classList.add('js-ready');
-      })();
-    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FE3TBT5TBY"></script>
     <script>
@@ -165,7 +154,7 @@
 
   <body>
     <div id="root">
-      <div id="seo-prerender" aria-hidden="true">
+      <div id="seo-prerender">
       <!-- Pre-render content for crawlers — hidden visually once JS runs -->
       <header>
         <nav aria-label="Main navigation">
