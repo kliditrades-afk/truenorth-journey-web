@@ -7,7 +7,6 @@
     <style>
       html,body{margin:0;font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;background:#fff;color:#0a0a0a;}
       html.dark,html.dark body{background:#000;color:#fafafa;}
-      @media (prefers-color-scheme: dark){html:not(.light),html:not(.light) body{background:#000;color:#fafafa;}}
       html.js-ready #seo-prerender{display:none!important;}
       #seo-prerender{position:fixed;inset:0;opacity:0;pointer-events:none;overflow:hidden;}
     </style>
@@ -15,8 +14,7 @@
       (function(){
         try{
           var t=localStorage.getItem('vite-ui-theme')||localStorage.getItem('theme');
-          var d=t==='dark'||(t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
-          document.documentElement.classList.add(d?'dark':'light');
+          document.documentElement.classList.add(t==='dark'?'dark':'light');
         }catch(e){}
         document.documentElement.classList.add('js-ready');
       })();
