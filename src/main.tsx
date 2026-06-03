@@ -3,10 +3,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import App from './App.tsx'
 import './index.css'
 
-const root = document.getElementById("root")!;
-root.replaceChildren();
-
-createRoot(root).render(
+createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
     <App />
   </HelmetProvider>
