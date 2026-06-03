@@ -78,7 +78,7 @@ export const Achievements = () => {
   const getCertificateImageUrl = (certificate: Certificate) => {
     if (certificate.image_url) return certificate.image_url;
     if (certificate.file_path.includes("FOR TRADERS P1") || certificate.file_name.includes("FOR TRADERS P1")) {
-      return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.webp";
+      return "/lovable-uploads/8e0048d7-cfe7-49ed-84dd-a3a7049f0c77.png";
     }
     const { data } = supabase.storage.from("certificates").getPublicUrl(certificate.file_path);
     return data.publicUrl;
