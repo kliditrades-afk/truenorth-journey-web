@@ -90,10 +90,10 @@ function buildDiscordMessage(cert: CertificatePayload) {
         color: cert.status === "active" ? 0x22c55e : cert.status === "lost" ? 0xef4444 : cert.status === "under_process" ? 0xf59e0b : 0x3b82f6,
         fields,
         ...(imageUrl ? { image: { url: imageUrl } } : {}),
-        footer: { text: "truenorthtradr • Prop Challenge Tracker", icon_url: "https://truenorthtradr.lovable.app/__l5e/assets-v1/34e479a3-4da0-4693-a140-2b399ce9c434/tnt-favicon.jpeg" },
+        footer: { text: "truenorthtradr • Prop Challenge Tracker", icon_url: `https://truenorthtradr.lovable.app/__l5e/assets-v1/34e479a3-4da0-4693-a140-2b399ce9c434/tnt-favicon.jpeg?v=${Date.now()}` },
         timestamp: cert.uploaded_at,
         url: "https://truenorthtradr.com/more-achievements",
-        thumbnail: { url: "https://truenorthtradr.lovable.app/__l5e/assets-v1/34e479a3-4da0-4693-a140-2b399ce9c434/tnt-favicon.jpeg" },
+        thumbnail: { url: `https://truenorthtradr.lovable.app/__l5e/assets-v1/34e479a3-4da0-4693-a140-2b399ce9c434/tnt-favicon.jpeg?v=${Date.now()}` },
       },
     ],
   };
