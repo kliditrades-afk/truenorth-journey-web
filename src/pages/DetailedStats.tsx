@@ -1218,8 +1218,9 @@ export default function DetailedStats() {
                           type="number"
                           tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
                           axisLine={{ stroke: "hsl(var(--border))" }}
+                          tickFormatter={(v) => formatHours(v)}
                           label={{ 
-                            value: "Time to Receive (Hours)", 
+                            value: "Time to Receive",
                             position: "bottom",
                             style: { fontSize: 10, fill: "hsl(var(--muted-foreground))" }
                           }}
@@ -1248,7 +1249,7 @@ export default function DetailedStats() {
                                     Payout: <span className="text-foreground font-mono">{formatLargeCurrency(data.amount)}</span>
                                   </p>
                                   <p className="text-sm text-muted-foreground">
-                                    Processing: <span className="text-foreground font-mono">{data.time}h</span>
+                                    Processing: <span className="text-foreground font-mono">{formatHours(data.time)}</span>
                                   </p>
                                 </div>
                               );
