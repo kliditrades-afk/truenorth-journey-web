@@ -81,7 +81,7 @@ export type Database = {
           slug?: string | null
           status?: string
           uploaded_at?: string
-          user_id: string
+          user_id?: string
         }
         Update: {
           capital_allocation?: number | null
