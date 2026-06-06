@@ -134,7 +134,7 @@ const TradingPlatforms = () => {
                 </div>
 
                 {/* CTA */}
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#0400cd] dark:text-[#4d6fff]">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary">
                   <span>Visit Platform</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </div>

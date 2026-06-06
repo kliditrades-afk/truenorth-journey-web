@@ -152,7 +152,7 @@ export default function DiscountDetail() {
                   {firm.description && <p className="text-sm text-muted-foreground font-body">{firm.description}</p>}
                   <div className="mt-3 inline-flex items-center gap-2 border border-dashed border-primary/40 px-3 py-1.5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">PROMO</span>
-                    <span className="font-mono text-base font-black text-[#0400cd] dark:text-[#4d6fff]">{firm.promo_code}</span>
+                    <span className="font-mono text-base font-black text-primary">{firm.promo_code}</span>
                   </div>
                 </div>
               </div>
@@ -208,7 +208,7 @@ export default function DiscountDetail() {
         <div className="fixed bottom-16 lg:bottom-0 left-0 right-0 z-40 border-t border-primary/40 bg-background/95 backdrop-blur-sm">
           <div className="container mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 max-w-5xl">
             <div className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-muted-foreground truncate">
-              <span className="text-foreground font-bold">{firm.partner_name}</span> // CODE: <span className="text-[#0400cd] dark:text-[#4d6fff] font-bold">{firm.promo_code}</span>
+              <span className="text-foreground font-bold">{firm.partner_name}</span> // CODE: <span className="text-primary font-bold">{firm.promo_code}</span>
             </div>
             <Button
               onClick={() => window.open(firm.affiliate_link, "_blank")}

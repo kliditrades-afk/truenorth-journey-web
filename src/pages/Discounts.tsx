@@ -155,7 +155,7 @@ const Discounts = () => {
                       <Sparkles className="w-3 h-3 text-primary" />
                       PROMO CODE
                     </p>
-                    <p className="font-mono text-xl font-black text-[#0400cd] dark:text-[#4d6fff]">{discount.promo_code}</p>
+                    <p className="font-mono text-xl font-black text-primary">{discount.promo_code}</p>
                   </div>
 
                   {/* CTA Button */}

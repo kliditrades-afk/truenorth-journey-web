@@ -1181,7 +1181,7 @@ export default function DetailedStats() {
                               fill={`url(#barGradient-${index})`}
                               stroke={entry.fill}
                               strokeWidth={1}
-                              style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.2))" }}
+                              style={undefined}
                             />
                           ))}
                         </Bar>
@@ -1371,12 +1371,12 @@ function StatCard({
   };
 
   return (
-    <Card className="stat-card overflow-hidden group hover:border-border/60 transition-all duration-200 metallic-surface">
+    <Card className="stat-card overflow-hidden metallic-surface">
       <CardContent className="p-4 sm:p-6">
         <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wider mb-2">
           {label}
         </p>
-        <p className={`text-2xl sm:text-3xl lg:text-4xl font-bold font-mono ${colorClasses[variant]} group-hover:scale-[1.02] transition-transform duration-200`}>
+        <p className={`text-2xl sm:text-3xl lg:text-4xl font-bold font-mono ${colorClasses[variant]}`}>
           {value}
         </p>
       </CardContent>
