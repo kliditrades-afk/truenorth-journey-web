@@ -1,0 +1,1 @@
+SELECT setval('public.certificate_slug_seq', 2, true);
