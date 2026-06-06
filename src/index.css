@@ -176,7 +176,8 @@
 
 /* === STATIC GLOW === */
 .static-glow {
-  box-shadow: var(--glow-brand);
+  /* Zero-glow policy: neutralized. Class retained for backwards compatibility. */
+  box-shadow: none;
 }
 
 /* === GLASS TILE (sparingly used) === */

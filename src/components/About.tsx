@@ -33,7 +33,7 @@ export const About = () => {
             style={{
               transform: drawerOpen ? "translateX(0)" : "translateX(-100%)",
               transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-              borderLeft: "1px solid #0400CD",
+              borderLeft: "1px solid hsl(var(--primary))",
             }}
           >
             {/* Header bar */}
@@ -41,14 +41,14 @@ export const About = () => {
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                 ./founder.profile
               </span>
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#0400CD" }} />
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             </div>
 
             {/* Profile image container */}
             <div className="px-5 pt-6">
               <div
                 className="aspect-square w-full border border-border bg-muted/30 flex items-center justify-center relative overflow-hidden"
-                style={{ outline: "1px solid rgba(4, 0, 205, 0.15)", outlineOffset: "-4px" }}
+                style={{ outline: "1px solid hsl(var(--primary) / 0.15)", outlineOffset: "-4px" }}
               >
                 <span className="font-mono text-6xl font-bold text-foreground/80">R</span>
                 <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -77,7 +77,7 @@ export const About = () => {
                 <p className="font-mono text-sm text-foreground leading-snug">
                   Founder &amp; CEO
                 </p>
-                <p className="font-mono text-sm leading-snug" style={{ color: "#0400CD" }}>
+                <p className="font-mono text-sm leading-snug text-primary">
                   truenorthtradr
                 </p>
               </div>
@@ -99,7 +99,7 @@ export const About = () => {
               <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
                 STATUS: ACTIVE
               </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em]" style={{ color: "#0400CD" }}>
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary">
                 v1.0
               </span>
             </div>
@@ -109,11 +109,13 @@ export const About = () => {
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div ref={headerAnimation.elementRef} className="mb-12 sm:mb-16">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">About Me</span>
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="text-primary mr-1.5" aria-hidden="true">//</span>about_me
+          </span>
           <h2 className="text-foreground mt-2 mb-4">
             My Trading <span className="metallic-accent">Journey</span>
           </h2>
-          <div className="w-16 h-[0.5px] bg-primary" />
+          <div className="w-16 h-[0.5px] bg-primary mb-4" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-border mb-12 sm:mb-16">

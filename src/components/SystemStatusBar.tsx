@@ -55,7 +55,7 @@ export const SystemStatusBar = () => {
 
         {/* Right: path navigation */}
         <div className="font-mono text-[9px] sm:text-[10px] tracking-wider whitespace-nowrap flex-shrink-0">
-          <span className="text-[#0400cd] dark:text-[#4d6fff]">{currentPath}</span>
+          <span className="text-primary">{currentPath}</span>
         </div>
       </div>
     </div>
