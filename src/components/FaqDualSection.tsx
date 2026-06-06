@@ -73,7 +73,7 @@ const FIRM_FAQS: Faq[] = [
 const FaqColumn = ({ heading, label, items }: { heading: string; label: string; items: Faq[] }) => (
   <div className="flex-1">
     <span
-      className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#0400cd] dark:text-[#4d6fff] mb-2 block"
+      className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary mb-2 block"
       style={{ fontFamily: "'JetBrains Mono', monospace" }}
     >
       // {label}

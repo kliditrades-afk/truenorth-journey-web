@@ -92,7 +92,7 @@ export const Hero = () => {
               <div className="lg:col-span-8 lg:border-r lg:border-dashed lg:border-[var(--blueprint-line)] lg:pr-12">
                 <div className="mb-6">
                   <span className="font-mono text-xs tracking-[0.3em] uppercase text-muted-foreground">
-                    est. dec 27, 2022
+                    <span className="text-primary mr-2" aria-hidden="true">&gt;</span>est. dec 27, 2022
                   </span>
                 </div>
                 
@@ -132,7 +132,7 @@ export const Hero = () => {
                 <div className="flex flex-col sm:flex-row gap-3 mb-8">
                   <Button
                     size="lg"
-                    className="bg-primary text-primary-foreground font-mono font-bold text-sm px-8 py-6 static-glow w-full sm:w-auto"
+                    className="bg-primary text-primary-foreground font-mono font-bold text-sm px-8 py-6 w-full sm:w-auto"
                     onClick={() => window.location.href = '/detailed-stats'}
                   >
                     <ChartSpline className="w-4 h-4 mr-2" />
