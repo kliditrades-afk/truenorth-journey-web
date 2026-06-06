@@ -1181,7 +1181,6 @@ export default function DetailedStats() {
                               fill={`url(#barGradient-${index})`}
                               stroke={entry.fill}
                               strokeWidth={1}
-                              style={undefined}
                             />
                           ))}
                         </Bar>
