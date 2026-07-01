@@ -236,9 +236,6 @@ export default function CertificateDetail() {
           <DialogContent className="max-w-[96vw] sm:max-w-5xl p-0 bg-background border border-primary/40">
             <div className="flex items-center justify-between border-b border-border px-4 py-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate">{title}</span>
-              <button onClick={() => setZoomOpen(false)} className="p-1 text-muted-foreground hover:text-foreground" aria-label="Close">
-                <X className="w-4 h-4" />
-              </button>
             </div>
             <div className="max-h-[85vh] overflow-auto bg-card p-2">
               <img src={img} alt={`${title} certificate full view`} className="w-full h-auto object-contain" />
