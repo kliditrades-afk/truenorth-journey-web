@@ -4,6 +4,7 @@ import { timeline } from "@/data/timeline";
 import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
 import { useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import robertPhoto from "@/assets/robert.jpeg.asset.json";
 
 export const About = () => {
   const headerAnimation = useScrollAnimation({ delay: 0 });
@@ -47,11 +48,16 @@ export const About = () => {
             {/* Profile image container */}
             <div className="px-5 pt-6">
               <div
-                className="aspect-square w-full border border-border bg-muted/30 flex items-center justify-center relative overflow-hidden"
+                className="aspect-square w-full border border-border bg-muted/30 relative overflow-hidden"
                 style={{ outline: "1px solid hsl(var(--primary) / 0.15)", outlineOffset: "-4px" }}
               >
-                <span className="font-mono text-6xl font-bold text-foreground/80">R</span>
-                <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+                <img
+                  src={robertPhoto.url}
+                  alt="Robert, founder of truenorthtradr"
+                  className="w-full h-full object-cover grayscale"
+                  loading="lazy"
+                />
+                <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground bg-background/70 px-1.5 py-0.5">
                   IMG_001
                 </span>
               </div>
