@@ -4,7 +4,7 @@ import { timeline } from "@/data/timeline";
 import { useScrollAnimation, useStaggeredAnimation } from "@/hooks/use-scroll-animation";
 import { useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import robertPhoto from "@/assets/robert.jpeg.asset.json";
+import robertPhoto from "@/assets/robert.jpg";
 
 export const About = () => {
   const headerAnimation = useScrollAnimation({ delay: 0 });
@@ -52,7 +52,7 @@ export const About = () => {
                 style={{ outline: "1px solid hsl(var(--primary) / 0.15)", outlineOffset: "-4px" }}
               >
                 <img
-                  src={robertPhoto.url}
+                  src={robertPhoto}
                   alt="Robert, founder of truenorthtradr"
                   className="w-full h-full object-cover grayscale"
                   loading="lazy"
