@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Calendar, FileText, Share2, Copy, Check, Maximize2, X, Award, DollarSign, TrendingUp, Clock } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
 interface Certificate {
   id: string;
@@ -233,7 +235,18 @@ export default function CertificateDetail() {
         <Footer />
         <MobileCommandDock />
         <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-          <DialogContent className="max-w-[96vw] sm:max-w-5xl p-0 bg-background border border-primary/40">
+          <DialogContent
+            className="max-w-[96vw] sm:max-w-5xl p-0 bg-background border border-primary/40"
+            aria-label={`${title} — full certificate view`}
+          >
+            <VisuallyHidden asChild>
+              <DialogTitle>{title} — full certificate view</DialogTitle>
+            </VisuallyHidden>
+            <VisuallyHidden asChild>
+              <DialogDescription>
+                Expanded view of the {title} certificate image. Press Escape to close.
+              </DialogDescription>
+            </VisuallyHidden>
             <div className="flex items-center justify-between border-b border-border px-4 py-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate">{title}</span>
             </div>
