@@ -236,7 +236,7 @@ export default function CertificateDetail() {
         <MobileCommandDock />
         <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
           <DialogContent
-            className="max-w-[96vw] sm:max-w-5xl p-0 bg-background border border-primary/40"
+            className="max-w-[92vw] sm:max-w-2xl lg:max-w-3xl p-0 bg-background border border-primary/40"
             aria-label={`${title} — full certificate view`}
           >
             <VisuallyHidden asChild>
@@ -250,8 +250,12 @@ export default function CertificateDetail() {
             <div className="flex items-center justify-between border-b border-border px-4 py-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground truncate">{title}</span>
             </div>
-            <div className="max-h-[85vh] overflow-auto bg-card p-2">
-              <img src={img} alt={`${title} certificate full view`} className="w-full h-auto object-contain" />
+            <div className="max-h-[75vh] overflow-auto bg-card p-2 flex items-center justify-center">
+              <img
+                src={img}
+                alt={`${title} certificate full view`}
+                className="max-w-full max-h-[70vh] w-auto h-auto object-contain"
+              />
             </div>
           </DialogContent>
         </Dialog>
