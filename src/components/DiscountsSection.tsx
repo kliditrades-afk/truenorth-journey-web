@@ -102,8 +102,7 @@ export const DiscountsSection = () => {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="left-0" />
-              <CarouselNext className="right-0" />
+              {/* Nav arrows hidden until we have enough discounts to warrant them */}
             </Carousel>
           )}
         </div>
