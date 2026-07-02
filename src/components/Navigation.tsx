@@ -234,14 +234,18 @@ export const Navigation = () => {
                   <Menu className="w-5 h-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[85vw] max-w-sm p-0 bg-background">
+              <SheetContent
+                side="right"
+                hideCloseButton
+                className="w-[88vw] max-w-sm p-0 bg-background flex flex-col"
+              >
                 <SheetHeader className="p-6 pb-4 border-b border-border">
                   <SheetTitle className="font-display text-lg font-black tracking-tighter lowercase text-foreground">
                     truenorthtradr
                   </SheetTitle>
                 </SheetHeader>
                 
-                <div className="py-4 overflow-y-auto max-h-[calc(100vh-120px)]">
+                <div className="flex-1 py-4 overflow-y-auto overscroll-contain">
                   <div className="px-4 mb-2">
                     <Link 
                       to="/" 
