@@ -1,31 +1,32 @@
-import { useState, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect } from "react";
 
+/**
+ * Desktop-only keyboard shortcut: press "B" to scroll to top.
+ * Replaces the floating Back-to-Top button. Ignored on mobile
+ * (no physical keyboard) and when typing in form fields.
+ */
 export const BackToTop = () => {
-  const [visible, setVisible] = useState(false);
-
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 400);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // Desktop-only: skip binding on touch/coarse-pointer devices.
+    if (typeof window === "undefined") return;
+    const isDesktop = window.matchMedia("(pointer: fine) and (min-width: 640px)").matches;
+    if (!isDesktop) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "b" && e.key !== "B") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t) {
+        const tag = t.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || t.isContentEditable) return;
+      }
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.2 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-24 right-6 z-40 w-10 h-10 rounded-full bg-primary text-primary-foreground shadow-lg hidden sm:flex items-center justify-center hover:bg-primary/85 transition-colors"
-          aria-label="Back to top"
-        >
-          <ArrowUp className="w-5 h-5" />
-        </motion.button>
-      )}
-    </AnimatePresence>
-  );
+  return null;
 };
