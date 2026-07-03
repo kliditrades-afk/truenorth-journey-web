@@ -54,8 +54,7 @@ import {
   Legend
 } from "recharts";
 
-import tntLogoAsset from "@/assets/tnt-logo.jpeg.asset.json";
-const tntLogo = tntLogoAsset.url;
+import tntLogo from "@/assets/tnt-logo-diamond.jpeg";
 import { BlueprintCalendar } from "@/components/BlueprintCalendar";
 
 interface Certificate {
