@@ -28,7 +28,7 @@ export const tradingTools = [
   { name: "TradingView", icon: Waypoints, description: "Advanced charting platform", link: "https://tradingview.com", logo: "/lovable-uploads/f0a40337-12db-4dd6-ae47-d0c52d1bc84e.png" },
   { name: "MT5 / TradeLocker / cTrader", icon: Activity, description: "Professional trading terminals", link: "/trading-platforms", logo: "/lovable-uploads/8c63881d-f93d-4880-8c83-ba00c5382b3e.webp" },
   { name: "FXSSI", icon: Sigma, description: "Contrarian trading software", link: "https://fxssi.com/tools/current-ratio", logo: "/lovable-uploads/ae2c4075-b6bd-4af4-96a4-db1f08aea63d.png" },
-  { name: "Signal8", icon: Hexagon, description: "Market data & analytics", link: "https://signal8.ai", logo: "/__l5e/assets-v1/6cc82a09-167a-48f3-b02f-546630ec985f/signal8.jpeg" },
+  { name: "Signal8", icon: Hexagon, description: "Market data & analytics", link: "https://signal8.ai", logo: "/lovable-uploads/signal8.jpeg" },
   { name: "Trading Journal", icon: Scale, description: "What can be measured can be improved", link: "https://tradeworkstation.com", logo: "/lovable-uploads/trdwork.jpeg" },
   { name: "Backtesting", icon: ScanEye, description: "Testing, edge finding and collecting data", link: "https://userepla.com", logo: "/lovable-uploads/repla.jpeg" }
 ];
