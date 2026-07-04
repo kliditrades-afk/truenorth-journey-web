@@ -294,6 +294,29 @@ serve(async (req) => {
         await updateUserContext(supabase, sessionId, key, value);
         userContext[key] = value;
       }
+
+      // Persist page-aware memory so context survives across pages and reloads.
+      if (currentPath) {
+        await updateUserContext(supabase, sessionId, 'current_path', currentPath);
+        userContext['current_path'] = currentPath;
+      }
+      if (currentPageLabel) {
+        await updateUserContext(supabase, sessionId, 'current_page_label', currentPageLabel);
+        userContext['current_page_label'] = currentPageLabel;
+      }
+      if (currentSectionId) {
+        await updateUserContext(supabase, sessionId, 'current_section_id', currentSectionId);
+        userContext['current_section_id'] = currentSectionId;
+      }
+      if (currentSectionLabel) {
+        await updateUserContext(supabase, sessionId, 'current_section_label', currentSectionLabel);
+        userContext['current_section_label'] = currentSectionLabel;
+      }
+      if (Array.isArray(visitedSections) && visitedSections.length > 0) {
+        const trail = visitedSections.slice(-8).join(' -> ');
+        await updateUserContext(supabase, sessionId, 'visited_trail', trail);
+        userContext['visited_trail'] = trail;
+      }
     }
 
     // Detect intent from user query
