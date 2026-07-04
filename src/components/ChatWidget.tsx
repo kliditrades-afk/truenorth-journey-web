@@ -53,6 +53,22 @@ const ROUTE_BREADCRUMBS: Record<string, { label: string; path: string }[]> = {
   ],
 };
 
+// Sections that live on each route. Used to detect what the user is looking at.
+const ROUTE_SECTIONS: Record<string, { id: string; label: string }[]> = {
+  "/": [
+    { id: "hero", label: "Hero / Overview" },
+    { id: "about", label: "About Robert" },
+    { id: "achievements", label: "Achievements" },
+    { id: "skills", label: "Skills & Tools" },
+    { id: "discounts", label: "Discounts" },
+    { id: "faq", label: "FAQ" },
+    { id: "contact", label: "Contact & Socials" },
+  ],
+  "/detailed-stats": [
+    { id: "detailed-statistics", label: "Detailed Statistics" },
+  ],
+};
+
 // Parse markdown bold and links into React elements
 const parseMessageContent = (content: string, navigate: (path: string) => void) => {
   const elements: React.ReactNode[] = [];
@@ -141,6 +157,8 @@ export const ChatWidget = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const currentSectionRef = useRef<{ id: string; label: string } | null>(null);
+  const visitedSectionsRef = useRef<string[]>([]);
 
   const breadcrumbs = ROUTE_BREADCRUMBS[location.pathname] || [{ label: "Home", path: "/" }];
 
@@ -162,6 +180,61 @@ export const ChatWidget = () => {
     }
   }, [isOpen, isMobile]);
 
+  // Page-aware memory: watch which section is most visible and remember visit order.
+  useEffect(() => {
+    const sections = ROUTE_SECTIONS[location.pathname] || [];
+    if (sections.length === 0) {
+      currentSectionRef.current = null;
+      return;
+    }
+
+    const trackVisit = (id: string, label: string) => {
+      const key = `${location.pathname}#${id}`;
+      const list = visitedSectionsRef.current;
+      if (list[list.length - 1] !== key) {
+        list.push(key);
+        if (list.length > 12) list.shift();
+      }
+      currentSectionRef.current = { id, label };
+    };
+
+    const elements = sections
+      .map((s) => ({ ...s, el: document.getElementById(s.id) }))
+      .filter((s): s is { id: string; label: string; el: HTMLElement } => !!s.el);
+
+    if (elements.length === 0) return;
+
+    let mostVisibleId = elements[0].id;
+    let mostVisibleRatio = 0;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = (entry.target as HTMLElement).id;
+          if (entry.intersectionRatio > mostVisibleRatio) {
+            mostVisibleRatio = entry.intersectionRatio;
+            mostVisibleId = id;
+          }
+        }
+        // Recompute the winner among currently intersecting sections.
+        let best = { id: mostVisibleId, ratio: 0 };
+        for (const { el, id } of elements) {
+          const rect = el.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+          const ratio = visible / vh;
+          if (ratio > best.ratio) best = { id, ratio };
+        }
+        const winner = elements.find((s) => s.id === best.id);
+        if (winner && best.ratio > 0.15) trackVisit(winner.id, winner.label);
+      },
+      { threshold: [0, 0.25, 0.5, 0.75, 1] }
+    );
+
+    elements.forEach(({ el }) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
   const streamChat = async (userMessage: string) => {
     const newMessages = [...messages, { role: "user" as const, content: userMessage }];
     setMessages(newMessages);
@@ -182,7 +255,10 @@ export const ChatWidget = () => {
             sessionId,
             conversationId,
             currentPath: location.pathname,
-            currentPageLabel: breadcrumbs[breadcrumbs.length - 1]?.label || "Home"
+            currentPageLabel: breadcrumbs[breadcrumbs.length - 1]?.label || "Home",
+            currentSectionId: currentSectionRef.current?.id || null,
+            currentSectionLabel: currentSectionRef.current?.label || null,
+            visitedSections: visitedSectionsRef.current.slice(-8),
           }),
         }
       );
