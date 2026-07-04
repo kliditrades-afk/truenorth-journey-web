@@ -339,8 +339,18 @@ serve(async (req) => {
     const avgPayout = payoutCertificates.length
       ? Math.round(totalPayouts / payoutCertificates.length)
       : 0;
-    const pageContextLine = currentPath
-      ? `USER IS CURRENTLY ON: **${currentPageLabel || currentPath}** (path: ${currentPath}). Tailor examples and links to this page when relevant, and offer a next step from here.`
+    const effectivePath = currentPath || userContext['current_path'] || null;
+    const effectivePageLabel = currentPageLabel || userContext['current_page_label'] || null;
+    const effectiveSectionId = currentSectionId || userContext['current_section_id'] || null;
+    const effectiveSectionLabel = currentSectionLabel || userContext['current_section_label'] || null;
+    const sectionAnchor = effectiveSectionId
+      ? `${effectivePath && effectivePath !== '/' ? effectivePath : ''}/#${effectiveSectionId}`.replace('//#', '/#')
+      : effectivePath || '';
+    const pageContextLine = effectivePath
+      ? `USER IS CURRENTLY ON: **${effectivePageLabel || effectivePath}** (path: ${effectivePath})${effectiveSectionLabel ? `, viewing the **${effectiveSectionLabel}** section. Anchor link: [${sectionAnchor}](${sectionAnchor}).` : '.'} Reference what they're looking at and always offer one relevant next-step link.`
+      : '';
+    const trailLine = userContext['visited_trail']
+      ? `RECENT NAVIGATION TRAIL (oldest to newest): ${userContext['visited_trail']}. Stay consistent with what has already been shown; do not re-explain sections the user already visited, build on them.`
       : '';
 
     // Build enhanced system prompt
