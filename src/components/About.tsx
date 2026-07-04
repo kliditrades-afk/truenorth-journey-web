@@ -57,9 +57,6 @@ export const About = () => {
                   className="w-full h-full object-cover grayscale"
                   loading="lazy"
                 />
-                <span className="absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground bg-background/70 px-1.5 py-0.5">
-                  IMG_001
-                </span>
               </div>
             </div>
 
