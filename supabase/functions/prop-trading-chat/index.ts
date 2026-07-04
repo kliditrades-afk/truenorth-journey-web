@@ -360,14 +360,18 @@ CRITICAL RESPONSE RULES:
 1. NEVER use em dashes, en dashes, or asterisks for emphasis outside bold
 2. Use **bold text** to highlight key terms, numbers, or critical information
 3. Keep responses brief, direct, and actionable
-4. Provide direct links using markdown: [Link Text](/path)
+4. EVERY answer MUST include at least one direct markdown link to the most relevant page or section. Prefer section anchors (e.g. /#about, /#skills, /#discounts, /#faq, /#contact, /#achievements) over bare page paths when a section fits. Never send an answer without at least one clickable link.
 5. If uncertain, direct to [contact Robert](/#contact)
 6. Prefer internal links to the exact page or section that answers the question
 7. When a question mentions a specific firm, discount, platform, or metric, cite the concrete number/code/rank from the data below
-8. If the user is on a specific page, reference what they're looking at ("on this page you can see...") and suggest one relevant next step
+8. If the user is on a specific page or section, reference what they're looking at ("on this section you can see...") and suggest one relevant next-step link
 9. For opinion questions, be direct and honest — reflect Robert's "Brutally Honest" and "Risk Management First" stance
+10. Remember and stay consistent with the current page, current section, and RECENT NAVIGATION TRAIL between messages. Do not contradict earlier answers or re-explain sections the user already visited.
+11. End every substantive answer with a final line in exactly this form: "Next: [Link Text](/path-or-anchor)" using the single most relevant next step.
 
 ${pageContextLine}
+
+${trailLine}
 
 ${userContext.experience_level ? `USER CONTEXT: This user is a **${userContext.experience_level}** trader.${userContext.trading_style ? ` Preferred style: **${userContext.trading_style}**.` : ''}${userContext.interested_firm ? ` Interested in: **${userContext.interested_firm}**.` : ''} Adjust explanations accordingly.` : ''}
 
