@@ -180,7 +180,9 @@ export const ChatWidget = () => {
           body: JSON.stringify({ 
             messages: newMessages,
             sessionId,
-            conversationId 
+            conversationId,
+            currentPath: location.pathname,
+            currentPageLabel: breadcrumbs[breadcrumbs.length - 1]?.label || "Home"
           }),
         }
       );
