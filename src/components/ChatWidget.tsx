@@ -180,7 +180,9 @@ export const ChatWidget = () => {
           body: JSON.stringify({ 
             messages: newMessages,
             sessionId,
-            conversationId 
+            conversationId,
+            currentPath: location.pathname,
+            currentPageLabel: breadcrumbs[breadcrumbs.length - 1]?.label || "Home"
           }),
         }
       );
@@ -580,13 +582,12 @@ export const ChatWidget = () => {
               isMobile ? "p-2" : "p-2.5"
             )}>
               <span
-                className="text-[#0400cd] dark:text-[#4d6fff] font-bold text-xs"
+                className="text-[#0400cd] dark:text-[#4d6fff] font-bold text-xs leading-none shrink-0 flex items-center"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 &gt;
               </span>
-              <div className="flex-1 relative">
-                <Input
+              <Input
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -594,22 +595,21 @@ export const ChatWidget = () => {
                   placeholder={isMobile ? "query_received:" : "query_received: ask the system..."}
                   disabled={isLoading}
                   className={cn(
-                    "w-full border border-border bg-background",
+                    "flex-1 min-w-0 border border-border bg-background",
                     "focus:ring-1 focus:ring-[#0400cd]/40 focus-visible:ring-[#0400cd]/40 focus:border-[#0400cd]/60",
                     "placeholder:text-muted-foreground/60 font-mono",
-                    isMobile ? "text-xs h-9 pr-10" : "text-sm h-10 pr-11"
+                    isMobile ? "text-xs h-9" : "text-sm h-10"
                   )}
                   style={{ borderRadius: 0 }}
                 />
-                <Button
+              <Button
                   onClick={handleSend}
                   disabled={!input.trim() || isLoading}
                   size="icon"
                   className={cn(
-                    "absolute right-1 top-1/2 -translate-y-1/2",
-                    "bg-[#0400cd] hover:bg-[#0400cd]/90 text-white",
+                    "shrink-0 bg-[#0400cd] hover:bg-[#0400cd]/90 text-white",
                     "disabled:opacity-30",
-                    isMobile ? "h-7 w-7" : "h-8 w-8"
+                    isMobile ? "h-9 w-9" : "h-10 w-10"
                   )}
                   style={{ borderRadius: 0 }}
                 >
@@ -619,7 +619,6 @@ export const ChatWidget = () => {
                     <Send className={isMobile ? "h-3.5 w-3.5" : "h-4 w-4"} />
                   )}
                 </Button>
-              </div>
             </div>
           </div>
         </div>
