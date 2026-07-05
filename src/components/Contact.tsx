@@ -8,7 +8,7 @@ export const Contact = () => {
 
   const socialLinks = [
     { icon: Twitter, name: "X", handle: "@truenorthtradr", url: "https://x.com/truenorthtradr?t=j9GyVpQcu-SBGVgqxOuBgQ&s=09" },
-    { icon: Instagram, name: "Instagram", handle: "truenorthtradr", url: "https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg==" },
+    { icon: Instagram, name: "Instagram", handle: "@truenorthtradr", url: "https://www.instagram.com/truenorthtradr?igsh=MWR4Z2E2Z3FveGoyNg==" },
     { icon: Youtube, name: "YouTube", handle: "@truenorthtradr", url: "https://youtube.com/@truenorthtradr?si=hhXUJ3TRZA0eMu0e" },
   ];
 
