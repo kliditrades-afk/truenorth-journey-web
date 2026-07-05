@@ -163,7 +163,7 @@ export const DetailedStatistics = () => {
                 </h3>
                 <div className="space-y-0 border border-border">
                   <div className="p-3 border-b border-border">
-                    <span className="font-mono text-xs font-bold text-foreground">1. Max average DD - 5-6 losses</span>
+                    <span className="font-mono text-xs font-bold text-foreground">1. Max average DD - 4-5 losses</span>
                   </div>
                   <div className="p-3 border-b border-border">
                     <span className="font-mono text-xs font-bold text-primary">2. Longest Losing Streak—</span>
