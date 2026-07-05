@@ -29,10 +29,10 @@ export const profitabilityStats = [
 ];
 
 export const psychologyMetrics = [
-  { label: "Average RR Target", value: "2RR" },
+  { label: "Average RR Target", value: "1RR" },
   { label: "Max average DD", value: "4-5 losses" },
   { label: "Longest Losing Streak", value: "8 consecutive losses" },
-  { label: "Average trades per month", value: "an average of 10-13 trades a month" }
+  { label: "Average trades per month", value: "an average of 20-40 trades a month" }
 ];
 
 export const profitabilityDurabilityMetrics = {

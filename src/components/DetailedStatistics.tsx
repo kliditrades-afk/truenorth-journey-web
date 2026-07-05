@@ -172,7 +172,7 @@ export const DetailedStatistics = () => {
                   </div>
                   <div className="p-3">
                     <span className="font-mono text-xs font-bold text-primary">3. Average trades per month—</span>
-                    <p className="text-xs text-muted-foreground mt-1">an average of 10-13 trades a month</p>
+                    <p className="text-xs text-muted-foreground mt-1">an average of 20-40 trades a month</p>
                     <p className="font-mono text-[10px] text-primary mt-1">why it matters? allows you to identify trades without looking for trades that are not there.</p>
                   </div>
                 </div>
