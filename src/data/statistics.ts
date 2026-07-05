@@ -42,6 +42,6 @@ export const profitabilityDurabilityMetrics = {
 };
 
 export const systemMechanicalAnalysis = {
-  title: "The system can be adjusted to 1:1.5RR system when the market is trending.",
+  title: "The system can be adjusted to 1:1.5RR system when the markets are trending.",
   description: "With this we can expect returns month after month with considering the need for faultless execution."
 };
