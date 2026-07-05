@@ -139,6 +139,12 @@ const PropExperience = () => {
     return "border-l-destructive";
   };
 
+  const getSticker = (rank: number) => {
+    if (rank >= 4) return { label: "SAFE", classes: "text-success border-success" };
+    if (rank >= 2.5) return { label: "CAUTION", classes: "text-warning border-warning" };
+    return { label: "AVOID", classes: "text-destructive border-destructive" };
+  };
+
   const filteredAndSortedReviews = useMemo(() => {
     return reviews
       .filter((review) => {
@@ -313,9 +319,20 @@ const PropExperience = () => {
                 <Card 
                   id={`review-card-${review.id}`}
                   key={review.id} 
-                  className={`metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)} overflow-hidden`}
+                  className={`relative metallic-surface shadow-card hover:shadow-elegant transition-all duration-300 hover:-translate-y-1 card-entrance will-change-transform border-l-4 ${getBorderColor(roundedRating)} overflow-hidden`}
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
+                  {(() => {
+                    const sticker = getSticker(effectiveRating);
+                    return (
+                      <div
+                        aria-label={`Status: ${sticker.label}`}
+                        className={`pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 z-10 rotate-[-12deg] border-2 px-2 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] bg-background/70 backdrop-blur-sm ${sticker.classes}`}
+                      >
+                        {sticker.label}
+                      </div>
+                    );
+                  })()}
                   <div className="flex flex-row">
                     {/* Rating Panel - slides in from left (GPU-accelerated) */}
                     <div
