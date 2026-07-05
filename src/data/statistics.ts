@@ -14,7 +14,7 @@ export const keyPerformanceIndicators = [
   { metric: "Profit Factor", value: "2.3", interpretation: "Strong- a little over $2 earned per $1 lost" },
   { metric: "Payoff Ratio", value: "1", interpretation: "Good- average win is 1x the loss" },
   { metric: "Expectancy", value: "400", interpretation: "Nice positive expectancy" },
-  { metric: "Sharpe Ratio", value: "0.89", interpretation: "Low" },
+  { metric: "Sharpe Ratio", value: "0.43", interpretation: "Low" },
   { metric: "Average holding time", value: "6", interpretation: "" },
   { metric: "MCSI Score", value: "1.2", interpretation: "quite manageable. Few drawdowns; good confidence-sustaining system." }
 ];
