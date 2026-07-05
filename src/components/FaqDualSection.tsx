@@ -66,7 +66,7 @@ const FIRM_FAQS: Faq[] = [
   },
   {
     q: "How are firms held accountable here?",
-    a: "Every recommendation is grounded in personal trading experience. If a firm changes rules unfairly or stalls payouts, they get called out — and may be moved to the Prop Firms to Avoid list.",
+    a: "Every recommendation is grounded in personal trading experience. If a firm changes rules unfairly or stalls payouts, they get called out and may be moved to the Prop Firms to Avoid list.",
   },
 ];
 
