@@ -65,6 +65,24 @@ const CopyLinkButton = ({ url }: { url: string }) => {
   );
 };
 
+const CopyIconButton = ({ url }: { url: string }) => {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      aria-label={copied ? "Copied" : "Copy link"}
+      className="w-10 h-9 flex items-center justify-center border border-border hover:border-primary/50 hover:text-primary transition-colors text-muted-foreground"
+      onClick={() => {
+        navigator.clipboard.writeText(url).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        });
+      }}
+    >
+      {copied ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5" />}
+    </button>
+  );
+};
+
 const PropExperience = () => {
   const [reviews, setReviews] = useState<PropReview[]>([]);
   const [loading, setLoading] = useState(true);
