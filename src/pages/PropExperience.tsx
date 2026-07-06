@@ -91,6 +91,9 @@ const PropExperience = () => {
   const [filterRating, setFilterRating] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("date-desc");
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
+  const [highlightTier, setHighlightTier] = useState<"best" | "good" | "bad" | null>(null);
+  const [pinnedTier, setPinnedTier] = useState<"best" | "good" | "bad" | null>(null);
+  const activeTier = pinnedTier ?? highlightTier;
 
   useEffect(() => {
     const fetchReviews = async () => {
