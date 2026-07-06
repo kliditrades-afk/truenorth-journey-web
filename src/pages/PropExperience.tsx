@@ -155,30 +155,43 @@ const PropExperience = () => {
   const getStatus = (rank: number) => {
     if (rank >= 4)
       return {
-        label: "RELIABLE",
+        tier: "best" as const,
+        label: "BEST",
         text: "text-success",
         marker: "▪",
-        system: "STABLE",
-        tooltip: "Best experience. Overall rating ≥ 4.0/5. Consistent execution, fair rules, on-time payouts.",
-        systemTooltip: "STABLE — all reviewed dimensions (spreads, execution, payout, rules) performed as expected.",
+        system: "OPTIMAL",
+        tooltip: "BEST experience. Overall rating ≥ 4.0/5. Consistent execution, fair rules, on-time payouts.",
+        systemTooltip: "OPTIMAL — all reviewed dimensions (spreads, execution, payout, rules) performed as expected.",
       };
     if (rank >= 2.5)
       return {
-        label: "MIXED",
+        tier: "good" as const,
+        label: "GOOD",
         text: "text-warning",
         marker: "▪",
         system: "DEGRADED",
-        tooltip: "Acceptable but flawed. Overall rating 2.5 – 3.9/5. Usable, but expect friction in one or more areas.",
+        tooltip: "GOOD but flawed. Overall rating 2.5 – 3.9/5. Usable, but expect friction in one or more areas.",
         systemTooltip: "DEGRADED — one or more dimensions underperformed. Trade with awareness of the trade-offs.",
       };
     return {
-      label: "UNRELIABLE",
+      tier: "bad" as const,
+      label: "BAD",
       text: "text-destructive",
       marker: "▪",
       system: "CRITICAL",
-      tooltip: "Poor experience. Overall rating < 2.5/5. Significant issues encountered — not recommended.",
+      tooltip: "BAD experience. Overall rating < 2.5/5. Significant issues encountered — not recommended.",
       systemTooltip: "CRITICAL — material failures in execution, rules, or payouts. Steer clear.",
     };
+  };
+
+  const getPayoutTooltip = (days: number | null | undefined) => {
+    if (days == null) return "No verified payout window on file for this firm.";
+    if (days === 0) return "Same-day payout — funds released within hours of request. Elite tier.";
+    if (days <= 1) return "≤ 1 day — near-instant payout processing. Best-in-class cash flow.";
+    if (days <= 3) return `${days} day${days === 1 ? "" : "s"} — fast, industry-leading turnaround.`;
+    if (days <= 7) return `${days} days — standard weekly cycle. Acceptable for most traders.`;
+    if (days <= 14) return `${days} days — slower than average. Plan liquidity accordingly.`;
+    return `${days} days — well above industry norm. Cash-flow risk; verify before scaling size.`;
   };
 
   const asciiRating = (rank: number) => {
