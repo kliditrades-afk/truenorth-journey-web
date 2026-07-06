@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Search, SlidersHorizontal, Clock, ExternalLink, Radar, ShieldCheck, Gauge, Zap, HeartPulse, ScrollText, Share2, Copy, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   Select,
   SelectContent,
@@ -154,29 +155,29 @@ const PropExperience = () => {
   const getStatus = (rank: number) => {
     if (rank >= 4)
       return {
-        label: "SAFE",
+        label: "RELIABLE",
         text: "text-success",
-        border: "border-success/30",
-        bg: "bg-success/5",
-        rail: "border-l-success/30",
-        system: "OPERATIONAL",
+        marker: "▪",
+        system: "STABLE",
+        tooltip: "Best experience. Overall rating ≥ 4.0/5. Consistent execution, fair rules, on-time payouts.",
+        systemTooltip: "STABLE — all reviewed dimensions (spreads, execution, payout, rules) performed as expected.",
       };
     if (rank >= 2.5)
       return {
-        label: "CAUTION",
+        label: "MIXED",
         text: "text-warning",
-        border: "border-warning/30",
-        bg: "bg-warning/5",
-        rail: "border-l-warning/30",
-        system: "MONITORED",
+        marker: "▪",
+        system: "DEGRADED",
+        tooltip: "Acceptable but flawed. Overall rating 2.5 – 3.9/5. Usable, but expect friction in one or more areas.",
+        systemTooltip: "DEGRADED — one or more dimensions underperformed. Trade with awareness of the trade-offs.",
       };
     return {
-      label: "AVOID",
+      label: "UNRELIABLE",
       text: "text-destructive",
-      border: "border-destructive/30",
-      bg: "bg-destructive/5",
-      rail: "border-l-destructive/30",
-      system: "FLAGGED",
+      marker: "▪",
+      system: "CRITICAL",
+      tooltip: "Poor experience. Overall rating < 2.5/5. Significant issues encountered — not recommended.",
+      systemTooltip: "CRITICAL — material failures in execution, rules, or payouts. Steer clear.",
     };
   };
 
@@ -346,13 +347,49 @@ const PropExperience = () => {
           </div>
 
           {/* Results count */}
-          <div className="text-sm text-muted-foreground text-center sm:text-left">
-            Showing {filteredAndSortedReviews.length} of {reviews.length} reviews
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[11px] font-mono">
+            <div className="text-muted-foreground">
+              Showing {filteredAndSortedReviews.length} of {reviews.length} reviews
+            </div>
+            {/* Legend */}
+            <TooltipProvider delayDuration={100}>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground uppercase tracking-[0.15em] text-[10px]">
+                <span className="text-muted-foreground/60">// LEGEND</span>
+                <Tooltip>
+                  <TooltipTrigger className="flex items-center gap-1.5 hover:text-foreground transition-colors">
+                    <span className="text-success">▪</span>
+                    <span>[ RELIABLE ]</span>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="max-w-[240px] font-mono text-[11px]">
+                    Rating ≥ 4.0 · STABLE. Best experience — consistent execution and on-time payouts.
+                  </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger className="flex items-center gap-1.5 hover:text-foreground transition-colors">
+                    <span className="text-warning">▪</span>
+                    <span>[ MIXED ]</span>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="max-w-[240px] font-mono text-[11px]">
+                    Rating 2.5 – 3.9 · DEGRADED. Usable, but with friction in one or more areas.
+                  </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger className="flex items-center gap-1.5 hover:text-foreground transition-colors">
+                    <span className="text-destructive">▪</span>
+                    <span>[ UNRELIABLE ]</span>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="max-w-[240px] font-mono text-[11px]">
+                    Rating &lt; 2.5 · CRITICAL. Material failures — not recommended.
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+            </TooltipProvider>
           </div>
         </div>
 
         {/* Reviews Grid */}
         {filteredAndSortedReviews.length > 0 ? (
+          <TooltipProvider delayDuration={100}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto font-mono">
             {filteredAndSortedReviews.map((review, index) => {
               const effectiveRating = review.overall_rating || review.rank;
@@ -457,7 +494,7 @@ const PropExperience = () => {
 
                     {/* Review Content */}
                     <div className="flex-1 min-w-0">
-                      <CardContent className={`p-5 sm:p-6 border-l ${status.rail}`}>
+                      <CardContent className="p-5 sm:p-6 border-l border-border">
                         {/* Header */}
                         <div className="flex justify-between items-start gap-3 mb-5 sm:mb-6">
                           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -470,7 +507,7 @@ const PropExperience = () => {
                               />
                             ) : (
                               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-muted border border-border flex items-center justify-center flex-shrink-0">
-                                <span className={`text-xs font-bold ${status.text}`}>
+                                <span className="text-xs font-bold text-muted-foreground">
                                   {review.prop_firm_name.slice(0, 2).toUpperCase()}
                                 </span>
                               </div>
@@ -486,9 +523,21 @@ const PropExperience = () => {
                               </div>
                             </div>
                           </div>
-                          <div className={`text-[10px] sm:text-[11px] font-bold ${status.text} ${status.bg} border ${status.border} px-2 py-0.5 whitespace-nowrap`}>
-                            [ {status.label} ]
-                          </div>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <button
+                                type="button"
+                                aria-label={`Status: ${status.label}. ${status.tooltip}`}
+                                className={`flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold ${status.text} whitespace-nowrap hover:opacity-80 transition-opacity cursor-help`}
+                              >
+                                <span aria-hidden>{status.marker}</span>
+                                <span>[ {status.label} ]</span>
+                              </button>
+                            </TooltipTrigger>
+                            <TooltipContent side="left" className="max-w-[260px] font-mono text-[11px]">
+                              {status.tooltip}
+                            </TooltipContent>
+                          </Tooltip>
                         </div>
 
                         {/* Quote */}
@@ -512,7 +561,21 @@ const PropExperience = () => {
                           </div>
                           <div className="flex flex-col">
                             <span className="text-muted-foreground mb-1">SYSTEM_STATUS</span>
-                            <span className={status.text}>{status.system}</span>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <button
+                                  type="button"
+                                  className={`text-left ${status.text} hover:opacity-80 transition-opacity cursor-help inline-flex items-center gap-1.5`}
+                                  aria-label={`System status: ${status.system}. ${status.systemTooltip}`}
+                                >
+                                  <span aria-hidden>{status.marker}</span>
+                                  {status.system}
+                                </button>
+                              </TooltipTrigger>
+                              <TooltipContent side="top" className="max-w-[260px] font-mono text-[11px]">
+                                {status.systemTooltip}
+                              </TooltipContent>
+                            </Tooltip>
                           </div>
                         </div>
 
@@ -565,6 +628,7 @@ const PropExperience = () => {
               );
             })}
           </div>
+          </TooltipProvider>
         ) : reviews.length > 0 ? (
           <div className="text-center py-16">
             <Search className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
