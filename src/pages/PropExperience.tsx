@@ -569,11 +569,12 @@ const PropExperience = () => {
                               <h3 className="text-foreground text-sm sm:text-base font-bold tracking-tight uppercase truncate">
                                 {review.prop_firm_name}
                               </h3>
-                              <div className="text-[10px] text-muted-foreground flex items-center gap-2 mt-1 flex-wrap">
-                                <span>RATING: {asciiRating(effectiveRating)}</span>
-                                <span className="text-border">/</span>
-                                <span className="uppercase">{formatDate(review.created_at)}</span>
-                              </div>
+                              <dl className="text-[10px] text-muted-foreground grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 mt-1.5 font-mono tabular-nums leading-tight">
+                                <dt className="text-muted-foreground/60">RATING</dt>
+                                <dd className="text-foreground/80">{asciiRating(effectiveRating)} <span className="text-muted-foreground/70">{effectiveRating.toFixed(1)}/5</span></dd>
+                                <dt className="text-muted-foreground/60">LOGGED</dt>
+                                <dd className="uppercase text-foreground/80 truncate">{formatDate(review.created_at)}</dd>
+                              </dl>
                             </div>
                           </div>
                           <Tooltip>
@@ -581,13 +582,13 @@ const PropExperience = () => {
                               <button
                                 type="button"
                                 aria-label={`Status: ${status.label}. ${status.tooltip}`}
-                                className={`flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold ${status.text} whitespace-nowrap hover:opacity-80 transition-opacity cursor-help`}
+                                className={`flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold ${status.text} whitespace-nowrap hover:opacity-80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary px-1.5 py-0.5 -m-0.5 cursor-help`}
                               >
                                 <span aria-hidden>{status.marker}</span>
                                 <span>[ {status.label} ]</span>
                               </button>
                             </TooltipTrigger>
-                            <TooltipContent side="left" className="max-w-[260px] font-mono text-[11px]">
+                            <TooltipContent side="left" className="max-w-[260px] font-mono text-[11px] bg-popover text-popover-foreground border border-border">
                               {status.tooltip}
                             </TooltipContent>
                           </Tooltip>
@@ -603,29 +604,47 @@ const PropExperience = () => {
                         </div>
 
                         {/* Metrics */}
-                        <div className="grid grid-cols-2 gap-4 mb-6 py-3 border-y border-border text-[10px] tracking-wider">
-                          <div className="flex flex-col">
-                            <span className="text-muted-foreground mb-1">PAYOUT_SPEED</span>
-                            <span className="text-foreground">
-                              {review.payout_processing_days != null
-                                ? `${review.payout_processing_days} DAYS`
-                                : "—"}
-                            </span>
-                          </div>
-                          <div className="flex flex-col">
-                            <span className="text-muted-foreground mb-1">SYSTEM_STATUS</span>
+                        <div className="grid grid-cols-2 gap-4 mb-6 py-3 border-y border-border text-[10px] tracking-[0.15em] font-mono tabular-nums">
+                          <div className="flex flex-col gap-1">
+                            <span className="text-muted-foreground/70 uppercase">PAYOUT_SPEED</span>
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <button
                                   type="button"
-                                  className={`text-left ${status.text} hover:opacity-80 transition-opacity cursor-help inline-flex items-center gap-1.5`}
+                                  className="text-left text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary cursor-help inline-flex items-baseline gap-1 w-fit"
+                                  aria-label={`Payout speed: ${
+                                    review.payout_processing_days != null
+                                      ? `${review.payout_processing_days} days`
+                                      : "not available"
+                                  }. ${getPayoutTooltip(review.payout_processing_days)}`}
+                                >
+                                  <span className="text-sm font-semibold">
+                                    {review.payout_processing_days != null ? review.payout_processing_days : "—"}
+                                  </span>
+                                  <span className="text-[9px] text-muted-foreground uppercase">
+                                    {review.payout_processing_days != null ? "DAYS" : ""}
+                                  </span>
+                                </button>
+                              </TooltipTrigger>
+                              <TooltipContent side="top" className="max-w-[260px] font-mono text-[11px] bg-popover text-popover-foreground border border-border">
+                                {getPayoutTooltip(review.payout_processing_days)}
+                              </TooltipContent>
+                            </Tooltip>
+                          </div>
+                          <div className="flex flex-col gap-1">
+                            <span className="text-muted-foreground/70 uppercase">SYSTEM_STATUS</span>
+                            <Tooltip>
+                              <TooltipTrigger asChild>
+                                <button
+                                  type="button"
+                                  className={`text-left ${status.text} hover:opacity-80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary cursor-help inline-flex items-center gap-1.5 w-fit`}
                                   aria-label={`System status: ${status.system}. ${status.systemTooltip}`}
                                 >
                                   <span aria-hidden>{status.marker}</span>
-                                  {status.system}
+                                  <span className="text-sm font-semibold tracking-[0.1em]">{status.system}</span>
                                 </button>
                               </TooltipTrigger>
-                              <TooltipContent side="top" className="max-w-[260px] font-mono text-[11px]">
+                              <TooltipContent side="top" className="max-w-[260px] font-mono text-[11px] bg-popover text-popover-foreground border border-border">
                                 {status.systemTooltip}
                               </TooltipContent>
                             </Tooltip>
