@@ -362,42 +362,67 @@ const PropExperience = () => {
             </Select>
           </div>
 
-          {/* Results count */}
+          {/* Results count + interactive legend */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[11px] font-mono">
-            <div className="text-muted-foreground">
-              Showing {filteredAndSortedReviews.length} of {reviews.length} reviews
+            <div className="text-muted-foreground tabular-nums">
+              Showing <span className="text-foreground">{filteredAndSortedReviews.length}</span> of{" "}
+              <span className="text-foreground">{reviews.length}</span> reviews
+              {pinnedTier && (
+                <button
+                  type="button"
+                  onClick={() => setPinnedTier(null)}
+                  className="ml-3 uppercase tracking-[0.15em] text-[10px] text-muted-foreground hover:text-foreground underline underline-offset-4"
+                >
+                  clear filter
+                </button>
+              )}
             </div>
-            {/* Legend */}
-            <TooltipProvider delayDuration={100}>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground uppercase tracking-[0.15em] text-[10px]">
-                <span className="text-muted-foreground/60">// LEGEND</span>
-                <Tooltip>
-                  <TooltipTrigger className="flex items-center gap-1.5 hover:text-foreground transition-colors">
-                    <span className="text-success">▪</span>
-                    <span>[ RELIABLE ]</span>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom" className="max-w-[240px] font-mono text-[11px]">
-                    Rating ≥ 4.0 · STABLE. Best experience — consistent execution and on-time payouts.
-                  </TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                  <TooltipTrigger className="flex items-center gap-1.5 hover:text-foreground transition-colors">
-                    <span className="text-warning">▪</span>
-                    <span>[ MIXED ]</span>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom" className="max-w-[240px] font-mono text-[11px]">
-                    Rating 2.5 – 3.9 · DEGRADED. Usable, but with friction in one or more areas.
-                  </TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                  <TooltipTrigger className="flex items-center gap-1.5 hover:text-foreground transition-colors">
-                    <span className="text-destructive">▪</span>
-                    <span>[ UNRELIABLE ]</span>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom" className="max-w-[240px] font-mono text-[11px]">
-                    Rating &lt; 2.5 · CRITICAL. Material failures — not recommended.
-                  </TooltipContent>
-                </Tooltip>
+            <TooltipProvider delayDuration={150}>
+              <div
+                role="group"
+                aria-label="Rating tier legend. Hover or click to highlight matching cards."
+                className="flex flex-wrap items-center gap-x-2 gap-y-1 uppercase tracking-[0.15em] text-[10px]"
+              >
+                <span className="text-muted-foreground/60 pr-1">// LEGEND</span>
+                {([
+                  { tier: "best", label: "BEST", color: "text-success", desc: "Rating ≥ 4.0 · OPTIMAL. Best experience — consistent execution and on-time payouts." },
+                  { tier: "good", label: "GOOD", color: "text-warning", desc: "Rating 2.5 – 3.9 · DEGRADED. Usable, but with friction in one or more areas." },
+                  { tier: "bad",  label: "BAD",  color: "text-destructive", desc: "Rating < 2.5 · CRITICAL. Material failures — not recommended." },
+                ] as const).map((item) => {
+                  const active = activeTier === item.tier;
+                  return (
+                    <Tooltip key={item.tier}>
+                      <TooltipTrigger asChild>
+                        <button
+                          type="button"
+                          aria-pressed={pinnedTier === item.tier}
+                          aria-label={`Highlight ${item.label} tier cards. ${item.desc}`}
+                          onMouseEnter={() => setHighlightTier(item.tier)}
+                          onMouseLeave={() => setHighlightTier(null)}
+                          onFocus={() => setHighlightTier(item.tier)}
+                          onBlur={() => setHighlightTier(null)}
+                          onClick={() =>
+                            setPinnedTier((prev) => (prev === item.tier ? null : item.tier))
+                          }
+                          className={`flex items-center gap-1.5 px-2 py-1 border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+                            active
+                              ? "border-foreground/40 text-foreground bg-muted/40"
+                              : "border-border/60 text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                          }`}
+                        >
+                          <span className={item.color} aria-hidden>▪</span>
+                          <span>[ {item.label} ]</span>
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent
+                        side="bottom"
+                        className="max-w-[260px] font-mono text-[11px] bg-popover text-popover-foreground border border-border"
+                      >
+                        {item.desc}
+                      </TooltipContent>
+                    </Tooltip>
+                  );
+                })}
               </div>
             </TooltipProvider>
           </div>
@@ -411,21 +436,33 @@ const PropExperience = () => {
               const effectiveRating = review.overall_rating || review.rank;
               const roundedRating = Math.round(effectiveRating);
               const status = getStatus(effectiveRating);
+              const dimmed = activeTier != null && activeTier !== status.tier;
+              const highlighted = activeTier != null && activeTier === status.tier;
 
               return (
                 <Card 
                   id={`review-card-${review.id}`}
                   key={review.id} 
-                  className={`relative bg-card border border-border card-entrance will-change-transform overflow-hidden rounded-none`}
+                  data-tier={status.tier}
+                  className={`relative bg-card border card-entrance will-change-transform overflow-hidden rounded-none transition-opacity ${
+                    highlighted ? "border-foreground/40" : "border-border"
+                  } ${dimmed ? "opacity-30" : "opacity-100"}`}
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   {/* Terminal header bar */}
-                  <div className="border-b border-border bg-muted/20 px-3 sm:px-4 py-1.5 flex justify-between items-center text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
-                    <span>Entry_Log // {shortId(review.id)}</span>
-                    <span className="flex gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full border border-border" />
-                      <span className="w-1.5 h-1.5 rounded-full border border-border" />
-                      <span className="w-1.5 h-1.5 rounded-full border border-border" />
+                  <div className="border-b border-border bg-muted/20 px-3 sm:px-4 py-1.5 flex justify-between items-center gap-3 text-[10px] leading-none tracking-[0.18em] text-muted-foreground uppercase font-mono tabular-nums">
+                    <span className="flex items-center gap-2 truncate">
+                      <span className="text-muted-foreground/50">ENTRY_LOG</span>
+                      <span className="text-border">//</span>
+                      <span className="text-foreground/70">{shortId(review.id)}</span>
+                    </span>
+                    <span className="flex items-center gap-2 shrink-0">
+                      <span className={`text-[9px] ${status.text}`}>● {status.tier.toUpperCase()}</span>
+                      <span className="flex gap-1">
+                        <span className="w-1 h-1 rounded-full bg-border" />
+                        <span className="w-1 h-1 rounded-full bg-border" />
+                        <span className="w-1 h-1 rounded-full bg-border" />
+                      </span>
                     </span>
                   </div>
                   <div className="flex flex-row">
