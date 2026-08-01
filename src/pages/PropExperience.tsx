@@ -159,30 +159,30 @@ const PropExperience = () => {
     if (rank >= 4)
       return {
         tier: "best" as const,
-        label: "BEST",
+        label: "RELIABLE",
         text: "text-success",
         marker: "▪",
         system: "OPTIMAL",
-        tooltip: "BEST experience. Overall rating ≥ 4.0/5. Consistent execution, fair rules, on-time payouts.",
+        tooltip: "RELIABLE. Overall rating ≥ 4.0/5. Consistent execution, fair rules, on-time payouts.",
         systemTooltip: "OPTIMAL — all reviewed dimensions (spreads, execution, payout, rules) performed as expected.",
       };
     if (rank >= 2.5)
       return {
         tier: "good" as const,
-        label: "GOOD",
+        label: "MIXED",
         text: "text-warning",
         marker: "▪",
         system: "DEGRADED",
-        tooltip: "GOOD but flawed. Overall rating 2.5 – 3.9/5. Usable, but expect friction in one or more areas.",
+        tooltip: "MIXED. Overall rating 2.5 – 3.9/5. Usable, but expect friction in one or more areas.",
         systemTooltip: "DEGRADED — one or more dimensions underperformed. Trade with awareness of the trade-offs.",
       };
     return {
       tier: "bad" as const,
-      label: "BAD",
+      label: "UNRELIABLE",
       text: "text-destructive",
       marker: "▪",
       system: "CRITICAL",
-      tooltip: "BAD experience. Overall rating < 2.5/5. Significant issues encountered — not recommended.",
+      tooltip: "UNRELIABLE. Overall rating < 2.5/5. Significant issues encountered — not recommended.",
       systemTooltip: "CRITICAL — material failures in execution, rules, or payouts. Steer clear.",
     };
   };
@@ -385,9 +385,9 @@ const PropExperience = () => {
               >
                 <span className="text-muted-foreground/60 pr-1">// LEGEND</span>
                 {([
-                  { tier: "best", label: "BEST", color: "text-success", desc: "Rating ≥ 4.0 · OPTIMAL. Best experience — consistent execution and on-time payouts." },
-                  { tier: "good", label: "GOOD", color: "text-warning", desc: "Rating 2.5 – 3.9 · DEGRADED. Usable, but with friction in one or more areas." },
-                  { tier: "bad",  label: "BAD",  color: "text-destructive", desc: "Rating < 2.5 · CRITICAL. Material failures — not recommended." },
+                  { tier: "best", label: "RELIABLE", color: "text-success", desc: "Rating ≥ 4.0 · OPTIMAL. Consistent execution and on-time payouts." },
+                  { tier: "good", label: "MIXED", color: "text-warning", desc: "Rating 2.5 – 3.9 · DEGRADED. Usable, but with friction in one or more areas." },
+                  { tier: "bad",  label: "UNRELIABLE",  color: "text-destructive", desc: "Rating < 2.5 · CRITICAL. Material failures — not recommended." },
                 ] as const).map((item) => {
                   const active = activeTier === item.tier;
                   return (
