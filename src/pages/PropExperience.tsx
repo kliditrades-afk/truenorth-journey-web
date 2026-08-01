@@ -116,19 +116,19 @@ const PropExperience = () => {
   }, []);
 
   const renderRatingBar = (rating: number, label: string, icon: React.ReactNode) => {
-    const percentage = (rating / 5) * 100;
+    const filled = Math.round(rating);
     return (
-      <div className="space-y-1 sm:space-y-2">
-        <div className="flex justify-between text-[11px] sm:text-sm">
-          <span className="text-muted-foreground flex items-center gap-1 sm:gap-2">{icon}{label}</span>
-          <span className="font-medium metallic-accent">{rating.toFixed(1)}/5</span>
-        </div>
-        <div className="h-1.5 sm:h-2 bg-secondary rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-300"
-            style={{ width: `${percentage}%` }}
-          />
-        </div>
+      <div className="flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] tabular-nums">
+        <span className="flex items-center gap-1.5 text-muted-foreground uppercase tracking-[0.08em] truncate">
+          {icon}
+          {label.toLowerCase()}
+        </span>
+        <span className="flex items-center gap-1.5 shrink-0">
+          <span className="text-muted-foreground/60" aria-hidden="true">
+            [{"█".repeat(filled)}{"·".repeat(5 - filled)}]
+          </span>
+          <span className="text-foreground">{rating.toFixed(1)}</span>
+        </span>
       </div>
     );
   };
