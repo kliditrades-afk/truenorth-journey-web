@@ -526,12 +526,12 @@ const PropExperience = () => {
                         {/* CTA */}
                         {review.affiliate_link && (
                           <Button
-                            className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[9px] sm:text-xs h-7"
+                            className="w-full font-mono uppercase tracking-[0.1em] border border-border text-[9px] sm:text-[10px] h-7"
                             size="sm"
                             onClick={() => window.open(review.affiliate_link, '_blank')}
                           >
-                            <ExternalLink className="mr-1 h-2.5 w-2.5 metallic-icon" />
-                            Trade with {review.prop_firm_name}
+                            <ExternalLink className="mr-1 h-2.5 w-2.5" />
+                            trade_{review.prop_firm_name.toLowerCase().replace(/\s+/g, "_")}
                           </Button>
                         )}
 
@@ -539,11 +539,10 @@ const PropExperience = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[9px] sm:text-xs h-7"
+                          className="w-full font-mono uppercase tracking-[0.1em] border-border text-[9px] sm:text-[10px] h-7"
                           onClick={() => setExpandedReviewId(null)}
                         >
-                          <Gauge className="mr-1 h-2.5 w-2.5 metallic-icon" />
-                          Hide Rating
+                          [ collapse ]
                         </Button>
                       </div>
                       </div>
