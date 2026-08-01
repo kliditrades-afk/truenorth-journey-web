@@ -487,30 +487,34 @@ const PropExperience = () => {
                           willChange: 'transform, opacity',
                         }}
                       >
-                      <div className="w-[180px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-2 sm:space-y-3 h-full">
-                        {/* Overall Rating */}
-                        <div className="text-center p-2 sm:p-3 bg-muted/50 rounded-md metallic-surface">
-                          <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5">Overall Rating</p>
-                          <p className="text-lg sm:text-2xl font-bold metallic-accent">
-                            {(review.overall_rating || review.rank).toFixed(1)}
-                            <span className="text-xs sm:text-sm text-muted-foreground">/5.0</span>
-                          </p>
-                          <div className="flex justify-center gap-0.5 mt-1">
-                            {[1, 2, 3, 4, 5].map((dot) => (
-                              <div
-                                key={dot}
-                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${
-                                  dot <= Math.round(review.overall_rating || review.rank)
-                                    ? "bg-primary"
-                                    : "bg-secondary"
-                                }`}
-                              />
-                            ))}
-                          </div>
+                      <div className="w-[180px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-3 h-full font-mono">
+                        {/* Rating header */}
+                        <div className="flex items-baseline justify-between border-b border-dashed border-border pb-1.5">
+                          <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                            // rating_matrix
+                          </span>
+                          <span className="text-[9px] text-muted-foreground/60">5.0 max</span>
                         </div>
 
+                        {/* Overall Rating */}
+                        <div className="flex items-end justify-between">
+                          <div>
+                            <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground mb-0.5">overall</p>
+                            <p className="text-xl sm:text-2xl font-bold tabular-nums leading-none text-foreground">
+                              {(review.overall_rating || review.rank).toFixed(1)}
+                              <span className="text-xs text-muted-foreground">/5.0</span>
+                            </p>
+                          </div>
+                          <span className="text-[10px] text-muted-foreground/60 pb-0.5" aria-hidden="true">
+                            [{"█".repeat(Math.round(review.overall_rating || review.rank))}
+                            {"·".repeat(5 - Math.round(review.overall_rating || review.rank))}]
+                          </span>
+                        </div>
+
+                        <div className="border-b border-dashed border-border" />
+
                         {/* Detailed Ratings */}
-                        <div className="space-y-1.5 sm:space-y-2">
+                        <div className="space-y-1.5">
                           {review.spreads_rating && renderRatingBar(review.spreads_rating, "Spreads", <Gauge className="w-2.5 h-2.5 metallic-icon" />)}
                           {review.execution_speed_rating && renderRatingBar(review.execution_speed_rating, "Execution", <Zap className="w-2.5 h-2.5 metallic-icon" />)}
                           {review.slippage_rating && renderRatingBar(review.slippage_rating, "Slippage", <HeartPulse className="w-2.5 h-2.5 metallic-icon" />)}
