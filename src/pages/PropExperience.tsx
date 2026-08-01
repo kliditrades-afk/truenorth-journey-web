@@ -116,19 +116,19 @@ const PropExperience = () => {
   }, []);
 
   const renderRatingBar = (rating: number, label: string, icon: React.ReactNode) => {
-    const percentage = (rating / 5) * 100;
+    const filled = Math.round(rating);
     return (
-      <div className="space-y-1 sm:space-y-2">
-        <div className="flex justify-between text-[11px] sm:text-sm">
-          <span className="text-muted-foreground flex items-center gap-1 sm:gap-2">{icon}{label}</span>
-          <span className="font-medium metallic-accent">{rating.toFixed(1)}/5</span>
-        </div>
-        <div className="h-1.5 sm:h-2 bg-secondary rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-primary to-primary/70 transition-all duration-300"
-            style={{ width: `${percentage}%` }}
-          />
-        </div>
+      <div className="flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] tabular-nums">
+        <span className="flex items-center gap-1.5 text-muted-foreground uppercase tracking-[0.08em] truncate">
+          {icon}
+          {label.toLowerCase()}
+        </span>
+        <span className="flex items-center gap-1.5 shrink-0">
+          <span className="text-muted-foreground/60" aria-hidden="true">
+            [{"█".repeat(filled)}{"·".repeat(5 - filled)}]
+          </span>
+          <span className="text-foreground">{rating.toFixed(1)}</span>
+        </span>
       </div>
     );
   };
@@ -159,30 +159,30 @@ const PropExperience = () => {
     if (rank >= 4)
       return {
         tier: "best" as const,
-        label: "BEST",
+        label: "RELIABLE",
         text: "text-success",
         marker: "▪",
         system: "OPTIMAL",
-        tooltip: "BEST experience. Overall rating ≥ 4.0/5. Consistent execution, fair rules, on-time payouts.",
+        tooltip: "RELIABLE. Overall rating ≥ 4.0/5. Consistent execution, fair rules, on-time payouts.",
         systemTooltip: "OPTIMAL — all reviewed dimensions (spreads, execution, payout, rules) performed as expected.",
       };
     if (rank >= 2.5)
       return {
         tier: "good" as const,
-        label: "GOOD",
+        label: "MIXED",
         text: "text-warning",
         marker: "▪",
         system: "DEGRADED",
-        tooltip: "GOOD but flawed. Overall rating 2.5 – 3.9/5. Usable, but expect friction in one or more areas.",
+        tooltip: "MIXED. Overall rating 2.5 – 3.9/5. Usable, but expect friction in one or more areas.",
         systemTooltip: "DEGRADED — one or more dimensions underperformed. Trade with awareness of the trade-offs.",
       };
     return {
       tier: "bad" as const,
-      label: "BAD",
+      label: "UNRELIABLE",
       text: "text-destructive",
       marker: "▪",
       system: "CRITICAL",
-      tooltip: "BAD experience. Overall rating < 2.5/5. Significant issues encountered — not recommended.",
+      tooltip: "UNRELIABLE. Overall rating < 2.5/5. Significant issues encountered — not recommended.",
       systemTooltip: "CRITICAL — material failures in execution, rules, or payouts. Steer clear.",
     };
   };
@@ -385,9 +385,9 @@ const PropExperience = () => {
               >
                 <span className="text-muted-foreground/60 pr-1">// LEGEND</span>
                 {([
-                  { tier: "best", label: "BEST", color: "text-success", desc: "Rating ≥ 4.0 · OPTIMAL. Best experience — consistent execution and on-time payouts." },
-                  { tier: "good", label: "GOOD", color: "text-warning", desc: "Rating 2.5 – 3.9 · DEGRADED. Usable, but with friction in one or more areas." },
-                  { tier: "bad",  label: "BAD",  color: "text-destructive", desc: "Rating < 2.5 · CRITICAL. Material failures — not recommended." },
+                  { tier: "best", label: "RELIABLE", color: "text-success", desc: "Rating ≥ 4.0 · OPTIMAL. Consistent execution and on-time payouts." },
+                  { tier: "good", label: "MIXED", color: "text-warning", desc: "Rating 2.5 – 3.9 · DEGRADED. Usable, but with friction in one or more areas." },
+                  { tier: "bad",  label: "UNRELIABLE",  color: "text-destructive", desc: "Rating < 2.5 · CRITICAL. Material failures — not recommended." },
                 ] as const).map((item) => {
                   const active = activeTier === item.tier;
                   return (
@@ -487,30 +487,34 @@ const PropExperience = () => {
                           willChange: 'transform, opacity',
                         }}
                       >
-                      <div className="w-[180px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-2 sm:space-y-3 h-full">
-                        {/* Overall Rating */}
-                        <div className="text-center p-2 sm:p-3 bg-muted/50 rounded-md metallic-surface">
-                          <p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5">Overall Rating</p>
-                          <p className="text-lg sm:text-2xl font-bold metallic-accent">
-                            {(review.overall_rating || review.rank).toFixed(1)}
-                            <span className="text-xs sm:text-sm text-muted-foreground">/5.0</span>
-                          </p>
-                          <div className="flex justify-center gap-0.5 mt-1">
-                            {[1, 2, 3, 4, 5].map((dot) => (
-                              <div
-                                key={dot}
-                                className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${
-                                  dot <= Math.round(review.overall_rating || review.rank)
-                                    ? "bg-primary"
-                                    : "bg-secondary"
-                                }`}
-                              />
-                            ))}
-                          </div>
+                      <div className="w-[180px] sm:w-[260px] p-3 sm:p-4 border-r border-border/50 space-y-3 h-full font-mono">
+                        {/* Rating header */}
+                        <div className="flex items-baseline justify-between border-b border-dashed border-border pb-1.5">
+                          <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                            // rating_matrix
+                          </span>
+                          <span className="text-[9px] text-muted-foreground/60">5.0 max</span>
                         </div>
 
+                        {/* Overall Rating */}
+                        <div className="flex items-end justify-between">
+                          <div>
+                            <p className="text-[9px] uppercase tracking-[0.14em] text-muted-foreground mb-0.5">overall</p>
+                            <p className="text-xl sm:text-2xl font-bold tabular-nums leading-none text-foreground">
+                              {(review.overall_rating || review.rank).toFixed(1)}
+                              <span className="text-xs text-muted-foreground">/5.0</span>
+                            </p>
+                          </div>
+                          <span className="text-[10px] text-muted-foreground/60 pb-0.5" aria-hidden="true">
+                            [{"█".repeat(Math.round(review.overall_rating || review.rank))}
+                            {"·".repeat(5 - Math.round(review.overall_rating || review.rank))}]
+                          </span>
+                        </div>
+
+                        <div className="border-b border-dashed border-border" />
+
                         {/* Detailed Ratings */}
-                        <div className="space-y-1.5 sm:space-y-2">
+                        <div className="space-y-1.5">
                           {review.spreads_rating && renderRatingBar(review.spreads_rating, "Spreads", <Gauge className="w-2.5 h-2.5 metallic-icon" />)}
                           {review.execution_speed_rating && renderRatingBar(review.execution_speed_rating, "Execution", <Zap className="w-2.5 h-2.5 metallic-icon" />)}
                           {review.slippage_rating && renderRatingBar(review.slippage_rating, "Slippage", <HeartPulse className="w-2.5 h-2.5 metallic-icon" />)}
@@ -522,12 +526,12 @@ const PropExperience = () => {
                         {/* CTA */}
                         {review.affiliate_link && (
                           <Button
-                            className="w-full metallic-surface border border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[9px] sm:text-xs h-7"
+                            className="w-full font-mono uppercase tracking-[0.1em] border border-border text-[9px] sm:text-[10px] h-7"
                             size="sm"
                             onClick={() => window.open(review.affiliate_link, '_blank')}
                           >
-                            <ExternalLink className="mr-1 h-2.5 w-2.5 metallic-icon" />
-                            Trade with {review.prop_firm_name}
+                            <ExternalLink className="mr-1 h-2.5 w-2.5" />
+                            trade_{review.prop_firm_name.toLowerCase().replace(/\s+/g, "_")}
                           </Button>
                         )}
 
@@ -535,11 +539,10 @@ const PropExperience = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="w-full metallic-surface border-primary/30 hover:border-primary/60 hover:shadow-glow transition-all duration-300 text-[9px] sm:text-xs h-7"
+                          className="w-full font-mono uppercase tracking-[0.1em] border-border text-[9px] sm:text-[10px] h-7"
                           onClick={() => setExpandedReviewId(null)}
                         >
-                          <Gauge className="mr-1 h-2.5 w-2.5 metallic-icon" />
-                          Hide Rating
+                          [ collapse ]
                         </Button>
                       </div>
                       </div>
