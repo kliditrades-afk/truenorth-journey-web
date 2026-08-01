@@ -16,6 +16,7 @@ import Index from "./pages/Index";
 const NotFound = lazy(() => import("./pages/NotFound"));
 const MoreAchievements = lazy(() => import("./pages/MoreAchievements"));
 const TradingPlatforms = lazy(() => import("./pages/TradingPlatforms"));
+const ResourcesTools = lazy(() => import("./pages/ResourcesTools"));
 const Discounts = lazy(() => import("./pages/Discounts"));
 const PropExperience = lazy(() => import("./pages/PropExperience"));
 const BadPropRules = lazy(() => import("./pages/BadPropRules"));
@@ -66,6 +67,7 @@ const AnimatedRoutes = () => {
           <Route path="/" element={<PageTransition><Index /></PageTransition>} />
           <Route path="/more-achievements" element={<PageTransition><MoreAchievements /></PageTransition>} />
           <Route path="/trading-platforms" element={<PageTransition><TradingPlatforms /></PageTransition>} />
+          <Route path="/resources-and-tools" element={<PageTransition><ResourcesTools /></PageTransition>} />
           <Route path="/discounts" element={<PageTransition><Discounts /></PageTransition>} />
           <Route path="/discounts/:slug" element={<PageTransition><DiscountDetail /></PageTransition>} />
           <Route path="/prop-experience" element={<PageTransition><PropExperience /></PageTransition>} />
