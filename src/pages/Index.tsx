@@ -16,6 +16,7 @@ import { PropFameButton } from "@/components/PropFameButton";
 import { BadPropRulesButton } from "@/components/BadPropRulesButton";
 
 const Skills = lazy(() => import("@/components/Skills").then(module => ({ default: module.Skills })));
+const TradingPlatformsSection = lazy(() => import("@/components/TradingPlatformsSection").then(module => ({ default: module.TradingPlatformsSection })));
 const About = lazy(() => import("@/components/About").then(module => ({ default: module.About })));
 const Contact = lazy(() => import("@/components/Contact").then(module => ({ default: module.Contact })));
 const DiscountsSection = lazy(() => import("@/components/DiscountsSection").then(module => ({ default: module.DiscountsSection })));
@@ -168,6 +169,10 @@ const Index = () => {
         <SectionSeparator />
         <Suspense fallback={<SectionSkeleton />}>
           <Skills />
+        </Suspense>
+        <SectionSeparator />
+        <Suspense fallback={<SectionSkeleton />}>
+          <TradingPlatformsSection />
         </Suspense>
         <SectionSeparator />
         <Suspense fallback={<SectionSkeleton />}>
