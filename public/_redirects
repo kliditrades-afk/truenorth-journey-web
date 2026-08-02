@@ -1,2 +1,3 @@
+/.well-known/*  /.well-known/:splat  200
 /sitemap.xml  https://onfotpisnbedjftazrmi.supabase.co/functions/v1/sitemap  200
 /*    /index.html   200
