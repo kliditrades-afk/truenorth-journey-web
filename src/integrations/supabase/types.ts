@@ -393,6 +393,63 @@ export type Database = {
         }
         Relationships: []
       }
+      mentors: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          display_order: number
+          free_material_label: string | null
+          free_material_url: string | null
+          handle: string | null
+          id: string
+          instagram_url: string | null
+          is_active: boolean
+          name: string
+          specialty: string | null
+          twitter_url: string | null
+          updated_at: string
+          website_url: string | null
+          youtube_url: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_order?: number
+          free_material_label?: string | null
+          free_material_url?: string | null
+          handle?: string | null
+          id?: string
+          instagram_url?: string | null
+          is_active?: boolean
+          name: string
+          specialty?: string | null
+          twitter_url?: string | null
+          updated_at?: string
+          website_url?: string | null
+          youtube_url?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_order?: number
+          free_material_label?: string | null
+          free_material_url?: string | null
+          handle?: string | null
+          id?: string
+          instagram_url?: string | null
+          is_active?: boolean
+          name?: string
+          specialty?: string | null
+          twitter_url?: string | null
+          updated_at?: string
+          website_url?: string | null
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
       partner_banners: {
         Row: {
           badge_label: string | null
@@ -494,6 +551,48 @@ export type Database = {
           rules_rating?: number | null
           slippage_rating?: number | null
           spreads_rating?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      study_materials: {
+        Row: {
+          category: string
+          created_at: string
+          description: string | null
+          display_order: number
+          file_name: string
+          file_path: string
+          file_size: number | null
+          id: string
+          is_active: boolean
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          file_name: string
+          file_path: string
+          file_size?: number | null
+          id?: string
+          is_active?: boolean
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
+          id?: string
+          is_active?: boolean
+          title?: string
           updated_at?: string
         }
         Relationships: []
