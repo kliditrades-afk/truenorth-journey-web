@@ -1,26 +1,169 @@
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
-import { ExternalLink, Wrench } from "lucide-react";
+import { ExternalLink, Wrench, FileText, Download, Users, Newspaper, LineChart, Terminal } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { SystemStatusBar } from "@/components/SystemStatusBar";
 import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Footer } from "@/components/Footer";
-import { tradingTools } from "@/data/skills";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
+import {
+  executionPlatforms,
+  newsPlatforms,
+  optionsFlowPlatforms,
+  type ResourceItem,
+} from "@/data/resources";
+
+type StudyMaterial = {
+  id: string;
+  title: string;
+  description: string | null;
+  category: string;
+  file_path: string;
+  file_name: string;
+  file_size: number | null;
+};
+
+type Mentor = {
+  id: string;
+  name: string;
+  handle: string | null;
+  specialty: string | null;
+  bio: string | null;
+  avatar_url: string | null;
+  twitter_url: string | null;
+  youtube_url: string | null;
+  instagram_url: string | null;
+  website_url: string | null;
+  free_material_url: string | null;
+  free_material_label: string | null;
+};
+
+const SectionHead = ({
+  tag,
+  title,
+  accent,
+  icon: Icon,
+  blurb,
+  id,
+}: {
+  tag: string;
+  title: string;
+  accent: string;
+  icon: typeof Wrench;
+  blurb: string;
+  id: string;
+}) => (
+  <header id={id} className="mb-6 scroll-mt-24">
+    <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">// {tag}</span>
+    <div className="flex items-center gap-2.5 mt-2 mb-3">
+      <Icon className="w-4 h-4 text-primary flex-shrink-0" />
+      <h2 className="font-mono text-base sm:text-lg font-bold uppercase tracking-wider text-foreground">
+        {title} <span className="metallic-accent">{accent}</span>
+      </h2>
+    </div>
+    <div className="w-12 h-[0.5px] bg-primary mb-3" />
+    <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl font-body">{blurb}</p>
+  </header>
+);
+
+const ResourceCard = ({ tool, index, prefix }: { tool: ResourceItem; index: number; prefix: string }) => {
+  const Icon = tool.icon;
+  return (
+    <a
+      href={tool.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block p-5 sm:p-6 bg-card border-b border-r border-border -mr-[1px] -mb-[1px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+    >
+      <div className="flex items-start justify-between mb-4">
+        <div className="w-12 h-12 border border-border flex items-center justify-center bg-background">
+          {tool.logo ? (
+            <img src={tool.logo} alt={`${tool.name} logo`} className="w-9 h-9 object-contain" loading="lazy" />
+          ) : (
+            Icon && <Icon className="w-5 h-5 text-primary" />
+          )}
+        </div>
+        <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+          {prefix}_{String(index + 1).padStart(3, "0")}
+        </span>
+      </div>
+      <h3 className="font-mono text-sm font-bold text-foreground uppercase tracking-wider mb-1 break-words">
+        {tool.name}
+      </h3>
+      <p className="text-xs sm:text-sm text-muted-foreground mb-5 leading-relaxed font-body">{tool.description}</p>
+      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-primary">
+        <span>Open Resource</span>
+        <ExternalLink className="w-3 h-3" />
+      </div>
+    </a>
+  );
+};
+
+const gridCls = "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-0 border border-border max-w-6xl";
+
+const formatSize = (bytes: number | null) => {
+  if (!bytes) return "—";
+  const mb = bytes / 1024 / 1024;
+  return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+};
 
 const ResourcesTools = () => {
+  const [materials, setMaterials] = useState<StudyMaterial[]>([]);
+  const [mentors, setMentors] = useState<Mentor[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const [m, mn] = await Promise.all([
+        supabase
+          .from("study_materials")
+          .select("id,title,description,category,file_path,file_name,file_size")
+          .eq("is_active", true)
+          .order("display_order", { ascending: true }),
+        supabase
+          .from("mentors")
+          .select(
+            "id,name,handle,specialty,bio,avatar_url,twitter_url,youtube_url,instagram_url,website_url,free_material_url,free_material_label",
+          )
+          .eq("is_active", true)
+          .order("display_order", { ascending: true }),
+      ]);
+      if (!active) return;
+      setMaterials((m.data as StudyMaterial[]) ?? []);
+      setMentors((mn.data as Mentor[]) ?? []);
+      setLoading(false);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const openMaterial = async (item: StudyMaterial) => {
+    const { data, error } = await supabase.storage
+      .from("study-materials")
+      .createSignedUrl(item.file_path, 60 * 10);
+    if (error || !data?.signedUrl) {
+      toast({ title: "// FILE_UNAVAILABLE", description: "This document could not be opened.", variant: "destructive" });
+      return;
+    }
+    window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="min-h-screen bg-background grid-bg-subtle pb-16 lg:pb-0">
       <Helmet>
         <title>Resources and Tools for Prop Firm Traders | truenorthtradr</title>
         <meta
           name="description"
-          content="The exact platforms, journals, backtesting and analytics tools used to trade prop firm accounts — with direct links and what each one is for."
+          content="Execution and charting platforms, study material PDFs, news and economic calendar tools, options flow data and reliable mentors used for prop firm trading."
         />
         <link rel="canonical" href="https://truenorthtradr.com/resources-and-tools" />
         <meta property="og:title" content="Resources and Tools for Prop Firm Traders | truenorthtradr" />
         <meta
           property="og:description"
-          content="Platforms, journals, backtesting and analytics tools used for prop firm trading."
+          content="Platforms, study PDFs, news tools, options flow and mentors used for prop firm trading."
         />
         <meta property="og:url" content="https://truenorthtradr.com/resources-and-tools" />
         <meta property="og:type" content="article" />
@@ -58,70 +201,238 @@ const ResourcesTools = () => {
             </div>
             <div className="w-16 h-[0.5px] bg-primary mb-4" />
             <p className="text-sm text-muted-foreground max-w-2xl font-body">
-              The working stack — charting, execution, journaling, backtesting and sentiment data. No sponsorships
-              disguised as advice: these are the tools actually in rotation.
+              The working stack — execution, study material, macro data, options flow and the people worth learning
+              from. No sponsorships disguised as advice: these are the tools actually in rotation.
             </p>
+
+            {/* Section index */}
+            <nav aria-label="Section index" className="mt-6 flex flex-wrap gap-0 border border-border max-w-3xl">
+              {[
+                ["#execution", "EXECUTION"],
+                ["#study", "STUDY_MATERIAL"],
+                ["#news", "NEWS_CALENDAR"],
+                ["#flow", "OPTIONS_FLOW"],
+                ["#mentors", "MENTORS"],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground border-r border-border last:border-r-0 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
           </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-0 border border-border max-w-6xl">
-            {tradingTools.map((tool, index) => {
-              const Icon = tool.icon;
-              const isInternal = tool.link?.startsWith("/");
+          {/* 1. EXECUTION & CHARTING */}
+          <section className="mb-14 sm:mb-20">
+            <SectionHead
+              id="execution"
+              tag="SECTION 01"
+              title="Execution &amp; Charting"
+              accent="Platforms"
+              icon={Terminal}
+              blurb="Where analysis is drawn and orders are sent. Prop firm accounts are almost always served through one of these terminals."
+            />
+            <div className={gridCls}>
+              {executionPlatforms.map((tool, i) => (
+                <ResourceCard key={tool.name} tool={tool} index={i} prefix="EXE" />
+              ))}
+            </div>
+          </section>
 
-              const body = (
-                <>
-                  <div className="flex items-start justify-between mb-5">
-                    <div className="w-14 h-14 border border-border flex items-center justify-center bg-background">
-                      {tool.logo ? (
-                        <img
-                          src={tool.logo}
-                          alt={`${tool.name} logo`}
-                          className="w-10 h-10 object-contain"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <Icon className="w-6 h-6 text-primary" />
-                      )}
-                    </div>
-                    <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-                      RES_{String(index + 1).padStart(3, "0")}
-                    </span>
-                  </div>
-
-                  <h2 className="font-mono text-base font-bold text-foreground uppercase tracking-wider mb-1 break-words">
-                    {tool.name}
-                  </h2>
-                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed font-body">{tool.description}</p>
-
-                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-primary">
-                    <span>{isInternal ? "View Details" : "Open Resource"}</span>
-                    {!isInternal && <ExternalLink className="w-3.5 h-3.5" />}
-                  </div>
-                </>
-              );
-
-              const cls =
-                "block p-6 sm:p-8 bg-card border-b border-r border-border -mr-[1px] -mb-[1px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary";
-
-              return isInternal ? (
-                <Link key={tool.name} to={tool.link!} className={cls}>
-                  {body}
-                </Link>
+          {/* 2. STUDY MATERIALS */}
+          <section className="mb-14 sm:mb-20">
+            <SectionHead
+              id="study"
+              tag="SECTION 02"
+              title="Study"
+              accent="Materials"
+              icon={FileText}
+              blurb="Downloadable PDF documents — playbooks, risk models and process notes. Served directly from the archive."
+            />
+            <div className="border border-border max-w-6xl bg-card">
+              {loading ? (
+                <div className="p-6 font-mono text-xs text-muted-foreground">&gt; loading archive...</div>
+              ) : materials.length === 0 ? (
+                <div className="p-6 font-mono text-xs text-muted-foreground">
+                  &gt; archive empty — documents pending upload.
+                </div>
               ) : (
-                <a
-                  key={tool.name}
-                  href={tool.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cls}
-                >
-                  {body}
-                </a>
-              );
-            })}
-          </div>
+                <ul className="divide-y divide-border">
+                  {materials.map((item, i) => (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => openMaterial(item)}
+                        className="w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                      >
+                        <span className="font-mono text-[10px] text-muted-foreground tabular-nums w-16 flex-shrink-0">
+                          DOC_{String(i + 1).padStart(3, "0")}
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block font-mono text-sm font-bold uppercase tracking-wider text-foreground break-words">
+                            {item.title}
+                          </span>
+                          {item.description && (
+                            <span className="block text-xs text-muted-foreground font-body mt-1">
+                              {item.description}
+                            </span>
+                          )}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground flex-shrink-0">
+                          {item.category} // PDF // {formatSize(item.file_size)}
+                        </span>
+                        <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-primary flex-shrink-0">
+                          <Download className="w-3 h-3" />
+                          Open
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
 
-          <div className="mt-10 p-6 border border-border bg-card max-w-6xl">
+          {/* 3. NEWS & ECONOMIC CALENDAR */}
+          <section className="mb-14 sm:mb-20">
+            <SectionHead
+              id="news"
+              tag="SECTION 03"
+              title="News &amp; Economic Calendar"
+              accent="Platforms"
+              icon={Newspaper}
+              blurb="Macro event timing and sentiment context. Used to decide when not to be in the market."
+            />
+            <div className={gridCls}>
+              {newsPlatforms.map((tool, i) => (
+                <ResourceCard key={tool.name} tool={tool} index={i} prefix="NWS" />
+              ))}
+            </div>
+          </section>
+
+          {/* 4. OPTIONS FLOW */}
+          <section className="mb-14 sm:mb-20">
+            <SectionHead
+              id="flow"
+              tag="SECTION 04"
+              title="Options Flow"
+              accent="Platforms"
+              icon={LineChart}
+              blurb="Institutional positioning: unusual options activity, dark pool prints and flow-based bias."
+            />
+            <div className={gridCls}>
+              {optionsFlowPlatforms.map((tool, i) => (
+                <ResourceCard key={tool.name} tool={tool} index={i} prefix="FLW" />
+              ))}
+            </div>
+          </section>
+
+          {/* 5. MENTORS */}
+          <section className="mb-10 sm:mb-14">
+            <SectionHead
+              id="mentors"
+              tag="SECTION 05"
+              title="Reliable"
+              accent="Mentors"
+              icon={Users}
+              blurb="Traders whose public material holds up under scrutiny. Social pages and any free material they publish."
+            />
+            <div className={gridCls}>
+              {loading ? (
+                <div className="p-6 font-mono text-xs text-muted-foreground col-span-full">
+                  &gt; loading roster...
+                </div>
+              ) : mentors.length === 0 ? (
+                <div className="p-6 font-mono text-xs text-muted-foreground col-span-full">
+                  &gt; roster empty — entries pending.
+                </div>
+              ) : (
+                mentors.map((mentor, i) => {
+                  const socials = [
+                    ["X", mentor.twitter_url],
+                    ["YOUTUBE", mentor.youtube_url],
+                    ["INSTAGRAM", mentor.instagram_url],
+                    ["WEBSITE", mentor.website_url],
+                  ].filter(([, url]) => !!url) as [string, string][];
+
+                  return (
+                    <article
+                      key={mentor.id}
+                      className="p-5 sm:p-6 bg-card border-b border-r border-border -mr-[1px] -mb-[1px]"
+                    >
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="w-12 h-12 border border-border flex items-center justify-center bg-background overflow-hidden">
+                          {mentor.avatar_url ? (
+                            <img
+                              src={mentor.avatar_url}
+                              alt={`${mentor.name} portrait`}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <Users className="w-5 h-5 text-primary" />
+                          )}
+                        </div>
+                        <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
+                          MTR_{String(i + 1).padStart(3, "0")}
+                        </span>
+                      </div>
+
+                      <h3 className="font-mono text-sm font-bold text-foreground uppercase tracking-wider break-words">
+                        {mentor.name}
+                      </h3>
+                      {mentor.handle && (
+                        <p className="font-mono text-[10px] text-muted-foreground mt-0.5">{mentor.handle}</p>
+                      )}
+                      {mentor.specialty && (
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-primary mt-2">
+                          {mentor.specialty}
+                        </p>
+                      )}
+                      {mentor.bio && (
+                        <p className="text-xs sm:text-sm text-muted-foreground mt-3 leading-relaxed font-body">
+                          {mentor.bio}
+                        </p>
+                      )}
+
+                      {socials.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-0 border border-border">
+                          {socials.map(([label, url]) => (
+                            <a
+                              key={label}
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground border-r border-border last:border-r-0 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                            >
+                              {label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+
+                      {mentor.free_material_url && (
+                        <a
+                          href={mentor.free_material_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                        >
+                          <span>{mentor.free_material_label || "Free Material"}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </article>
+                  );
+                })
+              )}
+            </div>
+          </section>
+
+          <div className="p-6 border border-border bg-card max-w-6xl">
             <p className="font-mono text-xs text-muted-foreground">
               // Tools do not create an edge. Process does. Each item here only removes friction from an existing
               process.
