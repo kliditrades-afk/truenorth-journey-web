@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ExternalLink, Wrench, FileText, Download, Users, Newspaper, LineChart, Terminal } from "lucide-react";
+import { ExternalLink, Wrench, FileText, Download, Users, Newspaper, LineChart, Terminal, Layers } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { SystemStatusBar } from "@/components/SystemStatusBar";
 import { MobileCommandDock } from "@/components/MobileCommandDock";
@@ -11,8 +11,10 @@ import {
   executionPlatforms,
   newsPlatforms,
   optionsFlowPlatforms,
+  orderFlowPlatforms,
   type ResourceItem,
 } from "@/data/resources";
+import { OrderbookWidget } from "@/components/OrderbookWidget";
 
 type StudyMaterial = {
   id: string;
@@ -211,6 +213,7 @@ const ResourcesTools = () => {
                 ["#execution", "EXECUTION"],
                 ["#study", "STUDY_MATERIAL"],
                 ["#news", "NEWS_CALENDAR"],
+                ["#orderflow", "ORDER_FLOW"],
                 ["#flow", "OPTIONS_FLOW"],
                 ["#mentors", "MENTORS"],
               ].map(([href, label]) => (
@@ -313,11 +316,33 @@ const ResourcesTools = () => {
             </div>
           </section>
 
-          {/* 4. OPTIONS FLOW */}
+          {/* 4. ORDER FLOW — desktop only */}
+          <section className="mb-14 sm:mb-20 hidden lg:block">
+            <SectionHead
+              id="orderflow"
+              tag="SECTION 04"
+              title="Order Flow"
+              accent="Softwares"
+              icon={Layers}
+              blurb="Depth-of-market tooling: Level 2 ladders, footprint and live liquidity. Desktop terminal only."
+            />
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 border border-border max-w-6xl">
+              <div className="border-r border-border">
+                {orderFlowPlatforms.map((tool, i) => (
+                  <ResourceCard key={tool.name} tool={tool} index={i} prefix="ORD" />
+                ))}
+              </div>
+              <div className="p-4">
+                <OrderbookWidget symbol="BTCUSDT" />
+              </div>
+            </div>
+          </section>
+
+          {/* 5. OPTIONS FLOW */}
           <section className="mb-14 sm:mb-20">
             <SectionHead
               id="flow"
-              tag="SECTION 04"
+              tag="SECTION 05"
               title="Options Flow"
               accent="Platforms"
               icon={LineChart}
@@ -334,7 +359,7 @@ const ResourcesTools = () => {
           <section className="mb-10 sm:mb-14">
             <SectionHead
               id="mentors"
-              tag="SECTION 05"
+              tag="SECTION 06"
               title="Reliable"
               accent="Mentors"
               icon={Users}
