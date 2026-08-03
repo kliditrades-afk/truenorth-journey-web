@@ -1,4 +1,5 @@
-import { Waypoints, Activity, Sigma, Hexagon, Monitor, Cpu, TrendingUp } from "lucide-react";
+import { Waypoints, Activity, Sigma, Hexagon, Monitor, Cpu, TrendingUp, Layers } from "lucide-react";
+import openmarketLogo from "@/assets/openmarket.jpeg.asset.json";
 
 export type ResourceItem = {
   name: string;
@@ -57,6 +58,18 @@ export const newsPlatforms: ResourceItem[] = [
 ];
 
 export const optionsFlowPlatforms: ResourceItem[] = [
+
+export const orderFlowPlatforms: ResourceItem[] = [
+  {
+    name: "OpenMarket",
+    description: "Order flow terminal — Level 2 depth, footprint and liquidity tracking. Referral code: EbwJGy7g31",
+    link: "https://openmarket.xyz",
+    logo: openmarketLogo.url,
+    icon: Layers,
+  },
+];
+
+export const optionsFlowPlatformsList: ResourceItem[] = [
   {
     name: "InsiderFinance",
     description: "Options flow, dark pool prints and institutional order tracking.",
@@ -65,3 +78,5 @@ export const optionsFlowPlatforms: ResourceItem[] = [
     icon: TrendingUp,
   },
 ];
+
+export const optionsFlowPlatforms = optionsFlowPlatformsList;
