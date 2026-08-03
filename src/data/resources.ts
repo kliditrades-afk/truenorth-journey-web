@@ -57,8 +57,6 @@ export const newsPlatforms: ResourceItem[] = [
   },
 ];
 
-export const optionsFlowPlatforms: ResourceItem[] = [
-
 export const orderFlowPlatforms: ResourceItem[] = [
   {
     name: "OpenMarket",
@@ -69,7 +67,7 @@ export const orderFlowPlatforms: ResourceItem[] = [
   },
 ];
 
-export const optionsFlowPlatformsList: ResourceItem[] = [
+export const optionsFlowPlatforms: ResourceItem[] = [
   {
     name: "InsiderFinance",
     description: "Options flow, dark pool prints and institutional order tracking.",
@@ -78,5 +76,3 @@ export const optionsFlowPlatformsList: ResourceItem[] = [
     icon: TrendingUp,
   },
 ];
-
-export const optionsFlowPlatforms = optionsFlowPlatformsList;
