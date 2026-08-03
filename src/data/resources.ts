@@ -1,4 +1,5 @@
-import { Waypoints, Activity, Sigma, Hexagon, Monitor, Cpu, TrendingUp } from "lucide-react";
+import { Waypoints, Activity, Sigma, Hexagon, Monitor, Cpu, TrendingUp, Layers } from "lucide-react";
+import openmarketLogo from "@/assets/openmarket.jpeg.asset.json";
 
 export type ResourceItem = {
   name: string;
@@ -53,6 +54,16 @@ export const newsPlatforms: ResourceItem[] = [
     link: "https://fxssi.com/tools/current-ratio",
     logo: "/lovable-uploads/ae2c4075-b6bd-4af4-96a4-db1f08aea63d.png",
     icon: Sigma,
+  },
+];
+
+export const orderFlowPlatforms: ResourceItem[] = [
+  {
+    name: "OpenMarket",
+    description: "Order flow terminal — Level 2 depth, footprint and liquidity tracking. Referral code: EbwJGy7g31",
+    link: "https://openmarket.xyz",
+    logo: openmarketLogo.url,
+    icon: Layers,
   },
 ];
 
