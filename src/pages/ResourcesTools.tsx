@@ -191,24 +191,59 @@ const ResourcesTools = () => {
 
       <main className="pt-[78px]">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <header className="mb-10 sm:mb-14">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-              // RESOURCE INDEX
-            </span>
-            <div className="flex items-center gap-3 mt-2 mb-4">
-              <Wrench className="w-6 h-6 text-primary flex-shrink-0" />
-              <h1 style={{ fontSize: "clamp(1.5rem, 4vw, 2.5rem)" }}>
-                Resources and <span className="metallic-accent">Tools</span>
-              </h1>
+          <header className="mb-10 sm:mb-14 border border-border bg-card">
+            {/* breadcrumb / terminal path bar */}
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center justify-between gap-3 border-b border-border px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
+            >
+              <span className="truncate">
+                <a href="/" className="hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary">
+                  ~/truenorthtradr
+                </a>
+                <span className="text-border mx-1.5">/</span>
+                <span className="text-primary">resources-and-tools</span>
+              </span>
+              <span className="hidden sm:flex items-center gap-1.5 flex-shrink-0">
+                <span className="w-1.5 h-1.5 bg-emerald-500" aria-hidden />
+                INDEX_ONLINE
+              </span>
+            </nav>
+
+            <div className="p-4 sm:p-6">
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+                // RESOURCE INDEX
+              </span>
+              <div className="flex items-center gap-3 mt-2 mb-4">
+                <Wrench className="w-6 h-6 text-primary flex-shrink-0" />
+                <h1 style={{ fontSize: "clamp(1.5rem, 4vw, 2.5rem)" }}>
+                  Resources and <span className="metallic-accent">Tools</span>
+                </h1>
+              </div>
+              <div className="w-16 h-[0.5px] bg-primary mb-4" />
+              <p className="text-sm text-muted-foreground max-w-2xl font-body">
+                The working stack — execution, study material, macro data, order flow, options flow and the people worth
+                learning from. No sponsorships disguised as advice: these are the tools actually in rotation.
+              </p>
             </div>
-            <div className="w-16 h-[0.5px] bg-primary mb-4" />
-            <p className="text-sm text-muted-foreground max-w-2xl font-body">
-              The working stack — execution, study material, macro data, options flow and the people worth learning
-              from. No sponsorships disguised as advice: these are the tools actually in rotation.
-            </p>
+
+            {/* metric strip */}
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-0 border-t border-border">
+              {[
+                ["SECTIONS", "06"],
+                ["PLATFORMS", String(executionPlatforms.length + newsPlatforms.length + orderFlowPlatforms.length + optionsFlowPlatforms.length).padStart(2, "0")],
+                ["DOCS", loading ? "--" : String(materials.length).padStart(2, "0")],
+                ["MENTORS", loading ? "--" : String(mentors.length).padStart(2, "0")],
+              ].map(([label, value]) => (
+                <div key={label} className="px-4 py-3 border-r border-b border-border -mr-[1px] -mb-[1px]">
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">{label}</dt>
+                  <dd className="font-mono text-lg font-bold tabular-nums text-foreground mt-0.5">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
             {/* Section index */}
-            <nav aria-label="Section index" className="mt-6 flex flex-wrap gap-0 border border-border max-w-3xl">
+            <nav aria-label="Section index" className="flex flex-wrap gap-0 border-t border-border">
               {[
                 ["#execution", "EXECUTION"],
                 ["#study", "STUDY_MATERIAL"],
