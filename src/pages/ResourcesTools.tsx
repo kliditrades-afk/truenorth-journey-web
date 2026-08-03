@@ -220,7 +220,9 @@ const ResourcesTools = () => {
                 <a
                   key={href}
                   href={href}
-                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground border-r border-border last:border-r-0 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  className={`px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground border-r border-border last:border-r-0 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+                    href === "#orderflow" ? "hidden lg:block" : ""
+                  }`}
                 >
                   {label}
                 </a>
