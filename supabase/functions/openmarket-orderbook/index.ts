@@ -36,12 +36,28 @@ Deno.serve(async (req) => {
 
   const base = Deno.env.get('OPENMARKET_API_URL') ?? 'https://api.openmarket.xyz/v1'
 
-  try {
-    const upstream = await fetch(`${base}/orderbook?symbol=${encodeURIComponent(symbol)}&depth=12`, {
-      headers: { 'X-API-Key': apiKey, Authorization: `Bearer ${apiKey}`, Accept: 'application/json' },
-    })
+  const path = `${base}/orderbook?symbol=${encodeURIComponent(symbol)}&depth=12`
+  // Auth scheme is probed because OpenMarket has shipped several conventions.
+  const attempts: Array<{ url: string; headers: Record<string, string> }> = [
+    { url: path, headers: { 'X-API-Key': apiKey } },
+    { url: path, headers: { Authorization: `Bearer ${apiKey}` } },
+    { url: path, headers: { 'api-key': apiKey } },
+    { url: path, headers: { apikey: apiKey } },
+    { url: `${path}&api_key=${encodeURIComponent(apiKey)}`, headers: {} },
+  ]
 
-    const text = await upstream.text()
+  try {
+    let upstream: Response | null = null
+    let text = ''
+    for (const attempt of attempts) {
+      upstream = await fetch(attempt.url, {
+        headers: { ...attempt.headers, Accept: 'application/json' },
+      })
+      text = await upstream.text()
+      if (upstream.status !== 401 && upstream.status !== 403) break
+    }
+    if (!upstream) throw new Error('no upstream response')
+
     if (!upstream.ok) {
       return new Response(
         JSON.stringify({
