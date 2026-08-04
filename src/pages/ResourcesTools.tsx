@@ -14,7 +14,7 @@ import {
   orderFlowPlatforms,
   type ResourceItem,
 } from "@/data/resources";
-import { OrderbookWidget } from "@/components/OrderbookWidget";
+import { OpenMarketPointsPanel } from "@/components/OpenMarketPointsPanel";
 
 type StudyMaterial = {
   id: string;
@@ -361,7 +361,7 @@ const ResourcesTools = () => {
               title="Order Flow"
               accent="Softwares"
               icon={Layers}
-              blurb="Depth-of-market tooling: Level 2 ladders, footprint and live liquidity. Desktop terminal only."
+              blurb="Depth-of-market tooling and live account telemetry from the OpenMarket API. Desktop terminal only."
             />
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 border border-border max-w-6xl">
               <div className="border-r border-border">
@@ -370,7 +370,7 @@ const ResourcesTools = () => {
                 ))}
               </div>
               <div className="p-4">
-                <OrderbookWidget symbol="BTCUSDT" />
+                <OpenMarketPointsPanel />
               </div>
             </div>
           </section>
