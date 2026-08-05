@@ -428,6 +428,11 @@ export const Navigation = () => {
           </div>
         </div>
       </div>
+
+      {/* read progress rail — 1px, no transition */}
+      <div className="h-[1px] w-full bg-transparent" aria-hidden>
+        <div className="h-full bg-primary" style={{ width: `${progress}%` }} />
+      </div>
     </nav>
   );
 };
