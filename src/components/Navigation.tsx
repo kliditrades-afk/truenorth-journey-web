@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3 } from "lucide-react";
+import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3, Wrench, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { CommandPalette, useCommandPalette } from "./CommandPalette";
 import tntAssistIcon from "@/assets/tnt-assist-icon.jpeg";
 
 interface DropdownItem {
@@ -74,20 +75,32 @@ const MegaMenu = ({
 
       {isOpen && (
         <div className="absolute top-full left-0 pt-1 z-50">
-          <div className="bg-card border border-border min-w-[200px]">
-            {items.map((item) => {
+          <div className="bg-card border border-border min-w-[280px]">
+            <div className="px-3 py-1.5 border-b border-border font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+              // {label.toLowerCase().replace(/\s+/g, "_")} &nbsp;[{String(items.length).padStart(2, "0")}]
+            </div>
+            {items.map((item, idx) => {
               const Icon = item.icon;
               const active = isActive(item.href);
               const isExternal = item.href.includes('#');
               
-              const className = `flex items-center gap-2 px-4 py-2.5 text-xs font-mono w-full text-left border-b border-border/50 last:border-b-0 ${
+              const className = `flex items-start gap-2.5 px-3 py-2.5 text-xs font-mono w-full text-left border-b border-border/50 last:border-b-0 ${
                 active ? 'text-primary bg-primary/5' : 'text-foreground'
               }`;
 
               const content = (
                 <>
-                  <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span>{item.name}</span>
+                  <span className="tabular-nums text-[10px] text-muted-foreground pt-[2px] w-5 flex-shrink-0">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <Icon className="w-3.5 h-3.5 flex-shrink-0 mt-[1px]" />
+                  <span className="min-w-0">
+                    <span className="block uppercase tracking-wider">{item.name}</span>
+                    {item.description && (
+                      <span className="block text-[10px] text-muted-foreground">// {item.description}</span>
+                    )}
+                  </span>
+                  {active && <span className="ml-auto w-1 h-1 bg-primary flex-shrink-0 mt-1.5" aria-hidden />}
                 </>
               );
 
@@ -158,6 +171,7 @@ export const Navigation = () => {
       items: [
         { name: "Discounts", href: "/discounts", icon: Tag, description: "Promo codes" },
         { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
+        { name: "Resources & Tools", href: "/resources-and-tools", icon: Wrench, description: "Study docs, order flow, mentors" },
       ],
       featuredContent: {
         title: "The Trading Pit",
