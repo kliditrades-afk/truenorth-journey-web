@@ -178,6 +178,29 @@ const ResourcesTools = () => {
     window.open(data.signedUrl, "_blank", "noopener,noreferrer");
   };
 
+  const downloadMaterial = async (item: StudyMaterial) => {
+    const fileName = item.file_name || `${item.title.replace(/\s+/g, "-").toLowerCase()}.pdf`;
+    const { data, error } = await supabase.storage
+      .from("study-materials")
+      .createSignedUrl(item.file_path, 60 * 10, { download: fileName });
+    if (error || !data?.signedUrl) {
+      toast({
+        title: "// DOWNLOAD_FAILED",
+        description: "This document could not be downloaded.",
+        variant: "destructive",
+      });
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = data.signedUrl;
+    a.download = fileName;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast({ title: "// DOWNLOAD_STARTED", description: fileName });
+  };
+
   return (
     <div className="min-h-screen bg-background grid-bg-subtle pb-16 lg:pb-0">
       <Helmet>
