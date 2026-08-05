@@ -387,11 +387,7 @@ const ResourcesTools = () => {
                 <ul className="divide-y divide-border">
                   {materials.map((item, i) => (
                     <li key={item.id}>
-                      <button
-                        type="button"
-                        onClick={() => openMaterial(item)}
-                        className="w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                      >
+                      <div className="w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
                         <span className="font-mono text-[10px] text-muted-foreground tabular-nums w-16 flex-shrink-0">
                           DOC_{String(i + 1).padStart(3, "0")}
                         </span>
@@ -408,11 +404,29 @@ const ResourcesTools = () => {
                         <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground flex-shrink-0">
                           {item.category} // PDF // {formatSize(item.file_size)}
                         </span>
-                        <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-primary flex-shrink-0">
-                          <Download className="w-3 h-3" />
-                          Open
+                        <span className="flex items-stretch gap-0 flex-shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => openMaterial(item)}
+                            aria-label={`Open ${item.title} in a new tab`}
+                            className="flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                            style={{ borderRadius: 0 }}
+                          >
+                            <FileText className="w-3 h-3" />
+                            View
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => downloadMaterial(item)}
+                            aria-label={`Download ${item.title} as PDF`}
+                            className="flex items-center gap-1.5 border border-border border-l-0 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                            style={{ borderRadius: 0 }}
+                          >
+                            <Download className="w-3 h-3" />
+                            Download
+                          </button>
                         </span>
-                      </button>
+                      </div>
                     </li>
                   ))}
                 </ul>
