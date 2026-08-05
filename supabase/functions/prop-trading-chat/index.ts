@@ -283,6 +283,20 @@ serve(async (req) => {
       supabase.from('certificates').select('*').eq('status', 'active')
     ]);
 
+    // Resources index (study material archive + mentor roster) for /resources-and-tools questions
+    const [{ data: studyMaterials }, { data: mentorRoster }] = await Promise.all([
+      supabase
+        .from('study_materials')
+        .select('title,description,category,file_name')
+        .eq('is_active', true)
+        .order('display_order', { ascending: true }),
+      supabase
+        .from('mentors')
+        .select('name,handle,specialty,free_material_label,free_material_url')
+        .eq('is_active', true)
+        .order('display_order', { ascending: true }),
+    ]);
+
     // Get user context for personalization
     let userContext: Record<string, string> = {};
     if (sessionId) {
@@ -400,8 +414,26 @@ WEBSITE NAVIGATION:
 - **Discounts** [/discounts] - All exclusive promo codes and affiliate links
 - **Discount detail** [/discount/:slug] - Per-partner discount deep-dive
 - **Prop Experience** [/prop-experience] - Robert's firm-by-firm journey and reviews
-- **Prop Review detail** [/prop-review/:slug] - Individual prop firm review
+- **Prop Review detail** [/prop-experience/:slug] - Individual prop firm review
 - **Bad Prop Rules** [/bad-prop-rules] - Predatory rules database (search + firm filter)
+- **Resources and Tools** [/resources-and-tools] - Six indexed sections: 01 Execution & Charting (TradingView, MT5, cTrader, TradeLocker), 02 Study Materials (downloadable PDF archive), 03 News & Economic Calendar (Signal8, FXSSI), 04 Order Flow (OpenMarket, referral code EbwJGy7g31), 05 Options Flow (InsiderFinance), 06 Reliable Mentors
+- **Certificate detail** [/cert/:slug] - Short-slug certificate page (share/copy link, lightbox preview)
+- **Discount detail** [/discounts/:slug] - Prop firm dossier with trust grid and promo code
+
+SITE-WIDE UI FACTS (answer "how do I..." questions with these):
+- The top status bar shows USER, SESSION date, QUARTER, LOC and ENGINE version. Below it is the main header.
+- The header has a **command palette**: press **CTRL+K** (or **/**) anywhere, or click **JUMP TO**, to search and navigate every page and section. On mobile it is the magnifier icon next to the TNT ASSIST button.
+- Desktop shortcut **B** scrolls back to the top of the page.
+- A 1px read-progress rail sits at the bottom edge of the header.
+- TNT ASSIST (this assistant) is the floating button bottom-right on desktop and the [ tnt_assist ] button in the mobile header.
+- Study material PDFs on [/resources-and-tools](/resources-and-tools) have both a **VIEW** button (opens in a new tab) and a **DOWNLOAD** button (saves the PDF). Links are time-limited signed URLs, so refresh the page if a link expires.
+- The site is strictly read-only: visitors cannot upload or edit anything.
+
+STUDY MATERIAL ARCHIVE (section 02 of [/resources-and-tools](/resources-and-tools)):
+${studyMaterials?.length ? studyMaterials.map((d: any) => `- **${d.title}** (${d.category}) - ${d.description || 'PDF document'} [downloadable]`).join('\n') : '- Archive is currently empty; documents are pending upload.'}
+
+RELIABLE MENTORS (section 06 of [/resources-and-tools](/resources-and-tools)):
+${mentorRoster?.length ? mentorRoster.map((m: any) => `- **${m.name}**${m.handle ? ` (${m.handle})` : ''}${m.specialty ? ` - ${m.specialty}` : ''}${m.free_material_url ? ` - ${m.free_material_label || 'Free material'}: ${m.free_material_url}` : ''}`).join('\n') : '- Roster is currently empty.'}
 
 LIVE STATISTICS FROM CERTIFICATES:
 - **Total Payouts Received**: $${totalPayouts.toLocaleString()}
@@ -411,12 +443,12 @@ LIVE STATISTICS FROM CERTIFICATES:
 - **Average Payout Size**: $${avgPayout.toLocaleString()}
 
 ROBERT'S TRADING METRICS:
-- **System Expectancy**: $1,100 per trade (70% WR x $2000 win - 30% x $1000 loss)
+- **System Expectancy**: $400 per trade
 - **Win Rate**: 70% | **Profit Factor**: 2.2 | **Payoff Ratio**: 2:1
 - **MCSI (Mental Capital Strain Index)**: 0.9 (low stress)
-- **Average RR Target**: 2RR | **Sharpe Ratio**: 0.89
+- **Average RR Target**: 2RR | **Sharpe Ratio**: 0.43
 - **Max Losing Streak**: 5-6 trades (worst: 10-12)
-- **Average Holding Time**: 1.5 hours | **Trades/Month**: 10-13
+- **Average Holding Time**: 1.5 hours | **Trades/Month**: 20-40
 - **Started**: December 27, 2022 | **Brand launched**: 2025
 - **Timeline**: 2022 begin -> 2023 strategy search -> 2024 mastery -> 2025+ growth
 
@@ -457,6 +489,11 @@ SITE ROUTING QUICK-MAP (use when asked "where do I find..."):
 - Robert's story -> [/#about](/#about)
 - contact / socials -> [/#contact](/#contact)
 - FAQs -> [/#faq](/#faq)
+- study PDFs / free material / mentors -> [/resources-and-tools](/resources-and-tools)
+- order flow / OpenMarket -> [/resources-and-tools#orderflow](/resources-and-tools#orderflow)
+- options flow / InsiderFinance -> [/resources-and-tools#flow](/resources-and-tools#flow)
+- news / economic calendar -> [/resources-and-tools#news](/resources-and-tools#news)
+- how do I search the site / shortcuts -> tell them CTRL+K or "/" opens the command palette in the header
 
 YOUR EXPERTISE AREAS:
 1. Technical Analysis: Candlestick patterns, indicators (RSI, MACD, EMAs), market structure, supply/demand zones
