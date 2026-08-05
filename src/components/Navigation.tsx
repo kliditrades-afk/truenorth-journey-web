@@ -213,12 +213,16 @@ export const Navigation = () => {
 
   return (
     <nav className="fixed top-[22px] left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[56px]">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center gap-2 min-w-0">
             <span className="font-display text-lg font-black tracking-tighter text-foreground lowercase">
               truenorthtradr
+            </span>
+            <span className="hidden sm:inline border border-border px-1.5 py-[1px] font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+              v3.0
             </span>
           </Link>
 
@@ -239,6 +243,17 @@ export const Navigation = () => {
             <NavLink href="/#contact" isActive={isActive('/#contact')} isExternal>Contact</NavLink>
 
             <div className="ml-4 pl-4 border-l border-border flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="Open command palette"
+                className="flex items-center gap-2 border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                style={{ borderRadius: 0 }}
+              >
+                <Search className="w-3 h-3" />
+                <span>jump to</span>
+                <span className="border border-border px-1 text-[9px] text-foreground">CTRL K</span>
+              </button>
               <ThemeToggle />
               <Link to="/detailed-stats">
                 <Button size="sm" className="bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider px-4 py-2">
