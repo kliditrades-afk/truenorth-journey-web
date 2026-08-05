@@ -283,6 +283,20 @@ serve(async (req) => {
       supabase.from('certificates').select('*').eq('status', 'active')
     ]);
 
+    // Resources index (study material archive + mentor roster) for /resources-and-tools questions
+    const [{ data: studyMaterials }, { data: mentorRoster }] = await Promise.all([
+      supabase
+        .from('study_materials')
+        .select('title,description,category,file_name')
+        .eq('is_active', true)
+        .order('display_order', { ascending: true }),
+      supabase
+        .from('mentors')
+        .select('name,handle,specialty,free_material_label,free_material_url')
+        .eq('is_active', true)
+        .order('display_order', { ascending: true }),
+    ]);
+
     // Get user context for personalization
     let userContext: Record<string, string> = {};
     if (sessionId) {
