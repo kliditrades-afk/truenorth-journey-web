@@ -8,6 +8,8 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
+import { DialogTitle } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
 type Target = { label: string; href: string; group: string; hint: string };
 
@@ -63,6 +65,9 @@ export const CommandPalette = ({
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
+      <VisuallyHidden>
+        <DialogTitle>Site command palette</DialogTitle>
+      </VisuallyHidden>
       <div className="border-b border-border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-between">
         <span>// command_palette</span>
         <span className="text-primary">ESC to close</span>
