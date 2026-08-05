@@ -132,16 +132,43 @@ const NavLink = ({
     isActive ? 'text-primary' : 'text-muted-foreground'
   }`;
 
+  const inner = (
+    <span className="relative inline-flex flex-col items-center">
+      <span>{children}</span>
+      <span
+        className={`mt-1 h-[1px] w-full ${isActive ? 'bg-primary' : 'bg-transparent'}`}
+        aria-hidden
+      />
+    </span>
+  );
+
   return isExternal ? (
-    <a href={href} className={className}>{children}</a>
+    <a href={href} className={className} aria-current={isActive ? 'page' : undefined}>{inner}</a>
   ) : (
-    <Link to={href} className={className}>{children}</Link>
+    <Link to={href} className={className} aria-current={isActive ? 'page' : undefined}>{inner}</Link>
   );
 };
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
+  const [progress, setProgress] = useState(0);
+
+  // Read progress rail: shows how far down the current document the visitor is.
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [location.pathname]);
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
