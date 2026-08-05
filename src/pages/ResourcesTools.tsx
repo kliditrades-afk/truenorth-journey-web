@@ -14,8 +14,6 @@ import {
   orderFlowPlatforms,
   type ResourceItem,
 } from "@/data/resources";
-import { OpenMarketPointsPanel } from "@/components/OpenMarketPointsPanel";
-
 type StudyMaterial = {
   id: string;
   title: string;
@@ -114,6 +112,33 @@ const ResourcesTools = () => {
   const [materials, setMaterials] = useState<StudyMaterial[]>([]);
   const [mentors, setMentors] = useState<Mentor[]>([]);
   const [loading, setLoading] = useState(true);
+  const [clock, setClock] = useState(() => new Date().toISOString().slice(11, 19));
+  const [activeSection, setActiveSection] = useState<string>("execution");
+
+  // Live UTC clock for the terminal status bar
+  useEffect(() => {
+    const id = window.setInterval(() => setClock(new Date().toISOString().slice(11, 19)), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Scroll-spy: highlights the section currently in view inside the index rail
+  useEffect(() => {
+    const ids = ["execution", "study", "news", "orderflow", "flow", "mentors"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible?.target.id) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-96px 0px -60% 0px", threshold: 0 },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [loading]);
 
   useEffect(() => {
     let active = true;
@@ -204,9 +229,15 @@ const ResourcesTools = () => {
                 <span className="text-border mx-1.5">/</span>
                 <span className="text-primary">resources-and-tools</span>
               </span>
-              <span className="hidden sm:flex items-center gap-1.5 flex-shrink-0">
-                <span className="w-1.5 h-1.5 bg-emerald-500" aria-hidden />
-                INDEX_ONLINE
+              <span className="flex items-center gap-2 flex-shrink-0">
+                <span className="hidden sm:inline tabular-nums" aria-label="Coordinated Universal Time">
+                  {clock} UTC
+                </span>
+                <span className="hidden sm:inline text-border">|</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 bg-emerald-500" aria-hidden />
+                  {loading ? "SYNCING" : "INDEX_ONLINE"}
+                </span>
               </span>
             </nav>
 
@@ -228,40 +259,70 @@ const ResourcesTools = () => {
             </div>
 
             {/* metric strip */}
-            <dl className="grid grid-cols-2 md:grid-cols-4 gap-0 border-t border-border">
+            <dl className="grid grid-cols-2 md:grid-cols-5 gap-0 border-t border-border">
               {[
-                ["SECTIONS", "06"],
-                ["PLATFORMS", String(executionPlatforms.length + newsPlatforms.length + orderFlowPlatforms.length + optionsFlowPlatforms.length).padStart(2, "0")],
-                ["DOCS", loading ? "--" : String(materials.length).padStart(2, "0")],
-                ["MENTORS", loading ? "--" : String(mentors.length).padStart(2, "0")],
-              ].map(([label, value]) => (
+                ["SECTIONS", "06", "indexed"],
+                [
+                  "PLATFORMS",
+                  String(
+                    executionPlatforms.length + newsPlatforms.length + orderFlowPlatforms.length + optionsFlowPlatforms.length,
+                  ).padStart(2, "0"),
+                  "external",
+                ],
+                ["DOCS", loading ? "--" : String(materials.length).padStart(2, "0"), "archive"],
+                ["MENTORS", loading ? "--" : String(mentors.length).padStart(2, "0"), "roster"],
+                [
+                  "TOTAL_ENTRIES",
+                  loading
+                    ? "--"
+                    : String(
+                        executionPlatforms.length +
+                          newsPlatforms.length +
+                          orderFlowPlatforms.length +
+                          optionsFlowPlatforms.length +
+                          materials.length +
+                          mentors.length,
+                      ).padStart(2, "0"),
+                  "aggregate",
+                ],
+              ].map(([label, value, note]) => (
                 <div key={label} className="px-4 py-3 border-r border-b border-border -mr-[1px] -mb-[1px]">
                   <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">{label}</dt>
                   <dd className="font-mono text-lg font-bold tabular-nums text-foreground mt-0.5">{value}</dd>
+                  <p className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">// {note}</p>
                 </div>
               ))}
             </dl>
 
-            {/* Section index */}
-            <nav aria-label="Section index" className="flex flex-wrap gap-0 border-t border-border">
-              {[
-                ["#execution", "EXECUTION"],
-                ["#study", "STUDY_MATERIAL"],
-                ["#news", "NEWS_CALENDAR"],
-                ["#orderflow", "ORDER_FLOW"],
-                ["#flow", "OPTIONS_FLOW"],
-                ["#mentors", "MENTORS"],
-              ].map(([href, label]) => (
-                <a
-                  key={href}
-                  href={href}
-                  className={`px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground border-r border-border last:border-r-0 hover:text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
-                    href === "#orderflow" ? "hidden lg:block" : ""
-                  }`}
-                >
-                  {label}
-                </a>
-              ))}
+            {/* Section index — scroll-spy jump rail */}
+            <nav aria-label="Section index" className="border-t border-border">
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0">
+                {[
+                  ["execution", "01", "EXECUTION"],
+                  ["study", "02", "STUDY_MATERIAL"],
+                  ["news", "03", "NEWS_CALENDAR"],
+                  ["orderflow", "04", "ORDER_FLOW"],
+                  ["flow", "05", "OPTIONS_FLOW"],
+                  ["mentors", "06", "MENTORS"],
+                ].map(([id, num, label]) => {
+                  const active = activeSection === id;
+                  return (
+                    <li key={id} className="border-r border-b border-border -mr-[1px] -mb-[1px]">
+                      <a
+                        href={`#${id}`}
+                        aria-current={active ? "true" : undefined}
+                        className={`flex items-center gap-2 px-3 py-2.5 font-mono text-[10px] uppercase tracking-wider focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+                          active ? "text-primary bg-muted/40" : "text-muted-foreground hover:text-primary"
+                        }`}
+                      >
+                        <span className="tabular-nums text-border">{num}</span>
+                        <span className="truncate">{label}</span>
+                        <span className={`ml-auto w-1 h-1 flex-shrink-0 ${active ? "bg-primary" : "bg-transparent"}`} aria-hidden />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             </nav>
           </header>
 
@@ -353,25 +414,20 @@ const ResourcesTools = () => {
             </div>
           </section>
 
-          {/* 4. ORDER FLOW — desktop only */}
-          <section className="mb-14 sm:mb-20 hidden lg:block">
+          {/* 4. ORDER FLOW */}
+          <section className="mb-14 sm:mb-20">
             <SectionHead
               id="orderflow"
               tag="SECTION 04"
               title="Order Flow"
               accent="Softwares"
               icon={Layers}
-              blurb="Depth-of-market tooling and live account telemetry from the OpenMarket API. Desktop terminal only."
+              blurb="Depth-of-market tooling: Level 2 ladders, footprint and live liquidity tracking."
             />
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 border border-border max-w-6xl">
-              <div className="border-r border-border">
-                {orderFlowPlatforms.map((tool, i) => (
-                  <ResourceCard key={tool.name} tool={tool} index={i} prefix="ORD" />
-                ))}
-              </div>
-              <div className="p-4">
-                <OpenMarketPointsPanel />
-              </div>
+            <div className={gridCls}>
+              {orderFlowPlatforms.map((tool, i) => (
+                <ResourceCard key={tool.name} tool={tool} index={i} prefix="ORD" />
+              ))}
             </div>
           </section>
 

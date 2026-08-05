@@ -1,5 +1,4 @@
 import { Waypoints, Activity, Sigma, Hexagon, Monitor, Cpu, TrendingUp, Layers } from "lucide-react";
-import openmarketLogo from "@/assets/openmarket.jpeg.asset.json";
 
 export type ResourceItem = {
   name: string;
@@ -62,7 +61,7 @@ export const orderFlowPlatforms: ResourceItem[] = [
     name: "OpenMarket",
     description: "Order flow terminal — Level 2 depth, footprint and liquidity tracking. Referral code: EbwJGy7g31",
     link: "https://openmarket.xyz",
-    logo: openmarketLogo.url,
+    logo: "/lovable-uploads/openmarket.jpeg",
     icon: Layers,
   },
 ];
