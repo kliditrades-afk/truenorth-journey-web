@@ -267,6 +267,15 @@ export const Navigation = () => {
           {/* Mobile */}
           <div className="lg:hidden flex items-center justify-between gap-1.5">
             <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open command palette"
+              className="inline-flex items-center justify-center h-9 w-9 border border-border bg-background"
+              style={{ borderRadius: 0 }}
+            >
+              <Search className="w-4 h-4 text-muted-foreground" />
+            </button>
+            <button
               onClick={() => window.dispatchEvent(new Event('tnt-assist-open'))}
               className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 border border-[#0400cd] bg-background static-glow"
               aria-label="Open TNT Assist terminal"
