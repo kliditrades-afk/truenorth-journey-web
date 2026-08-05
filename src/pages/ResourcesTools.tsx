@@ -14,8 +14,6 @@ import {
   orderFlowPlatforms,
   type ResourceItem,
 } from "@/data/resources";
-import { OpenMarketPointsPanel } from "@/components/OpenMarketPointsPanel";
-
 type StudyMaterial = {
   id: string;
   title: string;
@@ -353,25 +351,20 @@ const ResourcesTools = () => {
             </div>
           </section>
 
-          {/* 4. ORDER FLOW — desktop only */}
-          <section className="mb-14 sm:mb-20 hidden lg:block">
+          {/* 4. ORDER FLOW */}
+          <section className="mb-14 sm:mb-20">
             <SectionHead
               id="orderflow"
               tag="SECTION 04"
               title="Order Flow"
               accent="Softwares"
               icon={Layers}
-              blurb="Depth-of-market tooling and live account telemetry from the OpenMarket API. Desktop terminal only."
+              blurb="Depth-of-market tooling: Level 2 ladders, footprint and live liquidity tracking."
             />
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 border border-border max-w-6xl">
-              <div className="border-r border-border">
-                {orderFlowPlatforms.map((tool, i) => (
-                  <ResourceCard key={tool.name} tool={tool} index={i} prefix="ORD" />
-                ))}
-              </div>
-              <div className="p-4">
-                <OpenMarketPointsPanel />
-              </div>
+            <div className={gridCls}>
+              {orderFlowPlatforms.map((tool, i) => (
+                <ResourceCard key={tool.name} tool={tool} index={i} prefix="ORD" />
+              ))}
             </div>
           </section>
 
