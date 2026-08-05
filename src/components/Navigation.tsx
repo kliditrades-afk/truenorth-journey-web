@@ -218,7 +218,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-[56px]">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 min-w-0">
-            <span className="font-display text-lg font-black tracking-tighter text-foreground lowercase">
+            <span className="font-display text-base sm:text-lg font-black tracking-tighter text-foreground lowercase whitespace-nowrap">
               truenorthtradr
             </span>
             <span className="hidden sm:inline border border-border px-1.5 py-[1px] font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -277,16 +277,16 @@ export const Navigation = () => {
             </button>
             <button
               onClick={() => window.dispatchEvent(new Event('tnt-assist-open'))}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 border border-[#0400cd] bg-background static-glow"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-2 border border-[#0400cd] bg-background"
               aria-label="Open TNT Assist terminal"
               style={{ borderRadius: 0 }}
             >
-              <img src={tntAssistIcon} alt="" className="h-5 w-5 object-cover" />
+              <img src={tntAssistIcon} alt="" className="h-4 w-4 object-cover" />
               <span
-                className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#0400cd] dark:text-[#4d6fff] leading-none"
+                className="text-[9px] font-bold uppercase tracking-[0.06em] text-[#0400cd] dark:text-[#4d6fff] leading-none whitespace-nowrap"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
-                [ tnt_assist ]
+                [ tnt ]
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
             </button>
