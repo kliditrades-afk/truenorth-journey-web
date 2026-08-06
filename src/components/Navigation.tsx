@@ -6,6 +6,9 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CommandPalette, useCommandPalette } from "./CommandPalette";
 import tntAssistIcon from "@/assets/tnt-assist-icon.jpeg";
+import navTradingGraphic from "@/assets/nav-trading.jpg";
+import navPropFirmsGraphic from "@/assets/nav-propfirms.jpg";
+import navResourcesGraphic from "@/assets/nav-resources.jpg";
 
 interface DropdownItem {
   name: string;
@@ -17,6 +20,9 @@ interface DropdownItem {
 interface NavGroup {
   label: string;
   items: DropdownItem[];
+  graphic?: string;
+  schematic?: string;
+  meta?: { label: string; value: string }[];
   featuredContent?: {
     title: string;
     description: string;
@@ -31,10 +37,16 @@ const MegaMenu = ({
   label, 
   items, 
   isActive,
+  graphic,
+  schematic,
+  meta,
 }: { 
   label: string;
   items: DropdownItem[]; 
   isActive: (href: string) => boolean;
+  graphic?: string;
+  schematic?: string;
+  meta?: { label: string; value: string }[];
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -75,10 +87,18 @@ const MegaMenu = ({
 
       {isOpen && (
         <div className="absolute top-full left-0 pt-1 z-50">
-          <div className="bg-card border border-border min-w-[280px]">
-            <div className="px-3 py-1.5 border-b border-border font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-              // {label.toLowerCase().replace(/\s+/g, "_")} &nbsp;[{String(items.length).padStart(2, "0")}]
+          <div className="bg-card border border-border w-[560px]">
+            <div className="px-3 py-1.5 border-b border-border font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-between gap-4">
+              <span>
+                // {label.toLowerCase().replace(/\s+/g, "_")} &nbsp;[{String(items.length).padStart(2, "0")}]
+              </span>
+              <span className="flex items-center gap-1.5 text-primary">
+                <span className="w-1 h-1 bg-primary" aria-hidden />
+                index_loaded
+              </span>
             </div>
+            <div className="grid grid-cols-[1fr_220px]">
+              <div className="border-r border-border">
             {items.map((item, idx) => {
               const Icon = item.icon;
               const active = isActive(item.href);
@@ -110,6 +130,40 @@ const MegaMenu = ({
                 <Link key={item.name} to={item.href} className={className}>{content}</Link>
               );
             })}
+              </div>
+
+              {/* Schematic preview panel */}
+              <div className="flex flex-col">
+                <div className="relative border-b border-border bg-background">
+                  {graphic && (
+                    <img
+                      src={graphic}
+                      alt=""
+                      width={1024}
+                      height={640}
+                      loading="lazy"
+                      className="w-full h-[104px] object-cover opacity-80 grayscale contrast-125"
+                    />
+                  )}
+                  <span className="absolute left-2 top-2 border border-border bg-card/90 px-1.5 py-[1px] font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {schematic ?? "fig.00"}
+                  </span>
+                </div>
+                <div className="p-2.5 space-y-1.5">
+                  {(meta ?? []).map((m) => (
+                    <div key={m.label} className="flex items-baseline justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.15em]">
+                      <span className="text-muted-foreground">{m.label}</span>
+                      <span className="tabular-nums text-foreground">{m.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-border px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-between">
+              <span>enter: open &nbsp;│&nbsp; esc: dismiss</span>
+              <span className="text-foreground">ctrl+k for all routes</span>
+            </div>
           </div>
         </div>
       )}
