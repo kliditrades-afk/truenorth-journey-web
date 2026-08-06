@@ -6,6 +6,9 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CommandPalette, useCommandPalette } from "./CommandPalette";
 import tntAssistIcon from "@/assets/tnt-assist-icon.jpeg";
+import navTradingGraphic from "@/assets/nav-trading.jpg";
+import navPropFirmsGraphic from "@/assets/nav-propfirms.jpg";
+import navResourcesGraphic from "@/assets/nav-resources.jpg";
 
 interface DropdownItem {
   name: string;
@@ -17,6 +20,9 @@ interface DropdownItem {
 interface NavGroup {
   label: string;
   items: DropdownItem[];
+  graphic?: string;
+  schematic?: string;
+  meta?: { label: string; value: string }[];
   featuredContent?: {
     title: string;
     description: string;
@@ -31,10 +37,16 @@ const MegaMenu = ({
   label, 
   items, 
   isActive,
+  graphic,
+  schematic,
+  meta,
 }: { 
   label: string;
   items: DropdownItem[]; 
   isActive: (href: string) => boolean;
+  graphic?: string;
+  schematic?: string;
+  meta?: { label: string; value: string }[];
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -75,10 +87,18 @@ const MegaMenu = ({
 
       {isOpen && (
         <div className="absolute top-full left-0 pt-1 z-50">
-          <div className="bg-card border border-border min-w-[280px]">
-            <div className="px-3 py-1.5 border-b border-border font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-              // {label.toLowerCase().replace(/\s+/g, "_")} &nbsp;[{String(items.length).padStart(2, "0")}]
+          <div className="bg-card border border-border w-[560px]">
+            <div className="px-3 py-1.5 border-b border-border font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-between gap-4">
+              <span>
+                // {label.toLowerCase().replace(/\s+/g, "_")} &nbsp;[{String(items.length).padStart(2, "0")}]
+              </span>
+              <span className="flex items-center gap-1.5 text-primary">
+                <span className="w-1 h-1 bg-primary" aria-hidden />
+                index_loaded
+              </span>
             </div>
+            <div className="grid grid-cols-[1fr_220px]">
+              <div className="border-r border-border">
             {items.map((item, idx) => {
               const Icon = item.icon;
               const active = isActive(item.href);
@@ -110,6 +130,40 @@ const MegaMenu = ({
                 <Link key={item.name} to={item.href} className={className}>{content}</Link>
               );
             })}
+              </div>
+
+              {/* Schematic preview panel */}
+              <div className="flex flex-col">
+                <div className="relative border-b border-border bg-background">
+                  {graphic && (
+                    <img
+                      src={graphic}
+                      alt=""
+                      width={1024}
+                      height={640}
+                      loading="lazy"
+                      className="w-full h-[104px] object-cover opacity-80 grayscale contrast-125"
+                    />
+                  )}
+                  <span className="absolute left-2 top-2 border border-border bg-card/90 px-1.5 py-[1px] font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {schematic ?? "fig.00"}
+                  </span>
+                </div>
+                <div className="p-2.5 space-y-1.5">
+                  {(meta ?? []).map((m) => (
+                    <div key={m.label} className="flex items-baseline justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.15em]">
+                      <span className="text-muted-foreground">{m.label}</span>
+                      <span className="tabular-nums text-foreground">{m.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-border px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-between">
+              <span>enter: open &nbsp;│&nbsp; esc: dismiss</span>
+              <span className="text-foreground">ctrl+k for all routes</span>
+            </div>
           </div>
         </div>
       )}
@@ -179,6 +233,14 @@ export const Navigation = () => {
   const navGroups: NavGroup[] = [
     {
       label: "Trading",
+      graphic: navTradingGraphic,
+      schematic: "fig.01 / equity_curve",
+      meta: [
+        { label: "expectancy", value: "$400" },
+        { label: "sharpe", value: "0.43" },
+        { label: "trades / mo", value: "20–40" },
+        { label: "data", value: "verified" },
+      ],
       items: [
         { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp, description: "Track metrics" },
         { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3, description: "In-depth analytics" },
@@ -187,6 +249,14 @@ export const Navigation = () => {
     },
     {
       label: "Prop Firms",
+      graphic: navPropFirmsGraphic,
+      schematic: "fig.02 / account_certs",
+      meta: [
+        { label: "firms logged", value: "live" },
+        { label: "certificates", value: "vault" },
+        { label: "rule flags", value: "audited" },
+        { label: "bias", value: "none" },
+      ],
       items: [
         { name: "Experience", href: "/prop-experience", icon: Building2, description: "Reviews & insights" },
         { name: "Bad Rules", href: "/bad-prop-rules", icon: AlertTriangle, description: "Rules to avoid" },
@@ -195,6 +265,14 @@ export const Navigation = () => {
     },
     {
       label: "Resources",
+      graphic: navResourcesGraphic,
+      schematic: "fig.03 / toolchain",
+      meta: [
+        { label: "platforms", value: "mt5 / ct" },
+        { label: "study docs", value: "pdf" },
+        { label: "order flow", value: "active" },
+        { label: "codes", value: "partner" },
+      ],
       items: [
         { name: "Discounts", href: "/discounts", icon: Tag, description: "Promo codes" },
         { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
@@ -236,6 +314,9 @@ export const Navigation = () => {
                 label={group.label} 
                 items={group.items} 
                 isActive={isActive}
+                graphic={group.graphic}
+                schematic={group.schematic}
+                meta={group.meta}
               />
             ))}
 
@@ -326,9 +407,27 @@ export const Navigation = () => {
 
                   {navGroups.map((group) => (
                     <div key={group.label} className="px-4 py-3">
-                      <div className="px-4 pb-2">
+                      {group.graphic && (
+                        <div className="relative border border-border mb-2">
+                          <img
+                            src={group.graphic}
+                            alt=""
+                            width={1024}
+                            height={640}
+                            loading="lazy"
+                            className="w-full h-[54px] object-cover opacity-70 grayscale contrast-125"
+                          />
+                          <span className="absolute left-1.5 top-1.5 border border-border bg-card/90 px-1 py-[1px] font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
+                            {group.schematic}
+                          </span>
+                        </div>
+                      )}
+                      <div className="px-4 pb-2 flex items-baseline justify-between">
                         <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-                          {group.label}
+                          // {group.label}
+                        </span>
+                        <span className="font-mono text-[9px] tabular-nums text-muted-foreground">
+                          [{String(group.items.length).padStart(2, "0")}]
                         </span>
                       </div>
                       <div className="space-y-0 border-l border-dashed border-[var(--blueprint-line)] ml-4">
