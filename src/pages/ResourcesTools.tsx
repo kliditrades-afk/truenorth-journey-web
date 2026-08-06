@@ -22,6 +22,8 @@ type StudyMaterial = {
   file_path: string;
   file_name: string;
   file_size: number | null;
+  author_name: string | null;
+  author_image_url: string | null;
 };
 
 type Mentor = {
