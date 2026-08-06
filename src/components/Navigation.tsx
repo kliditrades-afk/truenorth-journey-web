@@ -233,6 +233,14 @@ export const Navigation = () => {
   const navGroups: NavGroup[] = [
     {
       label: "Trading",
+      graphic: navTradingGraphic,
+      schematic: "fig.01 / equity_curve",
+      meta: [
+        { label: "expectancy", value: "$400" },
+        { label: "sharpe", value: "0.43" },
+        { label: "trades / mo", value: "20–40" },
+        { label: "data", value: "verified" },
+      ],
       items: [
         { name: "Performance", href: "/#detailed-statistics", icon: TrendingUp, description: "Track metrics" },
         { name: "Detailed Stats", href: "/detailed-stats", icon: BarChart3, description: "In-depth analytics" },
@@ -241,6 +249,14 @@ export const Navigation = () => {
     },
     {
       label: "Prop Firms",
+      graphic: navPropFirmsGraphic,
+      schematic: "fig.02 / account_certs",
+      meta: [
+        { label: "firms logged", value: "live" },
+        { label: "certificates", value: "vault" },
+        { label: "rule flags", value: "audited" },
+        { label: "bias", value: "none" },
+      ],
       items: [
         { name: "Experience", href: "/prop-experience", icon: Building2, description: "Reviews & insights" },
         { name: "Bad Rules", href: "/bad-prop-rules", icon: AlertTriangle, description: "Rules to avoid" },
@@ -249,6 +265,14 @@ export const Navigation = () => {
     },
     {
       label: "Resources",
+      graphic: navResourcesGraphic,
+      schematic: "fig.03 / toolchain",
+      meta: [
+        { label: "platforms", value: "mt5 / ct" },
+        { label: "study docs", value: "pdf" },
+        { label: "order flow", value: "active" },
+        { label: "codes", value: "partner" },
+      ],
       items: [
         { name: "Discounts", href: "/discounts", icon: Tag, description: "Promo codes" },
         { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
@@ -290,6 +314,9 @@ export const Navigation = () => {
                 label={group.label} 
                 items={group.items} 
                 isActive={isActive}
+                graphic={group.graphic}
+                schematic={group.schematic}
+                meta={group.meta}
               />
             ))}
 
