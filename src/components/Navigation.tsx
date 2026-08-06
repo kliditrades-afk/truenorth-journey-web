@@ -407,9 +407,27 @@ export const Navigation = () => {
 
                   {navGroups.map((group) => (
                     <div key={group.label} className="px-4 py-3">
-                      <div className="px-4 pb-2">
+                      {group.graphic && (
+                        <div className="relative border border-border mb-2">
+                          <img
+                            src={group.graphic}
+                            alt=""
+                            width={1024}
+                            height={640}
+                            loading="lazy"
+                            className="w-full h-[54px] object-cover opacity-70 grayscale contrast-125"
+                          />
+                          <span className="absolute left-1.5 top-1.5 border border-border bg-card/90 px-1 py-[1px] font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
+                            {group.schematic}
+                          </span>
+                        </div>
+                      )}
+                      <div className="px-4 pb-2 flex items-baseline justify-between">
                         <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-                          {group.label}
+                          // {group.label}
+                        </span>
+                        <span className="font-mono text-[9px] tabular-nums text-muted-foreground">
+                          [{String(group.items.length).padStart(2, "0")}]
                         </span>
                       </div>
                       <div className="space-y-0 border-l border-dashed border-[var(--blueprint-line)] ml-4">
