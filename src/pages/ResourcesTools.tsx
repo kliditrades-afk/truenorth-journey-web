@@ -406,8 +406,23 @@ const ResourcesTools = () => {
                   {materials.map((item, i) => (
                     <li key={item.id}>
                       <div className="w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-                        <span className="font-mono text-[10px] text-muted-foreground tabular-nums w-16 flex-shrink-0">
-                          DOC_{String(i + 1).padStart(3, "0")}
+                        <span className="flex items-center gap-2 w-auto sm:w-28 flex-shrink-0">
+                          {item.author_image_url ? (
+                            <img
+                              src={item.author_image_url}
+                              alt={item.author_name ? `${item.author_name}, creator of ${item.title}` : `Creator of ${item.title}`}
+                              loading="lazy"
+                              className="w-10 h-10 object-cover border border-border"
+                              style={{ borderRadius: 0 }}
+                            />
+                          ) : (
+                            <span className="w-10 h-10 border border-border flex items-center justify-center font-mono text-[10px] text-muted-foreground">
+                              {(item.author_name || "?").slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground leading-tight break-words">
+                            {item.author_name || `DOC_${String(i + 1).padStart(3, "0")}`}
+                          </span>
                         </span>
                         <span className="flex-1 min-w-0">
                           <span className="block font-mono text-sm font-bold uppercase tracking-wider text-foreground break-words">
