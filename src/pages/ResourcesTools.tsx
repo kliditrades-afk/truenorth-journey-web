@@ -168,6 +168,11 @@ const ResourcesTools = () => {
   }, []);
 
   const openMaterial = async (item: StudyMaterial) => {
+    const direct = resolveDirectUrl(item.file_path);
+    if (direct) {
+      window.open(direct, "_blank", "noopener,noreferrer");
+      return;
+    }
     const { data, error } = await supabase.storage
       .from("study-materials")
       .createSignedUrl(item.file_path, 60 * 10);
@@ -179,11 +184,19 @@ const ResourcesTools = () => {
   };
 
   const downloadMaterial = async (item: StudyMaterial) => {
-    const fileName = item.file_name || `${item.title.replace(/\s+/g, "-").toLowerCase()}.pdf`;
-    const { data, error } = await supabase.storage
-      .from("study-materials")
-      .createSignedUrl(item.file_path, 60 * 10, { download: fileName });
-    if (error || !data?.signedUrl) {
+    const base = item.file_name || item.title.replace(/\s+/g, "-").toLowerCase();
+    const fileName = /\.[a-z0-9]{2,4}$/i.test(base) ? base : `${base}.pdf`;
+    let url = "";
+    const direct = resolveDirectUrl(item.file_path);
+    if (direct) {
+      url = `${direct}${direct.includes("?") ? "&" : "?"}download=${encodeURIComponent(fileName)}`;
+    } else {
+      const { data, error } = await supabase.storage
+        .from("study-materials")
+        .createSignedUrl(item.file_path, 60 * 10, { download: fileName });
+      if (!error && data?.signedUrl) url = data.signedUrl;
+    }
+    if (!url) {
       toast({
         title: "// DOWNLOAD_FAILED",
         description: "This document could not be downloaded.",
@@ -192,7 +205,7 @@ const ResourcesTools = () => {
       return;
     }
     const a = document.createElement("a");
-    a.href = data.signedUrl;
+    a.href = url;
     a.download = fileName;
     a.rel = "noopener";
     document.body.appendChild(a);
