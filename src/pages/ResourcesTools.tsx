@@ -22,6 +22,8 @@ type StudyMaterial = {
   file_path: string;
   file_name: string;
   file_size: number | null;
+  author_name: string | null;
+  author_image_url: string | null;
 };
 
 type Mentor = {
@@ -146,7 +148,7 @@ const ResourcesTools = () => {
       const [m, mn] = await Promise.all([
         supabase
           .from("study_materials")
-          .select("id,title,description,category,file_path,file_name,file_size")
+          .select("id,title,description,category,file_path,file_name,file_size,author_name,author_image_url")
           .eq("is_active", true)
           .order("display_order", { ascending: true }),
         supabase
@@ -404,8 +406,23 @@ const ResourcesTools = () => {
                   {materials.map((item, i) => (
                     <li key={item.id}>
                       <div className="w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-                        <span className="font-mono text-[10px] text-muted-foreground tabular-nums w-16 flex-shrink-0">
-                          DOC_{String(i + 1).padStart(3, "0")}
+                        <span className="flex items-center gap-2 w-auto sm:w-28 flex-shrink-0">
+                          {item.author_image_url ? (
+                            <img
+                              src={item.author_image_url}
+                              alt={item.author_name ? `${item.author_name}, creator of ${item.title}` : `Creator of ${item.title}`}
+                              loading="lazy"
+                              className="w-10 h-10 object-cover border border-border"
+                              style={{ borderRadius: 0 }}
+                            />
+                          ) : (
+                            <span className="w-10 h-10 border border-border flex items-center justify-center font-mono text-[10px] text-muted-foreground">
+                              {(item.author_name || "?").slice(0, 2).toUpperCase()}
+                            </span>
+                          )}
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground leading-tight break-words">
+                            {item.author_name || `DOC_${String(i + 1).padStart(3, "0")}`}
+                          </span>
                         </span>
                         <span className="flex-1 min-w-0">
                           <span className="block font-mono text-sm font-bold uppercase tracking-wider text-foreground break-words">

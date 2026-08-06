@@ -557,6 +557,8 @@ export type Database = {
       }
       study_materials: {
         Row: {
+          author_image_url: string | null
+          author_name: string | null
           category: string
           created_at: string
           description: string | null
@@ -570,6 +572,8 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          author_image_url?: string | null
+          author_name?: string | null
           category?: string
           created_at?: string
           description?: string | null
@@ -583,6 +587,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          author_image_url?: string | null
+          author_name?: string | null
           category?: string
           created_at?: string
           description?: string | null
