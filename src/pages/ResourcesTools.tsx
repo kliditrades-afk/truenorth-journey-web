@@ -167,6 +167,9 @@ const ResourcesTools = () => {
     };
   }, []);
 
+  // Some rows store a full public URL instead of a storage object key.
+  const resolveDirectUrl = (path: string) => (/^https?:\/\//i.test(path || "") ? path : "");
+
   const openMaterial = async (item: StudyMaterial) => {
     const direct = resolveDirectUrl(item.file_path);
     if (direct) {
