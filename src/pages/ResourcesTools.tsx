@@ -148,7 +148,7 @@ const ResourcesTools = () => {
       const [m, mn] = await Promise.all([
         supabase
           .from("study_materials")
-          .select("id,title,description,category,file_path,file_name,file_size")
+          .select("id,title,description,category,file_path,file_name,file_size,author_name,author_image_url")
           .eq("is_active", true)
           .order("display_order", { ascending: true }),
         supabase
