@@ -404,6 +404,23 @@ const NavLink = ({
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [mobileQuery, setMobileQuery] = useState("");
+  const mobileListRef = useRef<HTMLDivElement>(null);
+
+  // Arrow-key roving focus across all links in the mobile drawer.
+  const handleMobileKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const links = Array.from(
+      mobileListRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []
+    );
+    if (links.length === 0) return;
+    e.preventDefault();
+    const current = links.indexOf(document.activeElement as HTMLElement);
+    const dir = e.key === "ArrowDown" ? 1 : -1;
+    const next = (current + dir + links.length) % links.length;
+    links[next]?.focus();
+  };
+
   const location = useLocation();
   const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
   const [progress, setProgress] = useState(0);
