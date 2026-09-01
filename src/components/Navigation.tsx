@@ -606,22 +606,62 @@ export const Navigation = () => {
                     truenorthtradr
                   </SheetTitle>
                 </SheetHeader>
-                
-                <div className="flex-1 py-4 overflow-y-auto overscroll-contain">
+
+                {/* Quick search */}
+                <div className="flex items-center gap-2 border-b border-border px-6 py-3">
+                  <Search className="w-3.5 h-3.5 text-muted-foreground" aria-hidden />
+                  <label htmlFor="mobile-nav-search" className="sr-only">Search navigation links</label>
+                  <input
+                    id="mobile-nav-search"
+                    type="text"
+                    value={mobileQuery}
+                    autoComplete="off"
+                    placeholder="filter routes…"
+                    onChange={(e) => setMobileQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        e.preventDefault();
+                        mobileQuery ? setMobileQuery("") : setIsMenuOpen(false);
+                      }
+                    }}
+                    className="flex-1 bg-transparent border-0 p-0 font-mono text-xs uppercase tracking-wider text-foreground placeholder:text-muted-foreground focus:outline-none"
+                    style={{ borderRadius: 0 }}
+                  />
+                </div>
+
+                <div
+                  ref={mobileListRef}
+                  onKeyDown={handleMobileKeyDown}
+                  className="flex-1 py-4 overflow-y-auto overscroll-contain"
+                >
+                  {!mobileQuery && (
                   <div className="px-4 mb-2">
                     <Link 
                       to="/" 
                       onClick={() => setIsMenuOpen(false)}
-                      className={`flex items-center gap-3 px-4 py-3 font-mono text-sm ${
+                      aria-current={isActive('/') ? 'page' : undefined}
+                      className={`flex items-center gap-3 px-4 py-3 font-mono text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
                         isActive('/') ? 'text-primary' : ''
                       }`}
                     >
-                      <Home className="w-5 h-5" />
+                      <Home className="w-5 h-5" aria-hidden />
                       <span className="font-semibold">Home</span>
                     </Link>
                   </div>
+                  )}
 
-                  {navGroups.map((group) => (
+                  {mobileFilteredGroups.length === 0 && (
+                    <div className="px-6 py-8">
+                      <div className="border border-dashed border-border px-4 py-6 text-center font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                        <span className="block text-foreground">// no_matches</span>
+                        <span className="block mt-1 break-all">query: "{mobileQuery}"</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {mobileFilteredGroups.map((group) => (
+                    <div key={group.label} className="px-4 py-3">
+
                     <div key={group.label} className="px-4 py-3">
                       {group.graphic && (
                         <div className="relative border border-border mb-2">
