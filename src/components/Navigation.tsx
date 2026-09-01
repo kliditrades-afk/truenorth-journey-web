@@ -33,6 +33,31 @@ interface NavGroup {
   };
 }
 
+const MenuSkeleton = () => (
+  <div className="p-3 space-y-2" aria-hidden>
+    {[0, 1, 2].map((i) => (
+      <div key={i} className="flex items-center gap-2.5 border border-dashed border-border/60 px-2 py-2">
+        <div className="h-2 w-5 bg-muted" />
+        <div className="h-3 w-3 bg-muted" />
+        <div className="flex-1 space-y-1">
+          <div className="h-2 w-1/2 bg-muted" />
+          <div className="h-2 w-2/3 bg-muted/60" />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const MenuEmptyState = ({ query }: { query: string }) => (
+  <div className="px-3 py-6 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+    <div className="border border-dashed border-border px-3 py-4 text-center">
+      <span className="block text-foreground">// no_matches</span>
+      <span className="block mt-1 break-all">query: "{query || "—"}"</span>
+      <span className="block mt-1">try ctrl+k for all routes</span>
+    </div>
+  </div>
+);
+
 const MegaMenu = ({ 
   label, 
   items, 
@@ -40,6 +65,7 @@ const MegaMenu = ({
   graphic,
   schematic,
   meta,
+  loading = false,
 }: { 
   label: string;
   items: DropdownItem[]; 
@@ -47,18 +73,46 @@ const MegaMenu = ({
   graphic?: string;
   schematic?: string;
   meta?: { label: string; value: string }[];
+  loading?: boolean;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(-1);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const timeoutRef = useRef<NodeJS.Timeout>();
 
-  const handleMouseEnter = () => {
+  const menuId = `megamenu-${label.toLowerCase().replace(/\s+/g, "-")}`;
+  const searchId = `${menuId}-search`;
+
+  const filtered = items.filter((item) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      item.name.toLowerCase().includes(q) ||
+      (item.description ?? "").toLowerCase().includes(q) ||
+      item.href.toLowerCase().includes(q)
+    );
+  });
+
+  const open = (focusSearch = false) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setIsOpen(true);
+    if (focusSearch) requestAnimationFrame(() => searchRef.current?.focus());
   };
 
+  const close = (returnFocus = false) => {
+    setIsOpen(false);
+    setQuery("");
+    setActiveIndex(-1);
+    if (returnFocus) triggerRef.current?.focus();
+  };
+
+  const handleMouseEnter = () => open();
   const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setIsOpen(false), 150);
+    timeoutRef.current = setTimeout(() => close(), 150);
   };
 
   useEffect(() => {
@@ -66,6 +120,70 @@ const MegaMenu = ({
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (activeIndex >= 0) itemRefs.current[activeIndex]?.focus();
+  }, [activeIndex]);
+
+  // Close on outside click / focus leaving the menu.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!dropdownRef.current?.contains(e.target as Node)) close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [isOpen]);
+
+  const move = (dir: 1 | -1) => {
+    if (filtered.length === 0) return;
+    setActiveIndex((prev) => {
+      const next = prev + dir;
+      if (next < 0) return filtered.length - 1;
+      if (next >= filtered.length) return 0;
+      return next;
+    });
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    switch (e.key) {
+      case "Escape":
+        if (isOpen) {
+          e.preventDefault();
+          close(true);
+        }
+        break;
+      case "ArrowDown":
+        e.preventDefault();
+        if (!isOpen) {
+          open();
+          setActiveIndex(0);
+        } else move(1);
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        if (!isOpen) {
+          open();
+          setActiveIndex(filtered.length - 1);
+        } else move(-1);
+        break;
+      case "Home":
+        if (isOpen && activeIndex >= 0) {
+          e.preventDefault();
+          setActiveIndex(0);
+        }
+        break;
+      case "End":
+        if (isOpen && activeIndex >= 0) {
+          e.preventDefault();
+          setActiveIndex(filtered.length - 1);
+        }
+        break;
+      case "Tab":
+        if (isOpen) close();
+        break;
+    }
+  };
 
   const hasActiveItem = items.some(item => isActive(item.href));
 
@@ -75,61 +193,123 @@ const MegaMenu = ({
       className="relative"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onKeyDown={handleKeyDown}
     >
       <button
-        className={`flex items-center gap-1.5 px-3 py-2 font-mono text-xs uppercase tracking-wider ${
+        ref={triggerRef}
+        type="button"
+        id={`${menuId}-trigger`}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        aria-controls={menuId}
+        aria-label={`${label} menu, ${items.length} links`}
+        onClick={() => (isOpen ? close(true) : open(true))}
+        className={`flex items-center gap-1.5 px-3 py-2 font-mono text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
           hasActiveItem ? 'text-primary' : 'text-muted-foreground'
         }`}
       >
         {label}
-        <ChevronDown className={`w-3 h-3 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-3 h-3 ${isOpen ? 'rotate-180' : ''}`} aria-hidden />
       </button>
 
       {isOpen && (
         <div className="absolute top-full left-0 pt-1 z-50">
-          <div className="bg-card border border-border w-[560px]">
+          <div
+            id={menuId}
+            role="group"
+            aria-labelledby={`${menuId}-trigger`}
+            className="bg-card border border-border w-[560px]"
+          >
             <div className="px-3 py-1.5 border-b border-border font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-between gap-4">
               <span>
-                // {label.toLowerCase().replace(/\s+/g, "_")} &nbsp;[{String(items.length).padStart(2, "0")}]
+                // {label.toLowerCase().replace(/\s+/g, "_")} &nbsp;[{String(filtered.length).padStart(2, "0")}/{String(items.length).padStart(2, "0")}]
               </span>
               <span className="flex items-center gap-1.5 text-primary">
                 <span className="w-1 h-1 bg-primary" aria-hidden />
-                index_loaded
+                {loading ? "loading_index" : "index_loaded"}
               </span>
             </div>
+
+            {/* Quick search */}
+            <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+              <Search className="w-3 h-3 text-muted-foreground" aria-hidden />
+              <label htmlFor={searchId} className="sr-only">
+                Search {label} links
+              </label>
+              <input
+                ref={searchRef}
+                id={searchId}
+                type="text"
+                value={query}
+                autoComplete="off"
+                placeholder="filter routes…"
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(-1);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && filtered.length > 0) {
+                    e.preventDefault();
+                    itemRefs.current[0]?.click();
+                  }
+                }}
+                className="flex-1 bg-transparent border-0 p-0 font-mono text-[11px] uppercase tracking-wider text-foreground placeholder:text-muted-foreground focus:outline-none"
+                style={{ borderRadius: 0 }}
+              />
+              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground">esc</span>
+            </div>
+
             <div className="grid grid-cols-[1fr_220px]">
-              <div className="border-r border-border">
-            {items.map((item, idx) => {
+              <div className="border-r border-border" role="none">
+            {loading ? (
+              <MenuSkeleton />
+            ) : filtered.length === 0 ? (
+              <MenuEmptyState query={query} />
+            ) : (
+              filtered.map((item, idx) => {
               const Icon = item.icon;
               const active = isActive(item.href);
               const isExternal = item.href.includes('#');
               
-              const className = `flex items-start gap-2.5 px-3 py-2.5 text-xs font-mono w-full text-left border-b border-border/50 last:border-b-0 ${
+              const className = `flex items-start gap-2.5 px-3 py-2.5 text-xs font-mono w-full text-left border-b border-border/50 last:border-b-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary ${
                 active ? 'text-primary bg-primary/5' : 'text-foreground'
               }`;
 
               const content = (
                 <>
-                  <span className="tabular-nums text-[10px] text-muted-foreground pt-[2px] w-5 flex-shrink-0">
+                  <span className="tabular-nums text-[10px] text-muted-foreground pt-[2px] w-5 flex-shrink-0" aria-hidden>
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <Icon className="w-3.5 h-3.5 flex-shrink-0 mt-[1px]" />
+                  <Icon className="w-3.5 h-3.5 flex-shrink-0 mt-[1px]" aria-hidden />
                   <span className="min-w-0">
                     <span className="block uppercase tracking-wider">{item.name}</span>
                     {item.description && (
                       <span className="block text-[10px] text-muted-foreground">// {item.description}</span>
                     )}
                   </span>
-                  {active && <span className="ml-auto w-1 h-1 bg-primary flex-shrink-0 mt-1.5" aria-hidden />}
+                  {active && (
+                    <>
+                      <span className="ml-auto w-1 h-1 bg-primary flex-shrink-0 mt-1.5" aria-hidden />
+                      <span className="sr-only">(current page)</span>
+                    </>
+                  )}
                 </>
               );
 
+              const shared = {
+                ref: (el: HTMLAnchorElement | null) => { itemRefs.current[idx] = el; },
+                className,
+                onClick: () => close(),
+                "aria-current": active ? ("page" as const) : undefined,
+              };
+
               return isExternal ? (
-                <a key={item.name} href={item.href} className={className}>{content}</a>
+                <a key={item.name} href={item.href} {...shared}>{content}</a>
               ) : (
-                <Link key={item.name} to={item.href} className={className}>{content}</Link>
+                <Link key={item.name} to={item.href} {...shared}>{content}</Link>
               );
-            })}
+            })
+            )}
               </div>
 
               {/* Schematic preview panel */}
@@ -150,26 +330,45 @@ const MegaMenu = ({
                   </span>
                 </div>
                 <div className="p-2.5 space-y-1.5">
-                  {(meta ?? []).map((m) => (
-                    <div key={m.label} className="flex items-baseline justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.15em]">
-                      <span className="text-muted-foreground">{m.label}</span>
-                      <span className="tabular-nums text-foreground">{m.value}</span>
-                    </div>
-                  ))}
+                  {loading
+                    ? [0, 1, 2, 3].map((i) => (
+                        <div key={i} className="flex items-center justify-between gap-2" aria-hidden>
+                          <div className="h-2 w-14 bg-muted" />
+                          <div className="h-2 w-8 bg-muted/60" />
+                        </div>
+                      ))
+                    : (meta ?? []).length === 0
+                    ? (
+                        <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+                          // no_telemetry
+                        </p>
+                      )
+                    : (meta ?? []).map((m) => (
+                        <div key={m.label} className="flex items-baseline justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.15em]">
+                          <span className="text-muted-foreground">{m.label}</span>
+                          <span className="tabular-nums text-foreground">{m.value}</span>
+                        </div>
+                      ))}
                 </div>
               </div>
             </div>
 
             <div className="border-t border-border px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-between">
-              <span>enter: open &nbsp;│&nbsp; esc: dismiss</span>
+              <span>↑↓: browse &nbsp;│&nbsp; enter: open &nbsp;│&nbsp; esc: dismiss</span>
               <span className="text-foreground">ctrl+k for all routes</span>
             </div>
+            <p className="sr-only" role="status" aria-live="polite">
+              {loading
+                ? `Loading ${label} links`
+                : `${filtered.length} of ${items.length} ${label} links shown`}
+            </p>
           </div>
         </div>
       )}
     </div>
   );
 };
+
 
 const NavLink = ({ 
   href, 
@@ -205,6 +404,23 @@ const NavLink = ({
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [mobileQuery, setMobileQuery] = useState("");
+  const mobileListRef = useRef<HTMLDivElement>(null);
+
+  // Arrow-key roving focus across all links in the mobile drawer.
+  const handleMobileKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const links = Array.from(
+      mobileListRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []
+    );
+    if (links.length === 0) return;
+    e.preventDefault();
+    const current = links.indexOf(document.activeElement as HTMLElement);
+    const dir = e.key === "ArrowDown" ? 1 : -1;
+    const next = (current + dir + links.length) % links.length;
+    links[next]?.focus();
+  };
+
   const location = useLocation();
   const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
   const [progress, setProgress] = useState(0);
@@ -288,6 +504,22 @@ export const Navigation = () => {
       }
     }
   ];
+
+  const mq = mobileQuery.trim().toLowerCase();
+  const mobileFilteredGroups: NavGroup[] = mq
+    ? navGroups
+        .map((g) => ({
+          ...g,
+          items: g.items.filter(
+            (i) =>
+              i.name.toLowerCase().includes(mq) ||
+              (i.description ?? "").toLowerCase().includes(mq) ||
+              i.href.toLowerCase().includes(mq)
+          ),
+        }))
+        .filter((g) => g.items.length > 0)
+    : navGroups;
+
 
   return (
     <nav className="fixed top-[22px] left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -374,10 +606,10 @@ export const Navigation = () => {
 
             <ThemeToggle />
             
-            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+            <Sheet open={isMenuOpen} onOpenChange={(o) => { setIsMenuOpen(o); if (!o) setMobileQuery(""); }}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="p-2">
-                  <Menu className="w-5 h-5" />
+                <Button variant="ghost" size="sm" className="p-2" aria-label="Open navigation menu">
+                  <Menu className="w-5 h-5" aria-hidden />
                 </Button>
               </SheetTrigger>
               <SheetContent
@@ -390,22 +622,60 @@ export const Navigation = () => {
                     truenorthtradr
                   </SheetTitle>
                 </SheetHeader>
-                
-                <div className="flex-1 py-4 overflow-y-auto overscroll-contain">
+
+                {/* Quick search */}
+                <div className="flex items-center gap-2 border-b border-border px-6 py-3">
+                  <Search className="w-3.5 h-3.5 text-muted-foreground" aria-hidden />
+                  <label htmlFor="mobile-nav-search" className="sr-only">Search navigation links</label>
+                  <input
+                    id="mobile-nav-search"
+                    type="text"
+                    value={mobileQuery}
+                    autoComplete="off"
+                    placeholder="filter routes…"
+                    onChange={(e) => setMobileQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        e.preventDefault();
+                        mobileQuery ? setMobileQuery("") : setIsMenuOpen(false);
+                      }
+                    }}
+                    className="flex-1 bg-transparent border-0 p-0 font-mono text-xs uppercase tracking-wider text-foreground placeholder:text-muted-foreground focus:outline-none"
+                    style={{ borderRadius: 0 }}
+                  />
+                </div>
+
+                <div
+                  ref={mobileListRef}
+                  onKeyDown={handleMobileKeyDown}
+                  className="flex-1 py-4 overflow-y-auto overscroll-contain"
+                >
+                  {!mobileQuery && (
                   <div className="px-4 mb-2">
                     <Link 
                       to="/" 
                       onClick={() => setIsMenuOpen(false)}
-                      className={`flex items-center gap-3 px-4 py-3 font-mono text-sm ${
+                      aria-current={isActive('/') ? 'page' : undefined}
+                      className={`flex items-center gap-3 px-4 py-3 font-mono text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
                         isActive('/') ? 'text-primary' : ''
                       }`}
                     >
-                      <Home className="w-5 h-5" />
+                      <Home className="w-5 h-5" aria-hidden />
                       <span className="font-semibold">Home</span>
                     </Link>
                   </div>
+                  )}
 
-                  {navGroups.map((group) => (
+                  {mobileFilteredGroups.length === 0 && (
+                    <div className="px-6 py-8">
+                      <div className="border border-dashed border-border px-4 py-6 text-center font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                        <span className="block text-foreground">// no_matches</span>
+                        <span className="block mt-1 break-all">query: "{mobileQuery}"</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {mobileFilteredGroups.map((group) => (
                     <div key={group.label} className="px-4 py-3">
                       {group.graphic && (
                         <div className="relative border border-border mb-2">
