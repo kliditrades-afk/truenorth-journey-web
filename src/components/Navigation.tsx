@@ -606,10 +606,10 @@ export const Navigation = () => {
 
             <ThemeToggle />
             
-            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+            <Sheet open={isMenuOpen} onOpenChange={(o) => { setIsMenuOpen(o); if (!o) setMobileQuery(""); }}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="p-2">
-                  <Menu className="w-5 h-5" />
+                <Button variant="ghost" size="sm" className="p-2" aria-label="Open navigation menu">
+                  <Menu className="w-5 h-5" aria-hidden />
                 </Button>
               </SheetTrigger>
               <SheetContent
