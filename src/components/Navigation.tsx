@@ -661,8 +661,6 @@ export const Navigation = () => {
 
                   {mobileFilteredGroups.map((group) => (
                     <div key={group.label} className="px-4 py-3">
-
-                    <div key={group.label} className="px-4 py-3">
                       {group.graphic && (
                         <div className="relative border border-border mb-2">
                           <img
