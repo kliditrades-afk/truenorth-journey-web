@@ -505,6 +505,22 @@ export const Navigation = () => {
     }
   ];
 
+  const mq = mobileQuery.trim().toLowerCase();
+  const mobileFilteredGroups: NavGroup[] = mq
+    ? navGroups
+        .map((g) => ({
+          ...g,
+          items: g.items.filter(
+            (i) =>
+              i.name.toLowerCase().includes(mq) ||
+              (i.description ?? "").toLowerCase().includes(mq) ||
+              i.href.toLowerCase().includes(mq)
+          ),
+        }))
+        .filter((g) => g.items.length > 0)
+    : navGroups;
+
+
   return (
     <nav className="fixed top-[22px] left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
