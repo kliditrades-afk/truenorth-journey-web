@@ -128,7 +128,27 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Dynamic study material pages: /study/{slug}
+    const { data: docs } = await supabase
+      .from("study_materials")
+      .select("slug, updated_at")
+      .eq("is_active", true)
+      .not("slug", "is", null);
+    if (docs) {
+      for (const d of docs as Array<{ slug: string; updated_at: string }>) {
+        if (!d.slug) continue;
+        const lm = (d.updated_at || new Date().toISOString()).split("T")[0];
+        xml += `  <url>\n`;
+        xml += `    <loc>${SITE_URL}/study/${d.slug}</loc>\n`;
+        xml += `    <lastmod>${lm}</lastmod>\n`;
+        xml += `    <changefreq>monthly</changefreq>\n`;
+        xml += `    <priority>0.6</priority>\n`;
+        xml += `  </url>\n`;
+      }
+    }
+
     xml += `</urlset>`;
+
 
     return new Response(xml, {
       status: 200,

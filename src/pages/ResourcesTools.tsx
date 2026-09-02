@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { ExternalLink, Wrench, FileText, Download, Users, Newspaper, LineChart, Terminal, Layers } from "lucide-react";
+import { ExternalLink, Wrench, FileText, Download, Users, Newspaper, LineChart, Terminal, Layers, BookOpen } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { SystemStatusBar } from "@/components/SystemStatusBar";
 import { MobileCommandDock } from "@/components/MobileCommandDock";
@@ -16,6 +17,7 @@ import {
 } from "@/data/resources";
 type StudyMaterial = {
   id: string;
+  slug: string | null;
   title: string;
   description: string | null;
   category: string;
@@ -148,7 +150,7 @@ const ResourcesTools = () => {
       const [m, mn] = await Promise.all([
         supabase
           .from("study_materials")
-          .select("id,title,description,category,file_path,file_name,file_size,author_name,author_image_url")
+          .select("id,slug,title,description,category,file_path,file_name,file_size,author_name,author_image_url")
           .eq("is_active", true)
           .order("display_order", { ascending: true }),
         supabase
@@ -438,16 +440,28 @@ const ResourcesTools = () => {
                           {item.category} // PDF // {formatSize(item.file_size)}
                         </span>
                         <span className="flex items-stretch gap-0 flex-shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => openMaterial(item)}
-                            aria-label={`Open ${item.title} in a new tab`}
-                            className="flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                            style={{ borderRadius: 0 }}
-                          >
-                            <FileText className="w-3 h-3" />
-                            View
-                          </button>
+                          {item.slug ? (
+                            <Link
+                              to={`/study/${item.slug}`}
+                              aria-label={`Read ${item.title} on its own page`}
+                              className="flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                              style={{ borderRadius: 0 }}
+                            >
+                              <BookOpen className="w-3 h-3" />
+                              Read
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => openMaterial(item)}
+                              aria-label={`Open ${item.title} in a new tab`}
+                              className="flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                              style={{ borderRadius: 0 }}
+                            >
+                              <FileText className="w-3 h-3" />
+                              View
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => downloadMaterial(item)}
