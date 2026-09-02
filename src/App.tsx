@@ -24,6 +24,7 @@ const DetailedStats = lazy(() => import("./pages/DetailedStats"));
 const PropReviewDetail = lazy(() => import("./pages/PropReviewDetail"));
 const CertificateDetail = lazy(() => import("./pages/CertificateDetail"));
 const DiscountDetail = lazy(() => import("./pages/DiscountDetail"));
+const StudyMaterialPage = lazy(() => import("./pages/StudyMaterial"));
 const ChatWidget = lazy(() => import("./components/ChatWidget").then(m => ({ default: m.ChatWidget })));
 
 const queryClient = new QueryClient();
@@ -75,6 +76,7 @@ const AnimatedRoutes = () => {
           <Route path="/bad-prop-rules" element={<PageTransition><BadPropRules /></PageTransition>} />
           <Route path="/detailed-stats" element={<PageTransition><DetailedStats /></PageTransition>} />
           <Route path="/cert/:slug" element={<PageTransition><CertificateDetail /></PageTransition>} />
+          <Route path="/study/:slug" element={<PageTransition><StudyMaterialPage /></PageTransition>} />
           <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
         </Routes>
       </AnimatePresence>
