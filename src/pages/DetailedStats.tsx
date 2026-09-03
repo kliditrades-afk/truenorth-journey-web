@@ -489,7 +489,7 @@ export default function DetailedStats() {
       <div className="min-h-screen bg-background">
         <SystemStatusBar />
         <Navigation />
-        <main className="pt-[78px]">
+        <main className="pt-[110px]">
           <div className="container mx-auto px-4 py-12">
             <div className="space-y-8">
               {/* Header skeleton */}
@@ -624,7 +624,7 @@ export default function DetailedStats() {
 
       <Navigation />
       
-      <main className="pt-[78px] relative z-10">
+      <main className="pt-[110px] relative z-10">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
           
           {/* SEO Intro Paragraph */}

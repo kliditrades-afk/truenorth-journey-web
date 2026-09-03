@@ -58,7 +58,7 @@ export default function BadPropRules() {
       <div className="min-h-screen bg-background">
         <SystemStatusBar />
         <Navigation />
-        <main className="pt-[78px]">
+        <main className="pt-[110px]">
           <div className="container mx-auto px-6 py-20">
             <div className="text-center">
               <div className="h-8 bg-muted w-64 mx-auto mb-4" />
@@ -116,7 +116,7 @@ export default function BadPropRules() {
       <SystemStatusBar />
       <Navigation />
       
-      <main className="pt-[78px]">
+      <main className="pt-[110px]">
         <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20">
           {/* Header — Redacted Dossier Style */}
           <header className="mb-12 sm:mb-16">

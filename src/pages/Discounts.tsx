@@ -48,7 +48,7 @@ const Discounts = () => {
       <div className="min-h-screen bg-background">
         <SystemStatusBar />
         <Navigation />
-        <main className="pt-[78px]">
+        <main className="pt-[110px]">
           <div className="container mx-auto px-6 py-20 text-center">
             <div className="h-8 bg-muted w-64 mx-auto mb-4" />
             <div className="h-4 bg-muted w-96 mx-auto" />
@@ -103,7 +103,7 @@ const Discounts = () => {
       <SystemStatusBar />
       <Navigation />
       
-      <main className="pt-[78px]">
+      <main className="pt-[110px]">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {/* Header */}
           <header className="mb-10 sm:mb-14">
