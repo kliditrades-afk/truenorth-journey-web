@@ -204,8 +204,8 @@ const MegaMenu = ({
         aria-controls={menuId}
         aria-label={`${label} menu, ${items.length} links`}
         onClick={() => (isOpen ? close(true) : open(true))}
-        className={`flex items-center gap-1.5 px-3 py-2 font-mono text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
-          hasActiveItem ? 'text-primary' : 'text-muted-foreground'
+        className={`flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider border-b-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+          hasActiveItem ? 'text-foreground border-primary' : 'text-muted-foreground border-transparent'
         }`}
       >
         {label}
