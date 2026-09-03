@@ -495,6 +495,17 @@ export const Navigation = () => {
     }
   ];
 
+  // Breadcrumb context strip — resolves the current route to a terminal-style path.
+  const breadcrumbLabel = (() => {
+    if (location.pathname === "/") return "terminal";
+    for (const g of navGroups) {
+      for (const i of g.items) {
+        if (!i.href.includes("#") && location.pathname.startsWith(i.href)) return `${g.label.toLowerCase().replace(/\s+/g, "_")}/${i.name.toLowerCase().replace(/\s+/g, "_")}`;
+      }
+    }
+    return location.pathname.replace(/^\//, "").replace(/\//g, " › ").replace(/-/g, "_");
+  })();
+
   const mq = mobileQuery.trim().toLowerCase();
   const mobileFilteredGroups: NavGroup[] = mq
     ? navGroups
