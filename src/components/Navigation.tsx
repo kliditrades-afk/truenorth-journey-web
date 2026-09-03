@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, BarChart3, Wrench, Search } from "lucide-react";
+import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, ChevronRight, BarChart3, Wrench, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -381,24 +381,14 @@ const NavLink = ({
   isActive: boolean;
   isExternal?: boolean;
 }) => {
-  const className = `px-3 py-2 font-mono text-xs uppercase tracking-wider ${
-    isActive ? 'text-primary' : 'text-muted-foreground'
+  const className = `px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider border-b-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+    isActive ? 'text-foreground border-primary' : 'text-muted-foreground border-transparent'
   }`;
 
-  const inner = (
-    <span className="relative inline-flex flex-col items-center">
-      <span>{children}</span>
-      <span
-        className={`mt-1 h-[1px] w-full ${isActive ? 'bg-primary' : 'bg-transparent'}`}
-        aria-hidden
-      />
-    </span>
-  );
-
   return isExternal ? (
-    <a href={href} className={className} aria-current={isActive ? 'page' : undefined}>{inner}</a>
+    <a href={href} className={className} aria-current={isActive ? 'page' : undefined}>{children}</a>
   ) : (
-    <Link to={href} className={className} aria-current={isActive ? 'page' : undefined}>{inner}</Link>
+    <Link to={href} className={className} aria-current={isActive ? 'page' : undefined}>{children}</Link>
   );
 };
 
