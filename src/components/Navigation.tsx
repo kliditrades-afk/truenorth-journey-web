@@ -817,6 +817,20 @@ export const Navigation = () => {
         </div>
       </div>
 
+      {/* breadcrumb context strip */}
+      <div className="border-t border-border bg-card/50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Link to="/" className="hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary">home</Link>
+              <ChevronRight className="h-2 w-2 flex-shrink-0" aria-hidden />
+              <span className="text-primary truncate" aria-current="page">{breadcrumbLabel}</span>
+            </div>
+            <span className="hidden sm:block tabular-nums flex-shrink-0">scroll: {Math.round(progress)}%</span>
+          </div>
+        </div>
+      </div>
+
       {/* read progress rail — 1px, no transition */}
       <div className="h-[1px] w-full bg-transparent" aria-hidden>
         <div className="h-full bg-primary" style={{ width: `${progress}%` }} />
