@@ -573,7 +573,7 @@ export const Navigation = () => {
 
               {/* Telemetry metric */}
               <div className="hidden xl:flex flex-col items-end border-l border-border pl-4 leading-none" aria-hidden>
-                <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">expectancy</span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">current_pnl</span>
                 <span className="mt-1 font-mono text-xs font-bold tabular-nums text-success">+$400</span>
               </div>
 
