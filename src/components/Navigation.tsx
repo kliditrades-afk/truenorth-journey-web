@@ -528,16 +528,7 @@ export const Navigation = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 min-w-0" aria-label="truenorthtradr home">
-            <div className="relative hidden sm:flex h-9 w-9 items-center justify-center border-2 border-primary flex-shrink-0" aria-hidden>
-              <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-20">
-                <div className="border-[0.5px] border-primary" />
-                <div className="border-[0.5px] border-primary" />
-                <div className="border-[0.5px] border-primary" />
-                <div className="border-[0.5px] border-primary" />
-              </div>
-              <span className="font-mono text-sm font-bold text-primary">TN</span>
-            </div>
+          <Link to="/" className="flex items-center min-w-0" aria-label="truenorthtradr home">
             <div className="flex flex-col leading-none">
               <span className="font-mono text-base sm:text-lg font-bold tracking-tighter text-foreground uppercase whitespace-nowrap">
                 truenorth<span className="text-primary">tradr</span>
