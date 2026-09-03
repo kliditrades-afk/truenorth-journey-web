@@ -515,15 +515,26 @@ export const Navigation = () => {
     <nav className="fixed top-[22px] left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[56px]">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 min-w-0">
-            <span className="font-display text-base sm:text-lg font-black tracking-tighter text-foreground lowercase whitespace-nowrap">
-              truenorthtradr
-            </span>
-            <span className="hidden sm:inline border border-border px-1.5 py-[1px] font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-              v3.0
-            </span>
+          <Link to="/" className="flex items-center gap-3 min-w-0" aria-label="truenorthtradr home">
+            <div className="relative hidden sm:flex h-9 w-9 items-center justify-center border-2 border-primary flex-shrink-0" aria-hidden>
+              <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-20">
+                <div className="border-[0.5px] border-primary" />
+                <div className="border-[0.5px] border-primary" />
+                <div className="border-[0.5px] border-primary" />
+                <div className="border-[0.5px] border-primary" />
+              </div>
+              <span className="font-mono text-sm font-bold text-primary">TN</span>
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-mono text-base sm:text-lg font-bold tracking-tighter text-foreground uppercase whitespace-nowrap">
+                truenorth<span className="text-primary">tradr</span>
+              </span>
+              <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+                system_terminal <span className="text-primary">v3.0</span>
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Menu */}
@@ -550,13 +561,20 @@ export const Navigation = () => {
                 type="button"
                 onClick={() => setPaletteOpen(true)}
                 aria-label="Open command palette"
-                className="flex items-center gap-2 border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                className="flex items-center gap-2.5 border border-border bg-card px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 style={{ borderRadius: 0 }}
               >
-                <Search className="w-3 h-3" />
-                <span>jump to</span>
-                <span className="border border-border px-1 text-[9px] text-foreground">CTRL K</span>
+                <Search className="w-3.5 h-3.5" />
+                <span>jump to...</span>
+                <span className="border border-border px-1 text-[9px] text-primary">CTRL K</span>
               </button>
+
+              {/* Telemetry metric */}
+              <div className="hidden xl:flex flex-col items-end border-l border-border pl-4 leading-none" aria-hidden>
+                <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">expectancy</span>
+                <span className="mt-1 font-mono text-xs font-bold tabular-nums text-success">+$400</span>
+              </div>
+
               <ThemeToggle />
               <Link to="/detailed-stats">
                 <Button size="sm" className="bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider px-4 py-2">
