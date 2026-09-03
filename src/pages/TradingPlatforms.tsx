@@ -79,7 +79,7 @@ const TradingPlatforms = () => {
       <SystemStatusBar />
       <Navigation />
       
-      <main className="pt-[78px]">
+      <main className="pt-[110px]">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {/* Header */}
           <header className="mb-10 sm:mb-14">

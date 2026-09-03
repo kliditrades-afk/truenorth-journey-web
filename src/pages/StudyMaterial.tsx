@@ -164,7 +164,7 @@ const StudyMaterialPage = () => {
       <SystemStatusBar />
       <Navigation />
 
-      <main className="pt-[78px]">
+      <main className="pt-[110px]">
         <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {loading ? (
             <div className="border border-border bg-card p-6 font-mono text-xs text-muted-foreground max-w-6xl">

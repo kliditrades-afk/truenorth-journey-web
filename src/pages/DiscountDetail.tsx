@@ -87,7 +87,7 @@ export default function DiscountDetail() {
     return (
       <div className="min-h-screen bg-background">
         <SystemStatusBar /><Navigation />
-        <main className="pt-[78px] container mx-auto px-6 py-20 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
+        <main className="pt-[110px] container mx-auto px-6 py-20 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
           loading firm dossier...
         </main>
         <Footer />
@@ -99,7 +99,7 @@ export default function DiscountDetail() {
     return (
       <div className="min-h-screen bg-background">
         <SystemStatusBar /><Navigation />
-        <main className="pt-[78px] container mx-auto px-6 py-20 text-center">
+        <main className="pt-[110px] container mx-auto px-6 py-20 text-center">
           <h1 className="font-mono text-xl mb-4">Firm Not Found</h1>
           <Button onClick={() => navigate("/discounts")} className="font-mono text-xs uppercase">
             <ArrowLeft className="w-3.5 h-3.5 mr-2" /> Back to Discounts
@@ -129,7 +129,7 @@ export default function DiscountDetail() {
       <div className="min-h-screen bg-background grid-bg-subtle pb-32 lg:pb-24">
         <SystemStatusBar />
         <Navigation />
-        <main className="pt-[78px]">
+        <main className="pt-[110px]">
           <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-5xl">
             <Link to="/discounts" className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground hover:text-primary mb-6">
               <ArrowLeft className="w-3 h-3" /> ~/truenorthtradr/discounts/{firm.slug}

@@ -82,7 +82,7 @@ export const Hero = () => {
 
   return (
     <section className="min-h-screen relative overflow-hidden bg-background w-full">
-      <div className="relative z-10 min-h-screen flex flex-col pt-[78px] md:pt-[86px]">
+      <div className="relative z-10 min-h-screen flex flex-col pt-[110px]">
         {/* Asymmetric Hero Brand */}
         <div className="flex-1 flex items-start px-4 sm:px-6 lg:px-8 pt-8 md:pt-16">
           <div className="max-w-7xl mx-auto w-full">
