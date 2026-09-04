@@ -531,12 +531,9 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center min-w-0" aria-label="truenorthtradr home">
-            <div className="flex flex-col leading-none">
+            <div className="flex items-center leading-none">
               <span className="font-mono text-base sm:text-lg font-bold tracking-tighter text-foreground uppercase whitespace-nowrap">
                 truenorth<span className="text-primary">tradr</span>
-              </span>
-              <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-                system_terminal <span className="text-primary">v3.0</span>
               </span>
             </div>
           </Link>
