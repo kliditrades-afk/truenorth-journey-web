@@ -353,6 +353,19 @@ serve(async (req) => {
     const avgPayout = payoutCertificates.length
       ? Math.round(totalPayouts / payoutCertificates.length)
       : 0;
+    // Live PnL exactly as computed on /detailed-stats and in the header telemetry
+    const totalChallengeSpend = (certificates || []).reduce((sum, c) => sum + (c.challenge_account_spend || 0), 0);
+    const currentPnL = totalPayouts - totalChallengeSpend;
+    const roiPercent = totalChallengeSpend > 0
+      ? Math.round((currentPnL / totalChallengeSpend) * 1000) / 10
+      : 0;
+    const fastestPayout = (certificates || [])
+      .map((c) => c.payout_processing_hours)
+      .filter((h): h is number => typeof h === 'number' && h > 0)
+      .sort((a, b) => a - b)[0] || null;
+    const certificateIndex = (certificates || [])
+      .filter((c) => c.slug)
+      .slice(0, 25);
     const effectivePath = currentPath || userContext['current_path'] || null;
     const effectivePageLabel = currentPageLabel || userContext['current_page_label'] || null;
     const effectiveSectionId = currentSectionId || userContext['current_section_id'] || null;
