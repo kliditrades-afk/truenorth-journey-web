@@ -287,7 +287,7 @@ serve(async (req) => {
     const [{ data: studyMaterials }, { data: mentorRoster }] = await Promise.all([
       supabase
         .from('study_materials')
-        .select('title,description,category,file_name')
+        .select('title,description,category,file_name,slug,author_name')
         .eq('is_active', true)
         .order('display_order', { ascending: true }),
       supabase
