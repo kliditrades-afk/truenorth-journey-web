@@ -414,6 +414,7 @@ export const Navigation = () => {
 
   const location = useLocation();
   const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
+  const { pnl, loading: pnlLoading } = useCurrentPnL();
   const [progress, setProgress] = useState(0);
 
   // Read progress rail: shows how far down the current document the visitor is.
@@ -575,7 +576,17 @@ export const Navigation = () => {
               {/* Telemetry metric */}
               <div className="hidden xl:flex flex-col items-end border-l border-border pl-4 leading-none" aria-hidden>
                 <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">current_pnl</span>
-                <span className="mt-1 font-mono text-xs font-bold tabular-nums text-success">+$400</span>
+                <span
+                  className={`mt-1 font-mono text-xs font-bold tabular-nums ${
+                    pnlLoading || pnl === null
+                      ? "text-muted-foreground"
+                      : pnl >= 0
+                        ? "text-success"
+                        : "text-destructive"
+                  }`}
+                >
+                  {pnlLoading || pnl === null ? "--" : formatPnL(pnl)}
+                </span>
               </div>
 
               <ThemeToggle />
