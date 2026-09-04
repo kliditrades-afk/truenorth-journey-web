@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CommandPalette, useCommandPalette } from "./CommandPalette";
+import { useCurrentPnL, formatPnL } from "@/hooks/use-current-pnl";
 import tntAssistIcon from "@/assets/tnt-assist-icon.jpeg";
 import navTradingGraphic from "@/assets/nav-trading.jpg";
 import navPropFirmsGraphic from "@/assets/nav-propfirms.jpg";
