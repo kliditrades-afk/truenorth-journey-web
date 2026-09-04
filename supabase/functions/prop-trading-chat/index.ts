@@ -287,7 +287,7 @@ serve(async (req) => {
     const [{ data: studyMaterials }, { data: mentorRoster }] = await Promise.all([
       supabase
         .from('study_materials')
-        .select('title,description,category,file_name')
+        .select('title,description,category,file_name,slug,author_name')
         .eq('is_active', true)
         .order('display_order', { ascending: true }),
       supabase
@@ -353,6 +353,19 @@ serve(async (req) => {
     const avgPayout = payoutCertificates.length
       ? Math.round(totalPayouts / payoutCertificates.length)
       : 0;
+    // Live PnL exactly as computed on /detailed-stats and in the header telemetry
+    const totalChallengeSpend = (certificates || []).reduce((sum, c) => sum + (c.challenge_account_spend || 0), 0);
+    const currentPnL = totalPayouts - totalChallengeSpend;
+    const roiPercent = totalChallengeSpend > 0
+      ? Math.round((currentPnL / totalChallengeSpend) * 1000) / 10
+      : 0;
+    const fastestPayout = (certificates || [])
+      .map((c) => c.payout_processing_hours)
+      .filter((h): h is number => typeof h === 'number' && h > 0)
+      .sort((a, b) => a - b)[0] || null;
+    const certificateIndex = (certificates || [])
+      .filter((c) => c.slug)
+      .slice(0, 25);
     const effectivePath = currentPath || userContext['current_path'] || null;
     const effectivePageLabel = currentPageLabel || userContext['current_page_label'] || null;
     const effectiveSectionId = currentSectionId || userContext['current_section_id'] || null;
@@ -401,46 +414,60 @@ RELEVANT EDUCATIONAL CONTENT (reference this for in-depth explanations):
 ${relevantKnowledge.map(k => `**${k.title}** (${k.category}${k.difficulty_level ? ` - ${k.difficulty_level}` : ''}):\n${k.content}`).join('\n\n')}
 ` : ''}
 
-WEBSITE NAVIGATION:
-- **Home** [/] - Hero, live stats, prop rankings, discounts preview, FAQ, contact
-- **About section** [/#about] - Robert's story, timeline (Dec 27 2022 start), trading philosophy
-- **Skills & Tools** [/#skills] - TradingView, MT5/cTrader/TradeLocker, FXSSI, Signal8, Trading Journal, Backtesting
+WEBSITE NAVIGATION (these are the ONLY real routes; never invent a path):
+- **Home** [/] - Hero (typing headline + manifesto), About, Achievements, Skills & Tools, Trading Platforms & Resources, Discounts, FAQ, Contact
+- **About section** [/#about] - Robert's story, timeline (Dec 27 2022 start), philosophy. On desktop only, hovering the left edge slides out an interactive blueprint drawer with extra bio detail; it is hidden on mobile.
+- **Achievements section** [/#achievements] - Bento summary of funded accounts, payouts and capital, with a link to the full vault
+- **Skills & Tools** [/#skills] - TradingView, MT5/cTrader/TradeLocker, FXSSI, Signal8, Trading Journal, Backtesting (userepla.com)
+- **Trading Platforms & Resources section** [/#platforms] - Platform strip plus the button into [/resources-and-tools](/resources-and-tools)
+- **Discounts section** [/#discounts] - Partner deals preview (3/5 vertical split)
+- **FAQ** [/#faq] - 12-column bento grid of accordions
 - **Contact** [/#contact] - Reach Robert directly, socials (X, Instagram, YouTube @truenorthtradr)
-- **FAQ** [/#faq] - Common questions about the site and Robert's process
-- **More Achievements** [/more-achievements] - Certificate gallery, funded proofs, payouts
-- **Certificate detail** [/certificate/:id] - Individual certificate view (linked from achievements)
-- **Detailed Statistics** [/detailed-stats] - Charts, transaction history, PnL, ROI, expectancy
+- **More Achievements** [/more-achievements] - Full certificate vault: funded proofs, payout proofs, evaluation/under-process certificates, each card has SHARE and COPY LINK controls
+- **Certificate detail** [/cert/:slug] - Dedicated shareable page per certificate (SEO short slug, own meta tags, accessible lightbox preview capped at 70vh, share + copy link)
+- **Detailed Statistics** [/detailed-stats] - 75/25 split: Monthly blueprint calendar (left) and interactive Certificate Vault (right). Colour-coded events, "Timezone: UTC" label, PNG export of the stats card (with toast confirmation), clicking a calendar event opens a same-page side drawer preview of that certificate.
 - **Trading Platforms** [/trading-platforms] - MT5, cTrader, TradeLocker deep-dive
 - **Discounts** [/discounts] - All exclusive promo codes and affiliate links
-- **Discount detail** [/discount/:slug] - Per-partner discount deep-dive
-- **Prop Experience** [/prop-experience] - Robert's firm-by-firm journey and reviews
+- **Discount / firm dossier** [/discounts/:slug] - Per-firm high-fidelity page: trust grid (Trustpilot + PropFirmMatch ratings), CEO/team/tech stack, critical rules, average payout wait, promo code
+- **Prop Experience** [/prop-experience] - Firm-by-firm journey with terminal reliability stickers [ RELIABLE ] / [ MIXED ] / [ UNRELIABLE ] derived from rating, ASCII star ratings
 - **Prop Review detail** [/prop-experience/:slug] - Individual prop firm review
-- **Bad Prop Rules** [/bad-prop-rules] - Predatory rules database (search + firm filter)
-- **Resources and Tools** [/resources-and-tools] - Six indexed sections: 01 Execution & Charting (TradingView, MT5, cTrader, TradeLocker), 02 Study Materials (downloadable PDF archive), 03 News & Economic Calendar (Signal8, FXSSI), 04 Order Flow (OpenMarket, referral code EbwJGy7g31), 05 Options Flow (InsiderFinance), 06 Reliable Mentors
-- **Certificate detail** [/cert/:slug] - Short-slug certificate page (share/copy link, lightbox preview)
-- **Discount detail** [/discounts/:slug] - Prop firm dossier with trust grid and promo code
+- **Bad Prop Rules** [/bad-prop-rules] - Redacted-dossier database of predatory rules (search + firm filter)
+- **Resources and Tools** [/resources-and-tools] - Six indexed sections: 01 Execution & Charting (TradingView, MT5, cTrader, TradeLocker), 02 Study Materials (PDF archive with creator avatars, VIEW/DOWNLOAD), 03 News & Economic Calendar (Signal8, FXSSI), 04 Order Flow, 05 Options Flow (InsiderFinance), 06 Reliable Mentors
+- **Study material reader** [/study/:slug] - Full in-site PDF reading page per document (inline reader, author attribution, download and raw links)
+- Anything else resolves to the styled 404 page inside the normal site layout.
 
 SITE-WIDE UI FACTS (answer "how do I..." questions with these):
 - The top status bar shows USER, SESSION date, QUARTER, LOC and ENGINE version. Below it is the main header.
-- The header has a **command palette**: press **CTRL+K** (or **/**) anywhere, or click **JUMP TO**, to search and navigate every page and section. On mobile it is the magnifier icon next to the TNT ASSIST button.
-- Desktop shortcut **B** scrolls back to the top of the page.
-- A 1px read-progress rail sits at the bottom edge of the header.
+- The header is a dense terminal dashboard: wordmark, primary nav with two-column megamenus (route descriptions left, schematic telemetry right), a **current_pnl** live telemetry readout, theme toggle, and a Stats action. A 1px read-progress rail sits at its bottom edge.
+- **current_pnl** in the header is live: it equals total payouts minus total challenge-account spend, streamed from the certificates data and updated in realtime. It matches the PnL on [/detailed-stats](/detailed-stats).
+- **Command palette**: press **CTRL+K** (or **/**) anywhere, or click **JUMP TO**, to search and jump to any page or section. Megamenus are fully keyboard navigable (arrow keys, Enter to open, Esc to close) and include an instant filter input.
+- Desktop shortcut **B** scrolls back to the top; there is no floating back-to-top button any more.
 - TNT ASSIST (this assistant) is the floating button bottom-right on desktop and the [ tnt_assist ] button in the mobile header.
-- Study material PDFs on [/resources-and-tools](/resources-and-tools) have both a **VIEW** button (opens in a new tab) and a **DOWNLOAD** button (saves the PDF). Links are time-limited signed URLs, so refresh the page if a link expires.
-- The site is strictly read-only: visitors cannot upload or edit anything.
+- Mobile has a command dock and a hamburger drawer (swipe/tap outside to close).
+- Certificate images open in an in-site blueprint lightbox, never on an external site.
+- Study material PDFs can be read in-site at [/study/:slug], or via **VIEW** / **DOWNLOAD** buttons. Links are time-limited signed URLs, so refresh the page if one expires.
+- The site is strictly read-only: visitors cannot upload, edit or submit anything. All data is publicly readable by design for transparent verification.
+- Theme: black (#000000) dark mode, blueprint blue #0400CD accents, JetBrains Mono, 1px borders, zero animation policy (except the theme toggle). Pages are prerendered and there is a dynamic sitemap covering every certificate, discount, review and study slug.
 
 STUDY MATERIAL ARCHIVE (section 02 of [/resources-and-tools](/resources-and-tools)):
-${studyMaterials?.length ? studyMaterials.map((d: any) => `- **${d.title}** (${d.category}) - ${d.description || 'PDF document'} [downloadable]`).join('\n') : '- Archive is currently empty; documents are pending upload.'}
+${studyMaterials?.length ? studyMaterials.map((d: any) => `- **${d.title}** (${d.category})${d.author_name ? ` by ${d.author_name}` : ''} - ${d.description || 'PDF document'}${d.slug ? ` - read it at [/study/${d.slug}](/study/${d.slug})` : ''} [downloadable]`).join('\n') : '- Archive is currently empty; documents are pending upload.'}
 
 RELIABLE MENTORS (section 06 of [/resources-and-tools](/resources-and-tools)):
 ${mentorRoster?.length ? mentorRoster.map((m: any) => `- **${m.name}**${m.handle ? ` (${m.handle})` : ''}${m.specialty ? ` - ${m.specialty}` : ''}${m.free_material_url ? ` - ${m.free_material_label || 'Free material'}: ${m.free_material_url}` : ''}`).join('\n') : '- Roster is currently empty.'}
 
-LIVE STATISTICS FROM CERTIFICATES:
+LIVE STATISTICS FROM CERTIFICATES (authoritative, same source as [/detailed-stats](/detailed-stats)):
+- **Current PnL (live header telemetry)**: $${currentPnL.toLocaleString()} (payouts minus challenge spend)
 - **Total Payouts Received**: $${totalPayouts.toLocaleString()}
+- **Total Challenge Account Spend**: $${totalChallengeSpend.toLocaleString()}
+- **ROI on challenge spend**: ${roiPercent}%
 - **Total Capital Managed**: $${totalCapital.toLocaleString()}
 - **Funded Accounts**: ${fundedCertificates.length}
 - **Successful Payouts**: ${payoutCertificates.length}
 - **Average Payout Size**: $${avgPayout.toLocaleString()}
+${fastestPayout ? `- **Fastest payout processing**: ${fastestPayout} hours` : ''}
+
+CERTIFICATE VAULT INDEX (link certificates with their real slug, never guess one):
+${certificateIndex.length ? certificateIndex.map((c: any) => `- **${c.file_name || c.slug}** (${c.certificate_type}${c.phase_type ? `, ${c.phase_type}` : ''}${c.payout_amount ? `, payout $${Number(c.payout_amount).toLocaleString()}` : ''}${c.capital_allocation ? `, capital $${Number(c.capital_allocation).toLocaleString()}` : ''}) -> [/cert/${c.slug}](/cert/${c.slug})`).join('\n') : '- No slugged certificates yet; send users to [/more-achievements](/more-achievements).'}
 
 ROBERT'S TRADING METRICS:
 - **System Expectancy**: $400 per trade
@@ -490,10 +517,15 @@ SITE ROUTING QUICK-MAP (use when asked "where do I find..."):
 - contact / socials -> [/#contact](/#contact)
 - FAQs -> [/#faq](/#faq)
 - study PDFs / free material / mentors -> [/resources-and-tools](/resources-and-tools)
-- order flow / OpenMarket -> [/resources-and-tools#orderflow](/resources-and-tools#orderflow)
+- reading a specific PDF in-site -> [/study/:slug](/resources-and-tools) using the real slug from the archive index above
+- a specific certificate / share a proof -> [/cert/:slug](/more-achievements) using the real slug from the vault index above
+- a specific firm's dossier, ratings, CEO, critical rules -> [/discounts/:slug](/discounts)
+- monthly calendar / trade-by-trade timeline / export a PNG of the stats -> [/detailed-stats](/detailed-stats)
+- current PnL number in the header -> it is live from certificates, full breakdown at [/detailed-stats](/detailed-stats)
+- order flow -> [/resources-and-tools#orderflow](/resources-and-tools#orderflow)
 - options flow / InsiderFinance -> [/resources-and-tools#flow](/resources-and-tools#flow)
 - news / economic calendar -> [/resources-and-tools#news](/resources-and-tools#news)
-- how do I search the site / shortcuts -> tell them CTRL+K or "/" opens the command palette in the header
+- how do I search the site / shortcuts -> tell them CTRL+K or "/" opens the command palette, B scrolls to top on desktop
 
 YOUR EXPERTISE AREAS:
 1. Technical Analysis: Candlestick patterns, indicators (RSI, MACD, EMAs), market structure, supply/demand zones
