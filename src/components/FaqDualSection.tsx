@@ -60,7 +60,7 @@ const FIRM_FAQS: Faq[] = [
     a: (
       <>
         No. This is <strong className="text-foreground">truenorthtradr</strong> (without the 'e'). A private portfolio
-        for documenting trading achievements — not affiliated with any commercial "trader" domains.
+        for documenting trading achievements by Robert — not affiliated with any commercial "trader" domains.
       </>
     ),
   },
