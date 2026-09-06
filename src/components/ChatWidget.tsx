@@ -672,7 +672,7 @@ export const ChatWidget = () => {
                   disabled={isLoading}
                   className={cn(
                     "flex-1 min-w-0 border border-border bg-background",
-                    "focus:ring-1 focus:ring-[#E627C0]/40 dark:ring-[#15D3DF]/40 focus-visible:ring-[#E627C0]/40 dark:ring-[#15D3DF]/40 focus:border-[#E627C0]/60 dark:border-[#15D3DF]/60",
+                    "focus:ring-1 focus:ring-[#E627C0]/40 dark:focus:ring-[#15D3DF]/40 focus-visible:ring-[#E627C0]/40 dark:focus-visible:ring-[#15D3DF]/40 focus:border-[#E627C0]/60 dark:focus:border-[#15D3DF]/60",
                     "placeholder:text-muted-foreground/60 font-mono",
                     isMobile ? "text-xs h-9" : "text-sm h-10"
                   )}
