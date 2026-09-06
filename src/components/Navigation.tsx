@@ -609,13 +609,13 @@ export const Navigation = () => {
             </button>
             <button
               onClick={() => window.dispatchEvent(new Event('tnt-assist-open'))}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-2 border border-[#15D3DF] bg-background"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-2 border border-[#E627C0] dark:border-[#15D3DF] bg-background"
               aria-label="Open TNT Assist terminal"
               style={{ borderRadius: 0 }}
             >
               <img src={tntAssistIcon} alt="" className="h-4 w-4 object-cover" />
               <span
-                className="text-[9px] font-bold uppercase tracking-[0.06em] text-[#15D3DF] dark:text-[#15D3DF] leading-none whitespace-nowrap"
+                className="text-[9px] font-bold uppercase tracking-[0.06em] text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] leading-none whitespace-nowrap"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 [ tnt ]

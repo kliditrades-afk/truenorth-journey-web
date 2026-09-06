@@ -11,7 +11,7 @@ const TRADER_FAQS: Faq[] = [
     a: (
       <>
         Look for transparent rules, reasonable drawdown limits, no hidden fees, and verified payout history. Check my{" "}
-        <Link to="/prop-experience" className="text-[#15D3DF] dark:text-[#15D3DF] underline underline-offset-2">
+        <Link to="/prop-experience" className="text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] underline underline-offset-2">
           Prop Firm Reviews
         </Link>{" "}
         for detailed breakdowns.
@@ -44,7 +44,7 @@ const FIRM_FAQS: Faq[] = [
     a: (
       <>
         Yes, if you pick firms with fair rules. Avoid firms with{" "}
-        <Link to="/bad-prop-rules" className="text-[#15D3DF] dark:text-[#15D3DF] underline underline-offset-2">
+        <Link to="/bad-prop-rules" className="text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] underline underline-offset-2">
           Bad Prop Rules
         </Link>{" "}
         that set you up to fail. Use my discount codes to reduce challenge costs.
@@ -92,7 +92,7 @@ const FaqColumn = ({ heading, label, items }: { heading: string; label: string; 
             style={{ fontFamily: "'Roboto Mono', 'JetBrains Mono', monospace" }}
           >
             <span>
-              <span className="text-[#15D3DF] dark:text-[#15D3DF] mr-2">▸</span>
+              <span className="text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] mr-2">▸</span>
               {item.q}
             </span>
             <svg

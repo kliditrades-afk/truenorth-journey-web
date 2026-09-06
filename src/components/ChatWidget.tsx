@@ -404,7 +404,7 @@ export const ChatWidget = () => {
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open TNT Assist terminal"
-            className="group flex items-center gap-2.5 px-4 py-2.5 bg-background border border-[#15D3DF] static-glow"
+            className="group flex items-center gap-2.5 px-4 py-2.5 bg-background border border-[#E627C0] dark:border-[#15D3DF] static-glow"
             style={{ borderRadius: 0 }}
           >
             <img
@@ -413,7 +413,7 @@ export const ChatWidget = () => {
               className="h-6 w-6 object-cover [mix-blend-mode:multiply] dark:[mix-blend-mode:normal]"
             />
             <span
-              className="font-bold uppercase tracking-[0.15em] text-[#15D3DF] dark:text-[#15D3DF] text-xs"
+              className="font-bold uppercase tracking-[0.15em] text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] text-xs"
               style={{ fontFamily: "'JetBrains Mono', 'Roboto Mono', monospace" }}
             >
               [ tnt_assist ]
@@ -440,7 +440,7 @@ export const ChatWidget = () => {
             className={cn(
               "relative overflow-hidden",
               "bg-background",
-              "border border-[#15D3DF] static-glow",
+              "border border-[#E627C0] dark:border-[#15D3DF] static-glow",
               "flex flex-col max-h-[inherit]"
             )}
             style={{ borderRadius: 0 }}
@@ -455,7 +455,7 @@ export const ChatWidget = () => {
               <div className="flex items-center gap-3">
                 <div
                   className={cn(
-                    "relative flex items-center justify-center border border-[#15D3DF]/40",
+                    "relative flex items-center justify-center border border-[#E627C0]/40 dark:border-[#15D3DF]/40",
                     isMobile ? "h-8 w-8" : "h-9 w-9"
                   )}
                   style={{ borderRadius: 0 }}
@@ -466,7 +466,7 @@ export const ChatWidget = () => {
                   <span className={cn("font-bold tracking-wide text-foreground", isMobile ? "text-sm" : "text-base")}>
                     johnny_storm
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.15em] text-[#15D3DF] dark:text-[#15D3DF]">
+                  <span className="text-[10px] uppercase tracking-[0.15em] text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF]">
                     tnt_system &gt; ready
                   </span>
                 </div>
@@ -571,12 +571,12 @@ export const ChatWidget = () => {
                           className={cn(
                             "px-3 py-2 text-xs leading-relaxed border",
                             message.role === "user"
-                              ? "bg-[#15D3DF]/5 border-[#15D3DF]/40 text-foreground"
+                              ? "bg-[#E627C0]/5 dark:bg-[#15D3DF]/5 border-[#E627C0]/40 dark:border-[#15D3DF]/40 text-foreground"
                               : "bg-card border-border/60 text-foreground"
                           )}
                           style={{ borderRadius: 0, fontFamily: "'JetBrains Mono', 'Roboto Mono', monospace" }}
                         >
-                          <span className="text-[10px] uppercase tracking-wider text-[#15D3DF] dark:text-[#15D3DF] mr-2">
+                          <span className="text-[10px] uppercase tracking-wider text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] mr-2">
                             {message.role === "user" ? "user_cmd:" : "tnt_system:"}
                           </span>
                           {message.role === "assistant"
@@ -640,11 +640,11 @@ export const ChatWidget = () => {
                   {isLoading && (
                     <div className="flex justify-start">
                       <div
-                        className="px-3 py-2 text-xs border border-[#15D3DF]/40 bg-card text-[#15D3DF] dark:text-[#15D3DF]"
+                        className="px-3 py-2 text-xs border border-[#E627C0]/40 dark:border-[#15D3DF]/40 bg-card text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF]"
                         style={{ borderRadius: 0, fontFamily: "'JetBrains Mono', monospace" }}
                       >
                         <span className="text-[10px] uppercase tracking-wider mr-2">processing...</span>
-                        <span className="inline-block w-2 h-3 bg-[#15D3DF] dark:bg-[#15D3DF] align-middle" />
+                        <span className="inline-block w-2 h-3 bg-[#E627C0] dark:bg-[#15D3DF] dark:bg-[#15D3DF] align-middle" />
                       </div>
                     </div>
                   )}
@@ -654,11 +654,11 @@ export const ChatWidget = () => {
 
             {/* Input Bar — terminal prompt */}
             <div className={cn(
-              "flex items-center gap-2 border-t border-[#15D3DF]/30 bg-card",
+              "flex items-center gap-2 border-t border-[#E627C0]/30 dark:border-[#15D3DF]/30 bg-card",
               isMobile ? "p-2" : "p-2.5"
             )}>
               <span
-                className="text-[#15D3DF] dark:text-[#15D3DF] font-bold text-xs leading-none shrink-0 flex items-center"
+                className="text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] font-bold text-xs leading-none shrink-0 flex items-center"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 &gt;
@@ -672,7 +672,7 @@ export const ChatWidget = () => {
                   disabled={isLoading}
                   className={cn(
                     "flex-1 min-w-0 border border-border bg-background",
-                    "focus:ring-1 focus:ring-[#15D3DF]/40 focus-visible:ring-[#15D3DF]/40 focus:border-[#15D3DF]/60",
+                    "focus:ring-1 focus:ring-[#E627C0]/40 dark:focus:ring-[#15D3DF]/40 focus-visible:ring-[#E627C0]/40 dark:focus-visible:ring-[#15D3DF]/40 focus:border-[#E627C0]/60 dark:focus:border-[#15D3DF]/60",
                     "placeholder:text-muted-foreground/60 font-mono",
                     isMobile ? "text-xs h-9" : "text-sm h-10"
                   )}
@@ -683,7 +683,7 @@ export const ChatWidget = () => {
                   disabled={!input.trim() || isLoading}
                   size="icon"
                   className={cn(
-                    "shrink-0 bg-[#15D3DF] hover:bg-[#15D3DF]/90 text-white",
+                    "shrink-0 bg-[#E627C0] dark:bg-[#15D3DF] hover:bg-[#E627C0]/90 dark:bg-[#15D3DF]/90 text-white",
                     "disabled:opacity-30",
                     isMobile ? "h-9 w-9" : "h-10 w-10"
                   )}
