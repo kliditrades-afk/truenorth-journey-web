@@ -22,7 +22,7 @@ export const MobileCommandDock = () => {
               key={path}
               to={path}
               className={`flex flex-col items-center gap-0.5 px-3 py-1 font-mono text-[9px] uppercase tracking-wider ${
-                active ? "text-[#0400cd] dark:text-[#4d6fff]" : "text-muted-foreground"
+                active ? "text-[#15D3DF] dark:text-[#15D3DF]" : "text-muted-foreground"
               }`}
             >
               <Icon className="w-4 h-4" />
