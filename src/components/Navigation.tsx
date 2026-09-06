@@ -531,8 +531,8 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center min-w-0" aria-label="truenorthtradr home">
-            <div className="flex items-center leading-none">
-              <span className="font-mono text-base sm:text-lg font-bold tracking-tighter text-foreground uppercase whitespace-nowrap">
+            <div className="flex items-center leading-none min-w-0">
+              <span className="font-mono text-xs sm:text-sm md:text-base font-bold tracking-tight sm:tracking-tighter text-foreground uppercase truncate sm:whitespace-nowrap">
                 truenorth<span className="text-primary">tradr</span>
               </span>
             </div>
@@ -597,25 +597,25 @@ export const Navigation = () => {
           </div>
 
           {/* Mobile */}
-          <div className="lg:hidden flex items-center justify-between gap-1.5">
+          <div className="lg:hidden flex items-center justify-end gap-1 sm:gap-1.5 min-w-0">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
-              className="inline-flex items-center justify-center h-9 w-9 border border-border bg-background"
+              className="inline-flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 border border-border bg-background"
               style={{ borderRadius: 0 }}
             >
-              <Search className="w-4 h-4 text-muted-foreground" />
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground" />
             </button>
             <button
               onClick={() => window.dispatchEvent(new Event('tnt-assist-open'))}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-2 border border-[#E627C0] dark:border-[#15D3DF] bg-background"
+              className="inline-flex items-center justify-center gap-1 h-8 px-1.5 sm:h-9 sm:px-2 border border-[#E627C0] dark:border-[#15D3DF] bg-background"
               aria-label="Open TNT Assist terminal"
               style={{ borderRadius: 0 }}
             >
-              <img src={tntAssistIcon} alt="" className="h-4 w-4 object-cover" />
+              <img src={tntAssistIcon} alt="" className="h-3.5 w-3.5 sm:h-4 sm:w-4 object-cover" />
               <span
-                className="text-[9px] font-bold uppercase tracking-[0.06em] text-[#E627C0] dark:text-[#15D3DF] dark:text-[#15D3DF] leading-none whitespace-nowrap"
+                className="hidden sm:inline text-[9px] font-bold uppercase tracking-[0.06em] text-[#E627C0] dark:text-[#15D3DF] leading-none whitespace-nowrap"
                 style={{ fontFamily: "'JetBrains Mono', monospace" }}
               >
                 [ tnt ]
