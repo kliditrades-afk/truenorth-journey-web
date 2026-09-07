@@ -1281,72 +1281,83 @@ export default function DetailedStats() {
       </main>
       <Footer />
       <MobileCommandDock />
-      {/* Hidden Export Card */}
+      {/* Hidden Export Card — blueprint terminal, cyan/magenta */}
       <div className="fixed -left-[9999px] top-0">
-        <div 
+        <div
           ref={exportCardRef}
-          className="w-[700px] p-0 rounded-2xl overflow-hidden"
-          style={{ background: "linear-gradient(145deg, hsl(222, 47%, 8%), hsl(222, 47%, 4%))" }}
+          className="w-[760px] p-0 overflow-hidden"
+          style={{
+            background: "#000000",
+            border: "1px solid rgba(21,211,223,0.35)",
+            fontFamily: "'JetBrains Mono','Roboto Mono',monospace",
+          }}
         >
-          {/* Top accent bar */}
-          <div className="h-1.5" style={{ background: "linear-gradient(90deg, hsl(241, 100%, 50%), hsl(280, 80%, 50%), hsl(241, 100%, 50%))" }} />
-          
+          {/* Top accent rule */}
+          <div className="h-[3px]" style={{ background: "linear-gradient(90deg, #15D3DF 0%, #15D3DF 50%, #E627C0 50%, #E627C0 100%)" }} />
+
           <div className="p-8">
             {/* Export Header */}
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/10">
+            <div className="flex items-center gap-4 pb-5 mb-6" style={{ borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
+              <div className="w-12 h-12 overflow-hidden" style={{ border: "1px solid rgba(21,211,223,0.45)" }}>
                 <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
               </div>
               <div className="flex-1">
-                <h2 className="text-xl font-bold text-white font-mono tracking-tight">truenorthtradr</h2>
-                <p className="text-xs text-white/50">Funded Account Statistics Dashboard</p>
+                <h2 className="text-xl font-bold tracking-tight" style={{ color: "#15D3DF" }}>truenorthtradr</h2>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-white/45">// funded_account_telemetry</p>
               </div>
               <div className="text-right">
-                <p className="text-[10px] text-white/40 uppercase tracking-wider">Generated</p>
-                <p className="text-sm text-white/80 font-mono">{currentDate}</p>
+                <p className="text-[9px] uppercase tracking-[0.2em]" style={{ color: "#E627C0" }}>generated</p>
+                <p className="text-xs text-white/75">{currentDate}</p>
               </div>
             </div>
 
             {/* Hero stat */}
-            <div className="mb-6 p-5 rounded-xl text-center" style={{ background: "linear-gradient(135deg, hsl(241, 100%, 40% / 0.15), hsl(280, 80%, 50% / 0.1))" }}>
-              <p className="text-[10px] text-white/50 uppercase tracking-widest mb-1">Current PnL</p>
-              <p className={`text-4xl font-bold font-mono ${currentPnL >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+            <div
+              className="mb-5 p-6 text-center"
+              style={{
+                border: `1px solid ${currentPnL >= 0 ? "rgba(21,211,223,0.45)" : "rgba(230,39,192,0.45)"}`,
+                background: currentPnL >= 0 ? "rgba(21,211,223,0.06)" : "rgba(230,39,192,0.06)",
+              }}
+            >
+              <p className="text-[9px] uppercase tracking-[0.35em] text-white/45 mb-2">current_pnl</p>
+              <p className="text-5xl font-bold" style={{ color: currentPnL >= 0 ? "#15D3DF" : "#E627C0" }}>
                 {formatLargeCurrency(currentPnL)}
               </p>
-              <p className="text-xs text-white/40 mt-1">
-                ROI: <span className={`font-mono font-semibold ${roiPercent >= 0 ? "text-emerald-400" : "text-red-400"}`}>{roiPercent}%</span>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-white/40 mt-3">
+                roi <span style={{ color: roiPercent >= 0 ? "#15D3DF" : "#E627C0" }}>{roiPercent}%</span>
               </p>
             </div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-3 gap-3 mb-6">
-              <ExportStatBox label="Current Funded" value={formatLargeCurrency(currentFundedAmount)} color="hsl(241, 100%, 50%)" />
-              <ExportStatBox label="Total Payouts" value={formatLargeCurrency(totalPayouts)} color="hsl(142, 76%, 36%)" />
-              <ExportStatBox label="Challenge Spend" value={formatLargeCurrency(totalChallengeSpend)} color="hsl(0, 84%, 60%)" />
+            <div className="grid grid-cols-3 gap-[1px] mb-5" style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.12)" }}>
+              <ExportStatBox label="current_funded" value={formatLargeCurrency(currentFundedAmount)} color="#15D3DF" />
+              <ExportStatBox label="total_payouts" value={formatLargeCurrency(totalPayouts)} color="#15D3DF" />
+              <ExportStatBox label="challenge_spend" value={formatLargeCurrency(totalChallengeSpend)} color="#E627C0" />
             </div>
 
             {/* Metrics Row */}
-            <div className="grid grid-cols-7 gap-2 mb-6">
-              <ExportMetric label="Evaluations" value={totalEvaluations} />
-              <ExportMetric label="Active" value={activeEvaluations} />
-              <ExportMetric label="Funded" value={activeFundedAccs} />
-              <ExportMetric label="Failed" value={failedChallenges} />
-              <ExportMetric label="Under Process" value={underProcessCount} />
-              <ExportMetric label="Payouts" value={totalPayoutCount} />
-              <ExportMetric label="Pass Rate" value={`${completeChallengePassRate}%`} />
+            <div className="grid grid-cols-7 gap-[1px] mb-6" style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.12)" }}>
+              <ExportMetric label="evals" value={totalEvaluations} />
+              <ExportMetric label="active" value={activeEvaluations} />
+              <ExportMetric label="funded" value={activeFundedAccs} />
+              <ExportMetric label="failed" value={failedChallenges} accent />
+              <ExportMetric label="pending" value={underProcessCount} />
+              <ExportMetric label="payouts" value={totalPayoutCount} />
+              <ExportMetric label="pass_rate" value={`${completeChallengePassRate}%`} />
             </div>
 
             {/* Export Footer */}
-            <div className="flex items-center justify-between pt-5 border-t border-white/10">
+            <div className="flex items-center justify-between pt-5" style={{ borderTop: "1px solid rgba(255,255,255,0.12)" }}>
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="text-[10px] text-white/50 uppercase tracking-wider">Live Data</span>
+                <div className="w-1.5 h-1.5" style={{ background: "#15D3DF" }} />
+                <span className="text-[9px] uppercase tracking-[0.25em] text-white/45">live_data · utc</span>
               </div>
-              <p className="text-xs text-white/30 font-mono">truenorthtradr.com/detailed-stats</p>
+              <p className="text-[10px]" style={{ color: "rgba(230,39,192,0.7)" }}>truenorthtradr.com/detailed-stats</p>
             </div>
           </div>
         </div>
       </div>
+
     </div>
     </>
   );
