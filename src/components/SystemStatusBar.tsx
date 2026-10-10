@@ -7,7 +7,7 @@ const ROUTE_MAP: Record<string, string> = {
   "/prop-experience": "~/truenorthtradr/prop-experience",
   "/bad-prop-rules": "~/truenorthtradr/bad-prop-rules",
   "/discounts": "~/truenorthtradr/discounts",
-  "/trading-platforms": "~/truenorthtradr/platforms",
+  "/resources-and-tools": "~/truenorthtradr/resources",
   "/more-achievements": "~/truenorthtradr/achievements",
 };
 

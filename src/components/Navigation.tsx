@@ -483,8 +483,8 @@ export const Navigation = () => {
       ],
       items: [
         { name: "Discounts", href: "/discounts", icon: Tag, description: "Promo codes" },
-        { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
-        { name: "Resources & Tools", href: "/resources-and-tools", icon: Wrench, description: "Study docs, order flow, mentors" },
+        { name: "Resources & Tools", href: "/resources-and-tools", icon: Wrench, description: "Platforms, study docs, order flow, mentors" },
+
       ],
       featuredContent: {
         title: "The Trading Pit",
