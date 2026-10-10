@@ -629,100 +629,121 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
       <div className="fixed -left-[9999px] top-0" aria-hidden="true">
         <div
           ref={exportRef}
-          className="w-[760px] rounded-2xl overflow-hidden"
+          className="w-[760px] overflow-hidden"
           style={{
-            background: "linear-gradient(145deg, hsl(222, 47%, 8%), hsl(222, 47%, 4%))",
+            background: "#000000",
+            border: "1px solid rgba(21,211,223,0.35)",
             fontFamily: "'JetBrains Mono','Roboto Mono',monospace",
           }}
         >
           <div
-            className="h-1.5"
+            className="h-[3px]"
             style={{
               background:
-                "linear-gradient(90deg, hsl(241, 100%, 50%), hsl(280, 80%, 50%), hsl(241, 100%, 50%))",
+                "linear-gradient(90deg, #15D3DF 0%, #15D3DF 50%, #E627C0 50%, #E627C0 100%)",
             }}
           />
           <div className="p-8 text-white">
             {/* Header */}
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/10">
+            <div
+              className="flex items-center gap-4 pb-5 mb-6"
+              style={{ borderBottom: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              <div className="w-12 h-12 overflow-hidden" style={{ border: "1px solid rgba(21,211,223,0.45)" }}>
                 <img src={tntLogo} alt="truenorthtradr" className="w-full h-full object-contain" />
               </div>
               <div className="flex-1">
-                <h2 className="text-xl font-bold tracking-tight">truenorthtradr</h2>
-                <p className="text-xs text-white/50">Monthly Account Lifecycle Report</p>
+                <h2 className="text-xl font-bold tracking-tight" style={{ color: "#15D3DF" }}>
+                  truenorthtradr
+                </h2>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-white/45">
+                  // monthly_account_lifecycle_report
+                </p>
               </div>
               <div className="text-right">
-                <p className="text-[10px] text-white/40 uppercase tracking-wider">Month (UTC)</p>
-                <p className="text-sm text-white/80">{monthLabel(cursor)}</p>
+                <p className="text-[9px] uppercase tracking-[0.2em]" style={{ color: "#E627C0" }}>
+                  month (utc)
+                </p>
+                <p className="text-xs text-white/75">{monthLabel(cursor)}</p>
               </div>
             </div>
 
             {/* Hero PnL */}
             <div
-              className="mb-5 p-5 rounded-xl text-center"
+              className="mb-5 p-6 text-center"
               style={{
-                background:
-                  "linear-gradient(135deg, hsl(241, 100%, 40% / 0.15), hsl(280, 80%, 50% / 0.10))",
+                border: `1px solid ${monthlyPnL >= 0 ? "rgba(21,211,223,0.45)" : "rgba(230,39,192,0.45)"}`,
+                background: monthlyPnL >= 0 ? "rgba(21,211,223,0.06)" : "rgba(230,39,192,0.06)",
               }}
             >
-              <p className="text-[10px] text-white/50 uppercase tracking-widest mb-1">Monthly PnL</p>
+              <p className="text-[9px] uppercase tracking-[0.35em] text-white/45 mb-2">monthly_pnl</p>
               <p
-                className="text-4xl font-bold"
-                style={{ color: monthlyPnL >= 0 ? "#34d399" : "#f87171" }}
+                className="text-5xl font-bold"
+                style={{ color: monthlyPnL >= 0 ? "#15D3DF" : "#E627C0" }}
               >
                 {fmtUSD(monthlyPnL)}
               </p>
-              <p className="text-xs text-white/40 mt-1">
-                ROI:{" "}
-                <span style={{ color: monthlyROI >= 0 ? "#34d399" : "#f87171" }}>
-                  {monthlyROI}%
-                </span>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-white/40 mt-3">
+                roi{" "}
+                <span style={{ color: monthlyROI >= 0 ? "#15D3DF" : "#E627C0" }}>{monthlyROI}%</span>
               </p>
             </div>
 
             {/* Summary boxes */}
-            <div className="grid grid-cols-3 gap-3 mb-5">
-              <div className="p-4 rounded-lg" style={{ backgroundColor: "hsl(142,76%,36% / 0.15)" }}>
-                <p className="text-xs text-white/70 mb-1">Payouts</p>
-                <p className="text-lg font-bold">{fmtUSD(monthlyPayoutTotal)}</p>
+            <div
+              className="grid grid-cols-3 gap-[1px] mb-5"
+              style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              <div className="p-4" style={{ backgroundColor: "#000000", border: "1px solid rgba(21,211,223,0.4)" }}>
+                <p className="text-[9px] uppercase tracking-[0.2em] text-white/45 mb-1.5">payouts</p>
+                <p className="text-xl font-bold font-mono" style={{ color: "#15D3DF" }}>
+                  {fmtUSD(monthlyPayoutTotal)}
+                </p>
               </div>
-              <div className="p-4 rounded-lg" style={{ backgroundColor: "hsl(0,84%,60% / 0.15)" }}>
-                <p className="text-xs text-white/70 mb-1">Spend</p>
-                <p className="text-lg font-bold">{fmtUSD(monthlySpendTotal)}</p>
+              <div className="p-4" style={{ backgroundColor: "#000000", border: "1px solid rgba(230,39,192,0.4)" }}>
+                <p className="text-[9px] uppercase tracking-[0.2em] text-white/45 mb-1.5">spend</p>
+                <p className="text-xl font-bold font-mono" style={{ color: "#E627C0" }}>
+                  {fmtUSD(monthlySpendTotal)}
+                </p>
               </div>
-              <div className="p-4 rounded-lg" style={{ backgroundColor: "hsl(241,100%,50% / 0.15)" }}>
-                <p className="text-xs text-white/70 mb-1">Funded Allocated</p>
-                <p className="text-lg font-bold">{fmtUSD(monthlyFundingTotal)}</p>
+              <div className="p-4" style={{ backgroundColor: "#000000", border: "1px solid rgba(21,211,223,0.4)" }}>
+                <p className="text-[9px] uppercase tracking-[0.2em] text-white/45 mb-1.5">funded_allocated</p>
+                <p className="text-xl font-bold font-mono" style={{ color: "#15D3DF" }}>
+                  {fmtUSD(monthlyFundingTotal)}
+                </p>
               </div>
             </div>
 
             {/* Events table */}
-            <div className="rounded-lg overflow-hidden border border-white/10">
-              <div className="grid grid-cols-12 gap-2 px-3 py-2 bg-white/5 text-[10px] uppercase tracking-wider text-white/50">
-                <div className="col-span-1">Day</div>
-                <div className="col-span-2">Event</div>
-                <div className="col-span-5">File</div>
-                <div className="col-span-2">Phase</div>
-                <div className="col-span-2 text-right">Amount</div>
+            <div className="overflow-hidden" style={{ border: "1px solid rgba(21,211,223,0.28)" }}>
+              <div
+                className="grid grid-cols-12 gap-2 px-3 py-2 text-[9px] uppercase tracking-[0.2em] text-white/45"
+                style={{ background: "rgba(21,211,223,0.06)", borderBottom: "1px solid rgba(21,211,223,0.28)" }}
+              >
+                <div className="col-span-1">day</div>
+                <div className="col-span-2">event</div>
+                <div className="col-span-5">file</div>
+                <div className="col-span-2">phase</div>
+                <div className="col-span-2 text-right">amount</div>
               </div>
               <div className="max-h-[520px]">
                 {monthEventList.length === 0 && (
-                  <div className="px-3 py-6 text-center text-[11px] text-white/40 uppercase tracking-wider">
-                    No events recorded for this month
+                  <div className="px-3 py-6 text-center text-[11px] uppercase tracking-wider text-white/35">
+                    &gt; no events recorded for this month
                   </div>
                 )}
                 {monthEventList.map((r, i) => {
                   const color =
                     r.type === "PURCHASE_DATE"
-                      ? "#f87171"
+                      ? "#E627C0"
                       : r.type === "PAYOUT_DATE"
-                      ? "#34d399"
-                      : "#a7f3d0";
+                      ? "#15D3DF"
+                      : "rgba(255,255,255,0.75)";
                   return (
                     <div
                       key={i}
-                      className="grid grid-cols-12 gap-2 px-3 py-2 text-[11px] border-t border-white/5"
+                      className="grid grid-cols-12 gap-2 px-3 py-2 text-[11px]"
+                      style={{ borderTop: i === 0 ? "none" : "1px solid rgba(255,255,255,0.08)" }}
                     >
                       <div className="col-span-1 text-white/80">{r.day}</div>
                       <div className="col-span-2" style={{ color }}>
@@ -745,14 +766,19 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between pt-5 mt-5 border-t border-white/10">
+            <div
+              className="flex items-center justify-between pt-5 mt-5"
+              style={{ borderTop: "1px solid rgba(255,255,255,0.12)" }}
+            >
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="text-[10px] text-white/50 uppercase tracking-wider">
-                  UTC · Live Data
+                <div className="w-1.5 h-1.5" style={{ background: "#15D3DF" }} />
+                <span className="text-[9px] uppercase tracking-[0.25em] text-white/45">
+                  live_data · utc
                 </span>
               </div>
-              <p className="text-xs text-white/30">truenorthtradr.com/detailed-stats</p>
+              <p className="text-[10px]" style={{ color: "rgba(230,39,192,0.7)" }}>
+                truenorthtradr.com/detailed-stats
+              </p>
             </div>
           </div>
         </div>
