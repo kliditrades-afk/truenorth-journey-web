@@ -48,9 +48,6 @@ export const TradingPlatformsSection = () => {
                   ) : (
                     <Icon className="w-8 h-8 text-primary" />
                   )}
-                  <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
                 <h3 className="font-mono text-sm font-bold text-foreground mb-1">{tool.name}</h3>
                 <p className="text-xs text-muted-foreground font-body">{tool.description}</p>
