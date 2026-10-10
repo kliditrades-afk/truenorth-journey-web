@@ -71,7 +71,7 @@ const SectionHead = ({
   </header>
 );
 
-const ResourceCard = ({ tool, index, prefix }: { tool: ResourceItem; index: number; prefix: string }) => {
+const ResourceCard = ({ tool }: { tool: ResourceItem }) => {
   const Icon = tool.icon;
   return (
     <a
@@ -88,9 +88,6 @@ const ResourceCard = ({ tool, index, prefix }: { tool: ResourceItem; index: numb
             Icon && <Icon className="w-5 h-5 text-primary" />
           )}
         </div>
-        <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-          {prefix}_{String(index + 1).padStart(3, "0")}
-        </span>
       </div>
       <h3 className="font-mono text-sm font-bold text-foreground uppercase tracking-wider mb-1 break-words">
         {tool.name}
@@ -341,13 +338,13 @@ const ResourcesTools = () => {
             <nav aria-label="Section index" className="border-t border-border">
               <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0">
                 {[
-                  ["execution", "01", "EXECUTION"],
-                  ["study", "02", "STUDY_MATERIAL"],
-                  ["news", "03", "NEWS_CALENDAR"],
-                  ["orderflow", "04", "ORDER_FLOW"],
-                  ["flow", "05", "OPTIONS_FLOW"],
-                  ["mentors", "06", "MENTORS"],
-                ].map(([id, num, label]) => {
+                  ["execution", "EXECUTION"],
+                  ["study", "STUDY_MATERIAL"],
+                  ["news", "NEWS_CALENDAR"],
+                  ["orderflow", "ORDER_FLOW"],
+                  ["flow", "OPTIONS_FLOW"],
+                  ["mentors", "MENTORS"],
+                ].map(([id, label]) => {
                   const active = activeSection === id;
                   return (
                     <li key={id} className="border-r border-b border-border -mr-[1px] -mb-[1px]">
@@ -358,7 +355,6 @@ const ResourcesTools = () => {
                           active ? "text-primary bg-muted/40" : "text-muted-foreground hover:text-primary"
                         }`}
                       >
-                        <span className="tabular-nums text-border">{num}</span>
                         <span className="truncate">{label}</span>
                         <span className={`ml-auto w-1 h-1 flex-shrink-0 ${active ? "bg-primary" : "bg-transparent"}`} aria-hidden />
                       </a>
@@ -373,15 +369,15 @@ const ResourcesTools = () => {
           <section className="mb-14 sm:mb-20">
             <SectionHead
               id="execution"
-              tag="SECTION 01"
+              tag="TERMINALS"
               title="Execution &amp; Charting"
               accent="Platforms"
               icon={Terminal}
               blurb="Where analysis is drawn and orders are sent. Prop firm accounts are almost always served through one of these terminals."
             />
             <div className={gridCls}>
-              {executionPlatforms.map((tool, i) => (
-                <ResourceCard key={tool.name} tool={tool} index={i} prefix="EXE" />
+              {executionPlatforms.map((tool) => (
+                <ResourceCard key={tool.name} tool={tool} />
               ))}
             </div>
           </section>
@@ -390,7 +386,7 @@ const ResourcesTools = () => {
           <section className="mb-14 sm:mb-20">
             <SectionHead
               id="study"
-              tag="SECTION 02"
+              tag="ARCHIVE"
               title="Study"
               accent="Materials"
               icon={FileText}
@@ -423,7 +419,7 @@ const ResourcesTools = () => {
                             </span>
                           )}
                           <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground leading-tight break-words">
-                            {item.author_name || `DOC_${String(i + 1).padStart(3, "0")}`}
+                            {item.author_name || "// unattributed"}
                           </span>
                         </span>
                         <span className="flex-1 min-w-0">
@@ -485,15 +481,15 @@ const ResourcesTools = () => {
           <section className="mb-14 sm:mb-20">
             <SectionHead
               id="news"
-              tag="SECTION 03"
+              tag="MACRO_DATA"
               title="News &amp; Economic Calendar"
               accent="Platforms"
               icon={Newspaper}
               blurb="Macro event timing and sentiment context. Used to decide when not to be in the market."
             />
             <div className={gridCls}>
-              {newsPlatforms.map((tool, i) => (
-                <ResourceCard key={tool.name} tool={tool} index={i} prefix="NWS" />
+              {newsPlatforms.map((tool) => (
+                <ResourceCard key={tool.name} tool={tool} />
               ))}
             </div>
           </section>
@@ -502,15 +498,15 @@ const ResourcesTools = () => {
           <section className="mb-14 sm:mb-20">
             <SectionHead
               id="orderflow"
-              tag="SECTION 04"
+              tag="DEPTH_OF_MARKET"
               title="Order Flow"
               accent="Softwares"
               icon={Layers}
               blurb="Depth-of-market tooling: Level 2 ladders, footprint and live liquidity tracking."
             />
             <div className={gridCls}>
-              {orderFlowPlatforms.map((tool, i) => (
-                <ResourceCard key={tool.name} tool={tool} index={i} prefix="ORD" />
+              {orderFlowPlatforms.map((tool) => (
+                <ResourceCard key={tool.name} tool={tool} />
               ))}
             </div>
           </section>
@@ -519,15 +515,15 @@ const ResourcesTools = () => {
           <section className="mb-14 sm:mb-20">
             <SectionHead
               id="flow"
-              tag="SECTION 05"
+              tag="INSTITUTIONAL_FLOW"
               title="Options Flow"
               accent="Platforms"
               icon={LineChart}
               blurb="Institutional positioning: unusual options activity, dark pool prints and flow-based bias."
             />
             <div className={gridCls}>
-              {optionsFlowPlatforms.map((tool, i) => (
-                <ResourceCard key={tool.name} tool={tool} index={i} prefix="FLW" />
+              {optionsFlowPlatforms.map((tool) => (
+                <ResourceCard key={tool.name} tool={tool} />
               ))}
             </div>
           </section>
@@ -536,7 +532,7 @@ const ResourcesTools = () => {
           <section className="mb-10 sm:mb-14">
             <SectionHead
               id="mentors"
-              tag="SECTION 06"
+              tag="ROSTER"
               title="Reliable"
               accent="Mentors"
               icon={Users}
@@ -552,7 +548,7 @@ const ResourcesTools = () => {
                   &gt; roster empty — entries pending.
                 </div>
               ) : (
-                mentors.map((mentor, i) => {
+                mentors.map((mentor) => {
                   const socials = [
                     ["X", mentor.twitter_url],
                     ["YOUTUBE", mentor.youtube_url],
@@ -578,9 +574,6 @@ const ResourcesTools = () => {
                             <Users className="w-5 h-5 text-primary" />
                           )}
                         </div>
-                        <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-                          MTR_{String(i + 1).padStart(3, "0")}
-                        </span>
                       </div>
 
                       <h3 className="font-mono text-sm font-bold text-foreground uppercase tracking-wider break-words">
