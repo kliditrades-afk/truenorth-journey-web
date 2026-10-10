@@ -255,7 +255,7 @@ export const BlueprintCalendar = ({ certificates }: Props) => {
       const dataUrl = await toPng(exportRef.current, {
         pixelRatio: 3,
         cacheBust: true,
-        backgroundColor: "hsl(222, 47%, 6%)",
+        backgroundColor: "#000000",
       });
       const a = document.createElement("a");
       a.href = dataUrl;
