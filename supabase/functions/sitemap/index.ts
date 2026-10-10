@@ -17,7 +17,7 @@ const PAGE_TABLE_MAP: Record<string, string | null> = {
   "/prop-experience": "prop_reviews",
   "/bad-prop-rules": "bad_prop_rules",
   "/discounts": "discounts",
-  "/trading-platforms": null,
+  "/resources-and-tools": null,
 };
 
 const PAGE_PRIORITY: Record<string, string> = {
@@ -27,7 +27,7 @@ const PAGE_PRIORITY: Record<string, string> = {
   "/prop-experience": "0.8",
   "/bad-prop-rules": "0.7",
   "/discounts": "0.9",
-  "/trading-platforms": "0.6",
+  "/resources-and-tools": "0.7",
 };
 
 const PAGE_CHANGEFREQ: Record<string, string> = {
@@ -37,7 +37,7 @@ const PAGE_CHANGEFREQ: Record<string, string> = {
   "/prop-experience": "monthly",
   "/bad-prop-rules": "monthly",
   "/discounts": "weekly",
-  "/trading-platforms": "monthly",
+  "/resources-and-tools": "weekly",
 };
 
 Deno.serve(async (req) => {

@@ -426,7 +426,7 @@ WEBSITE NAVIGATION (these are the ONLY real routes; never invent a path):
 - **More Achievements** [/more-achievements] - Full certificate vault: funded proofs, payout proofs, evaluation/under-process certificates, each card has SHARE and COPY LINK controls
 - **Certificate detail** [/cert/:slug] - Dedicated shareable page per certificate (SEO short slug, own meta tags, accessible lightbox preview capped at 70vh, share + copy link)
 - **Detailed Statistics** [/detailed-stats] - 75/25 split: Monthly blueprint calendar (left) and interactive Certificate Vault (right). Colour-coded events, "Timezone: UTC" label, PNG export of the stats card (with toast confirmation), clicking a calendar event opens a same-page side drawer preview of that certificate.
-- **Trading Platforms** [/trading-platforms] - MT5, cTrader, TradeLocker deep-dive
+- **Resources and Tools** [/resources-and-tools] - Also the single home for platform detail (MT5, cTrader, TradeLocker, TradingView)
 - **Discounts** [/discounts] - All exclusive promo codes and affiliate links
 - **Discount / firm dossier** [/discounts/:slug] - Per-firm high-fidelity page: trust grid (Trustpilot + PropFirmMatch ratings), CEO/team/tech stack, critical rules, average payout wait, promo code
 - **Prop Experience** [/prop-experience] - Firm-by-firm journey with terminal reliability stickers [ RELIABLE ] / [ MIXED ] / [ UNRELIABLE ] derived from rating, ASCII star ratings
@@ -494,7 +494,7 @@ ${discounts?.map(d => `**${d.partner_name}**: Use code **"${d.promo_code}"** - [
 BAD PROP RULES TO AVOID:
 ${badRules?.map(r => `**${r.firm_name}**: ${r.bad_rule} - *${r.disadvantage}*`).join('\n') || 'Database loading...'}
 
-TRADING PLATFORMS (see [/trading-platforms](/trading-platforms)):
+TRADING PLATFORMS (see [/resources-and-tools](/resources-and-tools)):
 - **MT5**: Best for algorithmic trading, custom indicators, wide broker support
 - **cTrader**: Superior execution, clean UI, Level 2 data, copy trading
 - **TradeLocker**: Mobile-first, innovative features, streamlined experience
@@ -512,7 +512,7 @@ SITE ROUTING QUICK-MAP (use when asked "where do I find..."):
 - promo codes -> [/discounts](/discounts)
 - firm reviews / rankings -> [/prop-experience](/prop-experience)
 - rules to avoid -> [/bad-prop-rules](/bad-prop-rules)
-- platforms comparison -> [/trading-platforms](/trading-platforms)
+- platforms comparison -> [/resources-and-tools](/resources-and-tools)
 - Robert's story -> [/#about](/#about)
 - contact / socials -> [/#contact](/#contact)
 - FAQs -> [/#faq](/#faq)

@@ -47,10 +47,11 @@ const ROUTE_BREADCRUMBS: Record<string, { label: string; path: string }[]> = {
     { label: "Home", path: "/" },
     { label: "Bad Prop Rules", path: "/bad-prop-rules" },
   ],
-  "/trading-platforms": [
+  "/resources-and-tools": [
     { label: "Home", path: "/" },
-    { label: "Trading Platforms", path: "/trading-platforms" },
+    { label: "Resources and Tools", path: "/resources-and-tools" },
   ],
+
 };
 
 // Sections that live on each route. Used to detect what the user is looking at.
