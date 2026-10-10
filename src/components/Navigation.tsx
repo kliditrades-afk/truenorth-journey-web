@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, ChevronRight, BarChart3, Wrench, Search } from "lucide-react";
+import { Menu, Home, TrendingUp, Award, Target, User, Mail, Tag, Building2, AlertTriangle, ChevronDown, ChevronRight, BarChart3, Wrench, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
