@@ -432,7 +432,7 @@ WEBSITE NAVIGATION (these are the ONLY real routes; never invent a path):
 - **Prop Experience** [/prop-experience] - Firm-by-firm journey with terminal reliability stickers [ RELIABLE ] / [ MIXED ] / [ UNRELIABLE ] derived from rating, ASCII star ratings
 - **Prop Review detail** [/prop-experience/:slug] - Individual prop firm review
 - **Bad Prop Rules** [/bad-prop-rules] - Redacted-dossier database of predatory rules (search + firm filter)
-- **Resources and Tools** [/resources-and-tools] - Six indexed sections: 01 Execution & Charting (TradingView, MT5, cTrader, TradeLocker), 02 Study Materials (PDF archive with creator avatars, VIEW/DOWNLOAD), 03 News & Economic Calendar (Signal8, FXSSI), 04 Order Flow, 05 Options Flow (InsiderFinance), 06 Reliable Mentors
+- **Resources and Tools** [/resources-and-tools] - Six sections: Execution & Charting (TradingView, MT5, cTrader, TradeLocker — the platform deep-dives live here now), Study Materials (PDF archive with creator avatars, VIEW/DOWNLOAD), News & Economic Calendar (Signal8, FXSSI), Order Flow / Level 2 depth, Options Flow (InsiderFinance), Reliable Mentors
 - **Study material reader** [/study/:slug] - Full in-site PDF reading page per document (inline reader, author attribution, download and raw links)
 - Anything else resolves to the styled 404 page inside the normal site layout.
 
