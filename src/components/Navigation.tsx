@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, Home, TrendingUp, Award, Target, User, Mail, LineChart, Tag, Building2, AlertTriangle, ChevronDown, ChevronRight, BarChart3, Wrench, Search } from "lucide-react";
+import { Menu, Home, TrendingUp, Award, Target, User, Mail, Tag, Building2, AlertTriangle, ChevronDown, ChevronRight, BarChart3, Wrench, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -483,8 +483,8 @@ export const Navigation = () => {
       ],
       items: [
         { name: "Discounts", href: "/discounts", icon: Tag, description: "Promo codes" },
-        { name: "Platforms", href: "/trading-platforms", icon: LineChart, description: "Trading software" },
-        { name: "Resources & Tools", href: "/resources-and-tools", icon: Wrench, description: "Study docs, order flow, mentors" },
+        { name: "Resources & Tools", href: "/resources-and-tools", icon: Wrench, description: "Platforms, study docs, order flow, mentors" },
+
       ],
       featuredContent: {
         title: "The Trading Pit",

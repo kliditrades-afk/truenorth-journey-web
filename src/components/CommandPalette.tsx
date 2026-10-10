@@ -20,8 +20,8 @@ const TARGETS: Target[] = [
   { label: "Prop Experience", href: "/prop-experience", group: "PAGES", hint: "firm reviews" },
   { label: "Bad Prop Rules", href: "/bad-prop-rules", group: "PAGES", hint: "predatory rules" },
   { label: "Discounts", href: "/discounts", group: "PAGES", hint: "promo codes" },
-  { label: "Trading Platforms", href: "/trading-platforms", group: "PAGES", hint: "mt5 / ctrader" },
-  { label: "Resources and Tools", href: "/resources-and-tools", group: "PAGES", hint: "study / order flow" },
+  { label: "Resources and Tools", href: "/resources-and-tools", group: "PAGES", hint: "platforms / study / order flow" },
+
   { label: "Performance", href: "/#detailed-statistics", group: "SECTIONS", hint: "live metrics" },
   { label: "Skills", href: "/#skills", group: "SECTIONS", hint: "toolset" },
   { label: "About", href: "/#about", group: "SECTIONS", hint: "founder log" },

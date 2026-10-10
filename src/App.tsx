@@ -15,7 +15,6 @@ import Index from "./pages/Index";
 // Lazy-loaded routes – splits each page into its own chunk
 const NotFound = lazy(() => import("./pages/NotFound"));
 const MoreAchievements = lazy(() => import("./pages/MoreAchievements"));
-const TradingPlatforms = lazy(() => import("./pages/TradingPlatforms"));
 const ResourcesTools = lazy(() => import("./pages/ResourcesTools"));
 const Discounts = lazy(() => import("./pages/Discounts"));
 const PropExperience = lazy(() => import("./pages/PropExperience"));
@@ -47,7 +46,7 @@ const prefetchRoutes = () => {
     import("./pages/DetailedStats");
     import("./pages/BadPropRules");
     import("./pages/MoreAchievements");
-    import("./pages/TradingPlatforms");
+    import("./pages/ResourcesTools");
   });
 };
 
@@ -67,7 +66,6 @@ const AnimatedRoutes = () => {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageTransition><Index /></PageTransition>} />
           <Route path="/more-achievements" element={<PageTransition><MoreAchievements /></PageTransition>} />
-          <Route path="/trading-platforms" element={<PageTransition><TradingPlatforms /></PageTransition>} />
           <Route path="/resources-and-tools" element={<PageTransition><ResourcesTools /></PageTransition>} />
           <Route path="/discounts" element={<PageTransition><Discounts /></PageTransition>} />
           <Route path="/discounts/:slug" element={<PageTransition><DiscountDetail /></PageTransition>} />
