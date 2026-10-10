@@ -1428,27 +1428,40 @@ function ExportStatBox({
   color: string 
 }) {
   return (
-    <div 
-      className="p-4 rounded-lg" 
-      style={{ backgroundColor: `${color}20` }}
+    <div
+      className="p-4"
+      style={{ backgroundColor: "#000000", border: `1px solid ${color}40` }}
     >
-      <p className="text-xs text-white/70 mb-1">{label}</p>
-      <p className="text-xl font-bold font-mono text-white">{value}</p>
+      <p className="text-[9px] uppercase tracking-[0.2em] text-white/45 mb-1.5">{label}</p>
+      <p className="text-xl font-bold font-mono" style={{ color }}>{value}</p>
     </div>
   );
 }
 
 function ExportMetric({ 
   label, 
-  value 
+  value,
+  accent
 }: { 
   label: string; 
-  value: number | string 
+  value: number | string;
+  accent?: boolean;
 }) {
   return (
-    <div>
-      <p className="text-[9px] text-white/50 uppercase">{label}</p>
-      <p className="text-lg font-bold font-mono text-white">{value}</p>
+    <div
+      className="p-3"
+      style={{
+        backgroundColor: "#000000",
+        border: `1px solid ${accent ? "rgba(230,39,192,0.4)" : "rgba(21,211,223,0.28)"}`,
+      }}
+    >
+      <p className="text-[9px] uppercase tracking-[0.15em] text-white/45">{label}</p>
+      <p
+        className="text-lg font-bold font-mono"
+        style={{ color: accent ? "#E627C0" : "#FFFFFF" }}
+      >
+        {value}
+      </p>
     </div>
   );
 }
