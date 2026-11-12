@@ -27,6 +27,8 @@ export default {
 				terminal: ['JetBrains Mono', 'Roboto Mono', 'monospace'],
 			},
 			colors: {
+				violet: 'hsl(var(--violet))',
+				lime: 'hsl(var(--lime))',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

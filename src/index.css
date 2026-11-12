@@ -19,6 +19,8 @@
     --primary: 312 80% 45%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 312 80% 55%;
+    --violet: 251 53% 50%;
+    --lime: 72 100% 50%;
 
     --secondary: 220 10% 96%;
     --secondary-foreground: 220 15% 15%;
@@ -73,6 +75,8 @@
     --primary: 183 84% 48%;
     --primary-foreground: 220 15% 98%;
     --primary-glow: 183 84% 60%;
+    --violet: 251 53% 50%;
+    --lime: 72 100% 50%;
 
     --secondary: 220 10% 8%;
     --secondary-foreground: 220 15% 92%;
@@ -172,6 +176,28 @@
 /* Blueprint grid background — disabled per master blueprint (clean workspace) */
 .grid-bg-subtle {
   position: relative;
+  isolation: isolate;
+}
+
+.grid-bg-subtle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(118deg, hsl(var(--violet) / 0.035), transparent 38%),
+    linear-gradient(302deg, hsl(var(--lime) / 0.022), transparent 34%);
+}
+
+.palette-spectrum-rule {
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--violet)), hsl(var(--lime)), hsl(var(--accent)));
+}
+
+.palette-profile-panel {
+  background-image:
+    linear-gradient(135deg, hsl(var(--violet) / 0.1), transparent 52%),
+    linear-gradient(315deg, hsl(var(--lime) / 0.055), transparent 46%);
 }
 
 /* === STATIC GLOW === */

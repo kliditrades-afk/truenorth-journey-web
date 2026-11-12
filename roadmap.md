@@ -1,0 +1,3 @@
+- [ ] Add violet/lime design tokens and subtle palette blends across the site.
+- [ ] Place the supplied volume-profile graphic in the homepage trading resources section.
+- [ ] Verify desktop/mobile appearance and current build output.

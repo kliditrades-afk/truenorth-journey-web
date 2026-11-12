@@ -2,6 +2,7 @@ import { tradingTools } from "@/data/skills";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import volumeProfile from "@/assets/volume-profile-reference.png.asset.json";
 
 export const TradingPlatformsSection = () => {
   const navigate = useNavigate();
@@ -17,6 +18,32 @@ export const TradingPlatformsSection = () => {
             Trading Platforms &amp; <span className="metallic-accent">Resources</span>
           </h2>
           <div className="w-16 h-[0.5px] bg-primary" />
+        </div>
+
+        <div className="palette-profile-panel mb-10 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_220px] items-center gap-6 border border-border p-5 sm:p-7">
+          <div className="max-w-2xl">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-lime">// MARKET STRUCTURE REFERENCE</span>
+            <h3 className="mt-3 font-mono text-lg sm:text-xl font-bold uppercase text-foreground">
+              Volume <span className="text-violet">Profile</span>
+            </h3>
+            <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+              A visual reference from the trading toolkit—alongside the platforms and resources used to study market structure.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+              <span className="inline-flex items-center gap-2"><i className="h-2 w-2 bg-primary" />Buy</span>
+              <span className="inline-flex items-center gap-2"><i className="h-2 w-2 bg-accent" />Sell</span>
+              <span className="inline-flex items-center gap-2"><i className="h-2 w-2 bg-violet" />Profile</span>
+              <span className="inline-flex items-center gap-2"><i className="h-2 w-2 bg-lime" />Reference</span>
+            </div>
+          </div>
+          <div className="mx-auto flex h-[280px] w-full max-w-[150px] items-center justify-center border border-border bg-background/80 p-2 md:h-[330px] md:max-w-[170px]">
+            <img
+              src={volumeProfile.url}
+              alt="Volume profile chart with multicolor horizontal distribution bars"
+              className="h-full w-full object-contain"
+              loading="lazy"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-0 border border-border">

@@ -80,7 +80,7 @@ interface TransactionRow {
 }
 
 const CHART_COLORS = [
-  "hsl(241, 100%, 40%)",
+  "hsl(var(--violet))",
   "hsl(142, 76%, 36%)",
   "hsl(48, 96%, 53%)",
   "hsl(0, 84%, 60%)",
@@ -92,7 +92,7 @@ const CHART_COLORS = [
 ];
 
 const ACCOUNT_SIZE_COLORS: Record<string, string> = {
-  "$200K": "hsl(241, 100%, 40%)",
+  "$200K": "hsl(var(--violet))",
   "$100K": "hsl(280, 80%, 50%)",
   "$50K": "hsl(142, 76%, 36%)",
   "$25K": "hsl(48, 96%, 53%)",
@@ -329,7 +329,7 @@ export default function DetailedStats() {
   const accountSizePieData = Object.entries(accountSizes).map(([name, value]) => ({
     name,
     value,
-    color: ACCOUNT_SIZE_COLORS[name] || "hsl(241, 100%, 40%)",
+    color: ACCOUNT_SIZE_COLORS[name] || "hsl(var(--violet))",
   }));
 
   // Status distribution pie chart - shows Active, Lost, Withdrawn, Under Process
@@ -347,7 +347,7 @@ export default function DetailedStats() {
   const statusPieChartData = Object.entries(statusDistribution).map(([name, value]) => ({
     name,
     value,
-    color: STATUS_COLORS[name] || "hsl(241, 100%, 40%)",
+    color: STATUS_COLORS[name] || "hsl(var(--violet))",
   }));
 
   // Payouts by prop firm bar chart - extract from file_name
@@ -895,10 +895,10 @@ export default function DetailedStats() {
                       <Line 
                         type="monotone" 
                         dataKey="cumulative" 
-                        stroke="hsl(210, 70%, 50%)"
+                        stroke="hsl(var(--primary))"
                         strokeWidth={2}
-                        dot={{ fill: "hsl(210, 70%, 50%)", strokeWidth: 0, r: 3 }}
-                        activeDot={{ r: 5, fill: "hsl(210, 70%, 60%)", strokeWidth: 2, stroke: "white" }}
+                        dot={{ fill: "hsl(var(--primary))", strokeWidth: 0, r: 3 }}
+                        activeDot={{ r: 5, fill: "hsl(var(--accent))", strokeWidth: 2, stroke: "white" }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
@@ -1258,7 +1258,7 @@ export default function DetailedStats() {
                         />
                         <Scatter 
                           data={scatterData} 
-                          fill="hsl(241, 100%, 40%)"
+                          fill="hsl(var(--violet))"
                         />
                       </ScatterChart>
                     </ResponsiveContainer>
