@@ -177,17 +177,17 @@
 .grid-bg-subtle {
   position: relative;
   isolation: isolate;
-}
-
-.grid-bg-subtle::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
   background-image:
     linear-gradient(118deg, hsl(var(--violet) / 0.035), transparent 38%),
     linear-gradient(302deg, hsl(var(--lime) / 0.022), transparent 34%);
+}
+
+section.bg-background,
+main.bg-background,
+div.min-h-screen.bg-background {
+  background-image:
+    linear-gradient(122deg, hsl(var(--violet) / 0.018), transparent 42%),
+    linear-gradient(302deg, hsl(var(--lime) / 0.012), transparent 38%);
 }
 
 .palette-spectrum-rule {
@@ -349,7 +349,15 @@
 /* === SECTION SEPARATOR === */
 .section-separator {
   height: 0.5px;
-  background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--primary) / 0.5) 22%,
+    hsl(var(--violet) / 0.7) 42%,
+    hsl(var(--lime) / 0.65) 58%,
+    hsl(var(--accent) / 0.5) 78%,
+    transparent
+  );
   margin: 0 auto;
   max-width: 80%;
 }
