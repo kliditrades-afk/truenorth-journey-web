@@ -2,7 +2,7 @@ import { tradingTools } from "@/data/skills";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import volumeProfile from "@/assets/volume-profile-reference.png.asset.json";
+import volumeProfile from "@/assets/volume-profile-reference.png";
 
 export const TradingPlatformsSection = () => {
   const navigate = useNavigate();
@@ -38,7 +38,7 @@ export const TradingPlatformsSection = () => {
           </div>
           <div className="mx-auto flex h-[280px] w-full max-w-[150px] items-center justify-center border border-border bg-background/80 p-2 md:h-[330px] md:max-w-[170px]">
             <img
-              src={volumeProfile.url}
+              src={volumeProfile}
               alt="Volume profile chart with multicolor horizontal distribution bars"
               className="h-full w-full object-contain"
               loading="lazy"
