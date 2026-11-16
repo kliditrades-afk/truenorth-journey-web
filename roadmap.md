@@ -2,3 +2,4 @@
 - [x] Bundle the supplied volume-profile graphic for reliable browser display on the homepage.
 - [x] Make site-wide violet/lime background blends noticeable while remaining subtle.
 - [x] Verify every page and the homepage graphic in light and dark themes.
+- [x] Bring violet and lime forward in shared page surfaces, section dividers, and analytics colors while coordinating with theme-specific cyan/magenta.

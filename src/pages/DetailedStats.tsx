@@ -81,31 +81,30 @@ interface TransactionRow {
 
 const CHART_COLORS = [
   "hsl(var(--violet))",
-  "hsl(142, 76%, 36%)",
-  "hsl(48, 96%, 53%)",
-  "hsl(0, 84%, 60%)",
-  "hsl(280, 80%, 50%)",
-  "hsl(180, 70%, 45%)",
-  "hsl(320, 70%, 50%)",
-  "hsl(200, 80%, 50%)",
-  "hsl(30, 90%, 55%)",
+  "hsl(var(--lime))",
+  "hsl(var(--primary))",
+  "hsl(var(--accent))",
+  "hsl(var(--success))",
+  "hsl(var(--warning))",
+  "hsl(var(--destructive))",
+  "hsl(var(--muted-foreground))",
 ];
 
 const ACCOUNT_SIZE_COLORS: Record<string, string> = {
   "$200K": "hsl(var(--violet))",
-  "$100K": "hsl(280, 80%, 50%)",
-  "$50K": "hsl(142, 76%, 36%)",
-  "$25K": "hsl(48, 96%, 53%)",
-  "$10K": "hsl(180, 70%, 45%)",
-  "$5K": "hsl(0, 84%, 60%)",
+  "$100K": "hsl(var(--accent))",
+  "$50K": "hsl(var(--primary))",
+  "$25K": "hsl(var(--lime))",
+  "$10K": "hsl(var(--success))",
+  "$5K": "hsl(var(--warning))",
 };
 
 // Status colors for the status distribution pie chart
 const STATUS_COLORS: Record<string, string> = {
-  "Active": "hsl(142, 76%, 36%)",
-  "Lost": "hsl(0, 84%, 60%)",
-  "Withdrawn": "hsl(48, 96%, 53%)",
-  "Under Process": "hsl(30, 90%, 55%)",
+  "Active": "hsl(var(--lime))",
+  "Lost": "hsl(var(--destructive))",
+  "Withdrawn": "hsl(var(--muted-foreground))",
+  "Under Process": "hsl(var(--violet))",
 };
 
 export default function DetailedStats() {
