@@ -178,16 +178,16 @@
   position: relative;
   isolation: isolate;
   background-image:
-    linear-gradient(118deg, hsl(var(--violet) / 0.035), transparent 38%),
-    linear-gradient(302deg, hsl(var(--lime) / 0.022), transparent 34%);
+    linear-gradient(118deg, hsl(var(--violet) / 0.055), transparent 38%),
+    linear-gradient(302deg, hsl(var(--lime) / 0.035), transparent 34%);
 }
 
 section.bg-background,
 main.bg-background,
 div.min-h-screen.bg-background {
   background-image:
-    linear-gradient(122deg, hsl(var(--violet) / 0.018), transparent 42%),
-    linear-gradient(302deg, hsl(var(--lime) / 0.012), transparent 38%);
+    linear-gradient(122deg, hsl(var(--violet) / 0.035), transparent 42%),
+    linear-gradient(302deg, hsl(var(--lime) / 0.022), transparent 38%);
 }
 
 .palette-spectrum-rule {

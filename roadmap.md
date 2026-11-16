@@ -1,3 +1,4 @@
 - [x] Add violet/lime design tokens and subtle palette blends across the site.
-- [x] Place the supplied volume-profile graphic in the homepage trading resources section.
-- [x] Verify desktop/mobile appearance and current build output.
+- [x] Bundle the supplied volume-profile graphic for reliable browser display on the homepage.
+- [x] Make site-wide violet/lime background blends noticeable while remaining subtle.
+- [x] Verify every page and the homepage graphic in light and dark themes.
