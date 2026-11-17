@@ -21,8 +21,8 @@
     --primary-glow: 312 80% 55%;
     --violet: 251 53% 50%;
     --lime: 72 100% 50%;
-    --violet-wash: 0.12;
-    --lime-wash: 0.075;
+    --violet-wash: 0.22;
+    --lime-wash: 0.11;
 
     --secondary: 220 10% 96%;
     --secondary-foreground: 220 15% 15%;
@@ -79,8 +79,8 @@
     --primary-glow: 183 84% 60%;
     --violet: 251 53% 50%;
     --lime: 72 100% 50%;
-    --violet-wash: 0.2;
-    --lime-wash: 0.13;
+    --violet-wash: 0.28;
+    --lime-wash: 0.17;
 
     --secondary: 220 10% 8%;
     --secondary-foreground: 220 15% 92%;
@@ -182,16 +182,34 @@
   position: relative;
   isolation: isolate;
   background-image:
+    linear-gradient(90deg, hsl(var(--primary) / 0.9), hsl(var(--violet) / 0.95) 36%, hsl(var(--lime) / 0.9) 64%, hsl(var(--accent) / 0.9)),
     linear-gradient(118deg, hsl(var(--violet) / var(--violet-wash)), transparent 44%),
     linear-gradient(302deg, hsl(var(--lime) / var(--lime-wash)), transparent 40%);
+  background-repeat: no-repeat;
+  background-position: top, top left, bottom right;
+  background-size: 100% 2px, 100% 100%, 100% 100%;
 }
 
 section.bg-background,
 main.bg-background,
 div.min-h-screen.bg-background {
   background-image:
+    linear-gradient(90deg, transparent, hsl(var(--primary) / 0.78) 18%, hsl(var(--violet) / 0.9) 40%, hsl(var(--lime) / 0.82) 60%, hsl(var(--accent) / 0.78) 82%, transparent),
     linear-gradient(122deg, hsl(var(--violet) / calc(var(--violet-wash) * 0.72)), transparent 46%),
     linear-gradient(302deg, hsl(var(--lime) / calc(var(--lime-wash) * 0.68)), transparent 42%);
+  background-repeat: no-repeat;
+  background-position: top, top left, bottom right;
+  background-size: 100% 1px, 100% 100%, 100% 100%;
+}
+
+section.bg-background {
+  background-image:
+    linear-gradient(90deg, transparent, hsl(var(--primary) / 0.78) 18%, hsl(var(--violet) / 0.9) 40%, hsl(var(--lime) / 0.82) 60%, hsl(var(--accent) / 0.78) 82%, transparent),
+    linear-gradient(122deg, hsl(var(--violet) / calc(var(--violet-wash) * 0.64)), transparent 48%),
+    linear-gradient(302deg, hsl(var(--lime) / calc(var(--lime-wash) * 0.58)), transparent 42%);
+  background-repeat: no-repeat;
+  background-position: top, top left, bottom right;
+  background-size: 100% 1px, 100% 100%, 100% 100%;
 }
 
 .palette-spectrum-rule {
