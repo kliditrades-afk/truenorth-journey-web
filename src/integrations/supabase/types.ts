@@ -24,6 +24,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bad_rule: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           uploaded_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           capital_allocation?: number | null
           certificate_type: string
@@ -111,6 +113,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -133,6 +136,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -164,6 +168,7 @@ export type Database = {
           message_id: string
           rating: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -198,6 +203,7 @@ export type Database = {
           question: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category: string
@@ -233,6 +239,7 @@ export type Database = {
           priority: number
           response_template: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -268,6 +275,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           content: string
@@ -303,6 +311,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           context_key: string
           context_value: string
@@ -345,6 +354,7 @@ export type Database = {
           trustpilot_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           affiliate_link: string
           avg_payout_wait?: string | null
@@ -412,6 +422,7 @@ export type Database = {
           website_url: string | null
           youtube_url: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -465,6 +476,7 @@ export type Database = {
           subheading: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           badge_label?: string | null
           created_at?: string
@@ -515,6 +527,7 @@ export type Database = {
           spreads_rating: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_allocation_hours?: number | null
           affiliate_link?: string | null
@@ -572,6 +585,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_image_url?: string | null
           author_name?: string | null
@@ -611,7 +625,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_system_user_id: { Args: never; Returns: string }
+      get_system_user_id: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       phase_type: "challenge" | "funded"
