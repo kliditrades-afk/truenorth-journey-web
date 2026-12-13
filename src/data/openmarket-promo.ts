@@ -1,8 +1,8 @@
-/** Replace these placeholders with approved Openmarket campaign assets and copy. */
+/** Replace the sample copy with approved Openmarket campaign messaging when ready. */
 export const openmarketPromo = {
-  logoOrImageUrl: "",
-  headline: "YOUR OPENMARKET HEADLINE",
-  description: "Add a short, approved Openmarket description here.",
-  callToActionText: "ADD CTA TEXT",
-  destinationUrl: "",
+  logoOrImageUrl: "/lovable-uploads/openmarket_logo.jpeg",
+  headline: "SAMPLE OPENMARKET HEADLINE",
+  description: "Sample promotional copy goes here. Replace this text with approved Openmarket messaging before publishing.",
+  callToActionText: "VISIT OPENMARKET",
+  destinationUrl: "https://openmarket.xyz/?ref=EbwJGy7g31",
 };
