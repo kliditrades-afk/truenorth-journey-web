@@ -18,6 +18,7 @@ export const Footer = () => {
   };
 
   const navLinks = [
+    { label: "BLOG", href: "/blog", internal: true },
     { label: "PERFORMANCE", href: "/#detailed-statistics" },
     { label: "ACHIEVEMENTS", href: "/#achievements" },
     { label: "SKILLS", href: "/#skills" },
@@ -75,11 +76,17 @@ export const Footer = () => {
             <span className="font-display font-bold text-lg tracking-tighter lowercase text-foreground">truenorthtradr</span>
           </div>
           <nav className="flex flex-wrap items-center justify-center gap-6 mb-6 md:mb-0">
-            {navLinks.map((link) => (
-              <a key={link.label} href={link.href} className="font-mono text-[10px] tracking-[0.15em] text-muted-foreground">
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.internal ? (
+                <Link key={link.label} to={link.href} className="font-mono text-[10px] tracking-[0.15em] text-muted-foreground hover:text-foreground">
+                  {link.label}
+                </Link>
+              ) : (
+                <a key={link.label} href={link.href} className="font-mono text-[10px] tracking-[0.15em] text-muted-foreground">
+                  {link.label}
+                </a>
+              )
+            )}
           </nav>
           <div className="flex items-center gap-4">
             {socialLinks.map((social) => (

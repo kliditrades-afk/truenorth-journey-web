@@ -14,6 +14,7 @@ import { DetailedStatistics } from "@/components/DetailedStatistics";
 import { Achievements } from "@/components/Achievements";
 import { PropFameButton } from "@/components/PropFameButton";
 import { BadPropRulesButton } from "@/components/BadPropRulesButton";
+import { OpenmarketPromo } from "@/components/OpenmarketPromo";
 
 const Skills = lazy(() => import("@/components/Skills").then(module => ({ default: module.Skills })));
 const TradingPlatformsSection = lazy(() => import("@/components/TradingPlatformsSection").then(module => ({ default: module.TradingPlatformsSection })));
@@ -156,6 +157,8 @@ const Index = () => {
         <Hero />
         <SectionSeparator />
         <PartnerBanner />
+        <SectionSeparator />
+        <OpenmarketPromo />
         <SectionSeparator />
         <DetailedStatistics />
         <SectionSeparator />

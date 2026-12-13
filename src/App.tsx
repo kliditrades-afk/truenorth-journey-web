@@ -24,6 +24,8 @@ const PropReviewDetail = lazy(() => import("./pages/PropReviewDetail"));
 const CertificateDetail = lazy(() => import("./pages/CertificateDetail"));
 const DiscountDetail = lazy(() => import("./pages/DiscountDetail"));
 const StudyMaterialPage = lazy(() => import("./pages/StudyMaterial"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 const ChatWidget = lazy(() => import("./components/ChatWidget").then(m => ({ default: m.ChatWidget })));
 
 const queryClient = new QueryClient();
@@ -47,6 +49,7 @@ const prefetchRoutes = () => {
     import("./pages/BadPropRules");
     import("./pages/MoreAchievements");
     import("./pages/ResourcesTools");
+    import("./pages/Blog");
   });
 };
 
@@ -75,6 +78,8 @@ const AnimatedRoutes = () => {
           <Route path="/detailed-stats" element={<PageTransition><DetailedStats /></PageTransition>} />
           <Route path="/cert/:slug" element={<PageTransition><CertificateDetail /></PageTransition>} />
           <Route path="/study/:slug" element={<PageTransition><StudyMaterialPage /></PageTransition>} />
+          <Route path="/blog" element={<PageTransition><Blog /></PageTransition>} />
+          <Route path="/blog/:slug" element={<PageTransition><BlogPost /></PageTransition>} />
           <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
         </Routes>
       </AnimatePresence>

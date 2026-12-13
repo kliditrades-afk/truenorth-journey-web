@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, Home, TrendingUp, Award, Target, User, Mail, Tag, Building2, AlertTriangle, ChevronDown, ChevronRight, BarChart3, Wrench, Search } from "lucide-react";
+import { Menu, Home, TrendingUp, Award, Target, User, Mail, Tag, Building2, AlertTriangle, ChevronDown, ChevronRight, BarChart3, Wrench, BookOpen, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -554,6 +554,7 @@ export const Navigation = () => {
               />
             ))}
 
+            <NavLink href="/blog" isActive={isActive('/blog')}>Blog</NavLink>
             <NavLink href="/#about" isActive={isActive('/#about')} isExternal>About</NavLink>
             <NavLink href="/#contact" isActive={isActive('/#contact')} isExternal>Contact</NavLink>
 
@@ -765,6 +766,18 @@ export const Navigation = () => {
                   <div className="px-4 py-3 border-t border-border">
                     <div className="px-4 pb-2">
                       <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">Info</span>
+                    </div>
+                    <div className="space-y-0 border-l border-dashed border-[var(--blueprint-line)] ml-4">
+                      <Link
+                        to="/blog"
+                        onClick={() => setIsMenuOpen(false)}
+                        className={`flex items-center gap-3 px-4 py-2.5 font-mono text-sm ${
+                          isActive('/blog') ? 'text-primary' : ''
+                        }`}
+                      >
+                        <BookOpen className="w-4 h-4" />
+                        <span>Blog</span>
+                      </Link>
                     </div>
                     <div className="space-y-0 border-l border-dashed border-[var(--blueprint-line)] ml-4">
                       <a 

@@ -478,3 +478,166 @@ section.bg-background {
   border-radius: 2px;
   padding: 1px 4px;
 }
+
+/* === OPENMARKET PROMO === */
+/* Standalone visual identity — deliberately separate from the site's
+   terminal/blueprint aesthetic. Ember-coral palette, zipper tear strip. */
+
+.om-zipper {
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ff4d2e 0px, #ff4d2e 12px,
+    #1a1210 12px, #1a1210 24px
+  );
+  border-top: 3px solid #ff4d2e;
+  border-bottom: 3px solid #1a1210;
+}
+
+.om-canvas {
+  background: #1a1210;
+  color: #fdf6f2;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.om-inner {
+  position: relative;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 40px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .om-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+    padding: 64px 40px;
+  }
+}
+
+.om-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.om-logo {
+  max-height: 56px;
+  max-width: 220px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.om-logo-placeholder {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 2px dashed #ff4d2e;
+  padding: 14px 22px;
+  line-height: 1;
+}
+
+.om-logo-placeholder span {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fdf6f2;
+}
+
+.om-logo-placeholder small {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ff8a70;
+}
+
+.om-badge {
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #1a1210;
+  background: #ff4d2e;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+.om-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.om-headline {
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fdf6f2;
+  margin: 0 0 14px;
+}
+
+.om-description {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height: 1.6;
+  color: #e8d5cc;
+  max-width: 52ch;
+  margin: 0 0 26px;
+}
+
+.om-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ff4d2e;
+  color: #1a1210;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 30px;
+  border: 2px solid #ff4d2e;
+}
+
+.om-cta:hover {
+  background: transparent;
+  color: #ff4d2e;
+}
+
+.om-cta-arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Oversized ghost wordmark — decorative, clipped, sits behind copy */
+.om-accent {
+  display: none;
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%) skewX(-8deg);
+  font-size: 180px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #ff4d2e;
+  opacity: 0.07;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .om-accent {
+    display: block;
+  }
+}
