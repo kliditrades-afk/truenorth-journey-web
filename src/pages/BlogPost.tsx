@@ -8,6 +8,7 @@ import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Footer } from "@/components/Footer";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { getPublishedBlogPost, formatPublishedDate, type BlogPost } from "@/lib/blog";
+import { BlogFieldKit } from "@/components/BlogFieldKit";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -129,6 +130,8 @@ const BlogPost = () => {
               <div className="blog-body text-sm text-muted-foreground font-body leading-relaxed space-y-4 whitespace-pre-wrap break-words">
                 {post.body}
               </div>
+
+              <BlogFieldKit />
             </article>
           )}
         </div>
