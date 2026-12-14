@@ -7,8 +7,39 @@ type DiscountLogo = Pick<
   "id" | "partner_name" | "logo_url"
 >;
 
+const localFirmLogos: DiscountLogo[] = [
+  {
+    id: "local-trading-pit",
+    partner_name: "The Trading Pit",
+    logo_url: "/lovable-uploads/trading-pit-logo.jpeg",
+  },
+  {
+    id: "local-repla",
+    partner_name: "Repla",
+    logo_url: "/lovable-uploads/repla.jpeg",
+  },
+  {
+    id: "local-signal8",
+    partner_name: "Signal 8",
+    logo_url: "/lovable-uploads/signal8.jpeg",
+  },
+  {
+    id: "local-trdwork",
+    partner_name: "TRD Work",
+    logo_url: "/lovable-uploads/trdwork.jpeg",
+  },
+];
+
+const mergeFirmLogos = (databaseLogos: DiscountLogo[]): DiscountLogo[] => {
+  const logos = new Map<string, DiscountLogo>();
+  [...localFirmLogos, ...databaseLogos].forEach((firm) => {
+    if (firm.logo_url) logos.set(firm.logo_url, firm);
+  });
+  return Array.from(logos.values());
+};
+
 export const BlogFieldKit = () => {
-  const [firms, setFirms] = useState<DiscountLogo[]>([]);
+  const [firms, setFirms] = useState<DiscountLogo[]>(localFirmLogos);
 
   useEffect(() => {
     let active = true;
@@ -21,7 +52,7 @@ export const BlogFieldKit = () => {
         .order("created_at", { ascending: false });
 
       if (!active || error) return;
-      setFirms(data ?? []);
+      setFirms(mergeFirmLogos(data ?? []));
     };
 
     loadFirmLogos();
