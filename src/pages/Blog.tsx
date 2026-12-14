@@ -7,7 +7,6 @@ import { SystemStatusBar } from "@/components/SystemStatusBar";
 import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Footer } from "@/components/Footer";
 import { getPublishedBlogPosts, formatPublishedDate, type BlogPost } from "@/lib/blog";
-import { BlogFieldKit } from "@/components/BlogFieldKit";
 
 const Blog = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -77,8 +76,6 @@ const Blog = () => {
               Trading field notes, prop firm lessons, and market observations — written from the desk, not the mountaintop.
             </p>
           </header>
-
-          <BlogFieldKit />
 
           {/* Content */}
           {loading ? (
