@@ -1,15 +1,15 @@
 import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { BookOpen, Calendar, ChevronRight, PenLine } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { SystemStatusBar } from "@/components/SystemStatusBar";
 import { MobileCommandDock } from "@/components/MobileCommandDock";
 import { Footer } from "@/components/Footer";
 import { getPublishedBlogPosts, formatPublishedDate, type BlogPost } from "@/lib/blog";
+import { BlogFieldKit } from "@/components/BlogFieldKit";
 
 const Blog = () => {
-  const navigate = useNavigate();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -77,6 +77,8 @@ const Blog = () => {
               Trading field notes, prop firm lessons, and market observations — written from the desk, not the mountaintop.
             </p>
           </header>
+
+          <BlogFieldKit />
 
           {/* Content */}
           {loading ? (
