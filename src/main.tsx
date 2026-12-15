@@ -8,3 +8,6 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </HelmetProvider>
 );
+
+// Lets the boot fallback in index.html know the app started.
+(window as any).__TNT_MOUNTED = true;

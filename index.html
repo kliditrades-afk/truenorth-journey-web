@@ -158,7 +158,23 @@
 </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Boot fallback: replaced when React mounts; shown with a refresh
+           escape hatch if the app bundle never loads (e.g. stale cache). -->
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;color:#0a0a0a;background:#fff;text-align:center;padding:24px;">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.25em;text-transform:uppercase;">truenorthtradr</span>
+        <span style="font-size:14px;">Loading&hellip;</span>
+        <a id="boot-retry" href="/" onclick="location.reload();return false;" style="display:none;font-size:13px;text-decoration:underline;">Still stuck? Refresh the page</a>
+      </div>
+    </div>
+    <script>
+      setTimeout(function () {
+        if (!window.__TNT_MOUNTED) {
+          var retry = document.getElementById('boot-retry');
+          if (retry) retry.style.display = 'inline';
+        }
+      }, 6000);
+    </script>
     <noscript>
       <header>
         <nav>

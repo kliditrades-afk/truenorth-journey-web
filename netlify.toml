@@ -29,6 +29,9 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # HTML must always be revalidated: a stale shell pointing at deleted
+    # versioned bundles renders a permanent blank white page.
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/.well-known/*"
