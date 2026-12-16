@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    target: 'es2020',
+    target: 'es2019',
     cssCodeSplit: true,
     sourcemap: false,
     minify: 'esbuild',

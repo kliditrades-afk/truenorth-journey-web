@@ -129,7 +129,8 @@ export default function DetailedStats() {
 
   // Always reset to top on mount — prevents anchoring to calendar/mid-page
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    // "instant" is not a valid ScrollBehavior enum in Safari < 15.4 and throws
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" as ScrollBehavior });
   }, []);
 
   const fetchCertificates = async () => {

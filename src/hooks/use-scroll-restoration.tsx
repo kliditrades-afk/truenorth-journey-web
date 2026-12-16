@@ -3,30 +3,35 @@ import { useLocation } from "react-router-dom";
 
 const SCROLL_RESTORATION_KEY = 'scroll-positions';
 
+// Storage can throw in Safari Private Browsing / ITP; never crash the boot for it.
+const safeSessionStorage = {
+  get(): { [key: string]: number } {
+    try {
+      const stored = sessionStorage.getItem(SCROLL_RESTORATION_KEY);
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  },
+  set(positions: { [key: string]: number }) {
+    try {
+      sessionStorage.setItem(SCROLL_RESTORATION_KEY, JSON.stringify(positions));
+    } catch {
+      // storage blocked: scroll restoration silently unavailable
+    }
+  },
+};
+
 export function useScrollRestoration() {
   const location = useLocation();
   const isRestoringRef = useRef(false);
 
   useEffect(() => {
-    // Get stored scroll positions from sessionStorage
-    const getStoredPositions = (): { [key: string]: number } => {
-      try {
-        const stored = sessionStorage.getItem(SCROLL_RESTORATION_KEY);
-        return stored ? JSON.parse(stored) : {};
-      } catch {
-        return {};
-      }
-    };
-
     // Save scroll position to sessionStorage
     const saveScrollPosition = (pathname: string, position: number) => {
-      try {
-        const positions = getStoredPositions();
-        positions[pathname] = position;
-        sessionStorage.setItem(SCROLL_RESTORATION_KEY, JSON.stringify(positions));
-      } catch (e) {
-        console.error('Failed to save scroll position:', e);
-      }
+      const positions = safeSessionStorage.get();
+      positions[pathname] = position;
+      safeSessionStorage.set(positions);
     };
 
     // Save current position before leaving
@@ -34,16 +39,17 @@ export function useScrollRestoration() {
     
     // Restore scroll position after component renders
     const restoreScroll = () => {
-      const positions = getStoredPositions();
+      const positions = safeSessionStorage.get();
       const savedPosition = positions[currentPath];
       
       if (savedPosition !== undefined && !isRestoringRef.current) {
         isRestoringRef.current = true;
         // Use setTimeout to ensure DOM is fully ready
         setTimeout(() => {
+          // "instant" is not a valid ScrollBehavior enum in Safari < 15.4 and throws
           window.scrollTo({
             top: savedPosition,
-            behavior: 'instant'
+            behavior: 'auto'
           });
           isRestoringRef.current = false;
         }, 0);

@@ -28,7 +28,8 @@ export const ScrollToTop = () => {
 
     // Only scroll to top when the pathname actually changed (navigating between pages)
     if (pathname !== prevPathname.current) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      // "instant" is not a valid ScrollBehavior enum in Safari < 15.4 and throws
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
 
     prevPathname.current = pathname;
