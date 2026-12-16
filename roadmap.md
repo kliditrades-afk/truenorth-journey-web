@@ -4,5 +4,6 @@
 - [x] Verify every page and the homepage graphic in light and dark themes.
 - [x] Bring violet and lime forward in shared page surfaces, section dividers, and analytics colors while coordinating with theme-specific cyan/magenta.
 - [ ] Finish the Supabase-backed blog pages, link them from the header and footer, and include published posts in the sitemap.
+- [ ] Harden the blog page and its shared render path against iOS Safari storage, history, scroll, and optional browser API SecurityErrors.
 - [ ] Add a distinct, responsive Openmarket promotion with centralized editable placeholders and no invented offer details or destination URL.
 - [ ] Verify blog and promotional pages in desktop and mobile previews, then commit the completed work.
