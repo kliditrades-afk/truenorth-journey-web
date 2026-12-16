@@ -20,34 +20,38 @@
 - **Openmarket promo** (standalone identity, homepage, between partner banner and stats): compact vertical band; headline and subheadline both "THE WORLDS CANVAS" (user-approved); light/dark adaptive with coral accents; logos in original colors, no filters; labeled "Sponsored"; styles scoped via appends to global CSS.
 - **Global "zero animation" policy**: transitions forced to 0s — design must not depend on animation.
 - **Boot fallback UI**: small "truenorthtradr — Loading…" screen inside page container; on stall, "Still stuck? Refresh the page" link. No blank white page on load failure.
-- **Error boundary**: top-level React error boundary around root shows "Something went wrong" screen with refresh button instead of white screen. Keep styling/layout unchanged when touching boot-related code.
+- **Error boundary**: top-level React error boundary around root. Fallback screen now doubles as a diagnostic tool: clean readable box showing error name, message, and first lines of component stack/stack, plus **Copy Error** button (with clipboard fallback for Safari restrictions, "Copied" confirmation) and **Refresh** button. Keep styling/layout unchanged when touching boot-related code.
 
 ## Decisions, constraints & rationale
 
 - Blog post-footer promo reduced to minimal form (logo row + code label) per user request for subtlety.
 - No hard-coded firm list or logo limit — discount records drive display.
 - Promo styles appended at end of CSS file to avoid touching existing styles.
-- **Caching strategy**: page shell has explicit revalidation (browsers re-check HTML before reuse); version-stamped assets cached long-lived — fixes stale-page failures from outdated cached HTML pointing at missing hashed files.
+- **Caching strategy**: page shell has explicit revalidation; version-stamped assets cached long-lived — fixes stale-page failures from outdated cached HTML pointing at missing hashed files.
 - **Performance optimization (in progress)** — root cause: ~740 KB main app file (~225 KB over network) blocks first paint, plus heavy homepage images:
   - Move animation engine out of initial bundle; split chat widget library and icon collection into on-demand chunks.
-  - Serve above-the-fold images (portrait ~137 KB, Trading Pit banner ~162 KB) as right-sized modern-format versions (webp twins exist but unused); lazy-load below-fold images.
-  - Preload main app file and hero image in page shell.
+  - Serve above-the-fold images (portrait ~137 KB, Trading Pit banner ~162 KB) as webp; lazy-load below-fold images; preload main app file and hero image.
   - Convert homepage stats/achievements charting stack (~510 KB) to on-demand loading (pattern exists for skills/about/contact).
   - Verify via entry-file size and first-paint KB before/after.
 - **Safari/WebKit compatibility fixes applied** (user report: blank white screen on Safari initial load, Chrome fine):
-  - Build target set to `'es2019'` in Vite config. `@vitejs/plugin-legacy` deliberately skipped — polyfill payload would worsen known slowness; target covers recent Safari versions.
+  - Build target `'es2019'` in Vite config; `@vitejs/plugin-legacy` deliberately skipped (polyfill payload would worsen slowness).
   - Fixed real crasher: three `window.scrollTo({ behavior: "instant" })` calls replaced with universally supported equivalent.
-  - Storage access during startup (scroll position hook) wrapped in safe try/catch so Private Browsing/ITP `SecurityError` can't crash boot; Supabase client was already storage-safe.
-  - Audit cleared: no regex lookbehinds, no `.at()`/`.toSorted()`/`structuredClone`-style APIs, all dates parsed from proper ISO timestamps.
-  - All fixes applied with zero styling/layout/functional changes per user instruction.
+  - Storage access during startup wrapped in safe try/catch (Private Browsing/ITP `SecurityError` can't crash boot).
+- **iOS Safari runtime audit (done, clean)**:
+  - All data fetches handle network errors, non-OK responses, and empty/null fields — no unguarded `.map()`/`.filter()`/`.length` on fetched data.
+  - No risky `new URL()`/`RegExp()`/WhatsApp/query-param parsing; date parsing all on proper ISO timestamps.
+  - All browser-API usage (`navigator.share`, `matchMedia`, observers) properly guarded or universally supported.
+  - Added global `unhandledrejection` logger so background promise failures surface instead of vanishing silently.
+  - All fixes zero styling/layout/functional change per user instruction.
 - No typecheck script in project; standard check added for verification.
 - Framework note: DEFAULT_TO_DEV.
 
 ## Open questions & assumptions
 
-- **Safari**: confirm white screen resolved after deploy; if it persists, es2019 target may not be enough (may need legacy plugin or deeper root-cause — possible remaining culprit is unparseable bundle syntax).
-- Performance: user's perceived slowness — first visit vs. repeat visits (does repeat-visit payload need trimming)? Is permanent removal of the animation library acceptable, or keep available for future re-enable?
-- Visual check still needed: simplified post-footer logo strip (light/dark), Openmarket compact band, boot fallback screen, error boundary screen.
+- **iOS Safari crash root cause still unknown** — awaiting copied error text from diagnostic fallback screen after deploy; exact name/message/stack will identify the failing line.
+- **Safari white screen**: confirm resolved after deploy; if es2019 target isn't enough, may need legacy plugin or deeper root-cause.
+- Performance: first visit vs. repeat visit slowness? Is permanent removal of the animation library acceptable, or keep for future re-enable?
+- Visual check still needed: simplified post-footer logo strip (light/dark), Openmarket compact band, boot fallback screen, diagnostic error screen.
 - Confirm Supabase `blog posts` table is populated; "no posts yet" state currently shows.
 - Confirm Openmarket promo placement (homepage only) vs. other pages; mobile drawer "Info" placement for Blog long-term.
 - Verify discount records return logos for all intended firms; confirm satisfaction with minimal strip.

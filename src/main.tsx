@@ -14,3 +14,8 @@ createRoot(document.getElementById("root")!).render(
 
 // Lets the boot fallback in index.html know the app started.
 (window as any).__TNT_MOUNTED = true;
+
+// Surface async failures (network fetches, etc.) instead of letting them vanish.
+window.addEventListener("unhandledrejection", (event) => {
+  console.error("Unhandled promise rejection:", event.reason);
+});
