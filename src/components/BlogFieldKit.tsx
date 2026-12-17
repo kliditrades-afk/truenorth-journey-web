@@ -15,14 +15,18 @@ export const BlogFieldKit = () => {
     let active = true;
 
     const loadFirmLogos = async () => {
-      const { data, error } = await supabase
-        .from("discounts")
-        .select("id,partner_name,logo_url,slug")
-        .not("logo_url", "is", null)
-        .order("created_at", { ascending: false });
+      try {
+        const { data, error } = await supabase
+          .from("discounts")
+          .select("id,partner_name,logo_url,slug")
+          .not("logo_url", "is", null)
+          .order("created_at", { ascending: false });
 
-      if (!active || error) return;
-      setFirms(data ?? []);
+        if (!active || error) return;
+        setFirms(data ?? []);
+      } catch {
+        // Request failure (network down, storage blocked): the logo strip just stays empty.
+      }
     };
 
     loadFirmLogos();

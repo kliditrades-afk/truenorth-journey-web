@@ -5,6 +5,7 @@
 - **truenorthtradr**: trading-focused site (performance, achievements, skills, prop firms, resources, about/contact, Blog). Audience: traders evaluating performance and prop firm info.
 - Blog: posts list + per-post pages backed by a `blog posts` Supabase table.
 - Existing prop firm discount codes page is a promotion target from blog content.
+- Preview-auth broker exists with trusted-origin checks; Supabase `persistSession`/`autoRefreshToken` remain on.
 
 ## Brand personality & voice
 
@@ -20,7 +21,7 @@
 - **Openmarket promo** (standalone identity, homepage, between partner banner and stats): compact vertical band; headline and subheadline both "THE WORLDS CANVAS" (user-approved); light/dark adaptive with coral accents; logos in original colors, no filters; labeled "Sponsored"; styles scoped via appends to global CSS.
 - **Global "zero animation" policy**: transitions forced to 0s — design must not depend on animation.
 - **Boot fallback UI**: small "truenorthtradr — Loading…" screen inside page container; on stall, "Still stuck? Refresh the page" link. No blank white page on load failure.
-- **Error boundary**: top-level React error boundary around root. Fallback screen now doubles as a diagnostic tool: clean readable box showing error name, message, and first lines of component stack/stack, plus **Copy Error** button (with clipboard fallback for Safari restrictions, "Copied" confirmation) and **Refresh** button. Keep styling/layout unchanged when touching boot-related code.
+- **Error boundary**: top-level React error boundary around root. Fallback shows error name, message, and first lines of component stack/stack, plus **Copy Error** button (clipboard fallback for Safari) and **Refresh** button. Keep styling/layout unchanged when touching boot-related code.
 
 ## Decisions, constraints & rationale
 
@@ -33,23 +34,19 @@
   - Serve above-the-fold images (portrait ~137 KB, Trading Pit banner ~162 KB) as webp; lazy-load below-fold images; preload main app file and hero image.
   - Convert homepage stats/achievements charting stack (~510 KB) to on-demand loading (pattern exists for skills/about/contact).
   - Verify via entry-file size and first-paint KB before/after.
-- **Safari/WebKit compatibility fixes applied** (user report: blank white screen on Safari initial load, Chrome fine):
-  - Build target `'es2019'` in Vite config; `@vitejs/plugin-legacy` deliberately skipped (polyfill payload would worsen slowness).
-  - Fixed real crasher: three `window.scrollTo({ behavior: "instant" })` calls replaced with universally supported equivalent.
-  - Storage access during startup wrapped in safe try/catch (Private Browsing/ITP `SecurityError` can't crash boot).
-- **iOS Safari runtime audit (done, clean)**:
-  - All data fetches handle network errors, non-OK responses, and empty/null fields — no unguarded `.map()`/`.filter()`/`.length` on fetched data.
-  - No risky `new URL()`/`RegExp()`/WhatsApp/query-param parsing; date parsing all on proper ISO timestamps.
-  - All browser-API usage (`navigator.share`, `matchMedia`, observers) properly guarded or universally supported.
-  - Added global `unhandledrejection` logger so background promise failures surface instead of vanishing silently.
-  - All fixes zero styling/layout/functional change per user instruction.
-- No typecheck script in project; standard check added for verification.
-- Framework note: DEFAULT_TO_DEV.
+- **iOS Safari SecurityError — root cause identified and fixed**: the Supabase session storage adapter (`previewAuthStorage.ts`) probed storage with a read-only check, but on iOS (Private Browsing / blocked storage) reads can succeed while **writes throw "The operation is insecure"**; the Supabase session write during blog-page render crashed the Navigation component. Fix: adapter probes a real write/read-back/removal before trusting browser storage; every operation individually guarded; in-memory fallback preserves the session per-visit when persistence is blocked.
+- **Related hardening**: `BlogFieldKit.tsx` logo-strip request now catches network failures explicitly (no unhandled rejections).
+- **Storage adapter test suite** (`scripts/test-storage-adapter.mjs`): 12 assertions covering five simulated failure conditions + normal operation; excluded from lint (Node script).
+- **Safari/WebKit fixes already applied**: Vite build target `'es2019'` (`@vitejs/plugin-legacy` deliberately skipped — polyfill payload would worsen slowness); three `window.scrollTo({ behavior: "instant" })` calls replaced with universally supported equivalent; startup storage access wrapped in safe try/catch.
+- **iOS Safari runtime audit (done, clean)**: all data fetches handle network errors/non-OK responses/empty fields; no risky `new URL()`/`RegExp()`/query-param parsing; date parsing on proper ISO timestamps; browser-API usage guarded; global `unhandledrejection` logger added so background promise failures surface.
+- All boot/storage fixes: zero styling/layout/functional change per user instruction.
+- No typecheck script in project; standard check added for verification. Remaining ~25 lint errors are pre-existing in untouched files.
+- Workspace not connected to GitHub — changes go live on next publish; stale cached pages may require force-refresh before retesting post-deploy.
 
 ## Open questions & assumptions
 
-- **iOS Safari crash root cause still unknown** — awaiting copied error text from diagnostic fallback screen after deploy; exact name/message/stack will identify the failing line.
-- **Safari white screen**: confirm resolved after deploy; if es2019 target isn't enough, may need legacy plugin or deeper root-cause.
+- **Needs real-device verification** (no iPhone in environment): open `/blog` and an article on iOS Safari + iOS Chrome, both by direct URL and via homepage navigation, after publish. Cached pages may show the old error until force-refresh/cache expiry.
+- If the storage fix doesn't fully resolve iOS crashes, next step is reading the diagnostic error screen's copied error text.
 - Performance: first visit vs. repeat visit slowness? Is permanent removal of the animation library acceptable, or keep for future re-enable?
 - Visual check still needed: simplified post-footer logo strip (light/dark), Openmarket compact band, boot fallback screen, diagnostic error screen.
 - Confirm Supabase `blog posts` table is populated; "no posts yet" state currently shows.
