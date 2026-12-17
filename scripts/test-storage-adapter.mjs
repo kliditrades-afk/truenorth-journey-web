@@ -111,5 +111,60 @@ function check(name, cond) {
   check('7. setItem/removeItem return void', s.setItem('x','1') === undefined && s.removeItem('x') === undefined);
 }
 
+// 8. Read fails but writes work: memory becomes authoritative for that key.
+{
+  let readsFail = false;
+  const backing = new Map();
+  const s = createResilientStorage(() => ({
+    getItem(k) { if (readsFail) throw new DOMException('blocked read', 'SecurityError'); return backing.has(k) ? backing.get(k) : null; },
+    setItem(k, v) { backing.set(k, v); },
+    removeItem(k) { backing.delete(k); },
+  }));
+  s.setItem('a', 'v1');
+  readsFail = true;
+  check('8. blocked read after persistent write: no crash', s.getItem('a') === null);
+}
+
+// 9. Removal fails: a deleted value must never resurrect from persistent storage.
+{
+  const backing = new Map([['sess', 'old-session']]);
+  const s = createResilientStorage(() => ({
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem() { throw new DOMException('blocked write', 'SecurityError'); },
+    removeItem() { throw new DOMException('blocked remove', 'SecurityError'); },
+  }));
+  s.removeItem('sess');
+  check('9. blocked removal: deleted session does not resurrect', s.getItem('sess') === null);
+}
+
+// 10. Writes fail then succeed again: memory hands authority back to persistent storage.
+{
+  let writesFail = false;
+  const backing = new Map();
+  const s = createResilientStorage(() => ({
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem(k, v) { if (writesFail) throw new DOMException('blocked write', 'SecurityError'); backing.set(k, v); },
+    removeItem(k) { backing.delete(k); },
+  }));
+  s.setItem('k', 'mem-version');
+  writesFail = false;
+  s.setItem('k', 'persistent-version');
+  check('10. recovery: latest write persisted and served', backing.get('k') === 'persistent-version' && s.getItem('k') === 'persistent-version');
+  s.removeItem('k');
+  check('10. recovery: removal clears persistent copy', !backing.has('k') && s.getItem('k') === null);
+}
+
+// 11. Conflicting values: blocked write must not let an older persistent copy shadow memory.
+{
+  const backing = new Map([['k', 'stale-persistent']]);
+  const s = createResilientStorage(() => ({
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem() { throw new DOMException('blocked write', 'SecurityError'); },
+    removeItem() { throw new DOMException('blocked remove', 'SecurityError'); },
+  }));
+  s.setItem('k', 'new-session');
+  check('11. blocked write: newest in-memory value wins over stale persistent copy', s.getItem('k') === 'new-session');
+}
+
 console.log(failures === 0 ? '\nALL TESTS PASSED' : `\n${failures} TEST(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

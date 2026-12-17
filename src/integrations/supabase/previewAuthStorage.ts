@@ -80,31 +80,46 @@ export function createResilientStorage(getCandidate: () => PreviewAuthStorage | 
   if (!candidate) return memory;
 
   const real = candidate;
+  // Keys whose persistent copy is stale or undeletable (blocked write or
+  // removal): the in-memory value is authoritative until persistent ops work again.
+  const memoryAuthoritative = new Set<string>();
   return {
     getItem: (key) => {
-      try {
-        const value = real.getItem(key);
-        if (value !== null) return value;
-      } catch {
-        // Blocked read: fall through to the in-memory copy.
+      if (!memoryAuthoritative.has(key)) {
+        try {
+          const value = real.getItem(key);
+          if (value !== null) return value;
+        } catch {
+          // Blocked read: fall through to the in-memory copy.
+          memoryAuthoritative.add(key);
+        }
+        return memory.getItem(key);
       }
       return memory.getItem(key);
     },
     setItem: (key, value) => {
       try {
         real.setItem(key, value);
+        // Persistent write succeeded: it is now the authoritative copy.
+        memory.removeItem(key);
+        memoryAuthoritative.delete(key);
       } catch {
-        // Blocked write (WebKit "The operation is insecure"): keep the value in memory.
+        // Blocked write (WebKit "The operation is insecure"): keep the value in memory
+        // and never let an older persistent copy shadow it on later reads.
         memory.setItem(key, value);
+        memoryAuthoritative.add(key);
       }
     },
     removeItem: (key) => {
+      memory.removeItem(key);
       try {
         real.removeItem(key);
+        memoryAuthoritative.delete(key);
       } catch {
-        // Blocked removal: still drop the in-memory copy.
+        // Blocked removal: mark authoritative so the persistent copy can never
+        // resurrect a deleted (e.g. logged-out) value on later reads.
+        memoryAuthoritative.add(key);
       }
-      memory.removeItem(key);
     },
   };
 }
