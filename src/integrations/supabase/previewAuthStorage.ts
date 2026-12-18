@@ -60,18 +60,25 @@ export function createResilientStorage(getCandidate: () => PreviewAuthStorage | 
     candidate = null;
   }
 
-  // Probe an actual write, a verified read-back and a removal: a successful
-  // read does not guarantee that setItem()/removeItem() will also succeed.
+  // Probe an actual write, a verified read-back and a verified removal: a
+  // successful read does not guarantee that setItem()/removeItem() will also succeed.
   if (candidate) {
+    // Random suffix so the probe can never collide with real application data.
+    const probeKey = '__tnt_storage_probe__' + Math.random().toString(36).slice(2);
+    let probeOk = false;
     try {
-      const probeKey = '__tnt_storage_probe__';
       candidate.setItem(probeKey, '1');
-      if (candidate.getItem(probeKey) !== '1') {
-        candidate = null;
-      } else {
+      if (candidate.getItem(probeKey) === '1') {
         candidate.removeItem(probeKey);
+        // The removal must actually take effect, or a later read could resurrect the probe.
+        probeOk = candidate.getItem(probeKey) === null;
       }
     } catch {
+      probeOk = false;
+    }
+    if (!probeOk) {
+      // Best-effort cleanup: never leave the probe key behind, never let cleanup throw.
+      try { candidate.removeItem(probeKey); } catch { /* unreachable storage: probe key may linger but holds only '1' under a namespaced key */ }
       candidate = null;
     }
   }

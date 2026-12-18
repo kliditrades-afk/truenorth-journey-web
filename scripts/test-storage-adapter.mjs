@@ -166,5 +166,73 @@ function check(name, cond) {
   check('11. blocked write: newest in-memory value wins over stale persistent copy', s.getItem('k') === 'new-session');
 }
 
+// 12. Probe cleanup: removal that does not take effect must reject the candidate.
+{
+  let probeKeySeen = null;
+  const backing = new Map();
+  const s = createResilientStorage(() => ({
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem(k, v) { probeKeySeen = k; backing.set(k, v); },
+    // Pretends to remove but leaves the key in place.
+    removeItem(k) {},
+  }));
+  check('12a. unverified removal: candidate rejected, memory fallback used', (() => {
+    s.setItem('k', 'v');
+    return backing.get('k') === undefined && s.getItem('k') === 'v';
+  })());
+  check('12b. probe key used a unique namespaced name', probeKeySeen !== null && probeKeySeen.startsWith('__tnt_storage_probe__') && probeKeySeen !== '__tnt_storage_probe__');
+}
+
+// 13. Key independence: authority tracking is per key, not global.
+{
+  let writesFail = false;
+  const backing = new Map();
+  const s = createResilientStorage(() => ({
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem(k, v) { if (writesFail) throw new DOMException('blocked write', 'SecurityError'); backing.set(k, v); },
+    removeItem(k) { backing.delete(k); },
+  }));
+  writesFail = true;
+  s.setItem('a', 'mem-a');
+  s.setItem('b', 'mem-b');
+  writesFail = false;
+  s.setItem('b', 'persistent-b'); // only key b recovers persistent authority
+  check('13a. key a stays memory-authoritative', s.getItem('a') === 'mem-a');
+  check('13b. key b is served from persistent storage again', backing.get('b') === 'persistent-b' && s.getItem('b') === 'persistent-b');
+  s.removeItem('a');
+  check('13c. removing key a does not affect key b', s.getItem('b') === 'persistent-b');
+}
+
+// 14. Session updated while persistent writes are blocked, then updated again after recovery.
+{
+  let writesFail = false;
+  const backing = new Map([['sess', 'v1-persistent']]);
+  const s = createResilientStorage(() => ({
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem(k, v) { if (writesFail) throw new DOMException('blocked write', 'SecurityError'); backing.set(k, v); },
+    removeItem(k) { backing.delete(k); },
+  }));
+  writesFail = true;
+  s.setItem('sess', 'v2-mem'); // update while blocked: memory must win over v1-persistent
+  check('14a. updated session served from memory while blocked', s.getItem('sess') === 'v2-mem');
+  writesFail = false;
+  s.setItem('sess', 'v3-persistent'); // recovery restores persistent authority
+  check('14b. after recovery the newest value is persistent and served', backing.get('sess') === 'v3-persistent' && s.getItem('sess') === 'v3-persistent');
+}
+
+// 15. Session deleted while persistent removals are blocked: never resurrected.
+{
+  const backing = new Map([['sess', 'old-session']]);
+  const s = createResilientStorage(() => ({
+    getItem(k) { return backing.has(k) ? backing.get(k) : null; },
+    setItem() { throw new DOMException('blocked write', 'SecurityError'); },
+    removeItem() { throw new DOMException('blocked remove', 'SecurityError'); },
+  }));
+  s.removeItem('sess');
+  check('15a. deleted session not served', s.getItem('sess') === null);
+  s.setItem('sess', 'fresh-login');
+  check('15b. re-login after blocked removal stores the new value', s.getItem('sess') === 'fresh-login');
+}
+
 console.log(failures === 0 ? '\nALL TESTS PASSED' : `\n${failures} TEST(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
